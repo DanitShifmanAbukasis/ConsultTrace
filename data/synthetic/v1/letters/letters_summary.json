@@ -1,0 +1,14 @@
+{
+ "letters": 500,
+ "valid": 359,
+ "pairs_note_letter_rec": 1696,
+ "omitted_recs": 349,
+ "by_variant": {
+  "complete": 250,
+  "omission": 250
+ },
+ "valid_by_writer": {
+  "gemma-4-26b-a4b": "225/300",
+  "gpt-oss-120b": "134/200"
+ }
+}
