@@ -1,0 +1,41 @@
+{
+ "real_silver": {
+  "real_dev": {
+   "notes": 20,
+   "statements": 1256,
+   "critical": 36
+  },
+  "real_test": {
+   "notes": 60,
+   "statements": 3336,
+   "critical": 115
+  }
+ },
+ "synthetic": {
+  "dev": {
+   "notes": 190,
+   "statements": 6224,
+   "critical": 608
+  },
+  "test_id": {
+   "notes": 197,
+   "statements": 6252,
+   "critical": 649
+  },
+  "test_ood_generator": {
+   "notes": 114,
+   "statements": 4698,
+   "critical": 393
+  },
+  "test_ood_specialty": {
+   "notes": 141,
+   "statements": 4472,
+   "critical": 481
+  },
+  "train": {
+   "notes": 1137,
+   "statements": 37409,
+   "critical": 3746
+  }
+ }
+}
