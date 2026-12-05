@@ -1,0 +1,12 @@
+{
+  "csv_rows": 4999,
+  "missing_transcription": 33,
+  "rows_with_text": 4966,
+  "unique_transcriptions": 2357,
+  "duplicate_rows": 2609,
+  "consult_like": 322,
+  "consult_like_with_plan": 200,
+  "candidates": 198,
+  "candidates_inpatient_cue": 117,
+  "discharge_summaries_unique": 108
+}

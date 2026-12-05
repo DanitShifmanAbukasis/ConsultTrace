@@ -1,0 +1,19 @@
+{
+ "basis": "segmentation v1 (4,559 statements), annotators A/B blind under guidelines v1.1; final = adjudicated silver (rules v1.2)",
+ "n_statements": 4559,
+ "final_critical": 149,
+ "final_critical_both_annotators": 117,
+ "final_critical_one_annotator": 9,
+ "final_critical_neither_annotator": 23,
+ "agreed_labels": 4472,
+ "agreed_labels_changed_by_adjudication": 28,
+ "agreed_changed_to_critical": 23,
+ "changes": {
+  "OTHER->CRITICAL": 5,
+  "DONE_INPATIENT->CRITICAL": 15,
+  "CRITICAL->INPATIENT_PLAN": 3,
+  "INPATIENT_PLAN->CRITICAL": 2,
+  "CRITICAL->OTHER": 2,
+  "HISTORY->CRITICAL": 1
+ }
+}
