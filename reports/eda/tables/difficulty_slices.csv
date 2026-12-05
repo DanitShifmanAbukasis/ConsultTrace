@@ -1,0 +1,284 @@
+model,split,eval_set,metric,family,slice,family_name,slice_name,k,n,rate,lo,hi
+rules_section,dev,synthetic dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,248,255,0.9725490196078431,0.9444307740081556,0.9866405839188545
+rules_section,dev,synthetic dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,39,199,0.19597989949748743,0.146806926459207,0.256668494756165
+rules_section,dev,synthetic dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,47,232,0.2025862068965517,0.1559054129894056,0.25895608727178665
+rules_section,dev,synthetic dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,26,942,0.027600849256900213,0.018903979015180556,0.04013508207073488
+rules_section,dev,synthetic dev,fp_rate,distractor type,OTHER,distractor type,OTHER,407,3988,0.10205616850551655,0.09304029057856669,0.11183797914035201
+rules_section,dev,synthetic dev,fp_rate,look-alike,entity-matched,look-alike,entity-matched,118,302,0.39072847682119205,0.3374009840382404,0.44680103426142853
+rules_section,dev,synthetic dev,fp_rate,look-alike,unmatched,look-alike,unmatched,180,589,0.30560271646859083,0.26975848757876,0.34396632525488724
+rules_section,dev,synthetic dev,fp_rate,HIS/RO/DI placement,inside the plan,HISTORY / RULED OUT / DONE placement,inside the plan,92,280,0.32857142857142857,0.27619957151228314,0.38558362023973625
+rules_section,dev,synthetic dev,fp_rate,HIS/RO/DI placement,natural section,HISTORY / RULED OUT / DONE placement,natural section,20,420,0.047619047619047616,0.031034368625026718,0.0724042744907033
+rules_section,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,explicit in-hospital cue,IN-HOSPITAL PLAN cue,explicit in-hospital cue,93,95,0.9789473684210527,0.9264573686165072,0.9942076145484762
+rules_section,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,implicit,IN-HOSPITAL PLAN cue,implicit,93,96,0.96875,0.9121117385108631,0.989316123222122
+rules_section,dev,synthetic dev,fp_rate,KB item in train,seen,KB item in train,seen,31,67,0.4626865671641791,0.34858248875358616,0.5808375130532616
+rules_section,dev,synthetic dev,fp_rate,KB item in train,unseen,KB item in train,unseen,267,824,0.32402912621359226,0.2929537838100311,0.3567376547453641
+rules_section,dev,synthetic dev,recall,subtype,MED START,subtype,MED START,123,147,0.8367346938775511,0.7685543464134963,0.8877632741898387
+rules_section,dev,synthetic dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,56,68,0.8235294117647058,0.7163933737056788,0.8960651461491128
+rules_section,dev,synthetic dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,71,77,0.922077922077922,0.840241945501405,0.9637995380912008
+rules_section,dev,synthetic dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,89,98,0.9081632653061225,0.8346022720739837,0.950931340909316
+rules_section,dev,synthetic dev,recall,subtype,MONITORING,subtype,MONITORING,89,99,0.898989898989899,0.8239677083435178,0.9442039264813001
+rules_section,dev,synthetic dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,103,119,0.865546218487395,0.7927135565013387,0.9155155776030691
+rules_section,dev,synthetic dev,recall,critical placement,plan list,critical placement,plan list,497,516,0.9631782945736435,0.943208326710951,0.976302539676041
+rules_section,dev,synthetic dev,recall,critical placement,impression (separate),critical placement,impression (separate),34,92,0.3695652173913043,0.27801481252642296,0.4715720057236897
+rules_section,dev,synthetic dev,recall,post-discharge cue,explicit,post-discharge cue,explicit,197,221,0.8914027149321267,0.8435000603885077,0.9259305076202595
+rules_section,dev,synthetic dev,recall,post-discharge cue,implicit,post-discharge cue,implicit,334,387,0.8630490956072352,0.8252099644378182,0.8937513743756552
+rules_section,dev,synthetic dev,recall,phrasing,imperative,phrasing,imperative,160,174,0.9195402298850575,0.8694859297445842,0.9514693473109529
+rules_section,dev,synthetic dev,recall,phrasing,recommend,phrasing,recommend,95,107,0.8878504672897196,0.8141445024220535,0.9346718264652956
+rules_section,dev,synthetic dev,recall,phrasing,telegraphic,phrasing,telegraphic,93,108,0.8611111111111112,0.7834242421937364,0.9139906731865871
+rules_section,dev,synthetic dev,recall,phrasing,we will,phrasing,we will,57,65,0.8769230769230769,0.7754828388206837,0.9362960855506267
+rules_section,dev,synthetic dev,recall,phrasing,patient should,phrasing,patient should,53,61,0.8688524590163934,0.761978875735935,0.932020038541319
+rules_section,dev,synthetic dev,recall,phrasing,hedged,phrasing,hedged,44,49,0.8979591836734694,0.7824337583502992,0.9556211075129601
+rules_section,dev,synthetic dev,recall,KB item in train,seen,KB item in train,seen,40,42,0.9523809523809523,0.8420986468452026,0.9868427513607937
+rules_section,dev,synthetic dev,recall,KB item in train,unseen,KB item in train,unseen,491,566,0.8674911660777385,0.8370659538651929,0.8929614783194703
+rules_section,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,71,76,0.9342105263157895,0.8550628538100542,0.9715738869366242
+rules_section,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,21,56,0.375,0.26010029646692184,0.505948739655107
+rules_section,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,2,12,0.16666666666666666,0.04696414761482223,0.44803635738467273
+rules_section,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,7,247,0.02834008097165992,0.013794208799390563,0.0573327494084984
+rules_section,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,72,829,0.08685162846803378,0.06953617207458271,0.1079784957806253
+rules_section,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,3,3,1.0,0.43849391955098227,1.0
+rules_section,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,170,1217,0.13968775677896467,0.12134237045048349,0.16030071903794804
+rules_section,real_dev,real dev,recall,subtype,MED START,subtype,MED START,13,17,0.7647058823529411,0.5273775411082839,0.9044511092832406
+rules_section,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,4,4,1.0,0.5100999795960008,1.0
+rules_section,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+rules_section,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,9,9,1.0,0.7008472464490407,1.0
+rules_section,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,3,3,1.0,0.43849391955098227,1.0
+rules_section,real_dev,real dev,recall,real: section,plan section,real: section,plan section,31,31,1.0,0.889740999265246,0.9999999999999999
+rules_section,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,0,5,0.0,0.0,0.43449149475208104
+rules_section,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,1,1,1.0,0.20654329147389294,1.0
+rules_section,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,30,35,0.8571428571428571,0.7062411969132573,0.9373986119514649
+majority,dev,synthetic dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,0,255,0.0,0.0,0.014841509247354365
+majority,dev,synthetic dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,0,199,0.0,0.0,0.018938915883132453
+majority,dev,synthetic dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,0,232,0.0,0.0,0.01628889898983046
+majority,dev,synthetic dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,0,942,0.0,0.0,0.004061568025766682
+majority,dev,synthetic dev,fp_rate,distractor type,OTHER,distractor type,OTHER,0,3988,0.0,5.421010862427522e-20,0.000962362835238753
+majority,dev,synthetic dev,fp_rate,look-alike,entity-matched,look-alike,entity-matched,0,302,0.0,0.0,0.012560750401515034
+majority,dev,synthetic dev,fp_rate,look-alike,unmatched,look-alike,unmatched,0,589,0.0,0.0,0.006479977113616857
+majority,dev,synthetic dev,fp_rate,HIS/RO/DI placement,inside the plan,HISTORY / RULED OUT / DONE placement,inside the plan,0,280,0.0,0.0,0.013534309276723356
+majority,dev,synthetic dev,fp_rate,HIS/RO/DI placement,natural section,HISTORY / RULED OUT / DONE placement,natural section,0,420,0.0,0.0,0.00906376344370161
+majority,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,explicit in-hospital cue,IN-HOSPITAL PLAN cue,explicit in-hospital cue,0,95,0.0,0.0,0.038866226366226365
+majority,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,implicit,IN-HOSPITAL PLAN cue,implicit,0,96,0.0,0.0,0.03847694748481595
+majority,dev,synthetic dev,fp_rate,KB item in train,seen,KB item in train,seen,0,67,0.0,0.0,0.05422802421176257
+majority,dev,synthetic dev,fp_rate,KB item in train,unseen,KB item in train,unseen,0,824,0.0,0.0,0.004640501274639979
+majority,dev,synthetic dev,recall,subtype,MED START,subtype,MED START,0,147,0.0,0.0,0.025467775467775466
+majority,dev,synthetic dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,0,68,0.0,0.0,0.05347319658804926
+majority,dev,synthetic dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,0,77,0.0,3.469446951953614e-18,0.047520088667220836
+majority,dev,synthetic dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,0,98,0.0,0.0,0.037721324095458045
+majority,dev,synthetic dev,recall,subtype,MONITORING,subtype,MONITORING,0,99,0.0,0.0,0.03735453357396229
+majority,dev,synthetic dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,0,119,0.0,3.469446951953614e-18,0.03127279358132749
+majority,dev,synthetic dev,recall,critical placement,plan list,critical placement,plan list,0,516,0.0,0.0,0.0073899433981428194
+majority,dev,synthetic dev,recall,critical placement,impression (separate),critical placement,impression (separate),0,92,0.0,0.0,0.04008280329209862
+majority,dev,synthetic dev,recall,post-discharge cue,explicit,post-discharge cue,explicit,0,221,0.0,1.734723475976807e-18,0.01708580618533225
+majority,dev,synthetic dev,recall,post-discharge cue,implicit,post-discharge cue,implicit,0,387,0.0,0.0,0.009829045833401561
+majority,dev,synthetic dev,recall,phrasing,imperative,phrasing,imperative,0,174,0.0,0.0,0.021601245152990077
+majority,dev,synthetic dev,recall,phrasing,recommend,phrasing,recommend,0,107,0.0,0.0,0.03465846757895952
+majority,dev,synthetic dev,recall,phrasing,telegraphic,phrasing,telegraphic,0,108,0.0,3.469446951953614e-18,0.03434857870416731
+majority,dev,synthetic dev,recall,phrasing,we will,phrasing,we will,0,65,0.0,0.0,0.055803467670710726
+majority,dev,synthetic dev,recall,phrasing,patient should,phrasing,patient should,0,61,0.0,0.0,0.05924591620194442
+majority,dev,synthetic dev,recall,phrasing,hedged,phrasing,hedged,0,49,0.0,0.0,0.07270029673590504
+majority,dev,synthetic dev,recall,KB item in train,seen,KB item in train,seen,0,42,0.0,0.0,0.08380161250916197
+majority,dev,synthetic dev,recall,KB item in train,unseen,KB item in train,unseen,0,566,0.0,0.0,0.0067415225564437554
+majority,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,0,76,0.0,0.0,0.04811526823109757
+majority,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,0,56,0.0,0.0,0.06419614448811528
+majority,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,0,12,0.0,0.0,0.2425007574992425
+majority,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,0,247,0.0,0.0,0.01531484410879216
+majority,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,0,829,0.0,0.0,0.004612641827689683
+majority,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,0,3,0.0,0.0,0.5615060804490177
+majority,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,0,1217,0.0,0.0,0.003146681764448393
+majority,real_dev,real dev,recall,subtype,MED START,subtype,MED START,0,17,0.0,0.0,0.18432366037156456
+majority,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,0,4,0.0,0.0,0.48990002040399916
+majority,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,0,3,0.0,0.0,0.5615060804490177
+majority,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,0,9,0.0,0.0,0.2991527535509594
+majority,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,0,3,0.0,0.0,0.5615060804490177
+majority,real_dev,real dev,recall,real: section,plan section,real: section,plan section,0,31,0.0,0.0,0.11025900073475385
+majority,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,0,5,0.0,0.0,0.43449149475208104
+majority,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,0,1,0.0,0.0,0.7934567085261071
+majority,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,0,35,0.0,0.0,0.09890426758938868
+rules_section_cues,dev,synthetic dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,134,255,0.5254901960784314,0.4642770480071023,0.5859467181881307
+rules_section_cues,dev,synthetic dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,20,199,0.10050251256281408,0.06600484373320106,0.15013228001261839
+rules_section_cues,dev,synthetic dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,34,232,0.14655172413793102,0.10680659851094985,0.19781141629220617
+rules_section_cues,dev,synthetic dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,31,942,0.032908704883227176,0.023279275522715304,0.046332380382459515
+rules_section_cues,dev,synthetic dev,fp_rate,distractor type,OTHER,distractor type,OTHER,409,3988,0.10255767301905717,0.09352093272803759,0.1123593807593513
+rules_section_cues,dev,synthetic dev,fp_rate,look-alike,entity-matched,look-alike,entity-matched,69,302,0.22847682119205298,0.18470918233157052,0.27906552980700056
+rules_section_cues,dev,synthetic dev,fp_rate,look-alike,unmatched,look-alike,unmatched,97,589,0.16468590831918506,0.13692320970883312,0.1967942622094668
+rules_section_cues,dev,synthetic dev,fp_rate,HIS/RO/DI placement,inside the plan,HISTORY / RULED OUT / DONE placement,inside the plan,58,280,0.20714285714285716,0.16379354552252523,0.25841940705384137
+rules_section_cues,dev,synthetic dev,fp_rate,HIS/RO/DI placement,natural section,HISTORY / RULED OUT / DONE placement,natural section,25,420,0.05952380952380952,0.04063966323742137,0.08639269979631577
+rules_section_cues,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,explicit in-hospital cue,IN-HOSPITAL PLAN cue,explicit in-hospital cue,36,95,0.37894736842105264,0.28789651358466833,0.4794079412197865
+rules_section_cues,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,implicit,IN-HOSPITAL PLAN cue,implicit,47,96,0.4895833333333333,0.39192689394846364,0.5880413757908035
+rules_section_cues,dev,synthetic dev,fp_rate,KB item in train,seen,KB item in train,seen,14,67,0.208955223880597,0.12875568729828915,0.32072032679512485
+rules_section_cues,dev,synthetic dev,fp_rate,KB item in train,unseen,KB item in train,unseen,152,824,0.18446601941747573,0.15946795863600613,0.21239255187711623
+rules_section_cues,dev,synthetic dev,recall,subtype,MED START,subtype,MED START,106,147,0.7210884353741497,0.6436679687502075,0.7872476407368306
+rules_section_cues,dev,synthetic dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,64,68,0.9411764705882353,0.8582811003734307,0.9768896085194669
+rules_section_cues,dev,synthetic dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,72,77,0.935064935064935,0.8568338883453717,0.9719473332039297
+rules_section_cues,dev,synthetic dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,94,98,0.9591836734693877,0.899710305133373,0.984015009472839
+rules_section_cues,dev,synthetic dev,recall,subtype,MONITORING,subtype,MONITORING,94,99,0.9494949494949495,0.887171464182119,0.9782370864433089
+rules_section_cues,dev,synthetic dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,109,119,0.9159663865546218,0.8522002206672478,0.9537156905550092
+rules_section_cues,dev,synthetic dev,recall,critical placement,plan list,critical placement,plan list,471,516,0.9127906976744186,0.8852948828779915,0.9341855126886579
+rules_section_cues,dev,synthetic dev,recall,critical placement,impression (separate),critical placement,impression (separate),68,92,0.7391304347826086,0.6411118040346735,0.8179790291734532
+rules_section_cues,dev,synthetic dev,recall,post-discharge cue,explicit,post-discharge cue,explicit,213,221,0.9638009049773756,0.9302074796010995,0.9815455056116016
+rules_section_cues,dev,synthetic dev,recall,post-discharge cue,implicit,post-discharge cue,implicit,326,387,0.8423772609819121,0.8027297364092585,0.8752943019735544
+rules_section_cues,dev,synthetic dev,recall,phrasing,imperative,phrasing,imperative,168,174,0.9655172413793104,0.9268205486728962,0.9841024299777683
+rules_section_cues,dev,synthetic dev,recall,phrasing,recommend,phrasing,recommend,97,107,0.9065420560747663,0.8364615728215465,0.9484422899880844
+rules_section_cues,dev,synthetic dev,recall,phrasing,telegraphic,phrasing,telegraphic,102,108,0.9444444444444444,0.884064198126811,0.9742926208028179
+rules_section_cues,dev,synthetic dev,recall,phrasing,we will,phrasing,we will,62,65,0.9538461538461539,0.8728594829309505,0.9841804464140967
+rules_section_cues,dev,synthetic dev,recall,phrasing,patient should,phrasing,patient should,56,61,0.9180327868852459,0.822051145758621,0.9644809570889337
+rules_section_cues,dev,synthetic dev,recall,phrasing,hedged,phrasing,hedged,46,49,0.9387755102040817,0.8347925657791229,0.9789602350444708
+rules_section_cues,dev,synthetic dev,recall,KB item in train,seen,KB item in train,seen,42,42,1.0,0.9161983874908382,1.0
+rules_section_cues,dev,synthetic dev,recall,KB item in train,unseen,KB item in train,unseen,497,566,0.8780918727915195,0.8485586364860436,0.9025272793193311
+rules_section_cues,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,60,76,0.7894736842105263,0.6850414943195869,0.8660496661781988
+rules_section_cues,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,16,56,0.2857142857142857,0.18418621391703333,0.4147549908635875
+rules_section_cues,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,2,12,0.16666666666666666,0.04696414761482223,0.44803635738467273
+rules_section_cues,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,9,247,0.03643724696356275,0.0192858855038176,0.06778739101809902
+rules_section_cues,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,60,829,0.07237635705669482,0.05664080262745144,0.09205686088983683
+rules_section_cues,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,3,3,1.0,0.43849391955098227,1.0
+rules_section_cues,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,144,1217,0.11832374691865243,0.10136671931951886,0.13768280192877408
+rules_section_cues,real_dev,real dev,recall,subtype,MED START,subtype,MED START,12,17,0.7058823529411765,0.468664666737861,0.8672020613444361
+rules_section_cues,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,4,4,1.0,0.5100999795960008,1.0
+rules_section_cues,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+rules_section_cues,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,9,9,1.0,0.7008472464490407,1.0
+rules_section_cues,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+rules_section_cues,real_dev,real dev,recall,real: section,plan section,real: section,plan section,29,31,0.9354838709677419,0.7928101168125354,0.9821255922249368
+rules_section_cues,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,0,5,0.0,0.0,0.43449149475208104
+rules_section_cues,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,0,1,0.0,0.0,0.7934567085261071
+rules_section_cues,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,29,35,0.8285714285714286,0.6731739236041119,0.9189747005514328
+rules_section_cues@realdev,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,53,76,0.6973684210526315,0.5866558660798696,0.7890881069868022
+rules_section_cues@realdev,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,16,56,0.2857142857142857,0.18418621391703333,0.4147549908635875
+rules_section_cues@realdev,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,2,12,0.16666666666666666,0.04696414761482223,0.44803635738467273
+rules_section_cues@realdev,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,2,247,0.008097165991902834,0.002223304238352349,0.02903785818446747
+rules_section_cues@realdev,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,55,829,0.06634499396863691,0.05132402007091044,0.08536655830557793
+rules_section_cues@realdev,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,3,3,1.0,0.43849391955098227,1.0
+rules_section_cues@realdev,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,125,1217,0.10271158586688578,0.08688639091037793,0.12103706123935216
+rules_section_cues@realdev,real_dev,real dev,recall,subtype,MED START,subtype,MED START,12,17,0.7058823529411765,0.468664666737861,0.8672020613444361
+rules_section_cues@realdev,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,4,4,1.0,0.5100999795960008,1.0
+rules_section_cues@realdev,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+rules_section_cues@realdev,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,8,9,0.8888888888888888,0.5649937852319399,0.9801096286728695
+rules_section_cues@realdev,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+rules_section_cues@realdev,real_dev,real dev,recall,real: section,plan section,real: section,plan section,28,31,0.9032258064516129,0.7509971000182295,0.966535963905356
+rules_section_cues@realdev,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,0,5,0.0,0.0,0.43449149475208104
+rules_section_cues@realdev,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,0,1,0.0,0.0,0.7934567085261071
+rules_section_cues@realdev,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,28,35,0.8,0.6410806339053748,0.899576805540992
+tfidf_lr,dev,synthetic dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,34,255,0.13333333333333333,0.09700641617841406,0.18054402393631247
+tfidf_lr,dev,synthetic dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,14,199,0.07035175879396985,0.04236595318245633,0.11461170820455696
+tfidf_lr,dev,synthetic dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,1,232,0.004310344827586207,0.0007612677661303184,0.024007899335856776
+tfidf_lr,dev,synthetic dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,14,942,0.014861995753715499,0.008873242748446919,0.02479159077124602
+tfidf_lr,dev,synthetic dev,fp_rate,distractor type,OTHER,distractor type,OTHER,15,3988,0.003761283851554664,0.0022807418306911146,0.006196949268073926
+tfidf_lr,dev,synthetic dev,fp_rate,look-alike,entity-matched,look-alike,entity-matched,35,302,0.11589403973509933,0.08452084500842891,0.15691655265101312
+tfidf_lr,dev,synthetic dev,fp_rate,look-alike,unmatched,look-alike,unmatched,25,589,0.042444821731748725,0.028912547888189276,0.061906989742098455
+tfidf_lr,dev,synthetic dev,fp_rate,HIS/RO/DI placement,inside the plan,HISTORY / RULED OUT / DONE placement,inside the plan,14,280,0.05,0.030014144576117664,0.08216673377293336
+tfidf_lr,dev,synthetic dev,fp_rate,HIS/RO/DI placement,natural section,HISTORY / RULED OUT / DONE placement,natural section,15,420,0.03571428571428571,0.021760587830145884,0.05808433536757704
+tfidf_lr,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,explicit in-hospital cue,IN-HOSPITAL PLAN cue,explicit in-hospital cue,16,95,0.16842105263157894,0.1064116433136824,0.2562049068028677
+tfidf_lr,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,implicit,IN-HOSPITAL PLAN cue,implicit,15,96,0.15625,0.09703624472178266,0.2419166566740283
+tfidf_lr,dev,synthetic dev,fp_rate,KB item in train,seen,KB item in train,seen,1,67,0.014925373134328358,0.002639503757676784,0.0798205197313466
+tfidf_lr,dev,synthetic dev,fp_rate,KB item in train,unseen,KB item in train,unseen,59,824,0.07160194174757281,0.05591423750574043,0.09126560946015255
+tfidf_lr,dev,synthetic dev,recall,subtype,MED START,subtype,MED START,144,147,0.9795918367346939,0.9417197862349445,0.9930356128061688
+tfidf_lr,dev,synthetic dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,64,68,0.9411764705882353,0.8582811003734307,0.9768896085194669
+tfidf_lr,dev,synthetic dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,70,77,0.9090909090909091,0.8240368875294818,0.9552648581064284
+tfidf_lr,dev,synthetic dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,97,98,0.9897959183673469,0.9444438369076963,0.9981964986722632
+tfidf_lr,dev,synthetic dev,recall,subtype,MONITORING,subtype,MONITORING,99,99,1.0,0.9626454664260378,1.0
+tfidf_lr,dev,synthetic dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,112,119,0.9411764705882353,0.883542245816338,0.9712170539648437
+tfidf_lr,dev,synthetic dev,recall,critical placement,plan list,critical placement,plan list,497,516,0.9631782945736435,0.943208326710951,0.976302539676041
+tfidf_lr,dev,synthetic dev,recall,critical placement,impression (separate),critical placement,impression (separate),89,92,0.967391304347826,0.9084648766130528,0.9888490246573767
+tfidf_lr,dev,synthetic dev,recall,post-discharge cue,explicit,post-discharge cue,explicit,216,221,0.9773755656108597,0.9481399151328409,0.9902985233055976
+tfidf_lr,dev,synthetic dev,recall,post-discharge cue,implicit,post-discharge cue,implicit,370,387,0.9560723514211886,0.9307834551856179,0.9723957355658271
+tfidf_lr,dev,synthetic dev,recall,phrasing,imperative,phrasing,imperative,169,174,0.9712643678160919,0.9345040492443267,0.9876648921057286
+tfidf_lr,dev,synthetic dev,recall,phrasing,recommend,phrasing,recommend,107,107,1.0,0.9653415324210404,1.0
+tfidf_lr,dev,synthetic dev,recall,phrasing,telegraphic,phrasing,telegraphic,99,108,0.9166666666666666,0.8491694181597665,0.9555400995867606
+tfidf_lr,dev,synthetic dev,recall,phrasing,we will,phrasing,we will,63,65,0.9692307692307692,0.8945709497407398,0.9915211805990546
+tfidf_lr,dev,synthetic dev,recall,phrasing,patient should,phrasing,patient should,60,61,0.9836065573770492,0.9128093437223194,0.997100343885636
+tfidf_lr,dev,synthetic dev,recall,phrasing,hedged,phrasing,hedged,49,49,1.0,0.9272997032640949,0.9999999999999999
+tfidf_lr,dev,synthetic dev,recall,KB item in train,seen,KB item in train,seen,42,42,1.0,0.9161983874908382,1.0
+tfidf_lr,dev,synthetic dev,recall,KB item in train,unseen,KB item in train,unseen,544,566,0.9611307420494699,0.9418505340329814,0.9741935034679662
+tfidf_lr,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,16,76,0.21052631578947367,0.13395033382180127,0.31495850568041306
+tfidf_lr,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,1,56,0.017857142857142856,0.003159128964463985,0.0944585817919329
+tfidf_lr,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,0,12,0.0,0.0,0.2425007574992425
+tfidf_lr,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,2,247,0.008097165991902834,0.002223304238352349,0.02903785818446747
+tfidf_lr,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,6,829,0.007237635705669481,0.003321126558410206,0.015700017438239337
+tfidf_lr,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,3,3,1.0,0.43849391955098227,1.0
+tfidf_lr,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,22,1217,0.018077239112571898,0.01196777582313616,0.02721961752912182
+tfidf_lr,real_dev,real dev,recall,subtype,MED START,subtype,MED START,6,17,0.35294117647058826,0.17309486143904904,0.5870003327878818
+tfidf_lr,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,1,4,0.25,0.045586062644636216,0.6993639475573634
+tfidf_lr,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,1,3,0.3333333333333333,0.0614903152761605,0.7923450448735121
+tfidf_lr,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,6,9,0.6666666666666666,0.35419734749908977,0.879418401317257
+tfidf_lr,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+tfidf_lr,real_dev,real dev,recall,real: section,plan section,real: section,plan section,16,31,0.5161290322580645,0.34840118286973176,0.6803001396872117
+tfidf_lr,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,0,5,0.0,0.0,0.43449149475208104
+tfidf_lr,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,1,1,1.0,0.20654329147389294,1.0
+tfidf_lr,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,15,35,0.42857142857142855,0.27984333081678914,0.5914287074102662
+tfidf_lr@realdev,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,40,76,0.5263157894736842,0.4155183265272202,0.6345808698816693
+tfidf_lr@realdev,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,6,56,0.10714285714285714,0.050038674581190865,0.21468686751661398
+tfidf_lr@realdev,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,1,12,0.08333333333333333,0.014864709450773478,0.35388592179859524
+tfidf_lr@realdev,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,11,247,0.044534412955465584,0.025046248213057322,0.07797334662288696
+tfidf_lr@realdev,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,16,829,0.019300361881785282,0.011914333371992205,0.031120980906257097
+tfidf_lr@realdev,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,3,3,1.0,0.43849391955098227,1.0
+tfidf_lr@realdev,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,71,1217,0.05834018077239113,0.04650876932233314,0.07295111802095529
+tfidf_lr@realdev,real_dev,real dev,recall,subtype,MED START,subtype,MED START,13,17,0.7647058823529411,0.5273775411082839,0.9044511092832406
+tfidf_lr@realdev,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,4,4,1.0,0.5100999795960008,1.0
+tfidf_lr@realdev,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+tfidf_lr@realdev,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,9,9,1.0,0.7008472464490407,1.0
+tfidf_lr@realdev,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+tfidf_lr@realdev,real_dev,real dev,recall,real: section,plan section,real: section,plan section,28,31,0.9032258064516129,0.7509971000182295,0.966535963905356
+tfidf_lr@realdev,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,2,5,0.4,0.1176182311592533,0.769280067791163
+tfidf_lr@realdev,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,1,1,1.0,0.20654329147389294,1.0
+tfidf_lr@realdev,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,29,35,0.8285714285714286,0.6731739236041119,0.9189747005514328
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,147,255,0.5764705882352941,0.5151287065893556,0.635542591996343
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,31,199,0.15577889447236182,0.11196725210721599,0.21262888596308127
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,4,232,0.017241379310344827,0.006724635624291837,0.043485335814165166
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,33,942,0.03503184713375796,0.025051640911603567,0.048789052921275
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,distractor type,OTHER,distractor type,OTHER,8,3988,0.0020060180541624875,0.0010168255626395535,0.003953712346479886
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,look-alike,entity-matched,look-alike,entity-matched,107,302,0.3543046357615894,0.3024978644437909,0.4097714932891009
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,look-alike,unmatched,look-alike,unmatched,106,589,0.1799660441426146,0.1510462366631783,0.21303347704112313
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,HIS/RO/DI placement,inside the plan,HISTORY / RULED OUT / DONE placement,inside the plan,37,280,0.13214285714285715,0.09741113325779602,0.17683196571007906
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,HIS/RO/DI placement,natural section,HISTORY / RULED OUT / DONE placement,natural section,30,420,0.07142857142857142,0.05048851547719095,0.10013756747455328
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,explicit in-hospital cue,IN-HOSPITAL PLAN cue,explicit in-hospital cue,78,95,0.8210526315789474,0.73198385250479,0.8851652021442648
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,INPATIENT_PLAN cue,implicit,IN-HOSPITAL PLAN cue,implicit,68,96,0.7083333333333334,0.610799219414304,0.7898353858003561
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,KB item in train,seen,KB item in train,seen,20,67,0.29850746268656714,0.2023136115497689,0.41655439820720996
+tfidf_lr_no_distractors,dev,synthetic dev,fp_rate,KB item in train,unseen,KB item in train,unseen,193,824,0.2342233009708738,0.20658010482281536,0.2643331713401608
+tfidf_lr_no_distractors,dev,synthetic dev,recall,subtype,MED START,subtype,MED START,145,147,0.9863945578231292,0.9517533298153685,0.9962610110561151
+tfidf_lr_no_distractors,dev,synthetic dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,65,68,0.9558823529411765,0.8781260781761931,0.984883654346468
+tfidf_lr_no_distractors,dev,synthetic dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,69,77,0.8961038961038961,0.8081542906371879,0.9464077170420269
+tfidf_lr_no_distractors,dev,synthetic dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,98,98,1.0,0.9622786759045421,1.0
+tfidf_lr_no_distractors,dev,synthetic dev,recall,subtype,MONITORING,subtype,MONITORING,97,99,0.9797979797979798,0.9293083037313168,0.9944423963744768
+tfidf_lr_no_distractors,dev,synthetic dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,116,119,0.9747899159663865,0.9284938931712596,0.9913899246884883
+tfidf_lr_no_distractors,dev,synthetic dev,recall,critical placement,plan list,critical placement,plan list,502,516,0.9728682170542635,0.9549767455636424,0.9837707498272612
+tfidf_lr_no_distractors,dev,synthetic dev,recall,critical placement,impression (separate),critical placement,impression (separate),88,92,0.9565217391304348,0.8934815767361862,0.9829645593884194
+tfidf_lr_no_distractors,dev,synthetic dev,recall,post-discharge cue,explicit,post-discharge cue,explicit,219,221,0.9909502262443439,0.9676091324376237,0.9975147592265525
+tfidf_lr_no_distractors,dev,synthetic dev,recall,post-discharge cue,implicit,post-discharge cue,implicit,371,387,0.958656330749354,0.933902399432239,0.9743939538730387
+tfidf_lr_no_distractors,dev,synthetic dev,recall,phrasing,imperative,phrasing,imperative,170,174,0.9770114942528736,0.9423900098403101,0.9910248942091363
+tfidf_lr_no_distractors,dev,synthetic dev,recall,phrasing,recommend,phrasing,recommend,107,107,1.0,0.9653415324210404,1.0
+tfidf_lr_no_distractors,dev,synthetic dev,recall,phrasing,telegraphic,phrasing,telegraphic,99,108,0.9166666666666666,0.8491694181597665,0.9555400995867606
+tfidf_lr_no_distractors,dev,synthetic dev,recall,phrasing,we will,phrasing,we will,62,65,0.9538461538461539,0.8728594829309505,0.9841804464140967
+tfidf_lr_no_distractors,dev,synthetic dev,recall,phrasing,patient should,phrasing,patient should,61,61,1.0,0.9407540837980555,1.0
+tfidf_lr_no_distractors,dev,synthetic dev,recall,phrasing,hedged,phrasing,hedged,49,49,1.0,0.9272997032640949,0.9999999999999999
+tfidf_lr_no_distractors,dev,synthetic dev,recall,KB item in train,seen,KB item in train,seen,42,42,1.0,0.9161983874908382,1.0
+tfidf_lr_no_distractors,dev,synthetic dev,recall,KB item in train,unseen,KB item in train,unseen,548,566,0.9681978798586572,0.9502923047067566,0.9797907218746653
+tfidf_lr_no_distractors,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,25,76,0.32894736842105265,0.2337912044636209,0.44056401887859675
+tfidf_lr_no_distractors,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,0,56,0.0,0.0,0.06419614448811528
+tfidf_lr_no_distractors,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,0,12,0.0,0.0,0.2425007574992425
+tfidf_lr_no_distractors,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,2,247,0.008097165991902834,0.002223304238352349,0.02903785818446747
+tfidf_lr_no_distractors,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,4,829,0.0048250904704463205,0.0018779050666011777,0.012340404873728408
+tfidf_lr_no_distractors,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,3,3,1.0,0.43849391955098227,1.0
+tfidf_lr_no_distractors,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,28,1217,0.023007395234182416,0.01596526486806755,0.03305141346268396
+tfidf_lr_no_distractors,real_dev,real dev,recall,subtype,MED START,subtype,MED START,7,17,0.4117647058823529,0.21610786039131383,0.6399492561448447
+tfidf_lr_no_distractors,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,0,4,0.0,0.0,0.48990002040399916
+tfidf_lr_no_distractors,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,1,3,0.3333333333333333,0.0614903152761605,0.7923450448735121
+tfidf_lr_no_distractors,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,5,9,0.5555555555555556,0.2666473457440297,0.811224570528086
+tfidf_lr_no_distractors,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+tfidf_lr_no_distractors,real_dev,real dev,recall,real: section,plan section,real: section,plan section,15,31,0.4838709677419355,0.3196998603127883,0.6515988171302683
+tfidf_lr_no_distractors,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,0,5,0.0,0.0,0.43449149475208104
+tfidf_lr_no_distractors,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,1,1,1.0,0.20654329147389294,1.0
+tfidf_lr_no_distractors,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,14,35,0.4,0.25550504933307244,0.5642758041848053
+tfidf_lr_no_distractors@realdev,real_dev,real dev,fp_rate,distractor type,INPATIENT PLAN,distractor type,IN-HOSPITAL PLAN,48,76,0.631578947368421,0.5192485688815169,0.731247413162931
+tfidf_lr_no_distractors@realdev,real_dev,real dev,fp_rate,distractor type,DONE INPATIENT,distractor type,DONE IN HOSPITAL,7,56,0.125,0.06188990138969254,0.23625720697639396
+tfidf_lr_no_distractors@realdev,real_dev,real dev,fp_rate,distractor type,RULED OUT,distractor type,RULED OUT,0,12,0.0,0.0,0.2425007574992425
+tfidf_lr_no_distractors@realdev,real_dev,real dev,fp_rate,distractor type,HISTORY,distractor type,HISTORY,10,247,0.04048582995951417,0.022137071923587413,0.07290936375534304
+tfidf_lr_no_distractors@realdev,real_dev,real dev,fp_rate,distractor type,OTHER,distractor type,OTHER,14,829,0.016887816646562123,0.010085857907781342,0.02814662231414801
+tfidf_lr_no_distractors@realdev,real_dev,real dev,fp_rate,real: uncertain label,uncertain,real: uncertain label,uncertain,3,3,1.0,0.43849391955098227,1.0
+tfidf_lr_no_distractors@realdev,real_dev,real dev,fp_rate,real: uncertain label,certain,real: uncertain label,certain,76,1217,0.062448644207066556,0.050182526675009796,0.07746843148368988
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,subtype,MED START,subtype,MED START,14,17,0.8235294117647058,0.5897007098262422,0.9380898628745101
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,subtype,MED CHANGE,subtype,MED CHANGE,3,4,0.75,0.3006360524426366,0.9544139373553637
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,subtype,FOLLOW UP TEST,subtype,FOLLOW UP TEST,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,subtype,FOLLOW UP VISIT,subtype,FOLLOW UP VISIT,8,9,0.8888888888888888,0.5649937852319399,0.9801096286728695
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,subtype,RESTRICTION,subtype,RESTRICTION,2,3,0.6666666666666666,0.2076549551264879,0.9385096847238394
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,real: section,plan section,real: section,plan section,27,31,0.8709677419354839,0.7114724304561464,0.9486579883535524
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,real: section,elsewhere,real: section,elsewhere,2,5,0.4,0.1176182311592533,0.769280067791163
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,real: uncertain label,uncertain,real: uncertain label,uncertain,1,1,1.0,0.20654329147389294,1.0
+tfidf_lr_no_distractors@realdev,real_dev,real dev,recall,real: uncertain label,certain,real: uncertain label,certain,28,35,0.8,0.6410806339053748,0.899576805540992

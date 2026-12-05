@@ -1,0 +1,14 @@
+model,system,split,eval_set,n,n_predictions,positives,precision,recall,f1,fp_rate,fp_per_note,reference_rule
+rules_section,R1: plan-section rule,dev,synthetic dev,6224,6224,608,0.4090909090909091,0.8733552631578947,0.5571878279118573,0.13657407407407407,4.036842105263158,True
+rules_section,R1: plan-section rule,real_dev,real dev,1256,1256,36,0.15196078431372548,0.8611111111111112,0.2583333333333333,0.1418032786885246,8.65,True
+majority,Majority class (never critical),dev,synthetic dev,6224,6224,608,,0.0,,0.0,0.0,False
+majority,Majority class (never critical),real_dev,real dev,1256,1256,36,,0.0,,0.0,0.0,False
+rules_section_cues,R2: section + cue rule (syn. threshold),dev,synthetic dev,6224,6224,608,0.46186803770351326,0.8865131578947368,0.6073239436619717,0.11182336182336182,3.305263157894737,False
+rules_section_cues,R2: section + cue rule (syn. threshold),real_dev,real dev,1256,1256,36,0.16477272727272727,0.8055555555555556,0.27358490566037735,0.12049180327868853,7.35,False
+rules_section_cues@realdev,R2: section + cue rule,real_dev,real dev,1256,1256,36,0.1794871794871795,0.7777777777777778,0.29166666666666663,0.10491803278688525,6.4,False
+tfidf_lr,TF-IDF + logistic regr. (syn. threshold),dev,synthetic dev,6224,6224,608,0.8825301204819277,0.9638157894736842,0.9213836477987422,0.013888888888888888,0.4105263157894737,False
+tfidf_lr,TF-IDF + logistic regr. (syn. threshold),real_dev,real dev,1256,1256,36,0.3902439024390244,0.4444444444444444,0.4155844155844156,0.020491803278688523,1.25,False
+tfidf_lr@realdev,TF-IDF + logistic regr.,real_dev,real dev,1256,1256,36,0.28846153846153844,0.8333333333333334,0.42857142857142855,0.060655737704918035,3.7,False
+tfidf_lr_no_distractors,"TF-IDF + LR, no look-alikes (syn. threshold)",dev,synthetic dev,6224,6224,608,0.7257072570725708,0.9703947368421053,0.8304011259676285,0.03970797720797721,1.1736842105263159,False
+tfidf_lr_no_distractors,"TF-IDF + LR, no look-alikes (syn. threshold)",real_dev,real dev,1256,1256,36,0.32608695652173914,0.4166666666666667,0.3658536585365854,0.02540983606557377,1.55,False
+tfidf_lr_no_distractors@realdev,"TF-IDF + LR, no look-alikes",real_dev,real dev,1256,1256,36,0.26851851851851855,0.8055555555555556,0.4027777777777778,0.06475409836065574,3.95,False
