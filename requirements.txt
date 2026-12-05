@@ -1,0 +1,28 @@
+# ConsultTrace — Python 3.12 (tested on macOS arm64 / Apple M5 Max)
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+tqdm
+rapidfuzz
+openai
+httpx
+mlx
+mlx-lm
+torch
+transformers
+datasets
+accelerate
+peft
+sentence-transformers
+umap-learn
+python-pptx
+jsonschema
+statsmodels
+jupyter
+nbconvert
+pytest
+pymupdf>=1.24  # slide rendering (scripts/render_slides.sh: PDF -> PNG)

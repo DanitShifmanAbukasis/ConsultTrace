@@ -1,0 +1,76 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+results/checkpoints/
+reports/eda/cache/
+*.tmp
+~$*
+.env
+# model weights must never be committed
+*.safetensors
+*.bin
+*.pt
+*.gguf
+# raw MTSamples CSV: re-download (README §7) and check data/raw/mtsamples/SHA256SUMS
+data/raw/mtsamples/mtsamples.csv
+# full de-duplicated MTSamples corpus and the 198 screening candidates: rebuilt from the CSV by
+# `python -m consulttrace.real.mtsamples build --force` (same notes and ids; hashes of the originals: data/real/SHA256SUMS_corpus)
+data/real/mtsamples_unique.jsonl
+data/real/candidates.jsonl
+# build outputs: slide renders (PNG per slide + PDF), the visual-abstract PPTX (scripts/render_slides.sh,
+# report/export_visuals.py); the deck PDFs that are part of the submission are copied to slides/midterm/
+build/
+# working files rebuilt on demand, not part of the repository (the maintainer file embeds the silver labels;
+# the screening views and annotation packets repeat MTSamples text; the QA packets are rebuilt by sample_for_review.py)
+annotation_tool/ConsultTrace_maintainer_NOT_FOR_RATERS.html
+data/real/screening_view*.md
+data/real/annotation/batch_[0-9].md
+data/real/annotation/resegment_worklist.jsonl
+reviews/testing_agents/qa_synthetic_sample_blind.md
+reviews/testing_agents/qa_synthetic_sample_key.md
+# environment files other than the placeholder template (secrets never go into git)
+.env.*
+!.env.example
+# editor / OS clutter
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
+# decks rebuilt by the earlier / extended deck builders (src/consulttrace/report/): not part of the submission
+slides/midterm/ConsultTrace_Midterm.pptx
+slides/midterm/ConsultTrace_Midterm.pdf
+slides/midterm/ConsultTrace_Midterm_short.pptx
+slides/midterm/ConsultTrace_Midterm_short.pdf
+slides/midterm/ConsultTrace_Midterm_v2.pptx
+slides/midterm/ConsultTrace_Midterm_v2.pdf
+slides/midterm/ConsultTrace_Midterm_short_v2.pptx
+slides/midterm/ConsultTrace_Midterm_short_v2.pdf
+slides/midterm/ConsultTrace_Midterm_short_v3.pptx
+slides/midterm/ConsultTrace_Midterm_short_v3.pdf
+# the v1 visual abstract, which export_visuals still writes (the README shows visuals/visual_abstract_v2.png)
+visuals/visual_abstract.png
+# ---------------------------------------------------------------------------------------------------------------------
+# MTSamples text: these files contain the text of the 80 MTSamples notes or statement-level excerpts of them. MTSamples'
+# current terms allow users to "print, share, or link to these sample reports for educational purposes"; republishing them
+# in a public repository is not addressed. Rebuild them (README §7) and check data/real/SHA256SUMS_excluded.
+data/real/real80.jsonl
+data/real/real80_statements.jsonl
+data/real/real80_statements_segv1.jsonl
+data/processed/real_statements_silver.jsonl
+annotation_tool/ConsultTrace_blind_check.html
+annotation_tool/ConsultTrace_gold_tool.html
+results/error_analysis/errors_real_dev.jsonl
+results/error_analysis/errors_real_dev_matrix.csv
+results/error_analysis/error_categories_real_dev.csv
+data/real/annotation/adjudication_worklist.jsonl
+# reports that quote MTSamples text or label statements of the real test notes and of the pending blind check: published as
+# *_public versions (python -m consulttrace.real.public_versions); SHA-256 of these originals: data/real/SHA256SUMS_withheld
+reports/eda/EDA_report.html
+results/error_analysis/error_analysis.md
+results/error_analysis/error_taxonomy.json
+data/real/annotation/adjudicated/adjudication_report.md
+data/real/annotation/A/batch_*_guideline_issues.md
+data/real/annotation/B/batch_*_guideline_issues.md
