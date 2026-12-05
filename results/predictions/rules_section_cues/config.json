@@ -1,0 +1,6 @@
+{
+ "model": "rules_section_cues",
+ "trained": false,
+ "threshold_synthetic_dev": 0.24999999999999994,
+ "threshold_real": 0.24999999999999994
+}

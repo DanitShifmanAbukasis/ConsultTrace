@@ -1,0 +1,18 @@
+{
+ "model": "bioclinicalbert_no_distractors",
+ "base": "emilyalsentzer/Bio_ClinicalBERT",
+ "best_epoch": 2,
+ "dev_pr_auc": 0.9595195460723391,
+ "name": "bioclinicalbert_no_distractors",
+ "epochs": 3,
+ "lr": 2e-05,
+ "batch_size": 32,
+ "max_len": 160,
+ "seed": 13,
+ "real_labels": "silver",
+ "train_filter": "no_distractors",
+ "device": "auto",
+ "predict_only": false,
+ "threshold_synthetic_dev": 0.998376727104187,
+ "threshold_real": 0.998376727104187
+}

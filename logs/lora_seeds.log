@@ -1,0 +1,50 @@
+=== [03:46:27] waiting for run_after_chain.sh (AFTER-CHAIN DONE)
+=== [04:17:28] Qwen2.5-1.5B + LoRA seed 14
++ <PROJECT_ROOT>/.venv/bin/python -m mlx_lm lora -c <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora_s14/lora_config.yaml --model mlx-community/Qwen2.5-1.5B-Instruct-bf16 --train --data <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora_s14/data --adapter-path <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora_s14/adapter --iters 1000 --batch-size 16 --learning-rate 0.0001 --num-layers 16 --mask-prompt --max-seq-length 512 --seed 14 --steps-per-report 50 --steps-per-eval 200 --val-batches 25 --save-every 500
+  [1miter   train_loss     tok/s     tokens[0m
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3925.21it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "n_train_examples": 15991,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 1000,
+ "train_minutes": 30.09032990137736,
+ "score_minutes": 15.821423582235973,
+ "yes_no_probability_mass": {
+  "dev": 0.99947762021024,
+  "test_id": 0.9995998419482817,
+  "test_ood_generator": 0.9994928301801678,
+  "test_ood_specialty": 0.9991853613746294,
+  "real_dev": 0.9993962285340212,
+  "real_test": 0.9990133584010229
+ },
+ "threshold": 0.562221109867096,
+ "threshold_realdev": 0.025960298255085945,
+ "dev_pr_auc": 0.9818680894787288
+}
+=== [05:03:29] Qwen2.5-1.5B + LoRA seed 15
++ <PROJECT_ROOT>/.venv/bin/python -m mlx_lm lora -c <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora_s15/lora_config.yaml --model mlx-community/Qwen2.5-1.5B-Instruct-bf16 --train --data <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora_s15/data --adapter-path <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora_s15/adapter --iters 1000 --batch-size 16 --learning-rate 0.0001 --num-layers 16 --mask-prompt --max-seq-length 512 --seed 15 --steps-per-report 50 --steps-per-eval 200 --val-batches 25 --save-every 500
+  [1miter   train_loss     tok/s     tokens[0m
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4005.60it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "n_train_examples": 15992,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 1000,
+ "train_minutes": 29.91835285425186,
+ "score_minutes": 15.41349380016327,
+ "yes_no_probability_mass": {
+  "dev": 0.9998930135315672,
+  "test_id": 0.9998795322725884,
+  "test_ood_generator": 0.9998868968371079,
+  "test_ood_specialty": 0.999852966617173,
+  "real_dev": 0.9998777329352251,
+  "real_test": 0.9998813793599177
+ },
+ "threshold": 0.08517317473888397,
+ "threshold_realdev": 0.005915127694606781,
+ "dev_pr_auc": 0.9781030442347578
+}
+=== [05:48:55] LORA-SEEDS DONE

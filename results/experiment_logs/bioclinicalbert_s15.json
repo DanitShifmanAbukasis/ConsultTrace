@@ -1,0 +1,46 @@
+{
+ "config": {
+  "name": "bioclinicalbert_s15",
+  "base": "emilyalsentzer/Bio_ClinicalBERT",
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "max_len": 160,
+  "seed": 15,
+  "real_labels": "silver",
+  "train_filter": "",
+  "device": "auto",
+  "predict_only": false
+ },
+ "device": "mps",
+ "n_train": 37409,
+ "n_pos": 3746,
+ "w_pos": 8.986385477843033,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.15491775283724285,
+   "dev_pr_auc": 0.992753962015872,
+   "minutes": 12.10329978466034
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.016470441955570073,
+   "dev_pr_auc": 0.9917418238439356,
+   "minutes": 24.151803747812906
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.0026186252254634525,
+   "dev_pr_auc": 0.9930072977110904,
+   "minutes": 36.29565666516622
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9930072977110904,
+  "epoch": 3
+ },
+ "threshold": 0.0006787856691516936,
+ "threshold_realdev": 9.589315595803782e-05,
+ "minutes": 39.01438939968745
+}

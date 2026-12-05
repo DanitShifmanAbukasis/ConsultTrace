@@ -1,0 +1,261 @@
+=== [20:11:40] A1 classical baselines
+tfidf C=0.3: dev PR-AUC=0.9740
+tfidf C=1.0: dev PR-AUC=0.9796
+tfidf C=3.0: dev PR-AUC=0.9813
+tfidf C=10.0: dev PR-AUC=0.9792
+{
+ "rules_section": {
+  "threshold": 0.5,
+  "threshold_realdev": null
+ },
+ "rules_section_cues": {
+  "threshold": 0.24999999999999994,
+  "threshold_realdev": 0.45
+ },
+ "tfidf_lr": {
+  "C": 3.0,
+  "grid": {
+   "0.3": 0.9739913947169538,
+   "1.0": 0.979632324624418,
+   "3.0": 0.9813489785987538,
+   "10.0": 0.9791539009501674
+  },
+  "threshold": 0.3540201143456985,
+  "threshold_realdev": 0.11033795514783494
+ },
+ "tfidf_lr_no_distractors": {
+  "C": 3.0,
+  "threshold": 0.6310359970735299,
+  "threshold_realdev": 0.14679656895039098,
+  "n_train": 32276
+ }
+}
+=== [20:12:03] A2 Bio_ClinicalBERT (full)
+W1128 20:12:10.225000 82055 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 39991.69it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1170 loss 0.4818 (6.7 min)
+ep1 step 400/1170 loss 0.3098 (13.4 min)
+ep1 step 600/1170 loss 0.2413 (20.1 min)
+ep1 step 800/1170 loss 0.1976 (26.5 min)
+ep1 step 1000/1170 loss 0.1710 (33.6 min)
+epoch 1: train loss 0.1526  dev PR-AUC 0.9923
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.32it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.32it/s]
+ep2 step 200/1170 loss 0.0287 (48.0 min)
+ep2 step 400/1170 loss 0.0256 (54.7 min)
+ep2 step 600/1170 loss 0.0195 (61.3 min)
+ep2 step 800/1170 loss 0.0169 (67.9 min)
+ep2 step 1000/1170 loss 0.0164 (74.5 min)
+epoch 2: train loss 0.0164  dev PR-AUC 0.9949
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.28it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]
+ep3 step 200/1170 loss 0.0113 (87.8 min)
+ep3 step 400/1170 loss 0.0107 (94.2 min)
+ep3 step 600/1170 loss 0.0086 (100.9 min)
+ep3 step 800/1170 loss 0.0074 (107.1 min)
+ep3 step 1000/1170 loss 0.0061 (113.5 min)
+epoch 3: train loss 0.0056  dev PR-AUC 0.9954
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.56it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.56it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2563.52it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 138, in <module>
+    main()
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 125, in main
+    scores = {sp: predict(model, tok, rows, device, a.max_len) for sp, rows in by_split.items()}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 59, in predict
+    for b in dl:
+             ^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 57, in fetch
+    return self.collate_fn(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 47, in fn
+    enc = tok([x["a"] for x in batch], [x["b"] for x in batch], truncation="only_second", max_length=max_len,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2543, in __call__
+    encodings = self._encode_plus(
+                ^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py", line 1091, in _encode_plus
+    encodings = self._tokenizer.encode_batch(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Truncation error: Sequence to truncate too short to respect the provided max_length
+!!! [22:17:39] failed, retrying in 120 s: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bioclinicalbert --epochs 3 --seed 13
+W1128 22:19:46.901000 87253 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32937.39it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1170 loss 0.4818 (6.3 min)
+ep1 step 400/1170 loss 0.3098 (11.9 min)
+ep1 step 600/1170 loss 0.2413 (14.1 min)
+ep1 step 800/1170 loss 0.1977 (22.0 min)
+ep1 step 1000/1170 loss 0.1711 (28.5 min)
+epoch 1: train loss 0.1527  dev PR-AUC 0.9913
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]
+ep2 step 200/1170 loss 0.0284 (35.4 min)
+ep2 step 400/1170 loss 0.0247 (38.8 min)
+ep2 step 600/1170 loss 0.0200 (41.9 min)
+ep2 step 800/1170 loss 0.0177 (45.4 min)
+ep2 step 1000/1170 loss 0.0175 (48.9 min)
+epoch 2: train loss 0.0168  dev PR-AUC 0.9935
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.86it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.85it/s]
+ep3 step 200/1170 loss 0.0085 (56.9 min)
+ep3 step 400/1170 loss 0.0105 (59.5 min)
+ep3 step 600/1170 loss 0.0085 (62.2 min)
+ep3 step 800/1170 loss 0.0074 (64.9 min)
+ep3 step 1000/1170 loss 0.0061 (67.6 min)
+epoch 3: train loss 0.0056  dev PR-AUC 0.9947
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.72it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.71it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3499.43it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 138, in <module>
+    b = {k: v.to(device) for k, v in b.items()}
+^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 125, in main
+    generator=torch.Generator().manual_seed(a.seed))
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 59, in predict
+    def predict(model, tok, rows: list[dict], device, max_len: int, bs: int = 128) -> np.ndarray:
+                 ^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 57, in fetch
+    return self.collate_fn(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 47, in fn
+    a, b = [x["a"] for x in batch], [x["b"] for x in batch]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2543, in __call__
+    encodings = self._encode_plus(
+                ^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py", line 1091, in _encode_plus
+    encodings = self._tokenizer.encode_batch(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Truncation error: Sequence to truncate too short to respect the provided max_length
+=== [23:33:17] A3 Bio_ClinicalBERT ablation: no distractors
+W1128 23:33:23.604000 89782 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 42496.13it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1009 loss 0.4267 (3.1 min)
+ep1 step 400/1009 loss 0.2464 (6.1 min)
+ep1 step 600/1009 loss 0.1766 (9.2 min)
+ep1 step 800/1009 loss 0.1421 (12.2 min)
+ep1 step 1000/1009 loss 0.1188 (15.2 min)
+epoch 1: train loss 0.1177  dev PR-AUC 0.9506
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.49it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.49it/s]
+ep2 step 200/1009 loss 0.0076 (19.5 min)
+ep2 step 400/1009 loss 0.0160 (22.9 min)
+ep2 step 600/1009 loss 0.0129 (26.4 min)
+ep2 step 800/1009 loss 0.0109 (29.9 min)
+ep2 step 1000/1009 loss 0.0116 (33.4 min)
+epoch 2: train loss 0.0115  dev PR-AUC 0.9595
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.04it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.04it/s]
+ep3 step 200/1009 loss 0.0072 (37.8 min)
+ep3 step 400/1009 loss 0.0086 (41.3 min)
+ep3 step 600/1009 loss 0.0058 (44.8 min)
+ep3 step 800/1009 loss 0.0050 (48.2 min)
+ep3 step 1000/1009 loss 0.0046 (51.4 min)
+epoch 3: train loss 0.0045  dev PR-AUC 0.9563
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8360.41it/s]
+{
+ "device": "mps",
+ "n_train": 32276,
+ "n_pos": 3746,
+ "w_pos": 7.616123865456487,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.11772022091283886,
+   "dev_pr_auc": 0.9505822317407776,
+   "minutes": 16.20985819896062
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.0115040480125908,
+   "dev_pr_auc": 0.9595195460723391,
+   "minutes": 34.33652996619542
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.004546364725979469,
+   "dev_pr_auc": 0.9562815806709262,
+   "minutes": 52.30155885219574
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9595195460723391,
+  "epoch": 2
+ },
+ "threshold": 0.998376727104187,
+ "threshold_realdev": 0.0017430923180654645,
+ "minutes": 55.60086713631948
+}
+=== [00:29:03] lane A DONE

@@ -1,0 +1,310 @@
+=== [22:56:06] waiting for run_midterm_experiments.sh to finish
+=== [00:24:26] waiting for run_midterm_experiments.sh to finish
+=== [01:29:28] Llama-3.3-70B few-shot (resume, batch size 2)
+llm_llama70b_few: 228 notes to run (llama-3.3-70b, few-shot, 2 shots)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 2075.68it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[01:30:49] 2/228  batch 74s  eta 139 min
+[01:31:21] 4/228  batch 32s  eta 98 min
+[01:31:45] 6/228  batch 24s  eta 80 min
+[01:32:33] 8/228  batch 48s  eta 81 min
+[01:33:25] 10/228  batch 52s  eta 83 min
+[01:33:49] 12/228  batch 24s  eta 76 min
+[01:34:45] 14/228  batch 56s  eta 79 min
+[01:35:18] 16/228  batch 33s  eta 76 min
+[01:36:01] 18/228  batch 42s  eta 75 min
+[01:36:30] 20/228  batch 30s  eta 72 min
+[01:37:24] 22/228  batch 54s  eta 73 min
+[01:37:58] 24/228  batch 33s  eta 71 min
+[01:38:30] 26/228  batch 32s  eta 69 min
+[01:39:15] 28/228  batch 45s  eta 69 min
+[01:40:14] 30/228  batch 59s  eta 70 min
+[01:41:02] 32/228  batch 48s  eta 70 min
+[01:41:30] 34/228  batch 28s  eta 68 min
+[01:42:22] 36/228  batch 52s  eta 68 min
+[01:43:14] 38/228  batch 52s  eta 68 min
+[01:43:48] 40/228  batch 34s  eta 67 min
+[01:44:41] 42/228  batch 53s  eta 67 min
+[01:45:27] 44/228  batch 46s  eta 66 min
+[01:46:12] 46/228  batch 46s  eta 66 min
+[01:47:04] 48/228  batch 52s  eta 66 min
+[01:47:26] 50/228  batch 21s  eta 63 min
+[01:48:00] 52/228  batch 34s  eta 62 min
+[01:48:25] 54/228  batch 26s  eta 61 min
+[01:48:46] 56/228  batch 20s  eta 59 min
+[01:49:10] 58/228  batch 25s  eta 57 min
+[01:49:32] 60/228  batch 21s  eta 56 min
+[01:49:57] 62/228  batch 25s  eta 54 min
+[01:50:18] 64/228  batch 22s  eta 53 min
+[01:50:45] 66/228  batch 27s  eta 52 min
+[01:51:11] 68/228  batch 26s  eta 51 min
+[01:51:33] 70/228  batch 22s  eta 50 min
+[01:51:53] 72/228  batch 20s  eta 48 min
+[01:52:22] 74/228  batch 29s  eta 47 min
+[01:52:43] 76/228  batch 21s  eta 46 min
+[01:53:09] 78/228  batch 25s  eta 45 min
+[01:53:31] 80/228  batch 22s  eta 44 min
+[01:53:56] 82/228  batch 25s  eta 43 min
+[01:54:19] 84/228  batch 23s  eta 42 min
+[01:54:45] 86/228  batch 26s  eta 42 min
+[01:55:04] 88/228  batch 18s  eta 41 min
+[01:55:26] 90/228  batch 23s  eta 40 min
+[01:55:58] 92/228  batch 31s  eta 39 min
+[01:56:25] 94/228  batch 27s  eta 38 min
+[01:56:46] 96/228  batch 21s  eta 37 min
+[01:57:07] 98/228  batch 22s  eta 37 min
+[01:57:28] 100/228  batch 21s  eta 36 min
+[01:57:53] 102/228  batch 25s  eta 35 min
+[01:58:18] 104/228  batch 25s  eta 34 min
+[01:58:49] 106/228  batch 31s  eta 34 min
+[01:59:08] 108/228  batch 19s  eta 33 min
+[01:59:40] 110/228  batch 32s  eta 32 min
+[02:00:17] 112/228  batch 38s  eta 32 min
+[02:00:45] 114/228  batch 28s  eta 31 min
+[02:01:07] 116/228  batch 21s  eta 30 min
+[02:01:29] 118/228  batch 22s  eta 30 min
+[02:01:59] 120/228  batch 30s  eta 29 min
+[02:02:23] 122/228  batch 25s  eta 28 min
+[02:02:53] 124/228  batch 29s  eta 28 min
+[02:03:26] 126/228  batch 34s  eta 27 min
+[02:03:48] 128/228  batch 22s  eta 27 min
+[02:04:23] 130/228  batch 35s  eta 26 min
+[02:04:49] 132/228  batch 26s  eta 26 min
+[02:05:19] 134/228  batch 30s  eta 25 min
+[02:05:59] 136/228  batch 40s  eta 25 min
+[02:06:30] 138/228  batch 32s  eta 24 min
+[02:07:19] 140/228  batch 48s  eta 24 min
+[02:07:44] 142/228  batch 25s  eta 23 min
+[02:08:17] 144/228  batch 33s  eta 23 min
+[02:09:01] 146/228  batch 43s  eta 22 min
+[02:09:19] 148/228  batch 18s  eta 21 min
+[02:09:48] 150/228  batch 29s  eta 21 min
+[02:10:09] 152/228  batch 22s  eta 20 min
+[02:10:50] 154/228  batch 41s  eta 20 min
+[02:11:32] 156/228  batch 42s  eta 19 min
+[02:12:01] 158/228  batch 29s  eta 19 min
+[02:12:32] 160/228  batch 31s  eta 18 min
+[02:12:57] 162/228  batch 25s  eta 18 min
+[02:13:26] 164/228  batch 29s  eta 17 min
+[02:13:52] 166/228  batch 25s  eta 17 min
+[02:14:26] 168/228  batch 34s  eta 16 min
+[02:14:54] 170/228  batch 29s  eta 15 min
+[02:15:17] 172/228  batch 23s  eta 15 min
+[02:15:44] 174/228  batch 27s  eta 14 min
+[02:16:07] 176/228  batch 23s  eta 14 min
+[02:16:35] 178/228  batch 28s  eta 13 min
+[02:17:00] 180/228  batch 25s  eta 13 min
+[02:17:25] 182/228  batch 25s  eta 12 min
+[02:17:53] 184/228  batch 28s  eta 12 min
+[02:18:24] 186/228  batch 31s  eta 11 min
+[02:18:48] 188/228  batch 24s  eta 10 min
+[02:19:13] 190/228  batch 25s  eta 10 min
+[02:19:37] 192/228  batch 24s  eta 9 min
+[02:20:03] 194/228  batch 26s  eta 9 min
+[02:20:30] 196/228  batch 27s  eta 8 min
+[02:20:56] 198/228  batch 26s  eta 8 min
+[02:21:20] 200/228  batch 24s  eta 7 min
+[02:21:45] 202/228  batch 25s  eta 7 min
+[02:22:02] 204/228  batch 17s  eta 6 min
+[02:22:37] 206/228  batch 35s  eta 6 min
+[02:22:59] 208/228  batch 22s  eta 5 min
+[02:23:33] 210/228  batch 34s  eta 5 min
+[02:24:06] 212/228  batch 33s  eta 4 min
+[02:24:27] 214/228  batch 21s  eta 4 min
+[02:24:48] 216/228  batch 21s  eta 3 min
+[02:25:03] 218/228  batch 15s  eta 3 min
+[02:25:30] 220/228  batch 28s  eta 2 min
+[02:25:53] 222/228  batch 23s  eta 2 min
+[02:26:18] 224/228  batch 24s  eta 1 min
+[02:26:46] 226/228  batch 29s  eta 1 min
+[02:27:13] 228/228  batch 26s  eta 0 min
+llm_llama70b_few             test_id              R=0.855 P=0.907 F1=0.880 complete=0.5833 fp/note=0.283
+llm_llama70b_few             test_id@llm60        R=0.855 P=0.907 F1=0.880 complete=0.5833 fp/note=0.283
+llm_llama70b_few             test_ood_generator   R=0.847 P=0.942 F1=0.892 complete=0.5667 fp/note=0.183
+llm_llama70b_few             test_ood_generator@llm60 R=0.847 P=0.942 F1=0.892 complete=0.5667 fp/note=0.183
+llm_llama70b_few             test_ood_specialty   R=0.769 P=0.926 F1=0.840 complete=0.4333 fp/note=0.217
+llm_llama70b_few             test_ood_specialty@llm60 R=0.769 P=0.926 F1=0.840 complete=0.4333 fp/note=0.217
+llm_llama70b_few             real_dev             R=0.722 P=0.464 F1=0.565 complete=0.4167 fp/note=1.5
+llm_llama70b_few             real_test            R=0.670 P=0.487 F1=0.564 complete=0.5 fp/note=1.35
+bioclinicalbert@realdev:llm_llama70b_few                               n_notes= 60  dRecall -0.035 [-0.164, +0.080]  dF2 -0.162 [-0.260, -0.067]
+630 errors written; per model: {('rules_section', 'FP'): 173, ('rules_section', 'FN'): 5, ('tfidf_lr@realdev', 'FN'): 6, ('tfidf_lr@realdev', 'FP'): 74, ('bioclinicalbert@realdev', 'FP'): 66, ('bioclinicalbert@realdev', 'FN'): 6, ('qwen2.5-1.5b_lora@realdev', 'FP'): 72, ('qwen2.5-1.5b_lora@realdev', 'FN'): 4, ('llm_llama70b_zero', 'FN'): 8, ('llm_llama70b_zero', 'FP'): 24, ('llm_llama70b_few', 'FN'): 10, ('llm_llama70b_few', 'FP'): 30, ('llm_gptoss120b_zero', 'FN'): 11, ('llm_gptoss120b_zero', 'FP'): 16, ('qwen2.5-1.5b_yesno_zero@realdev', 'FP'): 113, ('qwen2.5-1.5b_yesno_zero@realdev', 'FN'): 12}
+=== [02:27:17] Llama-3.3-70B zero-shot + labelling rules (D26, real notes only)
+llm_llama70b_rules_zero: 80 notes to run (llama-3.3-70b, zero-shot, 0 shots)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 4150.56it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[02:29:13] 4/80  batch 111s  eta 35 min
+[02:30:31] 8/80  batch 78s  eta 28 min
+[02:32:41] 12/80  batch 130s  eta 30 min
+[02:34:01] 16/80  batch 80s  eta 27 min
+[02:35:48] 20/80  batch 107s  eta 25 min
+[02:36:36] 24/80  batch 48s  eta 22 min
+[02:38:11] 28/80  batch 95s  eta 20 min
+[02:39:54] 32/80  batch 103s  eta 19 min
+[02:41:42] 36/80  batch 107s  eta 18 min
+[02:42:45] 40/80  batch 63s  eta 15 min
+[02:44:22] 44/80  batch 98s  eta 14 min
+[02:46:05] 48/80  batch 103s  eta 12 min
+[02:47:29] 52/80  batch 84s  eta 11 min
+[02:49:11] 56/80  batch 102s  eta 9 min
+[02:50:39] 60/80  batch 88s  eta 8 min
+[02:52:21] 64/80  batch 102s  eta 6 min
+[02:53:59] 68/80  batch 98s  eta 5 min
+[02:55:41] 72/80  batch 102s  eta 3 min
+[02:57:23] 76/80  batch 102s  eta 2 min
+[02:59:03] 80/80  batch 100s  eta 0 min
+llm_llama70b_rules_zero      real_dev             R=0.778 P=0.475 F1=0.590 complete=0.4167 fp/note=1.55
+llm_llama70b_rules_zero      real_test            R=0.583 P=0.615 F1=0.598 complete=0.3684 fp/note=0.7
+bioclinicalbert@realdev:llm_llama70b_rules_zero                        n_notes= 60  dRecall +0.052 [-0.074, +0.178]  dF2 -0.127 [-0.238, -0.022]
+llm_llama70b_rules_zero:llm_llama70b_zero                              n_notes= 60  dRecall -0.026 [-0.103, +0.058]  dF2 -0.022 [-0.089, +0.051]
+=== [02:59:07] Bio_ClinicalBERT seed 14
+W1129 02:59:11.834000 99003 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 34105.61it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1170 loss 0.4983 (2.4 min)
+ep1 step 400/1170 loss 0.3379 (4.3 min)
+ep1 step 600/1170 loss 0.2622 (6.2 min)
+ep1 step 800/1170 loss 0.2133 (8.1 min)
+ep1 step 1000/1170 loss 0.1795 (10.1 min)
+epoch 1: train loss 0.1599  dev PR-AUC 0.9850
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.08it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.07it/s]
+ep2 step 200/1170 loss 0.0325 (14.2 min)
+ep2 step 400/1170 loss 0.0296 (16.1 min)
+ep2 step 600/1170 loss 0.0273 (18.1 min)
+ep2 step 800/1170 loss 0.0227 (20.0 min)
+ep2 step 1000/1170 loss 0.0214 (21.9 min)
+epoch 2: train loss 0.0199  dev PR-AUC 0.9888
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.60it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  6.59it/s]
+ep3 step 200/1170 loss 0.0022 (26.0 min)
+ep3 step 400/1170 loss 0.0021 (27.8 min)
+ep3 step 600/1170 loss 0.0023 (29.7 min)
+ep3 step 800/1170 loss 0.0023 (31.5 min)
+ep3 step 1000/1170 loss 0.0026 (33.4 min)
+epoch 3: train loss 0.0024  dev PR-AUC 0.9920
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.96it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.94it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2553.19it/s]
+{
+ "device": "mps",
+ "n_train": 37409,
+ "n_pos": 3746,
+ "w_pos": 8.986385477843033,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.1599147802090999,
+   "dev_pr_auc": 0.9850058611674863,
+   "minutes": 12.355054827531179
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.0199463258267136,
+   "dev_pr_auc": 0.9888336852010445,
+   "minutes": 24.121007510026296
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.002359357481475302,
+   "dev_pr_auc": 0.9920031836437455,
+   "minutes": 35.54308437903722
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9920031836437455,
+  "epoch": 3
+ },
+ "threshold": 0.0006456031114794314,
+ "threshold_realdev": 6.224738172022626e-05,
+ "minutes": 38.12296004692713
+}
+=== [03:37:21] Bio_ClinicalBERT seed 15
+W1129 03:37:25.903000 680 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 54044.71it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1170 loss 0.4772 (1.9 min)
+ep1 step 400/1170 loss 0.3130 (3.8 min)
+ep1 step 600/1170 loss 0.2408 (5.8 min)
+ep1 step 800/1170 loss 0.2009 (7.8 min)
+ep1 step 1000/1170 loss 0.1742 (9.7 min)
+epoch 1: train loss 0.1549  dev PR-AUC 0.9928
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.73it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.72it/s]
+ep2 step 200/1170 loss 0.0144 (14.1 min)
+ep2 step 400/1170 loss 0.0224 (16.0 min)
+ep2 step 600/1170 loss 0.0204 (18.0 min)
+ep2 step 800/1170 loss 0.0192 (20.0 min)
+ep2 step 1000/1170 loss 0.0180 (21.9 min)
+epoch 2: train loss 0.0165  dev PR-AUC 0.9917
+ep3 step 200/1170 loss 0.0022 (26.1 min)
+ep3 step 400/1170 loss 0.0017 (28.0 min)
+ep3 step 600/1170 loss 0.0043 (30.0 min)
+ep3 step 800/1170 loss 0.0033 (31.9 min)
+ep3 step 1000/1170 loss 0.0029 (34.0 min)
+epoch 3: train loss 0.0026  dev PR-AUC 0.9930
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.91it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.91it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8719.16it/s]
+{
+ "device": "mps",
+ "n_train": 37409,
+ "n_pos": 3746,
+ "w_pos": 8.986385477843033,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.15491775283724285,
+   "dev_pr_auc": 0.992753962015872,
+   "minutes": 12.10329978466034
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.016470441955570073,
+   "dev_pr_auc": 0.9917418238439356,
+   "minutes": 24.151803747812906
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.0026186252254634525,
+   "dev_pr_auc": 0.9930072977110904,
+   "minutes": 36.29565666516622
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9930072977110904,
+  "epoch": 3
+ },
+ "threshold": 0.0006787856691516936,
+ "threshold_realdev": 9.589315595803782e-05,
+ "minutes": 39.01438939968745
+}
+=== [04:16:29] AFTER-CHAIN DONE

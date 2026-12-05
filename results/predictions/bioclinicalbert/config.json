@@ -1,0 +1,19 @@
+{
+ "model": "bioclinicalbert",
+ "base": "emilyalsentzer/Bio_ClinicalBERT",
+ "best_epoch": null,
+ "dev_pr_auc": 0.9946894551818013,
+ "recovered_by_predict_only": true,
+ "name": "bioclinicalbert",
+ "epochs": 3,
+ "lr": 2e-05,
+ "batch_size": 32,
+ "max_len": 160,
+ "seed": 13,
+ "real_labels": "silver",
+ "train_filter": "",
+ "device": "cpu",
+ "predict_only": true,
+ "threshold_synthetic_dev": 0.0005508827161975205,
+ "threshold_real": 0.0005508827161975205
+}

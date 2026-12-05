@@ -1,0 +1,381 @@
+{
+  "public_version": "Public version, written by `python -m consulttrace.real.public_versions` from `results/error_analysis/error_taxonomy.json` (SHA-256 `4984ca66db100a4e…`). Quotations of the real MTSamples notes are replaced by \"[MTSamples text withheld]\"; ids of statements from the real test notes and from the notes of the pending blind human check are replaced by \"[id withheld]\" (table rows about them are emptied). Counts, categories and conclusions are unchanged. The original is kept by the team and is not in this repository; see docs/publication_notes.md.",
+  "policy": "Dev data only: the 20 real-dev notes (split real_dev, silver labels) and the synthetic dev split; no row of any test split (real_test, test_id, test_ood_generator, test_ood_specialty) was opened, counted or summarised (decision D19). Two exposures at identifier or aggregate level (three real_test note IDs in a config printout; all-80-note figures in the EDA key-findings text) are recorded, with why neither could influence a choice, in error_analysis.md section 0.",
+  "splits_used": [
+    "real_dev",
+    "dev"
+  ],
+  "method": "Counts = error rows in errors_real_dev.jsonl of the four pre-registered systems; share = count / that system's errors of the same kind (FN or FP). Categories are descriptive buckets named by what their rule selects (renamed after an internal review); their causes are hypotheses until the human re-check. Categories by deterministic rules on the silver label (gold type; for misses, subtype and adjudication rule) except the silver-label suspects, chosen by reading every error statement in its note. Every error row's category: error_categories_real_dev.csv. count_synthetic_dev applies the same rules to errors_dev.jsonl (label suspects there are synthetic label errors found by reading). Example failures: per category, statements ranked by how many of the four systems get them wrong, then by how many of all seven real-dev systems do, then by statement-id order (note id, statement number), keeping the first per FP category and the first two per FN category. Successes: first critical and first look-alike in statement-id order that BERT, LoRA and Llama get right while at least 3 of the other 4 real-dev systems fail.",
+  "categories": [
+    {
+      "name": "In-hospital plan flagged",
+      "kind": "FP",
+      "count": {
+        "bioclinicalbert@realdev": 28,
+        "qwen2.5-1.5b_lora@realdev": 48,
+        "qwen2.5-1.5b_yesno_zero@realdev": 40,
+        "llm_llama70b_zero": 15
+      },
+      "share": {
+        "bioclinicalbert@realdev": 0.424,
+        "qwen2.5-1.5b_lora@realdev": 0.667,
+        "qwen2.5-1.5b_yesno_zero@realdev": 0.354,
+        "llm_llama70b_zero": 0.625
+      },
+      "cause": "Likely: real ward orders read like discharge orders, with or without a timing word",
+      "impact": "Ward-only orders copied into the letter: noise for the family doctor",
+      "fix": "data v2: in-hospital look-alikes without timing words",
+      "count_other_real_dev": {
+        "rules_section": 68,
+        "tfidf_lr@realdev": 39,
+        "llm_gptoss120b_zero": 14
+      },
+      "count_synthetic_dev": {
+        "bioclinicalbert": 31,
+        "qwen2.5-1.5b_lora": 16
+      },
+      "n_statements": 62,
+      "n_with_cue": 8,
+      "cue_split": {
+        "cue_set": "consulttrace.eda.textfeat.CUES keys 'while inpatient', 'prior to discharge' and 'tomorrow / tonight' (the in-hospital timing family; the same three the EDA uses for in-hospital cues)",
+        "population": "all 76 real-dev statements with silver type INPATIENT_PLAN, incl. the 3 silver-label suspects of that type: 8 with a cue, 68 without; k = statements the system flags as critical",
+        "per_system": {
+          "bioclinicalbert@realdev": {
+            "with_cue": "3/8",
+            "without_cue": "28/68"
+          },
+          "qwen2.5-1.5b_lora@realdev": {
+            "with_cue": "3/8",
+            "without_cue": "48/68"
+          },
+          "qwen2.5-1.5b_yesno_zero@realdev": {
+            "with_cue": "4/8",
+            "without_cue": "39/68"
+          },
+          "llm_llama70b_zero": {
+            "with_cue": "2/8",
+            "without_cue": "15/68"
+          },
+          "rules_section": {
+            "with_cue": "7/8",
+            "without_cue": "64/68"
+          },
+          "tfidf_lr@realdev": {
+            "with_cue": "2/8",
+            "without_cue": "38/68"
+          },
+          "llm_gptoss120b_zero": {
+            "with_cue": "2/8",
+            "without_cue": "14/68"
+          }
+        },
+        "n_with_cue_note": "n_with_cue = error rows of this category (four systems, 131 rows) on a statement with a cue"
+      }
+    },
+    {
+      "name": "Diagnosis, finding or other text flagged",
+      "kind": "FP",
+      "count": {
+        "bioclinicalbert@realdev": 24,
+        "qwen2.5-1.5b_lora@realdev": 12,
+        "qwen2.5-1.5b_yesno_zero@realdev": 35,
+        "llm_llama70b_zero": 4
+      },
+      "share": {
+        "bioclinicalbert@realdev": 0.364,
+        "qwen2.5-1.5b_lora@realdev": 0.167,
+        "qwen2.5-1.5b_yesno_zero@realdev": 0.31,
+        "llm_llama70b_zero": 0.167
+      },
+      "cause": "Likely: problem lines and option talk near the plan clear very low real-dev cut-offs",
+      "impact": "Diagnoses and maybes listed as to-dos; the letter gets longer",
+      "fix": "model improvement: rank-changing fixes on real dev (early stopping, label smoothing)",
+      "count_other_real_dev": {
+        "rules_section": 74,
+        "tfidf_lr@realdev": 17,
+        "llm_gptoss120b_zero": 0
+      },
+      "count_synthetic_dev": {
+        "bioclinicalbert": 7,
+        "qwen2.5-1.5b_lora": 21
+      },
+      "n_statements": 60
+    },
+    {
+      "name": "History or care-given line flagged",
+      "kind": "FP",
+      "count": {
+        "bioclinicalbert@realdev": 11,
+        "qwen2.5-1.5b_lora@realdev": 9,
+        "qwen2.5-1.5b_yesno_zero@realdev": 35,
+        "llm_llama70b_zero": 3
+      },
+      "share": {
+        "bioclinicalbert@realdev": 0.167,
+        "qwen2.5-1.5b_lora@realdev": 0.125,
+        "qwen2.5-1.5b_yesno_zero@realdev": 0.31,
+        "llm_llama70b_zero": 0.125
+      },
+      "cause": "Likely: drug names and doses read as orders; real lists lack 'home' or 'given' words",
+      "impact": "Old or ward drugs look like new orders; the doctor must recheck",
+      "fix": "data v2: real-style med lists and care-given lines as look-alikes",
+      "count_other_real_dev": {
+        "rules_section": 28,
+        "tfidf_lr@realdev": 17,
+        "llm_gptoss120b_zero": 0
+      },
+      "count_synthetic_dev": {
+        "bioclinicalbert": 15,
+        "qwen2.5-1.5b_lora": 4
+      },
+      "n_statements": 48
+    },
+    {
+      "name": "Missed: other critical advice",
+      "kind": "FN",
+      "count": {
+        "bioclinicalbert@realdev": 1,
+        "qwen2.5-1.5b_lora@realdev": 1,
+        "qwen2.5-1.5b_yesno_zero@realdev": 11,
+        "llm_llama70b_zero": 4
+      },
+      "share": {
+        "bioclinicalbert@realdev": 0.167,
+        "qwen2.5-1.5b_lora@realdev": 0.25,
+        "qwen2.5-1.5b_yesno_zero@realdev": 0.917,
+        "llm_llama70b_zero": 0.5
+      },
+      "cause": "Likely: advice written as story, hedge or pending result rather than as an order",
+      "impact": "Missed: a pending result or chemo plan never reaches the doctor",
+      "fix": "data v2: real-note style advice: narrative, hedged, pending",
+      "count_other_real_dev": {
+        "rules_section": 1,
+        "tfidf_lr@realdev": 2,
+        "llm_gptoss120b_zero": 7
+      },
+      "count_synthetic_dev": {
+        "bioclinicalbert": 3,
+        "qwen2.5-1.5b_lora": 5
+      },
+      "n_statements": 12
+    },
+    {
+      "name": "Missed: drug started this stay (A1/A2)",
+      "kind": "FN",
+      "count": {
+        "bioclinicalbert@realdev": 5,
+        "qwen2.5-1.5b_lora@realdev": 3,
+        "qwen2.5-1.5b_yesno_zero@realdev": 1,
+        "llm_llama70b_zero": 4
+      },
+      "share": {
+        "bioclinicalbert@realdev": 0.833,
+        "qwen2.5-1.5b_lora@realdev": 0.75,
+        "qwen2.5-1.5b_yesno_zero@realdev": 0.083,
+        "llm_llama70b_zero": 0.5
+      },
+      "cause": "Likely: a new drug inside a med list or story looks like a home or ward drug",
+      "impact": "Missed: new drug dropped from the letter unless the plan repeats it",
+      "fix": "data v2: drug starts in med lists and stories (new-drug rule A1)",
+      "count_other_real_dev": {
+        "rules_section": 4,
+        "tfidf_lr@realdev": 4,
+        "llm_gptoss120b_zero": 4
+      },
+      "count_synthetic_dev": {
+        "bioclinicalbert": 3,
+        "qwen2.5-1.5b_lora": 1
+      },
+      "n_statements": 6
+    },
+    {
+      "name": "Silver-label suspects",
+      "kind": "FP",
+      "count": {
+        "bioclinicalbert@realdev": 3,
+        "qwen2.5-1.5b_lora@realdev": 3,
+        "qwen2.5-1.5b_yesno_zero@realdev": 3,
+        "llm_llama70b_zero": 2
+      },
+      "share": {
+        "bioclinicalbert@realdev": 0.045,
+        "qwen2.5-1.5b_lora@realdev": 0.042,
+        "qwen2.5-1.5b_yesno_zero@realdev": 0.027,
+        "llm_llama70b_zero": 0.083
+      },
+      "cause": "Likely: the silver label is wrong here, not the systems (to be checked by hand)",
+      "impact": "Counted as noise, but may be advice the family doctor needs",
+      "fix": "human verification: re-judge these 3 statements in the gold pass",
+      "count_other_real_dev": {
+        "rules_section": 3,
+        "tfidf_lr@realdev": 1,
+        "llm_gptoss120b_zero": 2
+      },
+      "count_synthetic_dev": {
+        "bioclinicalbert": 8,
+        "qwen2.5-1.5b_lora": 15
+      },
+      "n_statements": 3
+    }
+  ],
+  "examples": [
+    {
+      "statement_id": "[id withheld]",
+      "split": "real_dev",
+      "kind": "FP",
+      "category": "In-hospital plan flagged",
+      "disputed": false,
+      "withheld": "statement of a blind-check or real test note"
+    },
+    {
+      "statement_id": "mts-3859#93",
+      "split": "real_dev",
+      "gold": "OTHER",
+      "section": "ASSESSMENT AND PLAN",
+      "kind": "FP",
+      "systems": [
+        "bioclinicalbert@realdev",
+        "qwen2.5-1.5b_lora@realdev",
+        "qwen2.5-1.5b_yesno_zero@realdev"
+      ],
+      "category": "Diagnosis, finding or other text flagged",
+      "cause": "A hope, not an order: 'will start' and 'dialysis' in the ICU renal plan list read like a treatment plan",
+      "disputed": false
+    },
+    {
+      "statement_id": "[id withheld]",
+      "split": "real_dev",
+      "kind": "FP",
+      "category": "History or care-given line flagged",
+      "disputed": false,
+      "withheld": "statement of a blind-check or real test note"
+    },
+    {
+      "statement_id": "mts-3182#19",
+      "split": "real_dev",
+      "gold": "CRITICAL",
+      "section": "HISTORY OF PRESENT ILLNESS",
+      "kind": "FN",
+      "systems": [
+        "bioclinicalbert@realdev",
+        "qwen2.5-1.5b_yesno_zero@realdev",
+        "llm_llama70b_zero"
+      ],
+      "category": "Missed: other critical advice",
+      "cause": "Pending test result told in the history, with no action word; our rules make pending results critical",
+      "disputed": true
+    },
+    {
+      "statement_id": "mts-1791#81",
+      "split": "real_dev",
+      "gold": "CRITICAL",
+      "section": "PLAN",
+      "kind": "FN",
+      "systems": [
+        "qwen2.5-1.5b_yesno_zero@realdev",
+        "llm_llama70b_zero"
+      ],
+      "category": "Missed: other critical advice",
+      "cause": "Referral deferred inside a first-person narrative sentence; no order verb and no timing word",
+      "disputed": false
+    },
+    {
+      "statement_id": "[id withheld]",
+      "split": "real_dev",
+      "kind": "FN",
+      "category": "Missed: drug started this stay (A1/A2)",
+      "disputed": true,
+      "withheld": "statement of a blind-check or real test note"
+    },
+    {
+      "statement_id": "[id withheld]",
+      "split": "real_dev",
+      "kind": "FN",
+      "category": "Missed: drug started this stay (A1/A2)",
+      "disputed": true,
+      "withheld": "statement of a blind-check or real test note"
+    },
+    {
+      "statement_id": "mts-1777#58",
+      "split": "real_dev",
+      "gold": "CRITICAL",
+      "section": "PLAN",
+      "kind": "FN",
+      "systems": [
+        "bioclinicalbert@realdev",
+        "qwen2.5-1.5b_lora@realdev"
+      ],
+      "category": "Missed: drug started this stay (A1/A2)",
+      "cause": "Likely: 'continued on Cogentin' reads like an unchanged home drug, but the note lists no current medicines",
+      "disputed": false
+    },
+    {
+      "statement_id": "[id withheld]",
+      "split": "real_dev",
+      "kind": "FP",
+      "category": "Silver-label suspects",
+      "disputed": true,
+      "withheld": "statement of a blind-check or real test note"
+    },
+    {
+      "statement_id": "[id withheld]",
+      "split": "real_dev",
+      "kind": "success",
+      "category": "Missed: other critical advice",
+      "disputed": false,
+      "withheld": "statement of a blind-check or real test note"
+    },
+    {
+      "statement_id": "[id withheld]",
+      "split": "real_dev",
+      "kind": "success",
+      "category": "History or care-given line flagged",
+      "disputed": false,
+      "withheld": "statement of a blind-check or real test note"
+    }
+  ],
+  "silver_label_suspects": [
+    {
+      "statement_id": "[id withheld]",
+      "withheld": "statement of a blind-check or real test note"
+    },
+    {
+      "statement_id": "mts-1791#78",
+      "current": "INPATIENT_PLAN (rule 4: in-hospital scope)",
+      "suggested": "CRITICAL (MED_CHANGE), uncertain",
+      "why": "'Hold psychiatric medications for now' contains none of rule 4's in-hospital words (estimated stay: three days); a hold that outlasts the stay (he had misused prescribed sedatives) is a medication change (hold) the family doctor needs."
+    },
+    {
+      "statement_id": "[id withheld]",
+      "withheld": "statement of a blind-check or real test note"
+    }
+  ],
+  "contested_misses": {
+    "definition": "Misses (FN error rows) of the four pre-registered systems on real-dev statements whose silver label is CRITICAL although both blind annotators labelled them not critical (label_provenance.jsonl: a = 0 and b = 0); the adjudicator made them critical under the guideline rules (A1 ×4, A3 ×1, A4 ×1). Statement level: distinct statements, out of those missed by at least one of the four systems; per system: contested misses / all misses.",
+    "statements": [
+      "[id withheld]",
+      "[id withheld]",
+      "[id withheld]",
+      "mts-3133#125",
+      "mts-3182#19",
+      "mts-3336#19"
+    ],
+    "n_statements": 6,
+    "n_statements_missed": 18,
+    "rows": 15,
+    "rows_total": 30,
+    "per_system": {
+      "bioclinicalbert@realdev": "4/6",
+      "qwen2.5-1.5b_lora@realdev": "3/4",
+      "qwen2.5-1.5b_yesno_zero@realdev": "3/12",
+      "llm_llama70b_zero": "5/8"
+    }
+  },
+  "summary": [
+    "Real dev (20 notes, 36 critical statements): the four pre-registered systems make 275 false alarms and 30 misses; the largest category is in-hospital plans flagged as critical (131 of the 275 false alarms: BERT 28, LoRA 48, zero-shot Qwen 40, Llama 15).",
+    "Matched pair: LoRA training cuts misses from 12 to 4 and false alarms on diagnoses, history and drug lists from 70 to 21, but in-hospital-plan false alarms rise from 40 to 48: training on synthetic notes does not reduce them.",
+    "BERT is overconfident off-domain: a real critical statement scores a median 0.015 (synthetic dev 0.9999), so its real-dev cut-off falls to 0.00012, at the edge of the look-alike noise (90th percentile 0.00007); 47 of its 66 false alarms score below 0.01.",
+    "Misses: drugs started this stay but written as a list entry or story (new-drug rules A1/A2: BERT 5 of 6, LoRA 3/4, Llama 4/8) and advice told as narrative, hedge or pending result (zero-shot Qwen 11/12); 15 of the 30 misses are on statements both blind annotators called not critical.",
+    "Only 3 statements fool all seven systems, all untimed test orders that the guidelines default to in-hospital (one is also a silver-label suspect); 3 suspects (11 errors) go to human verification; synthetic dev repeats the first-dose (rule A1) and hedged-advice misses."
+  ]
+}

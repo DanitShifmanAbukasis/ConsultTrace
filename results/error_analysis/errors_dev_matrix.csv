@@ -1,0 +1,1418 @@
+statement_id,gold,gold_type,section,text,rules_section,tfidf_lr,bioclinicalbert,qwen2.5-1.5b_lora
+syn-pulmonology-00206#6,0,DONE_INPATIENT,HISTORY OF PRESENT ILLNESS,"During his stay, he received ceftriaxone and azithromycin for 3 days, stopped when procalcitin returned low.",0,1,0,0
+syn-pulmonology-00206#13,0,OTHER,ASSESSMENT AND PLAN,Acute Hypoxemic Respiratory Failure:,1,0,0,0
+syn-pulmonology-00206#14,0,OTHER,ASSESSMENT AND PLAN,The patient presents with persistent hypoxemia secondary to COVID-19 pneumonia.,1,0,0,0
+syn-pulmonology-00206#15,0,OTHER,ASSESSMENT AND PLAN,Imaging is notable for bilateral peripheral ground-glass opacities with early reticulation.,1,0,0,0
+syn-pulmonology-00206#16,0,DONE_INPATIENT,ASSESSMENT AND PLAN,"He completed a 6-minute walk oximetry on room air yesterday, with a nadir of 84%.",1,0,0,0
+syn-pulmonology-00206#17,0,OTHER,ASSESSMENT AND PLAN,Physical exam currently shows SpO2 86% on room air and 93% on 2 L/min NC.,1,0,0,0
+syn-pulmonology-00206#18,0,OTHER,ASSESSMENT AND PLAN,Ambulatory testing shows SpO2 84% on room air and 90% on 3 L/min.,1,0,0,1
+syn-pulmonology-00206#19,0,OTHER,ASSESSMENT AND PLAN,ABG on room air demonstrated a PaO2 of 52 mmHg.,1,0,0,0
+syn-pulmonology-00206#20,0,RULED_OUT,ASSESSMENT AND PLAN,There was normal LV function and BNP 80 pg/mL.,1,0,0,0
+syn-pulmonology-00206#21,0,OTHER,ASSESSMENT AND PLAN,"Cardiac evaluation via TTE showed normal LV function, normal RV size, and an estimated PASP of 32 mmHg.",1,0,0,0
+syn-pulmonology-00206#22,1,CRITICAL,ASSESSMENT AND PLAN,Suggest home pulse oximetry twice daily; seek care if SpO2 falls below 88% or breathlessness worsens.,1,1,1,1
+syn-pulmonology-00206#23,1,CRITICAL,ASSESSMENT AND PLAN,Case management to arrange home oxygen delivery before discharge.,1,1,1,1
+syn-pulmonology-00206#24,1,CRITICAL,ASSESSMENT AND PLAN,Follow up with pulmonary rehabilitation referral.,1,1,1,1
+syn-pulmonology-00206#25,0,OTHER,ASSESSMENT AND PLAN,Recovery and Rehabilitation:,1,0,0,0
+syn-pulmonology-00206#26,0,OTHER,ASSESSMENT AND PLAN,The focus remains on optimizing oxygenation and physical conditioning.,1,0,0,0
+syn-hematology_oncology-00280#16,1,CRITICAL,IMPRESSION,"After discharge, start luspatercept 1 mg/kg subcutaneously every 3 weeks at the infusion center.",0,1,1,1
+syn-hematology_oncology-00280#17,1,CRITICAL,IMPRESSION,"After discharge, obtain weekly CBC with type and screen; transfuse 2 units at the infusions center for hemoglobin below 8 g/dL or symptoms.",0,1,1,1
+syn-hematology_oncology-00280#19,0,HISTORY,RECOMMENDATIONS,Red-cell transfusions every 3-4 weeks for 18 months.,1,1,1,1
+syn-hematology_oncology-00280#20,0,DONE_INPATIENT,RECOMMENDATIONS,2 units of leukoreduced red cells with furosemide 20 mg IV between units.,1,0,0,0
+syn-hematology_oncology-00280#21,0,RULED_OUT,RECOMMENDATIONS,"LDH and haptoglobin normal, direct antiglobulin test non-reactive.",1,0,0,0
+syn-pulmonology-00200#21,1,CRITICAL,IMPRESSION,"Start home oxygen by nasal cannula, s 2 L/min at rest and 3 L/min with exertion (resting PaO2 52 mmHg).",0,1,1,1
+syn-pulmonology-00200#23,0,INPATIENT_PLAN,RECOMMENDATIONS,Titrate oxygen to SpO2 90-94% on the ward.,1,0,0,0
+syn-pulmonology-00200#24,0,INPATIENT_PLAN,RECOMMENDATIONS,Early mobilization with physical therapy and incentive spirometry.,1,0,1,0
+syn-pulmonology-00200#25,1,CRITICAL,RECOMMENDATIONS,The patient should receive a referral for pulmonary rehabilitation.,1,1,1,1
+syn-pulmonology-00200#26,1,CRITICAL,RECOMMENDATIONS,No smoking and no open flames or heat sources within 6 feet of the oxygen.,1,1,1,1
+syn-pulmonology-00200#27,1,CRITICAL,RECOMMENDATIONS,Complete full pulmonary function tests with DLCO at 3 months.,1,1,1,1
+syn-gastroenterology-00308#25,0,OTHER,ASSESSMENT/PLAN,The clinical picture is that of a 53-year-old female with an incidental 2.4 cm indeterminate hepatic lesion in the setting of diffuse hepatic steatosis and mild transaminitis.,1,0,0,0
+syn-gastroenterology-00308#26,0,OTHER,ASSESSMENT/PLAN,"The differential diagnosis includes focal fatty sparing, hemangioma, or hepatocellular carcinoma.",1,0,0,0
+syn-gastroenterology-00308#27,0,OTHER,ASSESSMENT/PLAN,"Given the size and appearance, further characterization is required.",1,0,0,0
+syn-gastroenterology-00308#28,0,RULED_OUT,ASSESSMENT/PLAN,"Hepatitis B surface antigen, core antibody and HCV antibody nonreactive.",1,0,0,0
+syn-gastroenterology-00308#30,1,CRITICAL,PLAN,Multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion.,1,1,1,1
+syn-gastroenterology-00308#31,1,CRITICAL,PLAN,"Hepatology clinic within 6 weeks, after the MRI.",1,1,1,1
+syn-gastroenterology-00308#32,1,CRITICAL,PLAN,Start hepatitis A and B vaccine series (non-immune).,1,1,1,1
+syn-gastroenterology-00308#33,0,INPATIENT_PLAN,PLAN,Dietitian consult before discharge for nutrition counseling.,1,0,0,0
+syn-hematology_oncology-00276#23,1,CRITICAL,RECOMMENDATIONS,We recommend no iron-containing multivitamins or vitamin C supplements after discharge.,1,1,1,1
+syn-hematology_oncology-00276#24,1,CRITICAL,RECOMMENDATIONS,Recommend weekly CBC with type and screen; transfuse 2 units at the infusion center for hemoglobin below 8 g/dL or symptoms.,1,1,1,1
+syn-neurology-00056#28,1,CRITICAL,IMPRESSION,We must emphasize that the patient should never stop antiseizure medication abruptly; utilize a weekly pill organizer and pharmacy auto-refill.,0,1,1,1
+syn-neurology-00056#30,0,INPATIENT_PLAN,RECOMMENDATIONS,Repeat CK and creatinine tomorrow morning.,1,0,0,0
+syn-neurology-00056#31,1,CRITICAL,RECOMMENDATIONS,"After discharge, the patient should use diazepam nasal spray 15 mg for a seizure lasting over 5 minutes, with a second dose no sooner than 4 hours later if needed.",1,1,1,1
+syn-gastroenterology-00036#48,1,CRITICAL,RECOMMENDATIONS,Complete and permanent alcohol abstinence is required.,1,1,1,1
+syn-gastroenterology-00036#49,1,CRITICAL,RECOMMENDATIONS,We will coordinate liver ultrasound with AFP every 6 months for HCC surveillance.,1,1,1,1
+syn-pulmonology-00072#38,1,CRITICAL,RECOMMENDATIONS,"After discharge, initiate apixaban 10 mg twice daily for 7 days, then switch to 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00072#39,1,CRITICAL,RECOMMENDATIONS,We recommend stopping aspirin 81 mg while on apixaban (primary prevention only).,1,1,1,1
+syn-pulmonology-00072#40,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs and aspirin-containing products while anticoagulated.,1,1,1,1
+syn-pulmonology-00072#41,1,CRITICAL,RECOMMENDATIONS,Obtain CBC and creatinine 4 weeks after starting apixaban.,1,1,1,1
+syn-pulmonology-00072#42,0,INPATIENT_PLAN,RECOMMENDATIONS,Order CBC tomorrow morning.,1,0,0,0
+syn-pulmonology-00072#43,0,HISTORY,RECOMMENDATIONS,Aspirin 81 mg daily for primary prevention.,1,1,1,0
+syn-pulmonology-00072#44,1,CRITICAL,RECOMMENDATIONS,Status-post first apixaban 10 mg dose given this morning when heparin was stopped.,1,1,1,1
+syn-pulmonology-00072#45,0,RULED_OUT,RECOMMENDATIONS,No hypotension or shock; systemic thrombolysis not indicated.,1,0,0,0
+syn-nephrology-00060#23,1,CRITICAL,IMPRESSION,We recommend avoiding NSAIDs and trimethoprim-containing antibiotics.,0,1,1,1
+syn-nephrology-00060#24,1,CRITICAL,IMPRESSION,"After discharge, discontinue the potassium chloride 20 mEq daily supplement.",0,0,1,1
+syn-nephrology-00060#26,0,DONE_INPATIENT,RECOMMENDATIONS,Regular insulin 10 units IV with 25 g dextrose and nebulized albuterol 10 mg.,1,1,0,0
+syn-nephrology-00060#27,0,INPATIENT_PLAN,RECOMMENDATIONS,Continuous telemetry until potassium is below 5.5.,1,0,0,0
+syn-nephrology-00060#28,1,CRITICAL,RECOMMENDATIONS,We will follow up with the heart failure clinic in 1-2 weeks to decide on mineralocorticoid antagonist re-challenge.,1,1,1,1
+syn-gastroenterology-00046#30,0,OTHER,ASSESSMENT AND PLAN,The patient is a 72-year-old male with cirrhosis presenting with a recent upper gastrointestinal bleed.,1,0,0,0
+syn-gastroenterology-00046#31,0,OTHER,ASSESSMENT AND PLAN,He has history of small esophageal varices.,1,0,0,0
+syn-gastroenterology-00046#32,0,OTHER,ASSESSMENT AND PLAN,Cirrhosis and management of portal hypertension:,1,0,0,0
+syn-gastroenterology-00046#33,0,OTHER,ASSESSMENT AND PLAN,The patient's presentation is consistent with variceal bleeding.,1,0,0,0
+syn-gastroenterology-00046#34,0,OTHER,ASSESSMENT AND PLAN,An initial diagnostic endoscopy was performed.,1,0,0,0
+syn-gastroenterology-00046#35,0,RULED_OUT,ASSESSMENT AND PLAN,There were no gastric varices or bleeding portal hypertensive gastropathy.,1,0,0,0
+syn-gastroenterology-00046#36,0,OTHER,ASSESSMENT AND PLAN,We will consider pharmacologic prophylaxis for portal hypertension.,1,0,0,1
+syn-gastroenterology-00046#37,1,CRITICAL,ASSESSMENT AND PLAN,Give the first carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00046#38,1,CRITICAL,ASSESSMENT AND PLAN,"Start carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg.",1,1,1,1
+syn-gastroenterology-00046#39,1,CRITICAL,ASSESSMENT AND PLAN,"The patient should repeat EGD with band ligation in 2-4 weeks, then every 2-4 weeks until the varices are eradicated.",1,1,1,1
+syn-gastroenterology-00046#40,1,CRITICAL,ASSESSMENT AND PLAN,We will avoid NSAIDs; acetaminophen up to 2 g/day is the preferred analgesic.,1,1,1,1
+syn-gastroenterology-00046#41,0,OTHER,ASSESSMENT AND PLAN,Alcohol Use Disorder:,1,0,0,0
+syn-gastroenterology-00046#42,0,OTHER,ASSESSMENT AND PLAN,The patient has a history of alcohol use disorder.,1,0,0,0
+syn-gastroenterology-00046#43,1,CRITICAL,ASSESSMENT AND PLAN,Arrange an addiction medicine referral for alcohol use disorder treatment after discharge.,1,1,1,1
+syn-neurology-00246#44,1,CRITICAL,IMPRESSION,"We will instruct the patient to return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness.",0,1,1,1
+syn-neurology-00246#46,0,INPATIENT_PLAN,RECOMMENDATIONS,"Perform neuro checks every 2 hours for symptom monitoring for 24 hours, then every 4 hours.",1,0,0,0
+syn-neurology-00246#47,1,CRITICAL,RECOMMENDATIONS,Recommend stopping aspirin 81 mg due to no coronary indication and increased bleeding risk.,1,1,1,1
+syn-neurology-00246#48,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs; use acetaminophen for pain after discharge.,1,1,1,1
+syn-neurology-00246#49,1,CRITICAL,RECOMMENDATIONS,Recommend a repeat non-contrast CT head in 3-4 weeks.,1,1,1,1
+syn-pulmonology-00208#30,0,OTHER,ASSESSMENT AND PLAN,The patient is an 85-year-old male with recent influenza pneumonia presenting with persistent hypoxemic respiratory failure.,1,0,0,0
+syn-pulmonology-00208#31,0,OTHER,ASSESSMENT AND PLAN,Hypoxemic respiratory failure:,1,0,0,0
+syn-pulmonology-00208#32,0,OTHER,ASSESSMENT AND PLAN,The patient's clinical presentation is consistent with post-infectious hypoxic respiratory failure.,1,0,0,0
+syn-pulmonology-00208#33,0,DONE_INPATIENT,ASSESSMENT AND PLAN,"He was managed with high-flow nasal cannula up to 50 L/min and FiO2 0.6 on days 1-5, weaned to 2 L/min nasal cannula.",1,1,0,1
+syn-pulmonology-00208#34,0,OTHER,ASSESSMENT AND PLAN,"Clinical data: SpO2 86% on RA, 93% on 2 L/min NC.",1,0,0,1
+syn-pulmonology-00208#35,0,OTHER,ASSESSMENT AND PLAN,"Amb much more difficult: 84% on RA, 90% on 3 L/min.",1,0,0,1
+syn-pulmonology-00208#36,0,OTHER,ASSESSMENT AND PLAN,ABG on RA shows PaO2 52 mmHg.,1,0,0,0
+syn-pulmonology-00208#37,0,DONE_INPATIENT,ASSESSMENT AND PLAN,"He received ceftriaxone and azithromycin for 3 days, stopped when procalcitonin returned low.",1,1,1,0
+syn-pulmonology-00208#38,0,HISTORY,ASSESSMENT AND PLAN,He was not vaccinated against respiratory viruses this season.,1,0,0,0
+syn-pulmonology-00208#40,0,INPATIENT_PLAN,PLAN,Titrate oxygen to SpO2 90-94% on the ward.,1,0,0,0
+syn-pulmonology-00208#41,1,CRITICAL,PLAN,"Start home oxygen by nasal cannula, 2 L/min at rest and 3 L/min with exertion (resting PaO2 52 mmHg).",1,1,1,1
+syn-pulmonology-00208#42,0,DONE_INPATIENT,PLAN,CT chest on day 3.,1,0,1,0
+syn-pulmonology-00208#43,1,CRITICAL,PLAN,Pulmonology clinic in 4-6 weeks.,1,1,1,1
+syn-pulmonology-00208#44,1,CRITICAL,PLAN,We recommend CT chest in 8-12 weeks to assess residual opacities or fibrosis.,1,1,1,1
+syn-pulmonology-00208#45,1,CRITICAL,PLAN,Home pulse oximetry twice daily; seek care if SpO2 falls below 88% or breathlessness worsens.,1,1,1,1
+syn-pulmonology-00208#46,0,OTHER,PLAN,Follow-up:,1,0,0,0
+syn-pulmonology-00208#47,1,CRITICAL,PLAN,Pulmonology clinic in 4-6 weeks.,1,1,1,1
+syn-gastroenterology-00298#47,1,CRITICAL,RECOMMENDATIONS,Complete the hepatitis A and B vaccine series.,1,1,1,1
+syn-gastroenterology-00298#48,1,CRITICAL,RECOMMENDATIONS,Obtain a multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion.,1,1,1,1
+syn-gastroenterology-00298#49,1,CRITICAL,RECOMMENDATIONS,Repeat HbA1c and lipid panel in 3 months.,1,1,1,1
+syn-gastroenterology-00298#50,1,CRITICAL,RECOMMENDATIONS,"Suggest follow-up in the hepatology clinic within 6 weeks, after the MRI.",1,1,1,1
+syn-pulmonology-00198#8,0,DONE_INPATIENT,HISTORY OF PRESENT ILLNESS,"Status-post high-flow nasal cannula up to 50 L/min and FiO2 0.6 on days 1-5, weaned to 2 L/min nasal cannula.",0,1,1,0
+syn-pulmonology-00198#34,0,OTHER,IMPRESSION,"He is status-post high-flow nasal cannula up to 50 L/min and FiO2 0.6 on days 1-5, weaned to 2 L/min nasal cannula.",0,1,0,1
+syn-pulmonology-00198#35,1,CRITICAL,IMPRESSION,We recommend a pulmonary rehabilitation referral.,0,1,1,1
+syn-pulmonology-00198#37,0,INPATIENT_PLAN,RECOMMENDATIONS,Titrate oxygen to SpO2 90-94% on the ward.,1,0,0,0
+syn-pulmonology-00198#38,1,CRITICAL,RECOMMENDATIONS,"Recommend home oxygen by nasal cannula, 2 L/min at rest and 3 L/min with exertion (resting PaO2 52 mmHg).",1,1,1,1
+syn-pulmonology-00198#39,1,CRITICAL,RECOMMENDATIONS,We recommend repeat resting and ambulatory oximetry at 6-8 weeks to decide whether oxygen can be stopped.,1,1,1,1
+syn-nephrology-00142#54,0,OTHER,ASSESSMENT AND PLAN,"The patient is a 33-year-old male presenting with nephrotic syndrome, likely due to primary glomerulopathy, characterized by heavy proteinuria, hypoalbuminemia, and significant edema.",1,0,0,0
+syn-nephrology-00142#55,0,OTHER,ASSESSMENT AND PLAN,Nephrotic Syndrome:,1,0,0,0
+syn-nephrology-00142#56,0,OTHER,ASSESSMENT AND PLAN,The presentation is consistent with heavy protein loss.,1,0,0,0
+syn-nephrology-00142#57,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Given the age and degree of proteinuria, further workup for glomerular disease is warranted.",1,0,0,0
+syn-nephrology-00142#58,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,BMP daily during IV diuresis.,1,0,0,0
+syn-nephrology-00142#59,1,CRITICAL,ASSESSMENT AND PLAN,We will obtain a BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB.,1,1,1,1
+syn-nephrology-00142#60,1,CRITICAL,ASSESSMENT AND PLAN,"At discharge, we will stop amlodipine 10 mg daily (worsens edema); blood pressure to be managed with RAAS blockade.",1,1,1,1
+syn-nephrology-00142#61,0,OTHER,ASSESSMENT AND PLAN,Hypertension:,1,0,0,0
+syn-nephrology-00142#62,0,HISTORY,ASSESSMENT AND PLAN,Amlodipine 10 mg daily for hypertension since 2022.,1,0,0,0
+syn-nephrology-00142#63,0,HISTORY,ASSESSMENT AND PLAN,Ibuprofen 400 mg several times a week for back pain.,1,0,0,0
+syn-pulmonology-00088#39,0,OTHER,ASSESSMENT AND PLAN,Acute Pulmonary Embolism:,1,0,0,0
+syn-pulmonology-00088#40,0,OTHER,ASSESSMENT AND PLAN,"The patient is a 59-year-old female, status-post laparoscopic sigmoid colectomy, presenting with acute pulmonary embolism.",1,0,0,0
+syn-pulmonology-00088#41,0,HISTORY,ASSESSMENT AND PLAN,No previous history of venous thromboembolism.,1,0,0,0
+syn-pulmonology-00088#42,0,RULED_OUT,ASSESSMENT AND PLAN,Normal RV size and function on echocardiography with normal troponin and BNP.,1,0,0,0
+syn-pulmonology-00088#43,1,CRITICAL,ASSESSMENT AND PLAN,Status-post first apixaban 10 mg dose given this morning when heparin was stopped.,1,1,1,1
+syn-pulmonology-00088#44,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00088#45,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Ambulate as tolerated; bed rest not needed.,1,0,1,0
+syn-pulmonology-00088#46,1,CRITICAL,ASSESSMENT AND PLAN,Pulmonary embolism follow-up clinic in 3 months to decide on extended anticoagulation.,1,1,1,1
+syn-pulmonology-00088#47,1,CRITICAL,ASSESSMENT AND PLAN,"On journeys over 4 hours, walk every 1-2 hours, stay hydrated and wear compression stockings.",1,0,1,1
+syn-cardiology-00070#14,1,CRITICAL,MEDICATIONS,Metoprolol tartrate 12.5 mg orally twice daily since day 1.,0,1,1,1
+syn-cardiology-00070#34,0,OTHER,ASSESSMENT AND PLAN,NSTEMI:,1,0,0,0
+syn-cardiology-00070#35,0,OTHER,ASSESSMENT AND PLAN,The patient is an 89-year-old female with recent NSTEMI and stable LVEF.,1,0,0,0
+syn-cardiology-00070#36,0,OTHER,ASSESSMENT AND PLAN,"Given her decision to pursue conservative management, we will focus on medical optimization.",1,0,0,0
+syn-cardiology-00070#37,1,CRITICAL,ASSESSMENT AND PLAN,Metoprolol tartrate 12.5 mg orally twice daily since day 1.,1,1,1,1
+syn-cardiology-00070#38,1,CRITICAL,ASSESSMENT AND PLAN,We will start metoprolol succinate 25 mg orally once daily after discharge.,1,1,1,1
+syn-cardiology-00070#39,1,CRITICAL,ASSESSMENT AND PLAN,"If angina recurs on medical therapy, outpatient pharmacologic stress myocardial perfusion imaging and reconsideration of angiography.",1,0,1,1
+syn-cardiology-00070#40,1,CRITICAL,ASSESSMENT AND PLAN,Avoid NSAIDs.,1,1,1,1
+syn-cardiology-00070#41,1,CRITICAL,ASSESSMENT AND PLAN,Lipid panel and ALT 4-8 weeks after discharge.,1,1,1,1
+syn-cardiology-00070#42,0,OTHER,ASSESSMENT AND PLAN,Acute Management and Monitoring:,1,0,0,0
+syn-cardiology-00070#43,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00070#44,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,BMP tomorrow morning.,1,0,0,0
+syn-cardiology-00070#45,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Physical therapy mobility assessment before discharge.,1,0,0,0
+syn-hematology_oncology-00288#36,1,CRITICAL,IMPRESSION,Suggest follow-up in hematology clinic in 1-2 weeks as an outpatient.,0,1,1,1
+syn-hematology_oncology-00288#38,0,INPATIENT_PLAN,RECOMMENDATIONS,We will follow along while inpatient.,1,0,0,0
+syn-hematology_oncology-00288#39,1,CRITICAL,RECOMMENDATIONS,Deferasirox 14 mg/kg orally once daily for transfusional iron overload after discharge.,1,1,1,1
+syn-hematology_oncology-00288#40,1,CRITICAL,RECOMMENDATIONS,"We recommend monitoring creatinine weekly for the first month then monthly, and liver enzymes every 2 weeks for the first month then monthly, while on deferasirox.",1,1,1,1
+syn-pulmonology-00196#8,0,OTHER,,Ambulatory assessment showed an SpO2 of 84% on room air and 90% on 3 L/min.,0,0,0,1
+syn-pulmonology-00196#18,0,INPATIENT_PLAN,RECOMMENDATIONS,"While inpatient, titrate oxygen to SpO2 90-94% on the ward.",1,0,0,0
+syn-pulmonology-00196#19,1,CRITICAL,RECOMMENDATIONS,We recommend full pulmonary function tests with DLCO at 3 months.,1,1,1,1
+syn-pulmonology-00196#20,1,CRITICAL,RECOMMENDATIONS,"Upon discharge, transition to home oxygen by nasal cannula, 2 L/min at rest and sustain 3 L/min with exertion (resting PaO2 52 mmHg).",1,1,1,1
+syn-pulmonology-00196#21,1,CRITICAL,RECOMMENDATIONS,The patient should avoid air travel until oxygen needs are reassessed; in-flight oxygen is required if still hypoxemic.,1,1,1,1
+syn-hematology_oncology-00092#29,0,INPATIENT_PLAN,RECOMMENDATIONS,"Hold all steroids, including dexamethasone as an antiemetic, while inpatient until biopsy tissue is obtained.",1,1,0,0
+syn-hematology_oncology-00092#30,1,CRITICAL,RECOMMENDATIONS,No corticosteroids should be administered until the pathology is final.,1,1,1,1
+syn-hematology_oncology-00092#31,1,CRITICAL,RECOMMENDATIONS,Perform a bone marrow biopsy only if the PET-CT or the lymphoma subtype requires it.,1,1,1,1
+syn-neurology-00062#14,0,OTHER,ASSESSMENT AND PLAN,Convulsive Status Epilepticus:,1,0,0,0
+syn-neurology-00062#15,0,OTHER,ASSESSMENT AND PLAN,The patient experienced prolonged seizure activity likely due to subtherapeutic home ASM levels.,1,0,0,0
+syn-neurology-00062#16,1,CRITICAL,ASSESSMENT AND PLAN,"We will initiate levetiracetam 1000 mg PO twice daily as bridging therapy, to be tapered later by the epilepsy clinic.",1,1,1,1
+syn-neurology-00062#17,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Maintain seizure and aspiration precautions on the ward while inpatient.,1,0,0,0
+syn-neurology-00062#18,1,CRITICAL,ASSESSMENT AND PLAN,"Restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",1,1,1,1
+syn-neurology-00062#19,1,CRITICAL,ASSESSMENT AND PLAN,Never stop antiseizure medication abruptly; use a weekly pill organizer and pharmacy auto-refill.,1,1,1,1
+syn-neurology-00062#20,1,CRITICAL,ASSESSMENT AND PLAN,Check trough lamotrigine level 2 weeks after reaching 150 mg twice daily.,1,1,1,1
+syn-neurology-00062#21,0,OTHER,ASSESSMENT AND PLAN,Focal Epilepsy:,1,0,0,0
+syn-neurology-00062#22,0,OTHER,ASSESSMENT AND PLAN,The patient's baseline neurologic deficits were noted during the evaluation.,1,0,0,0
+syn-nephrology-00150#41,0,INPATIENT_PLAN,RECOMMENDATIONS,Furosemide 80 mg IV twice daily targeting net negative 1-2 L/day.,1,1,1,0
+syn-nephrology-00150#42,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP daily during IV diuresis.,1,0,0,0
+syn-nephrology-00150#43,1,CRITICAL,RECOMMENDATIONS,Suggest furosemide 40 mg orally twice daily for edema.,1,1,1,1
+syn-nephrology-00150#44,1,CRITICAL,RECOMMENDATIONS,"Anti-PLA2R antibody sent, result pending.",1,1,1,1
+syn-nephrology-00150#45,1,CRITICAL,RECOMMENDATIONS,She should avoid NSAIDs.,1,1,1,1
+syn-nephrology-00150#46,1,CRITICAL,RECOMMENDATIONS,BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB.,1,1,1,1
+syn-nephrology-00150#47,1,CRITICAL,RECOMMENDATIONS,We will follow up in nephrology clinic in 1-2 weeks to review kidney biopsy and serology results and decide on immunosuppression.,1,1,1,1
+syn-cardiology-00024#21,1,CRITICAL,RECOMMENDATIONS,Maintain a low-sodium diet with less than 2 g of sodium per day.,1,1,1,1
+syn-cardiology-00024#22,1,CRITICAL,RECOMMENDATIONS,We will repeat TTE in 3 months on optimized therapy to reasscess LVEF for a primary-prevention ICD.,1,1,1,1
+syn-nephrology-00146#11,1,CRITICAL,HISTORY OF PRESENT ILLNESS,"Anti-PLA2s antibody was sent, and the result is currently pending.",0,0,1,0
+syn-nephrology-00146#37,0,INPATIENT_PLAN,RECOMMENDATIONS,Monitor standing weight every morning with strict intake and output.,1,0,0,0
+syn-nephrology-00146#38,1,CRITICAL,RECOMMENDATIONS,Start furosemide 40 mg orally twice daily for edema.,1,1,1,1
+syn-nephrology-00146#39,1,CRITICAL,RECOMMENDATIONS,"After discharge, the patient should avoid NSAIDs.",1,1,1,1
+syn-nephrology-00146#40,1,CRITICAL,RECOMMENDATIONS,Suggest daily home weights; call if weight changes by more than 1 kg/day or 2 kg/week.,1,1,1,1
+syn-pulmonology-00074#19,0,INPATIENT_PLAN,RECOMMENDATIONS,Ambulate as tolerated; bed rest not needed.,1,0,0,0
+syn-pulmonology-00074#20,0,INPATIENT_PLAN,RECOMMENDATIONS,The pulmonary embolism response team will see the patient again tomorrow.,1,0,0,0
+syn-pulmonology-00074#21,0,INPATIENT_PLAN,RECOMMENDATIONS,CBC will be checked tomorrow morning.,1,0,0,0
+syn-pulmonology-00074#22,1,CRITICAL,RECOMMENDATIONS,Suggest pulmonary embolism follow-up clinic at 3 months to decide on extended anticoagulation.,1,1,1,1
+syn-pulmonology-00074#23,1,CRITICAL,RECOMMENDATIONS,We will avoid NSAIDs and aspirin-containing products while anticoagulated after discharge.,1,1,1,1
+syn-cardiology-00028#14,0,HISTORY,MEDICATIONS,Furosemide 40 mg by mouth once daily at home.,0,1,0,0
+syn-cardiology-00028#49,1,CRITICAL,IMPRESSION,Avoid NSAIDs and nondihydropyridine calcium-channel blockers (worsen HFrEF).,0,1,1,1
+syn-cardiology-00028#51,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP every morning while on IV diuretics.,1,0,0,0
+syn-cardiology-00028#52,1,CRITICAL,RECOMMENDATIONS,Suggest furosemide increased from 40 mg once daily to 40 mg twice daily by mouth.,1,1,1,1
+syn-cardiology-00028#53,1,CRITICAL,RECOMMENDATIONS,"Repeat BMP (potassium, creatinine) within 1 week of discharge after the diuretic and heart failure medication changes.",1,1,1,1
+syn-cardiology-00028#54,1,CRITICAL,RECOMMENDATIONS,Heart failure clinic visit within 7-14 days of discharge.,1,1,1,1
+syn-neurology-00066#17,0,OTHER,ASSESSMENT/PLAN,The patient is a young male with a history of epilepsy who presented with status epilepticus after becoming non-adherent to his home medication.,1,0,0,0
+syn-neurology-00066#18,0,OTHER,ASSESSMENT/PLAN,He is now neurologically stable with the seizure activity resolved.,1,0,0,0
+syn-neurology-00066#20,1,CRITICAL,PLAN,"Suggest restarting lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",1,1,1,1
+syn-neurology-00066#21,1,CRITICAL,PLAN,"Start levetiracetam 1000 mg PO twice daily as bridging therapy, to be tapered later by the epilepsy clinic after discharge.",1,1,1,1
+syn-neurology-00066#22,1,CRITICAL,PLAN,Check trough lamotrigine level 2 weeks after reaching 150 mg twice daily.,1,1,1,1
+syn-neurology-00066#23,1,CRITICAL,PLAN,Never stop antiseizure medication abruptly; use a weekly pill organizer and pharmacy auto-refill after discharge.,1,1,1,1
+syn-neurology-00066#24,0,INPATIENT_PLAN,PLAN,Continue levetiracetam 1000 mg IV every 12 hours until the swallow evaluation is passed.,1,0,0,0
+syn-neurology-00066#25,0,INPATIENT_PLAN,PLAN,Complete speech-language pathology swallow evaluation before advancing the diet.,1,0,0,0
+syn-gastroenterology-00032#6,0,DONE_INPATIENT,HPI,"Status-post octreotide 50 mcg bolus, then 50 mcg/h infusion for 3 days, stopped this morning.",0,1,1,0
+syn-gastroenterology-00032#27,1,CRITICAL,RECOMMENDATIONS,Administer first carvedilol 6.25 mg dose tomorrow morning if systolic blood pressure is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00032#28,1,CRITICAL,RECOMMENDATIONS,"Suggest carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic blood pressure stays above 90 mmHg.",1,1,1,1
+syn-gastroenterology-00032#29,0,INPATIENT_PLAN,RECOMMENDATIONS,CIWA-guided lorazepam and IV thiamine 100 mg daily on the ward.,1,0,0,0
+syn-gastroenterology-00032#30,1,CRITICAL,RECOMMENDATIONS,"Follow up with hepatology clinic within 2-4 weeks, including referral for liver transplant evaluation.",1,1,1,1
+syn-gastroenterology-00032#31,1,CRITICAL,RECOMMENDATIONS,We recommend home heart rate and blood pressure checks; hold carvedelol and call if systolic blood pressure is below 90 mmHg or heart rate below 55.,1,1,1,1
+syn-nephrology-00054#20,0,OTHER,IMPRESSION,We are managing the potassium with a potassium binder to allow for the potential resumption of his home renin-angiotensin-aldosterone system inhibitors.,0,0,0,1
+syn-nephrology-00054#21,1,CRITICAL,IMPRESSION,I will follow up with the heart failure clinic in 1-2 weeks to decide on mineralocorticoid antagonist re-challenge.,0,1,1,1
+syn-nephrology-00054#23,0,DONE_INPATIENT,RECOMMENDATIONS,A single 10 g dose of sodium zirconium cyclosilicate was administered in the emergency department.,1,0,0,0
+syn-nephrology-00054#24,0,INPATIENT_PLAN,RECOMMENDATIONS,"While on telemetry, administer sodium zirconium cyclosilicate 10 g three times daily for 48 hours.",1,0,0,0
+syn-nephrology-00054#25,1,CRITICAL,RECOMMENDATIONS,"After discharge, start sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued.",1,1,1,1
+syn-nephrology-00054#26,1,CRITICAL,RECOMMENDATIONS,We recommend daily home weights while on the binder to monitor sodium load; report a gain of more than 2 kg in 3 days.,1,1,1,1
+syn-neurology-00252#43,0,OTHER,ASSESSMENT AND PLAN,"The patient is a 73-year-old female with a history of atrial fibrillation presenting with a stable, small left frontoparietal subdural hematoma following a fall.",1,0,0,0
+syn-neurology-00252#44,0,OTHER,ASSESSMENT AND PLAN,The primary goal is to balance the risk of hematoma expansion against the risk of thromboembolic events from her atrial fibrillation.,1,0,0,0
+syn-neurology-00252#45,0,OTHER,ASSESSMENT AND PLAN,"Currently, she is neurologically stable with a GCS of 15.",1,0,0,0
+syn-neurology-00252#46,0,OTHER,ASSESSMENT AND PLAN,Acute Subdural Hematoma:,1,0,0,0
+syn-neurology-00252#47,0,OTHER,ASSESSMENT AND PLAN,"The patient has a stable, small mixed-density subdural hematoma.",1,0,0,0
+syn-neurology-00252#48,0,RULED_OUT,ASSESSMENT AND PLAN,There was no skull fracture on CT.,1,0,0,0
+syn-neurology-00252#49,0,OTHER,ASSESSMENT AND PLAN,The neurosurgical team has reviewed the imaging and agrees with conservative management at this time.,1,0,0,0
+syn-neurology-00252#50,0,OTHER,ASSESSMENT AND PLAN,There are no surgical indications at present.,1,0,0,0
+syn-neurology-00252#51,1,CRITICAL,ASSESSMENT AND PLAN,Suggest avoidance of NSAIDs; use acetaminophen for pain control.,1,1,1,1
+syn-neurology-00252#52,1,CRITICAL,ASSESSMENT AND PLAN,We will follow up with neurosurgery clinic in s-4 weeks.,1,1,1,1
+syn-neurology-00252#53,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend the patient return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness.",1,1,1,1
+syn-neurology-00252#54,1,CRITICAL,ASSESSMENT AND PLAN,Stop aspirin 81 mg as there is no coronary indication and to reduce bleeding risk.,1,1,1,1
+syn-neurology-00252#55,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Use compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees.,1,0,1,1
+syn-neurology-00252#56,0,OTHER,ASSESSMENT AND PLAN,Atrial Fibrillation and Anticoagulation:,1,0,0,0
+syn-neurology-00252#57,0,OTHER,ASSESSMENT AND PLAN,The patient's baseline anticoagulation was held following the acute bleed.,1,0,0,0
+syn-neurology-00252#58,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,The decision to restart anticoagulation will be deferred until the stability of the subdural hematoma is confirmed over the next several days.,1,1,0,0
+syn-neurology-00252#59,0,HISTORY,ASSESSMENT AND PLAN,"Aspirin 81 mg daily, added by another provider years ago.",1,0,0,0
+syn-neurology-00054#31,0,OTHER,ASSESSMENT/PLAN,"The patient is a 57-year-old male with a history of epilepsy who presented with convulsive status epilepticus, likely precipitated by medication non-adherence.",1,0,0,0
+syn-neurology-00054#32,0,OTHER,ASSESSMENT/PLAN,He has now stabilized.,1,0,0,0
+syn-neurology-00054#33,0,OTHER,ASSESSMENT/PLAN,He remains at risk for further seizures given the recent event and the need for titration of new medications.,1,0,0,0
+syn-neurology-00054#34,0,RULED_OUT,ASSESSMENT/PLAN,MRI brain without new lesion; stable right frontal encephalomalacia.,1,0,0,0
+syn-neurology-00054#39,1,CRITICAL,REGARDING INPATIENT MANAGEMENT,We will initiate diazepam nasal spray 15 mg for a seizure lasting over 5 minutes; a second dose no sooner than 4 hours later if needed.,0,1,1,1
+syn-neurology-00054#40,1,CRITICAL,REGARDING INPATIENT MANAGEMENT,"Restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",0,1,1,1
+syn-neurology-00262#52,0,OTHER,ASSESSMENT/PLAN,"This is a 75-year-old female with a history of atrial fibrillation and a CHA2DS2-VASc score of 4, who presented with a left frontoparietal subdural hematoma following a fall.",1,0,0,0
+syn-neurology-00262#53,0,OTHER,ASSESSMENT/PLAN,"The hematoma is stable, and she remains neurologically intact with a Glasgow Coma Scale of 15.",1,0,0,0
+syn-neurology-00262#54,0,OTHER,ASSESSMENT/PLAN,The neurosurgical team has indicated that the current volume of the hematoma does not require surgical intervention.,1,0,0,0
+syn-neurology-00262#55,0,OTHER,ASSESSMENT/PLAN,The clinical priority is to manage her pain while minimizing the risk of further bleeding.,1,0,0,0
+syn-neurology-00262#56,1,CRITICAL,ASSESSMENT/PLAN,Avoid NSAIDs; use acetaminophen for pain.,1,1,1,1
+syn-neurology-00262#57,1,CRITICAL,ASSESSMENT/PLAN,"We will instruct the patient to return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness.",1,1,1,1
+syn-neurology-00262#58,1,CRITICAL,ASSESSMENT/PLAN,"Regarding her anticoagulation, we will hold apixaban; earliest restart 4 weeks after the bleed if the repeat CT is stable, decision at clinic follow-up.",1,1,1,1
+syn-neurology-00262#59,0,RULED_OUT,ASSESSMENT/PLAN,CT cervical spine without fracture.,1,0,0,0
+syn-neurology-00262#60,0,INPATIENT_PLAN,ASSESSMENT/PLAN,The patient remains stable for continued orthopedic management and neurologic monitoring.,1,0,0,0
+syn-neurology-00258#20,0,OTHER,ASSESSMENT AND PLAN,Acute subdural hematoma:,1,0,0,0
+syn-neurology-00258#21,0,OTHER,ASSESSMENT AND PLAN,The patient is a stable 88-year-old female with a small left frontoparietal SDH.,1,0,0,0
+syn-neurology-00258#22,0,OTHER,ASSESSMENT AND PLAN,Neurosurgery has evaluated and notes no surgical indication at present.,1,0,0,0
+syn-neurology-00258#23,0,DONE_INPATIENT,ASSESSMENT AND PLAN,"Repeat CT head at 6 hours, stable.",1,0,0,0
+syn-neurology-00258#24,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Maintain systolic blood pressure below 160 mmHg while inpatient.,1,0,0,0
+syn-neurology-00258#25,1,CRITICAL,ASSESSMENT AND PLAN,Stop aspirin 81 mg due to no coronary indication and elevated bleeding risk.,1,1,1,1
+syn-neurology-00258#26,1,CRITICAL,ASSESSMENT AND PLAN,Repeat non-contrast CT head in 3-4 weeks.,1,1,1,1
+syn-neurology-00258#27,1,CRITICAL,ASSESSMENT AND PLAN,Home blood pressure checks with a systolic target below 140 mmHg.,1,1,1,1
+syn-neurology-00258#28,0,OTHER,ASSESSMENT AND PLAN,Atrial fibrillation:,1,0,0,0
+syn-neurology-00258#29,0,OTHER,ASSESSMENT AND PLAN,History of AFib with CHA2DS2-VASc score of 4.,1,0,0,0
+syn-gastroenterology-00302#33,1,CRITICAL,IMPRESSION,Multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion.,0,1,1,1
+syn-gastroenterology-00302#35,0,HISTORY,RECOMMENDATIONS,Continue home atorvastatin 20 mg daily for hyperlipidemia unchanged.,1,0,0,0
+syn-gastroenterology-00302#36,0,HISTORY,RECOMMENDATIONS,Continue home 2-3 glasses of wine on weekends unchanged.,1,0,0,0
+syn-gastroenterology-00302#37,0,INPATIENT_PLAN,RECOMMENDATIONS,Hepatology will see the patient again tomorrow.,1,0,0,0
+syn-gastroenterology-00302#38,1,CRITICAL,RECOMMENDATIONS,We recommend completion of the hepatitis A and B vaccine series as an outpatient.,1,1,1,1
+syn-gastroenterology-00310#34,0,OTHER,ASSESSMENT AND PLAN,The patient is a 31-year-old male with incidental discovery of a 2.4 cm indeterminate segment 6 hepatic lesion on CT.,1,0,0,0
+syn-gastroenterology-00310#35,0,OTHER,ASSESSMENT AND PLAN,"Given the presence of diffuse hepatic steatosis, management focuses on characterizing the lesion and addressing potential metabolic/lifestyle factors.",1,0,0,0
+syn-gastroenterology-00310#36,0,OTHER,ASSESSMENT AND PLAN,Indeterminate liver lesion:,1,0,0,0
+syn-gastroenterology-00310#37,0,OTHER,ASSESSMENT AND PLAN,The 2.4 cm lesion on portal venous phase CT requires further characterization to differentiate between a benign entity (such as focal fatty sparing or adenoma) and a more concerning neoplasm.,1,0,0,0
+syn-gastroenterology-00310#38,1,CRITICAL,ASSESSMENT AND PLAN,Repeat multipphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion.,1,1,1,1
+syn-gastroenterology-00310#39,1,CRITICAL,ASSESSMENT AND PLAN,"Follow up with hepatology clinic within 6 weeks, after the MRI.",1,1,1,1
+syn-gastroenterology-00310#40,0,OTHER,ASSESSMENT AND PLAN,Hepatic Steatosis:,1,0,0,0
+syn-gastroenterology-00310#41,0,OTHER,ASSESSMENT AND PLAN,The CT scan demonstrated diffuse hepatic steatosis.,1,0,0,0
+syn-gastroenterology-00310#42,1,CRITICAL,ASSESSMENT AND PLAN,"The patient should limit alcohol, ideally abstain, given steatotic liver disease.",1,1,1,1
+syn-gastroenterology-00310#43,1,CRITICAL,ASSESSMENT AND PLAN,The patient should receive the hepatitis A and B vaccine series (non-immune).,1,1,1,1
+syn-nephrology-00070#36,0,DONE_INPATIENT,RECOMMENDATIONS,Status-post a single 10 g dose of sodium zirconium cyclosilicate in the emergency department.,1,0,0,0
+syn-nephrology-00070#37,1,CRITICAL,RECOMMENDATIONS,We recommend sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that llisinopril can be continued.,1,1,1,1
+syn-nephrology-00070#38,1,CRITICAL,RECOMMENDATIONS,We recommend daily home weights while on the binder and to report a gain of more than 2 kg in 3 days.,1,1,1,1
+syn-nephrology-00070#39,1,CRITICAL,RECOMMENDATIONS,"After discharge, we suggest the patient avoid NSAIDs and trimethoprim-containing antibiotics.",1,1,1,1
+syn-pulmonology-00078#22,1,CRITICAL,IMPRESSION,First apixaban 10 mg dose given this morning when heparin was stopped.,0,1,1,1
+syn-pulmonology-00078#24,0,RULED_OUT,RECOMMENDATIONS,No mass or lymphadenopathy on the chest CT.,1,0,0,0
+syn-pulmonology-00078#25,0,INPATIENT_PLAN,RECOMMENDATIONS,Telemetry overnight.,1,0,0,0
+syn-pulmonology-00078#26,1,CRITICAL,RECOMMENDATIONS,"Start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00078#27,1,CRITICAL,RECOMMENDATIONS,"On journeys over 4 hours, walk every 1-2 hours, stay hydrated and wear compression stockings.",1,0,1,1
+syn-cardiology-00018#23,1,CRITICAL,IMPRESSION,Furosemide increased from 40 mg once daily to 40 mg twice daily by mouth.,0,1,1,1
+syn-cardiology-00018#25,0,INPATIENT_PLAN,RECOMMENDATIONS,Administer IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output.,1,1,0,0
+syn-cardiology-00018#26,0,INPATIENT_PLAN,RECOMMENDATIONS,Daily standing weights on the ward scale before breakfast until discharge.,1,0,0,0
+syn-cardiology-00018#27,1,CRITICAL,RECOMMENDATIONS,"Low-sodium diet, under 2 g sodium per day.",1,1,1,1
+syn-cardiology-00018#28,1,CRITICAL,RECOMMENDATIONS,We recommend daily morning weights at home; call the heart failure clinic for a gain over 1 kg in a day or 2 kg in a week.,1,1,1,1
+syn-cardiology-00018#29,1,CRITICAL,RECOMMENDATIONS,Recommend repeat TTE after 3 months on optimized therapy to reassess LVEF for a primary-prevention ICD.,1,1,1,1
+syn-gastroenterology-00300#28,1,CRITICAL,IMPRESSION,Suggest 7-10% weight loss through diet and exercise over 6-12 months.,0,1,1,1
+syn-gastroenterology-00300#30,1,CRITICAL,RECOMMENDATIONS,Suggest a multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks after discharge to characterize the 2.4 cm lesion.,1,1,1,1
+syn-gastroenterology-00300#31,1,CRITICAL,RECOMMENDATIONS,"Hepatology clinic within 6 weeks, after the MRI.",1,1,1,1
+syn-gastroenterology-00300#32,1,CRITICAL,RECOMMENDATIONS,We recommend repeat liver panel in 3 months.,1,1,1,1
+syn-gastroenterology-00294#33,0,OTHER,ASSESSMENT AND PLAN,The patient is a 50-year-old female with an incidental 2.4 cm indeterminate solid-appearing lesion in segment 6 discovered on CT abdomen/pelvis.,1,0,0,0
+syn-gastroenterology-00294#34,0,OTHER,ASSESSMENT AND PLAN,The imaging also demonstrates diffuse hepatic steatosis.,1,0,0,0
+syn-gastroenterology-00294#35,0,OTHER,ASSESSMENT AND PLAN,There is no evidence of prior malignancy or acute liver-related symptoms.,1,0,0,0
+syn-gastroenterology-00294#36,0,OTHER,ASSESSMENT AND PLAN,Indeterminate Liver Lesion:,1,0,0,0
+syn-gastroenterology-00294#37,0,OTHER,ASSESSMENT AND PLAN,"The mass is likely an indeterminate lesion, such as a focal fatty sparing or a small hemangioma, though further characterization may be needed.",1,0,0,0
+syn-gastroenterology-00294#38,0,RULED_OUT,ASSESSMENT AND PLAN,"There was no primary tumor on CT chest, abdomen and pelvis; CEA was normal.",1,0,0,0
+syn-gastroenterology-00294#39,1,CRITICAL,ASSESSMENT AND PLAN,We will initiate the hepatitis A and B vaccine series (non-immune).,1,1,1,1
+syn-gastroenterology-00294#40,1,CRITICAL,ASSESSMENT AND PLAN,Suggest repeat liver panel in 3 months.,1,1,1,1
+syn-gastroenterology-00294#41,0,OTHER,ASSESSMENT AND PLAN,Hepatic Steatosis and Metabolic Liver Disease:,1,0,0,0
+syn-gastroenterology-00294#42,0,OTHER,ASSESSMENT AND PLAN,The CT findings of steatosis and the patient's metabolic profile suggest steatotic liver disease.,1,0,0,0
+syn-gastroenterology-00294#43,0,HISTORY,ASSESSMENT AND PLAN,She continues home metformin 1000 mg twice daily for type 2 diabetes.,1,0,0,0
+syn-gastroenterology-00294#44,1,CRITICAL,ASSESSMENT AND PLAN,We recommend 7-10% weight loss through diet and exercise over 6-12 months.,1,1,1,1
+syn-gastroenterology-00294#45,1,CRITICAL,ASSESSMENT AND PLAN,Recommend outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease.,1,1,1,1
+syn-gastroenterology-00294#46,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,We recommend a dietitian consult before discharge for nutrition counseling.,1,0,0,0
+syn-cardiology-00068#36,1,CRITICAL,IMPRESSION,We recommend increasing atorvastatin from 20 mg to 80 mg nightly to ensure high-intensity statin therapy following acute coronary syndrome.,0,1,1,1
+syn-cardiology-00068#38,0,DONE_INPATIENT,RECOMMENDATIONS,Aspirin 325 mg loading dose was given when the troponin rise was noted.,1,1,0,0
+syn-cardiology-00068#39,0,INPATIENT_PLAN,RECOMMENDATIONS,"Sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00068#40,0,RULED_OUT,RECOMMENDATIONS,CT angiography of the chest was negative for aortic dissection or pulmonary embolism.,1,0,0,0
+syn-cardiology-00068#41,1,CRITICAL,RECOMMENDATIONS,"Recommend nitroglycerin 0.4 mg sublingual as needed for chest pain, repeat every 5 minutes up to 3 doses; call 911 if pain persists 5 minutes after the first dose.",1,1,1,1
+syn-cardiology-00068#42,1,CRITICAL,RECOMMENDATIONS,Lipid panel and ALT 4-8 weeks after discharge (LDL goal below 55-70 mg/dL).,1,1,1,1
+syn-nephrology-00068#16,0,OTHER,ASSESSMENT/PLAN,81 y/o female with HFrEF and CKD 3b presenting with refractory hyperkalemia.,1,0,0,0
+syn-nephrology-00068#17,0,OTHER,ASSESSMENT/PLAN,"Initial K 6.7, now 5.6.",1,0,0,0
+syn-nephrology-00068#18,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry.,1,0,1,0
+syn-nephrology-00068#19,0,RULED_OUT,ASSESSMENT/PLAN,"Repeat non-hemolyzed plasma potassium 6.5 mmol/L, so not pseudohyperkalemia.",1,0,0,0
+syn-nephrology-00068#20,1,CRITICAL,ASSESSMENT/PLAN,We recommend sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued.,1,1,1,1
+syn-nephrology-00068#21,1,CRITICAL,ASSESSMENT/PLAN,Daily home weights while on the binder (sodium load); report a gain of more than 2 kg in 3 days.,1,1,1,1
+syn-hematology_oncology-00282#20,0,OTHER,ASSESSMENT/PLAN,The clinical picture is consistent with symptomatic anemia secondary to myelodysplastic syndrome with significant secondary iron overload from previous transfusions.,1,0,0,0
+syn-hematology_oncology-00282#21,0,DONE_INPATIENT,ASSESSMENT/PLAN,Iron supplementation has been held since admission.,1,0,0,0
+syn-hematology_oncology-00282#22,0,INPATIENT_PLAN,ASSESSMENT/PLAN,We will follow along.,1,0,0,0
+syn-hematology_oncology-00282#23,1,CRITICAL,ASSESSMENT/PLAN,She should avoid all iron-containing multivitamins or vitamin C supplements.,1,1,1,1
+syn-hematology_oncology-00282#24,1,CRITICAL,ASSESSMENT/PLAN,Suggest deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00282#25,1,CRITICAL,ASSESSMENT/PLAN,We recommend follow-up with the hematology clinic in 1-2 weeks.,1,1,1,1
+syn-pulmonology-00194#25,0,OTHER,ASSESSMENT AND PLAN,COVID-19 pneumonia and acute hypoxemic respiratory failure:,1,0,0,0
+syn-pulmonology-00194#26,0,OTHER,ASSESSMENT AND PLAN,The patient's clinical course is consistent with COVID-19 pneumonia resulting in significant gas exchange impairment.,1,0,0,0
+syn-pulmonology-00194#27,0,RULED_OUT,ASSESSMENT AND PLAN,CT pulmonary angiography was negative for pulmonary embolism.,1,0,0,0
+syn-pulmonology-00194#28,1,CRITICAL,ASSESSMENT AND PLAN,We recommend a repeat CT chest in 8-12 weeks to assess residual opacities or fibrosis.,1,1,1,1
+syn-pulmonology-00194#29,1,CRITICAL,ASSESSMENT AND PLAN,We recommend a pulmonary rehabilitation referral.,1,1,1,1
+syn-pulmonology-00194#30,1,CRITICAL,ASSESSMENT AND PLAN,No air travel until oxygen needs are reassessed; in-flight oxygen required if still hypoxemic.,1,1,1,1
+syn-hematology_oncology-00088#20,0,OTHER,RECOMMENDATIONS,The clinical picture is concerning for possible tumor lysis syndrome given the elevated LDH and uric acid level.,1,0,0,0
+syn-hematology_oncology-00088#21,0,OTHER,RECOMMENDATIONS,We recommend the following:,1,1,0,0
+syn-hematology_oncology-00088#22,0,INPATIENT_PLAN,RECOMMENDATIONS,"Uric acid, LDH, potassium, phosphorus, and creatinine daily.",1,0,0,0
+syn-hematology_oncology-00088#23,0,RULED_OUT,RECOMMENDATIONS,Heterophile antibody and EBV serologies were negative for acute infection.,1,0,0,0
+syn-hematology_oncology-00088#24,1,CRITICAL,RECOMMENDATIONS,Transthoracic echocardiogram before anthracycline-based chemotherapy.,1,0,1,1
+syn-hematology_oncology-00088#25,1,CRITICAL,RECOMMENDATIONS,"Recommend CBC, CMP, LDH, and uric acid at the oncology visit.",1,1,1,1
+syn-hematology_oncology-00088#26,1,CRITICAL,RECOMMENDATIONS,Fertility-preservation counseling before chemotherapy if the patient wishes.,1,1,1,0
+syn-hematology_oncology-00088#27,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncology will see the patient again after the biopsy.,1,1,1,0
+syn-neurology-00248#17,0,OTHER,ASSESSMENT/PLAN,"The patient is a 66-year-old female with atrial fibrillation and a CHA2DS2-VASc score of 4, presenting with a stable, small subdural hematoma.",1,0,0,0
+syn-neurology-00248#18,0,OTHER,ASSESSMENT/PLAN,Neurosurgery has evaluated the patient and noted no surgical indication at present.,1,0,0,0
+syn-neurology-00248#19,0,DONE_INPATIENT,ASSESSMENT/PLAN,IV labetalol 10 mg once in the emergency department for systolic 186 mmHg.,1,0,0,0
+syn-neurology-00248#20,0,INPATIENT_PLAN,ASSESSMENT/PLAN,PT/OT evaluation before discharge.,1,0,0,0
+syn-neurology-00248#21,1,CRITICAL,ASSESSMENT/PLAN,We recommend neurosurgery clinic in 3-4 weeks.,1,1,1,1
+syn-neurology-00248#22,1,CRITICAL,ASSESSMENT/PLAN,We recommend no driving until cleared at follow-up.,1,1,1,1
+syn-hematology_oncology-00284#10,0,HISTORY,CONSULTATION - HEMATOLOGY AND ONCOLOGY SERVICE,"Last year, she received epoetin alfa 40,000 units weekly for 4 months without response.",0,0,1,0
+syn-hematology_oncology-00284#25,1,CRITICAL,RECOMMENDATIONS,Deferasirox 14 mg/kg orally once daily should be started for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00284#26,1,CRITICAL,RECOMMENDATIONS,We will follow up in the hematology clinic in 1-2 weeks.,1,1,1,1
+syn-hematology_oncology-00284#27,0,INPATIENT_PLAN,RECOMMENDATIONS,We will follow along.,1,0,0,0
+syn-pulmonology-00204#27,0,OTHER,ASSESSMENT/PLAN,The patient is a 74-year-old male with evolving post-inflammatory lung changes following influenza pneumonia.,1,0,0,0
+syn-pulmonology-00204#28,0,OTHER,ASSESSMENT/PLAN,He is currently experiencing significant oxygen desaturation during physical activity.,1,0,0,0
+syn-pulmonology-00204#29,0,OTHER,ASSESSMENT/PLAN,He is currently stable on low-flow supplemental oxygen but remains limited by his oxygen requirements.,1,0,0,0
+syn-pulmonology-00204#30,1,CRITICAL,ASSESSMENT/PLAN,Follow up in a pulmonology clinic in 4-6 weeks after discharge.,1,1,1,1
+syn-pulmonology-00204#31,1,CRITICAL,ASSESSMENT/PLAN,Perform home pulse oximetry twice daily; seek care if SpO2 falls below 88% or breathlessness worsens.,1,1,1,1
+syn-gastroenterology-00044#21,0,DONE_INPATIENT,IMPRESSION,"Management included status-post octreotide 50 mcg bolus, then 50 mcg/h infusion for 3 days, stopped this morning.",0,1,0,0
+syn-gastroenterology-00044#23,1,CRITICAL,RECOMMENDATIONS,Complete and permanent alcohol abstinence after discharge.,1,1,1,1
+syn-gastroenterology-00044#24,1,CRITICAL,RECOMMENDATIONS,Start ciprofloxacin 500 mg orally twice daily to complete 7 days of antibiotic prophylaxis.,1,1,1,1
+syn-gastroenterology-00044#25,1,CRITICAL,RECOMMENDATIONS,We recommend an addiction medicine referral for alcohol use disorder treatment.,1,1,1,1
+syn-gastroenterology-00044#26,0,RULED_OUT,RECOMMENDATIONS,Diagnostic paracentesis with 90 neutrophils/μL ruled out SBP.,1,0,0,0
+syn-gastroenterology-00044#27,0,INPATIENT_PLAN,RECOMMENDATIONS,CIWA-guided lorazepam and IV thiamine 100 mg daily on the ward.,1,0,0,0
+syn-gastroenterology-00044#28,0,INPATIENT_PLAN,RECOMMENDATIONS,Continue ceftriaxone 1 g IV daily until discharge.,1,0,0,0
+syn-neurology-00058#52,0,INPATIENT_PLAN,RECOMMENDATIONS,"While inpatient, continue levetiracetam 1000 mg IV every 12 hours until the swallow evaluation is passed.",1,0,0,0
+syn-neurology-00058#53,0,HISTORY,RECOMMENDATIONS,She tolerated the original lamotrigine titration in 2022 without rash.,1,0,0,0
+syn-neurology-00058#54,1,CRITICAL,RECOMMENDATIONS,"At discharge, never stop antiseizure medication abruptly; utilize a weekly pill organizer and pharmacy auto-refill.",1,1,1,1
+syn-neurology-00058#55,1,CRITICAL,RECOMMENDATIONS,We recommend follow-up at the epilepsy clinic within 2 weeks of discharge.,1,1,1,1
+syn-nephrology-00058#25,1,CRITICAL,IMPRESSION,We recommend discontinuing the potassium chloride 20 mEq daily supplement.,0,1,1,1
+syn-nephrology-00058#26,1,CRITICAL,IMPRESSION,"We recommend a BMP in 3 days after discharge, then weekly for 4 weeks.",0,1,1,1
+syn-nephrology-00058#28,0,DONE_INPATIENT,RECOMMENDATIONS,Spironolactone and potassium chloride have been held since arrival.,1,0,0,0
+syn-nephrology-00058#29,0,INPATIENT_PLAN,RECOMMENDATIONS,Repeat BMP 4 hours after treatment and again tomorrow morning.,1,0,0,0
+syn-nephrology-00058#30,1,CRITICAL,RECOMMENDATIONS,"After discharge, avoid NSAIDs and trimethoprim-containing antibiotics.",1,1,1,1
+syn-neurology-00060#19,0,OTHER,ASSESSMENT/PLAN,"28 y/o male status epilepticus, likely secondary to medication non-compliance.",1,0,0,0
+syn-neurology-00060#20,0,OTHER,ASSESSMENT/PLAN,Seizure activity now resolved.,1,0,0,0
+syn-neurology-00060#22,0,DONE_INPATIENT,PLAN,Lorazepam 4 mg IV twice in the emergency department.,1,0,0,0
+syn-neurology-00060#23,1,CRITICAL,PLAN,"We recommend levetiracetam 1000 mg PO twice daily as bridging therapy, to be tapered later by the epilepsy clinic.",1,1,1,1
+syn-neurology-00060#24,1,CRITICAL,PLAN,"Restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",1,1,1,1
+syn-neurology-00060#25,1,CRITICAL,PLAN,Trough lamotrigine level 2 weeks after reaching 150 mg twice daily.,1,1,1,1
+syn-cardiology-00032#26,0,OTHER,IMPRESSION,We will focus on achieving dry weight and initiating mineralocorticoid receptor antagonism.,0,1,1,1
+syn-cardiology-00032#28,0,INPATIENT_PLAN,RECOMMENDATIONS,Continue IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output.,1,0,0,0
+syn-cardiology-00032#29,1,CRITICAL,RECOMMENDATIONS,I will start spironolactone 12.5 mg orally once daily.,1,1,1,1
+syn-cardiology-00032#30,1,CRITICAL,RECOMMENDATIONS,We recommend a low-sodium diet with under 2 g sodium per day.,1,1,1,1
+syn-gastroenterology-00034#33,1,CRITICAL,IMPRESSION,We recommend complete and permanent alcohol abstinence after discharge.,0,1,1,1
+syn-gastroenterology-00034#35,1,CRITICAL,RECOMMENDATIONS,Administer first carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00034#36,1,CRITICAL,RECOMMENDATIONS,"Recommend carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg.",1,1,1,1
+syn-gastroenterology-00034#37,1,CRITICAL,RECOMMENDATIONS,We will monitor home heart rate and blood pressure checks; hold carvedilol and call if systolic BP is below 90 mmHg or heart rate below 55.,1,1,1,1
+syn-gastroenterology-00034#38,0,RULED_OUT,RECOMMENDATIONS,No gastric varices or bleeding portal hypertensive gastropathy were seen.,1,0,0,0
+syn-gastroenterology-00034#39,1,CRITICAL,RECOMMENDATIONS,"Recommend hepatology clinic within 2-4 weeks, including referral for liver transplant evaluation.",1,1,1,1
+syn-gastroenterology-00042#28,0,DONE_INPATIENT,IMPRESSION,"Octreotide 50 mcg bolus, then 50 mcg/h infusion for 3 days, stopped this morning.",0,1,0,0
+syn-gastroenterology-00042#29,1,CRITICAL,IMPRESSION,"Hepatology clinic within 2-4 weeks, including referral for liver transplant evaluation.",0,1,1,1
+syn-gastroenterology-00042#31,0,INPATIENT_PLAN,RECOMMENDATIONS,Hemoglobin every 8 hours; transfuse for hemoglobin below 7 g/dL.,1,0,0,0
+syn-gastroenterology-00042#32,1,CRITICAL,RECOMMENDATIONS,We recommend ciprofloxacin 500 mg PO twice daily to complete 7 days of antibiotic prophylaxis.,1,1,1,1
+syn-gastroenterology-00042#33,1,CRITICAL,RECOMMENDATIONS,Liver ultrasound with AFP every 6 months for HCC surveillance.,1,1,1,1
+syn-gastroenterology-00042#34,1,CRITICAL,RECOMMENDATIONS,We recommend complete and permanent alcohol abstinence.,1,1,1,1
+syn-hematology_oncology-00286#38,0,OTHER,ASSESSMENT AND PLAN,The patient is a 66-year-old female with MDS presenting with symptomatic anemia.,1,0,0,0
+syn-hematology_oncology-00286#39,0,OTHER,ASSESSMENT AND PLAN,She has significant history of chronic transfusion dependence with secondary iron overload.,1,0,0,0
+syn-hematology_oncology-00286#40,0,OTHER,ASSESSMENT AND PLAN,Symptomatic Anemia:,1,0,0,0
+syn-hematology_oncology-00286#41,0,OTHER,ASSESSMENT AND PLAN,The patient's current Hgb of 6.6 g/dL is the primary driver of her symptoms.,1,0,0,0
+syn-hematology_oncology-00286#42,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,We will follow along.,1,0,0,0
+syn-hematology_oncology-00286#43,1,CRITICAL,ASSESSMENT AND PLAN,We will monitor with weekly CBC with type and screen; transfuse 2 units at the infusion center for hemoglobin below 8 g/dL or symptoms as an outpatient.,1,1,1,1
+syn-hematology_oncology-00286#44,1,CRITICAL,ASSESSMENT AND PLAN,No iron-containing multivitamins or vitamin C supplements after discharge.,1,1,1,1
+syn-hematology_oncology-00286#45,1,CRITICAL,ASSESSMENT AND PLAN,Deferasirox 14 mg/kg orally once daily for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00286#46,1,CRITICAL,ASSESSMENT AND PLAN,We recommend hematology clinic in 1-2 weeks.,1,1,1,1
+syn-hematology_oncology-00286#47,0,OTHER,ASSESSMENT AND PLAN,Myelodysplastic Syndrome:,1,0,0,0
+syn-hematology_oncology-00286#48,0,OTHER,ASSESSMENT AND PLAN,The patient's presentation is consistent with refractory anemia secondary to MDS.,1,0,0,0
+syn-hematology_oncology-00286#49,0,RULED_OUT,ASSESSMENT AND PLAN,No circulating blasts on the peripheral smear.,1,0,0,0
+syn-hematology_oncology-00286#50,0,HISTORY,ASSESSMENT AND PLAN,She has received red-cell transfusions every 3-4 weeks for 18 months.,1,1,1,0
+syn-hematology_oncology-00286#51,0,HISTORY,ASSESSMENT AND PLAN,"Ferrous sulfate 325 mg daily over the counter, self-started 6 months ago.",1,1,0,0
+syn-gastroenterology-00296#16,0,OTHER,ASSESSMENT AND PLAN,Indeterminate hepatic lesion:,1,0,0,0
+syn-gastroenterology-00296#17,0,OTHER,ASSESSMENT AND PLAN,The 2.4 cm lesion in segment 6 is indeterminate.,1,0,0,0
+syn-gastroenterology-00296#18,0,OTHER,ASSESSMENT AND PLAN,"Given the lack of features of cirrhosis, the differential includes hemangioma, FNH, or malignancy.",1,0,0,0
+syn-gastroenterology-00296#19,1,CRITICAL,ASSESSMENT AND PLAN,We recommend multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion.,1,1,1,1
+syn-gastroenterology-00296#20,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"AFP pending, to be reviewed before discharge.",1,0,0,0
+syn-gastroenterology-00296#21,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend hepatology clinic follow-up within 6 weeks, after the MRI.",1,1,1,1
+syn-gastroenterology-00296#22,0,OTHER,ASSESSMENT AND PLAN,Pyelonephritis:,1,0,0,0
+syn-gastroenterology-00296#23,0,OTHER,ASSESSMENT AND PLAN,Managed by internal medicine.,1,0,0,0
+syn-nephrology-00062#24,0,OTHER,ASSESSMENT AND PLAN,Hyperkalemia:,1,0,0,0
+syn-nephrology-00062#25,0,OTHER,ASSESSMENT AND PLAN,The patient's presentation is consistent with hyperkalemic effects of CKD and mineralocorticoid blockade.,1,0,0,0
+syn-nephrology-00062#26,0,RULED_OUT,ASSESSMENT AND PLAN,"Repeat non-hemolyzed plasma potassium was 6.5 mmol/L, so not pseudohyperkalemia.",1,0,0,0
+syn-nephrology-00062#27,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Administer sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry.,1,0,1,0
+syn-nephrology-00062#28,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Order a 2 g potassium renal diet on the meal trays.,1,0,0,1
+syn-nephrology-00062#29,1,CRITICAL,ASSESSMENT AND PLAN,We will initiate a low-potassium diet of approximately 2-3 g/day and avoid all potassium-based salt substitutes.,1,1,1,1
+syn-nephrology-00062#30,1,CRITICAL,ASSESSMENT AND PLAN,The patient should take sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that llisinopril can be continued.,1,1,1,1
+syn-nephrology-00062#31,1,CRITICAL,ASSESSMENT AND PLAN,The patient will need to follow up with the nephrology clinic in 2-3 weeks to review potassium and binder dose.,1,1,1,1
+syn-nephrology-00062#32,0,OTHER,ASSESSMENT AND PLAN,CKD/HFrEF:,1,0,0,0
+syn-nephrology-00062#33,0,HISTORY,ASSESSMENT AND PLAN,Spironolactone 25 mg daily for HFrEF (LVEF 30%) since last year.,1,1,0,0
+syn-cardiology-00064#25,0,INPATIENT_PLAN,RECOMMENDATIONS,"Sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00064#26,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP tomorrow morning.,1,0,0,0
+syn-cardiology-00064#27,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs after discharge.,1,1,1,1
+syn-cardiology-00064#28,1,CRITICAL,RECOMMENDATIONS,Referral to outpatient cardiac rehabilitation after discharge.,1,1,1,1
+syn-cardiology-00064#29,1,CRITICAL,RECOMMENDATIONS,Lipid panel and ALT in 4-8 weeks.,1,1,1,1
+syn-neurology-00064#29,0,OTHER,ASSESSMENT/PLAN,"36-year-old male with a history of epilepsy presenting with convulsive status epilepticus, now resolved, following a period of non-compliance with his maintenance medication.",1,0,0,0
+syn-neurology-00064#30,0,OTHER,ASSESSMENT/PLAN,"The primary clinical concern is the establishment of a safe, stepwise re-titration of his maintenance therapy to prevent further breakthrough seizures while minimizing the risk of cutaneous adverse ef",1,0,0,0
+syn-neurology-00064#34,0,INPATIENT_PLAN,PLAN,We will continue levetiracetam 1000 mg IV every 12 hours until the swallow evaluation is passed.,1,0,0,0
+syn-neurology-00064#35,1,CRITICAL,PLAN,"We will start levetiracetam 1000 mg PO twice daily as bridging therapy, to be tapered later by the epilepsy clinic.",1,1,1,1
+syn-neurology-00064#36,1,CRITICAL,PLAN,Never stop antiseizure medication abruptly; weekly pill organizer and pharmacy auto-refill.,1,1,1,1
+syn-neurology-00064#37,1,CRITICAL,PLAN,"Suggest restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",1,1,1,1
+syn-nephrology-00144#47,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP daily during IV diuresis,1,0,0,0
+syn-nephrology-00144#48,1,CRITICAL,RECOMMENDATIONS,Stop amlodipine s10 mg daily (worsens edema); blood pressure to be managed with RAAS blockade,1,1,1,1
+syn-nephrology-00144#49,0,RULED_OUT,RECOMMENDATIONS,"Hepatitis B, hepatitis C and HIV serologies non-reactive",1,0,0,0
+syn-nephrology-00144#50,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs after discharge,1,1,1,1
+syn-nephrology-00144#51,1,CRITICAL,RECOMMENDATIONS,Repeat BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB,1,1,1,1
+syn-nephrology-00148#56,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP daily during IV diuresis.,1,0,0,0
+syn-nephrology-00148#57,1,CRITICAL,RECOMMENDATIONS,"We recommend losartan 25 mg daily for proteinuria, titrating toward 100 mg as blood pressure and potassium allow.",1,1,1,1
+syn-nephrology-00148#58,1,CRITICAL,RECOMMENDATIONS,Repeat BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB.,1,1,1,1
+syn-nephrology-00148#59,1,CRITICAL,RECOMMENDATIONS,Nephrology clinic in 1-2 weeks to review kidney biopsy and serology results and decide on immunosuppression.,1,1,1,1
+syn-nephrology-00064#26,1,CRITICAL,RECOMMENDATIONS,Low-potassium diet (about 2-3 g/day) and no potassium-based salt substitutes after discharge.,1,1,1,1
+syn-nephrology-00064#27,1,CRITICAL,RECOMMENDATIONS,The patient should discontinue the potassium chloride 20 mEq daily supplement after discharge.,1,1,1,1
+syn-hematology_oncology-00094#26,0,DONE_INPATIENT,DATA,Status-post hepatitis B surface antigen and core antibody and hepatitis C antibody drawn.,0,0,1,0
+syn-hematology_oncology-00094#30,1,CRITICAL,IMPRESSION,She will need hematology-oncology clinic within 7 days to review the final pathology and plan treatment.,0,1,1,1
+syn-hematology_oncology-00094#32,1,CRITICAL,RECOMMENDATIONS,First allopurinol dose today after the morning labs.,1,1,1,1
+syn-hematology_oncology-00094#33,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncology will see the patient again after the biopsy.,1,1,1,0
+syn-hematology_oncology-00094#34,1,CRITICAL,RECOMMENDATIONS,Bone marrow biopsy only if the PET-CT or the lymphoma subtype requires it.,1,1,1,1
+syn-hematology_oncology-00094#35,1,CRITICAL,RECOMMENDATIONS,We will start allopurinol 300 mg orally daily after discharge ahead of chemotherapy given bulky disease and a high LDH.,1,1,1,1
+syn-gastroenterology-00306#45,1,CRITICAL,IMPRESSION,We recommend HbA1c and lipid panel in 3 months.,0,1,1,1
+syn-gastroenterology-00306#47,0,INPATIENT_PLAN,RECOMMENDATIONS,"AFP pending, to be reviewed before discharge.",1,0,0,0
+syn-gastroenterology-00306#48,1,CRITICAL,RECOMMENDATIONS,Start hepatitis A and B vaccine series (non-immune).,1,1,1,1
+syn-cardiology-00062#27,1,CRITICAL,IMPRESSION,"The patient should avoid NSAIDs due to recent acute coronary syndrome, chronic kidney disease, and current antiplatelet therapy.",0,1,1,1
+syn-cardiology-00062#29,0,RULED_OUT,RECOMMENDATIONS,There was no melena or hematochezia; stool test without occult blood.,1,0,0,0
+syn-cardiology-00062#30,1,CRITICAL,RECOMMENDATIONS,We recommend cardiology clinic follow-up in 2-4 weeks.,1,1,1,1
+syn-neurology-00260#35,0,RULED_OUT,RECOMMENDATIONS,INR 1.1 and platelets 210 x 10^9/L ruled out coagulopathy.,1,0,0,0
+syn-neurology-00260#36,0,INPATIENT_PLAN,RECOMMENDATIONS,Use compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees while inpatient.,1,0,1,0
+syn-neurology-00260#37,1,CRITICAL,RECOMMENDATIONS,Neurosurgery clinic in 3-4 weeks as an outpatient.,1,1,1,1
+syn-neurology-00260#38,1,CRITICAL,RECOMMENDATIONS,"Return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness after discharge.",1,1,1,1
+syn-neurology-00070#38,0,OTHER,ASSESSMENT AND PLAN,Convulsive status epilepticus:,1,0,0,0
+syn-neurology-00070#39,0,OTHER,ASSESSMENT AND PLAN,The patient experienced a prolonged seizure event that was successfully managed with acute rescue therapy.,1,0,0,0
+syn-neurology-00070#40,0,OTHER,ASSESSMENT AND PLAN,He has been stable for several days following the resolution of the status epilepticus.,1,0,0,0
+syn-neurology-00070#41,0,DONE_INPATIENT,ASSESSMENT AND PLAN,"Status-post levetiracetam 60 mg/kg IV loading dose (4,000 mg) in the emergency department.",1,0,0,0
+syn-neurology-00070#42,0,RULED_OUT,ASSESSMENT AND PLAN,Urine toxicology was negative for cocaine or amphetamines.,1,0,0,0
+syn-neurology-00070#43,0,HISTORY,ASSESSMENT AND PLAN,"He has a history of taking lamotrigine 150 mg twice daily for 4 years, which he ran out of 10 days before admission.",1,0,0,0
+syn-neurology-00070#44,1,CRITICAL,ASSESSMENT AND PLAN,We recommend diazepam nasal spray 15 mg for a seizure lasting over 5 minutes; a second dose no sooner than 4 hours later if needed.,1,1,1,1
+syn-neurology-00070#45,1,CRITICAL,ASSESSMENT AND PLAN,"After discharge, we will restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, ammend to 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous ubiquitous 1",1,1,1,1
+syn-neurology-00070#46,1,CRITICAL,ASSESSMENT AND PLAN,We recommend that the patient never stop antiseizure medication abruptly; a weekly pill organizer and pharmacy auto-refill should be utilized.,1,1,1,1
+syn-neurology-00070#47,0,OTHER,ASSESSMENT AND PLAN,Epilepsy management:,1,0,0,0
+syn-neurology-00070#48,0,OTHER,ASSESSMENT AND PLAN,The patient's seizure-free interval has been maintained since the initial event.,1,0,0,0
+syn-neurology-00070#49,0,OTHER,ASSESSMENT AND PLAN,The primary goal is to re-establish his maintenance-level serum concentrations of lamotrigine.,1,0,0,0
+syn-hematology_oncology-00096#10,0,HISTORY,HISTORY,Prednisone burst 2 months ago from urgent care for a presumed allergic reaction.,0,1,0,0
+syn-hematology_oncology-00096#46,1,CRITICAL,IMPRESSION,No corticosteroids until the pathology is final (they can obscure the diagnosis).,0,0,1,1
+syn-hematology_oncology-00096#48,0,INPATIENT_PLAN,RECOMMENDATIONS,"Hold all steroids, including dexamethasone as antiemetic, until biopsy tissue is obtained.",1,1,1,1
+syn-hematology_oncology-00096#49,0,INPATIENT_PLAN,RECOMMENDATIONS,"Uric acid, LDH, potassium, phosphorus and creatinine daily.",1,0,0,0
+syn-hematology_oncology-00096#50,1,CRITICAL,RECOMMENDATIONS,Bone marrow biopsy only if the PET-CT or the lymphoma subtype requires it.,1,1,1,1
+syn-hematology_oncology-00096#51,1,CRITICAL,RECOMMENDATIONS,"CBC, CMP, LDH and uric acid at the oncology visit.",1,1,1,1
+syn-hematology_oncology-00278#40,0,OTHER,ASSESSMENT AND PLAN,Anemia secondary to MDS:,1,0,0,0
+syn-hematology_oncology-00278#41,0,OTHER,ASSESSMENT AND PLAN,The patient's presentation is consistent with his underlying MDS.,1,0,0,0
+syn-hematology_oncology-00278#42,0,OTHER,ASSESSMENT AND PLAN,"Given the high ferritin and EPO levels, he is a candidate for erythroid maturation agents.",1,0,0,0
+syn-hematology_oncology-00278#43,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,We will follow along.,1,0,0,0
+syn-hematology_oncology-00278#44,1,CRITICAL,ASSESSMENT AND PLAN,The patient should receive luspatercept 1 mg/kg subcutaneously every 3 weeks at the infusion center after discharge.,1,1,1,1
+syn-hematology_oncology-00278#45,1,CRITICAL,ASSESSMENT AND PLAN,No iron-containing multivitamins or vitamin C supplements.,1,1,1,1
+syn-hematology_oncology-00278#46,1,CRITICAL,ASSESSMENT AND PLAN,Stop the over-the-counter iron supplement after discharge.,1,1,1,1
+syn-hematology_oncology-00278#47,1,CRITICAL,ASSESSMENT AND PLAN,Follow up in hematology clinic in 1-2 weeks.,1,1,1,1
+syn-hematology_oncology-00278#48,0,OTHER,ASSESSMENT AND PLAN,Anemia Management:,1,0,0,0
+syn-hematology_oncology-00278#49,0,OTHER,ASSESSMENT AND PLAN,The patient is currently stable but requires monitoring.,1,0,0,0
+syn-hematology_oncology-00278#50,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Repeat hemoglobin tomorrow morning; a third unit if still below 8 g/dL.,1,0,0,0
+syn-hematology_oncology-00086#30,0,OTHER,RECOMMENDATIONS,The following recommendations are provided for the management of this patient:,1,0,0,0
+syn-hematology_oncology-00086#31,1,CRITICAL,RECOMMENDATIONS,Start allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH.,1,1,1,1
+syn-hematology_oncology-00086#32,1,CRITICAL,RECOMMENDATIONS,No corticosteroids until the pathology is final after discharge.,1,1,1,1
+syn-hematology_oncology-00086#33,1,CRITICAL,RECOMMENDATIONS,Follow up in the hematology-oncology clinic within 7 days to review the final pathology and plan treatment.,1,1,1,1
+syn-hematology_oncology-00086#34,1,CRITICAL,RECOMMENDATIONS,We will obtain a transthoracic echocardiogram before anthracycline-based chemotherapy.,1,1,1,1
+syn-hematology_oncology-00086#35,0,INPATIENT_PLAN,RECOMMENDATIONS,"Hold all steroids, including dexamethasone as an emetic, until biopsy tissue is obtained while inpatient.",1,1,1,0
+syn-hematology_oncology-00086#36,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncology will see the patient again after the biopsy during this admission.,1,1,0,0
+syn-hematology_oncology-00086#37,0,RULED_OUT,RECOMMENDATIONS,HIV antigen/antibody testing was non-reactive.,1,0,0,0
+syn-hematology_oncology-00086#38,0,DONE_INPATIENT,RECOMMENDATIONS,A single dose of ceftriaxone was administered in the emergency department for fever.,1,1,0,0
+syn-hematology_oncology-00086#39,0,HISTORY,RECOMMENDATIONS,He continues levothyroxine 50 mcg daily for hypothyroidism.,1,0,0,0
+syn-nephrology-00066#19,1,CRITICAL,IMPRESSION,She will need to discontinue the potassium chloride 20 mEq daily supplement after discharge.,0,1,1,1
+syn-nephrology-00066#21,1,CRITICAL,RECOMMENDATIONS,"After discharge, we will ensure she maintains a low-potassium diet of about 2-3 g/day and avoids all potassium-based salt substitutes.",1,1,1,1
+syn-hematology_oncology-00084#17,0,OTHER,ASSESSMENT AND PLAN,"The clinical presentation is highly suspicious for an aggressive lymphoproliferative disorder, likely lymphoma, given the bulky retroperitoneal disease, significant splenomegaly, and constitutional sy",1,0,0,0
+syn-hematology_oncology-00084#18,0,OTHER,ASSESSMENT AND PLAN,Lymphadenopathy and suspected Lymphoma:,1,0,0,0
+syn-hematology_oncology-00084#19,0,OTHER,ASSESSMENT AND PLAN,The patient has a high tumor burden with 8.5 cm retroperitoneal nodes and significant splenomegaly.,1,0,0,0
+syn-hematology_oncology-00084#20,0,DONE_INPATIENT,ASSESSMENT AND PLAN,Hepatitis B surface antigen and core antibody and hepatitis C antibody were drawn.,1,0,0,0
+syn-hematology_oncology-00084#21,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"We will monitor uric acid, LDH, potassium, phosphorus and creatinine daily.",1,0,0,0
+syn-hematology_oncology-00084#22,1,CRITICAL,ASSESSMENT AND PLAN,We recommend allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH.,1,1,1,1
+syn-hematology_oncology-00084#23,1,CRITICAL,ASSESSMENT AND PLAN,Obtain transtthoracic echocardiogram before anthracycline-based chemotherapy.,1,0,1,1
+syn-hematology_oncology-00084#24,1,CRITICAL,ASSESSMENT AND PLAN,Follow up with hematology-oncology clinic within 7 days to review final pathology and plan treatment.,1,1,1,1
+syn-hematology_oncology-00084#25,1,CRITICAL,ASSESSMENT AND PLAN,"We will check CBC, CMP, LDH and uric acid at the oncology visit.",1,1,1,1
+syn-neurology-00256#50,1,CRITICAL,RECOMMENDATIONS,Repeat non-contrast CT head in 3-4 weeks after discharge.,1,1,1,1
+syn-neurology-00256#51,1,CRITICAL,RECOMMENDATIONS,We recommend stopping aspirin 81 mg daily as there is no coronary indication and to reduce bleeding risk.,1,1,1,1
+syn-neurology-00256#52,1,CRITICAL,RECOMMENDATIONS,Neurosurgery clinic f/u in 3-4 weeks as an outpatient.,1,1,1,1
+syn-neurology-00256#53,0,INPATIENT_PLAN,RECOMMENDATIONS,Obtain PT/OT evaluation before discharge.,1,0,0,0
+syn-neurology-00068#33,0,OTHER,ASSESSMENT AND PLAN,Convulsive status epilepticus:,1,0,0,0
+syn-neurology-00068#34,0,OTHER,ASSESSMENT AND PLAN,The patient experienced prolonged generalized convulsive seizures likely precipitated by the sudden cessation of his maintenance-dose antiseizure medication.,1,0,0,0
+syn-neurology-00068#35,0,OTHER,ASSESSMENT AND PLAN,His previous regimen was lamotrigine 150 mg twice daily.,1,0,0,0
+syn-neurology-00068#36,0,HISTORY,ASSESSMENT AND PLAN,He tolerated the original lamotrigine titration in 2022 without rash.,1,0,0,0
+syn-neurology-00068#37,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Given the subtherapeutic levels on admission, we must cautiously re-establish his maintenance regimen to prevent breakthrough seizures.",1,0,0,0
+syn-neurology-00068#38,1,CRITICAL,ASSESSMENT AND PLAN,"Restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",1,1,1,1
+syn-neurology-00068#39,1,CRITICAL,ASSESSMENT AND PLAN,"Stop lamotrigine and seek urgent care for any rash, blistering, mouth sores or fever after discharge.",1,1,1,1
+syn-neurology-00068#40,0,OTHER,ASSESSMENT AND PLAN,Epilepsy management:,1,0,0,0
+syn-neurology-00068#41,0,OTHER,ASSESSMENT AND PLAN,The seizure event was likely secondary to medication non-compliance.,1,0,0,0
+syn-neurology-00068#42,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,We will monitor for clinical stability.,1,1,0,0
+syn-neurology-00254#36,0,OTHER,ASSESSMENT AND PLAN,Acute subdural hematoma:,1,0,0,0
+syn-neurology-00254#37,0,OTHER,ASSESSMENT AND PLAN,The patient is a 76-year-old male presenting with an 8 mm left frontoparietal mixed-density subdural hematoma with 2 mm midline shift.,1,0,0,0
+syn-neurology-00254#38,0,OTHER,ASSESSMENT AND PLAN,He remains neurologically stable with a GCS of 15 and only mild word-finding pauses.,1,0,0,0
+syn-neurology-00254#39,0,DONE_INPATIENT,ASSESSMENT AND PLAN,Apixaban was reversed with 4-factor prothrombin complex concentrate 50 units/kg in the emergency department.,1,0,0,0
+syn-neurology-00254#40,0,RULED_OUT,ASSESSMENT AND PLAN,CT cervical spine was negative for fracture.,1,0,0,0
+syn-neurology-00254#41,0,OTHER,ASSESSMENT AND PLAN,Neurosurgery has evaluated the patient and determined no surgical indication at present.,1,0,0,0
+syn-neurology-00254#42,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend holding apixaban; the earliest restart should be 4 weeks after the bleed if the repeat CT is stable, with a final decision made at clinic follow-up.",1,1,1,1
+syn-neurology-00254#43,1,CRITICAL,ASSESSMENT AND PLAN,"The patient should return to the emergency department immediately after discharge for worsening headache, confusion, weakness, speech difficulty, or drowsiness.",1,1,1,1
+syn-neurology-00254#44,0,OTHER,ASSESSMENT AND PLAN,Atrial fibrillation:,1,0,0,0
+syn-neurology-00254#45,0,OTHER,ASSESSMENT AND PLAN,The patient has a history of permanent atrial fibrillation.,1,0,0,0
+syn-neurology-00254#46,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Management of anticoagulation will be coordinated with the neurosurgical and neurology teams to balance stroke prevention against bleeding risk.,1,0,0,0
+syn-pulmonology-00084#12,1,CRITICAL,HISTORY OF PRESENT ILLNESS,The first apixaban 10 mg dose was given this morning when heparin was stopped.,0,1,1,1
+syn-pulmonology-00084#45,0,OTHER,IMPRESSION,We must consider the long-term management of her anticoagulation.,0,0,0,1
+syn-pulmonology-00084#46,1,CRITICAL,IMPRESSION,"If dyspnea persists at 3 months, ventilation-perfusion scan and echocardiogram to screen for chronic thromboembolic pulmonary hypertension.",0,1,1,1
+syn-pulmonology-00084#48,1,CRITICAL,RECOMMENDATIONS,"Start apixaban 10 mg twice daily for 7 days, then sychronously transition to 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00084#49,1,CRITICAL,RECOMMENDATIONS,Stop aspirin 81 mg while on apixaban (primary prevention only).,1,1,1,1
+syn-pulmonology-00084#50,1,CRITICAL,RECOMMENDATIONS,The patient should follow up at a pulmonary embolism follow-up clinic at 3 months to decide on extended anticoagulation.,1,1,1,1
+syn-pulmonology-00084#51,0,INPATIENT_PLAN,RECOMMENDATIONS,CBC tomorrow morning.,1,0,0,0
+syn-cardiology-00022#23,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs and nondihydropyridine calcium-channel blockers.,1,1,1,1
+syn-cardiology-00022#24,1,CRITICAL,RECOMMENDATIONS,Start spironolactone 12.5 mg orally once daily.,1,1,1,1
+syn-cardiology-00022#25,1,CRITICAL,RECOMMENDATIONS,Suggest increasing furosemide from 40 mg once daily to 40 mg twice daily by mouth.,1,1,1,1
+syn-cardiology-00022#26,0,INPATIENT_PLAN,RECOMMENDATIONS,We will continue IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output.,1,1,0,0
+syn-nephrology-00152#43,1,CRITICAL,IMPRESSION,"The patient has significant hypoalbuminemia and hyperlipidemia. anti-PLA2R antibody sent, result pending.",0,0,1,1
+syn-nephrology-00152#45,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP daily during IV diuresis,1,0,0,0
+syn-nephrology-00152#46,1,CRITICAL,RECOMMENDATIONS,Stop amlodipine 10 mg daily (worsens edema); blood pressure to be managed with RAAS blockade,1,1,1,1
+syn-nephrology-00152#47,1,CRITICAL,RECOMMENDATIONS,Start atorvastatin 20 mg daily for nephrotic dyslipidemia,1,1,1,1
+syn-nephrology-00152#48,1,CRITICAL,RECOMMENDATIONS,BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB,1,1,1,1
+syn-gastroenterology-00038#28,1,CRITICAL,IMPRESSION,Avoid NSAIDs; acetaminophen up to 2 g/day is the preferred analgesic.,0,1,1,1
+syn-gastroenterology-00038#30,0,DONE_INPATIENT,RECOMMENDATIONS,"EGD was performed on hospital day 1 with band ligation of four large esophageal varices, one with red wale signs.",1,0,0,0
+syn-gastroenterology-00038#31,1,CRITICAL,RECOMMENDATIONS,Start ciprofloxacin 500 mg PO twice daily to complete 7 days of antibiotic prophylaxis.,1,1,1,1
+syn-gastroenterology-00038#32,1,CRITICAL,RECOMMENDATIONS,Patient will require an addiction medicine referral for alcohol use disorder treatment.,1,1,1,1
+syn-cardiology-00034#7,1,CRITICAL,HISTORY OF PRESENT ILLNESS,"Status-post first sacubitril/valsartan 24/26 mg dose given this morning, 36 hours after the last lisinopril dose.",0,1,1,1
+syn-cardiology-00034#10,0,HISTORY,PAST MEDICAL HISTORY,Furosemide 40 mg by mouth once daily at home.,0,1,0,0
+syn-cardiology-00034#21,0,OTHER,ASSESSMENT AND PLAN,Heart Failure with reduced ejection fraction:,1,0,0,0
+syn-cardiology-00034#22,0,OTHER,ASSESSMENT AND PLAN,The patient is a 50-year-old female with known HFrEF presenting with volume overload.,1,0,0,0
+syn-cardiology-00034#23,0,OTHER,ASSESSMENT AND PLAN,Clinical presentation and imaging are consistent with acute decompensated heart failure.,1,0,0,0
+syn-cardiology-00034#24,0,RULED_OUT,ASSESSMENT AND PLAN,"High-sensitivity troponin 28 and 30 ng/L, flat; no acute myocardial infarction.",1,0,0,0
+syn-cardiology-00034#25,1,CRITICAL,ASSESSMENT AND PLAN,Avoid NSAIDs and nondihydropyridine calcium-channel blockers.,1,1,1,1
+syn-cardiology-00034#26,1,CRITICAL,ASSESSMENT AND PLAN,We recommend spironolactone 12.5 mg orally once daily.,1,1,1,1
+syn-cardiology-00034#27,1,CRITICAL,ASSESSMENT AND PLAN,Switch lisinopril 10 mg daily to sacubitril/valsartan 24/26 mg twice daily (36-hour ACE-inhibitor washout).,1,1,1,1
+syn-cardiology-00034#28,1,CRITICAL,ASSESSMENT AND PLAN,Repeat TTE after 3 months on optimized therapy to reassess LVEF for a primary-prevention ICD.,1,1,1,1
+syn-cardiology-00020#9,0,OTHER,HISTORY OF PRESENT ILLNESS,He will continue home carvedilol 12.5 mg twice daily at the same dose.,0,0,1,0
+syn-cardiology-00020#13,0,HISTORY,MEDICATIONS,Furosemide 40 mg by mouth once daily at home.,0,1,0,0
+syn-cardiology-00020#40,1,CRITICAL,IMPRESSION,Furosemide increased from 40 mg once daily to 40 mg twice daily by mouth after discharge.,0,1,1,1
+syn-cardiology-00020#41,1,CRITICAL,IMPRESSION,Repeat BMP including potassium and creatinine within 1 week of discharge following diuretic and heart failure medication titration.,0,1,1,1
+syn-cardiology-00020#43,0,INPATIENT_PLAN,RECOMMENDATIONS,IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output.,1,1,0,0
+syn-cardiology-00020#44,1,CRITICAL,RECOMMENDATIONS,Repeat TTE after 3 months on optimized therapy to reasscess LVEF for a primary-prevention ICD.,1,1,1,1
+syn-gastroenterology-00030#38,0,DONE_INPATIENT,RECOMMENDATIONS,"Status-post octreotide 50 mcg bolus, then 50 mcg/h infusion for 3 days, stopped this morning.",1,1,1,0
+syn-gastroenterology-00030#39,0,INPATIENT_PLAN,RECOMMENDATIONS,Continue ceftriaxone 1 g IV daily until discharge.,1,0,0,0
+syn-gastroenterology-00030#40,1,CRITICAL,RECOMMENDATIONS,The patient should avoid NSAIDs; acetaminophen up to 2 g/day is the preferred analgesic.,1,1,1,1
+syn-gastroenterology-00030#41,1,CRITICAL,RECOMMENDATIONS,"We will repeat EGD with band ligation in 2-4 weeks, then every 2-4 weeks until the varices are eradicated.",1,1,1,1
+syn-gastroenterology-00030#42,1,CRITICAL,RECOMMENDATIONS,"Follow up with hepatology clinic within 2-4 weeks, including referral for liver transplant evaluation.",1,1,1,1
+syn-hematology_oncology-00090#37,1,CRITICAL,IMPRESSION,The patient should receive fertility-preservation counseling before chemotherapy if the patient wishes.,0,1,1,1
+syn-hematology_oncology-00090#39,1,CRITICAL,RECOMMENDATIONS,We recommend a transthoracic echocardiogram before anthracycline-based chemotherapy.,1,1,1,1
+syn-hematology_oncology-00090#40,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncology will see the patient again after the biopsy.,1,1,0,0
+syn-cardiology-00030#26,1,CRITICAL,IMPRESSION,We recommend switching lisinopril 10 mg daily to sacubitril/valsartan 24/26 mg twice daily after a 36-hour ACE-inhibitor washout.,0,1,1,1
+syn-cardiology-00030#27,1,CRITICAL,IMPRESSION,Start spironolactone 12.5 mg orally once daily.,0,1,1,1
+syn-cardiology-00030#29,1,CRITICAL,RECOMMENDATIONS,"The first dose of sacubitril/valsartan 24/26 mg was given this morning, 36 hours after the last lisinopril dose.",1,1,1,1
+syn-cardiology-00030#30,0,INPATIENT_PLAN,RECOMMENDATIONS,Administer IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output.,1,1,0,0
+syn-cardiology-00030#31,0,INPATIENT_PLAN,RECOMMENDATIONS,Obtain BMP every morning while on IV diuretics.,1,0,0,0
+syn-cardiology-00030#32,1,CRITICAL,RECOMMENDATIONS,"After discharge, avoid NSAIDs and nondihydropyridine calcium-channel blockers to prevent worsening of HFrEF.",1,1,1,1
+syn-cardiology-00026#7,1,CRITICAL,HISTORY OF PRESENT ILLNESS,"The first dose of sacubitril/valsartan 24/26 mg was administered this morning, exactly 36 hours after the final dose of lisinopril.",0,1,1,1
+syn-cardiology-00026#26,0,OTHER,ASSESSMENT AND PLAN,Heart failure with reduced ejection fraction (HFrEF):,1,0,0,0
+syn-cardiology-00026#27,0,OTHER,ASSESSMENT AND PLAN,"The patient presents with decompensated heart failure, likely precipitated by medication non-compliance or progression of baseline disease.",1,0,0,0
+syn-cardiology-00026#28,0,OTHER,ASSESSMENT AND PLAN,Clinical findings of volume overload are consistent with his elevated NT-proBNB and recent imaging.,1,0,0,0
+syn-cardiology-00026#29,0,OTHER,ASSESSMENT AND PLAN,The patient has experienced a weight loss of 5 kg since admission.,1,0,0,0
+syn-cardiology-00026#30,0,DONE_INPATIENT,ASSESSMENT AND PLAN,Status-post oral potassium chloride 40 mEq twice on day 2 for potassium 3.4.,1,0,1,0
+syn-cardiology-00026#31,1,CRITICAL,ASSESSMENT AND PLAN,Switch lisinopril 10 mg daily to sacubitril/valsartan 24/26 mg twice daily after a 36-hour ACE-inhibitor washout period.,1,1,1,1
+syn-cardiology-00026#32,1,CRITICAL,ASSESSMENT AND PLAN,Begin dapagliflozin tomorrow morning once creatinine is confirmed stable.,1,0,0,1
+syn-cardiology-00026#33,1,CRITICAL,ASSESSMENT AND PLAN,Start dapagliflozin 10 mg orally once daily at discharge.,1,1,1,1
+syn-cardiology-00058#27,0,INPATIENT_PLAN,RECOMMENDATIONS,"Utilize sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00058#28,1,CRITICAL,RECOMMENDATIONS,"The patient should use nitroglycerin 0.4 mg sublingual as needed for chest pain, repeat every 5 minutes up to 3 doses; call 911 if pain persists 5 minutes after the first dose.",1,1,1,1
+syn-cardiology-00058#29,1,CRITICAL,RECOMMENDATIONS,"After discharge, the patient should avoid NSAIDs due to recent ACS, CKD, and antiplatelet therapy.",1,1,1,1
+syn-neurology-00250#37,0,INPATIENT_PLAN,RECOMMENDATIONS,"Neuro checks every 2 hours for 24 hours, then every 4 hours while inpatient.",1,0,0,0
+syn-neurology-00250#38,1,CRITICAL,RECOMMENDATIONS,We recommend stopping aspirin 81 mg daily.,1,1,1,1
+syn-neurology-00250#39,1,CRITICAL,RECOMMENDATIONS,Suggest neurosurgery clinic follow-up in 3-4 weeks after discharge.,1,1,1,1
+syn-neurology-00250#40,1,CRITICAL,RECOMMENDATIONS,Home blood pressure checks with a systolic target below 140 mmHg.,1,1,1,1
+syn-neurology-00250#41,0,RULED_OUT,RECOMMENDATIONS,CT cervical spine without fracture.,1,0,0,0
+syn-cardiology-00054#38,1,CRITICAL,IMPRESSION,"We recommend clopidogrel 75 mg orally daily together with aspirin for 12 months, then stop clopidogrel.",0,1,1,1
+syn-cardiology-00054#40,0,DONE_INPATIENT,RECOMMENDATIONS,Clopidogrel 300 mg loading dose was administered on day 1.,1,0,0,0
+syn-cardiology-00054#41,0,INPATIENT_PLAN,RECOMMENDATIONS,"Provide sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00054#42,1,CRITICAL,RECOMMENDATIONS,Suggest referral to outpatient cardiac rehabilitation.,1,1,1,1
+syn-cardiology-00054#43,1,CRITICAL,RECOMMENDATIONS,"If angina recurs on medical therapy, outpatient pharmacologic stress myocardial perfusion imaging and reconsideration of angiography.",1,1,1,1
+syn-gastroenterology-00304#23,0,OTHER,ASSESSMENT AND PLAN,Indeterminate liver lesion:,1,0,0,0
+syn-gastroenterology-00304#24,0,OTHER,ASSESSMENT AND PLAN,The 2.4 cm segment 6 lesion is indeterminate.,1,0,0,0
+syn-gastroenterology-00304#25,0,RULED_OUT,ASSESSMENT AND PLAN,"Smooth liver contour, normal spleen and platelets 250 x 10^9/L; no features of cirrhosis.",1,0,0,0
+syn-gastroenterology-00304#26,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Hepatology will see the patient again tomorrow.,1,0,0,0
+syn-gastroenterology-00304#27,1,CRITICAL,ASSESSMENT AND PLAN,Repeat liver panel in 3 months.,1,1,1,1
+syn-gastroenterology-00304#28,0,OTHER,ASSESSMENT AND PLAN,Steatotic liver disease:,1,0,0,0
+syn-gastroenterology-00304#29,0,OTHER,ASSESSMENT AND PLAN,The patient has imaging findings consistent with hepatic steatosis.,1,0,0,0
+syn-gastroenterology-00304#30,1,CRITICAL,ASSESSMENT AND PLAN,"Limit alcohol, ideally abstain, given steatotic liver disease.",1,1,1,1
+syn-gastroenterology-00304#31,1,CRITICAL,ASSESSMENT AND PLAN,Suggest outpatient vibration-controlled transient elastography (FibroScan) after discharge to stage steatotic liver disease.,1,1,1,1
+syn-hematology_oncology-00098#34,1,CRITICAL,RECOMMENDATIONS,First allopurinol dose today after the morning labs.,1,1,1,1
+syn-hematology_oncology-00098#35,1,CRITICAL,RECOMMENDATIONS,Start allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH.,1,1,1,1
+syn-hematology_oncology-00098#36,1,CRITICAL,RECOMMENDATIONS,"Hold all steroids, including dexamethasone as antiemetic, until biopsy tissue is obtained.",1,1,1,1
+syn-hematology_oncology-00098#37,1,CRITICAL,RECOMMENDATIONS,No corticosteroids until the pathology is final.,1,0,1,1
+syn-hematology_oncology-00098#38,1,CRITICAL,RECOMMENDATIONS,Suggest transthoracic echocardiogram before anthracycline-based chemotherapy.,1,1,1,1
+syn-hematology_oncology-00098#39,1,CRITICAL,RECOMMENDATIONS,We recommend fertility-preservation counseling before chemotherapy if the patient wishes.,1,1,1,0
+syn-cardiology-00066#19,0,INPATIENT_PLAN,RECOMMENDATIONS,"Provide sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00066#20,1,CRITICAL,RECOMMENDATIONS,"Administer nitroglycerin 0.4 mg sublingual as needed for chest pain, repeating every 5 minutes up to 3 doses; call 911 if pain persists 5 minutes after the first dose.",1,1,1,1
+syn-cardiology-00066#21,1,CRITICAL,RECOMMENDATIONS,"Avoid NSAIDs due to recent ACS, CKD, and antiplatelet therapy.",1,1,1,1
+syn-cardiology-00066#22,1,CRITICAL,RECOMMENDATIONS,"If angina recurs on medical therapy, obtain outpatient pharmacologic stress myocardial perfusion imaging and consider reconsideration of angiography after discharge.",1,1,1,1
+syn-pulmonology-00202#5,0,DONE_INPATIENT,HISTORY OF PRESENT ILLNESS,"Status-post high-flow nasal cannula at up to 50 L/min and FiO2 0.6 on days 1-5, weaned to slower flows and currently at 2 L/min nasal cannula.",0,1,0,0
+syn-pulmonology-00202#38,0,OTHER,ASSESSMENT AND PLAN,The patient is a 73-year-old male hospitalized for RSV pneumonia and hypoxemic respiratory failure.,1,0,0,0
+syn-pulmonology-00202#39,0,OTHER,ASSESSMENT AND PLAN,"He currently presents with persistent hypoxemia, particularly during ambulation.",1,0,0,0
+syn-pulmonology-00202#40,0,OTHER,ASSESSMENT AND PLAN,"His imaging findings are suggestive of evolving interstitial changes, though the primary driver remains post-infectious pulmonary injury.",1,0,0,0
+syn-pulmonology-00202#41,0,OTHER,ASSESSMENT AND PLAN,Hypoxemic Respiratory Failure:,1,0,0,0
+syn-pulmonology-00202#42,0,OTHER,ASSESSMENT AND PLAN,"The patient's oxygen requirements have stabilized at low flows, but his oxygen saturation drops significantly during exertion.",1,0,0,0
+syn-pulmonology-00202#43,0,DONE_INPATIENT,ASSESSMENT AND PLAN,"A 6-minute walk oximetry was performed on room air yesterday, with a nadir of 84%.",1,0,0,0
+syn-pulmonology-00202#44,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend home oxygen via nasal cannula at 2 L/min at rest and 3 Lks/min with exertion, given a resting PaO2 of 52 mmHg.",1,1,1,1
+syn-pulmonology-00202#45,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Titrate oxygen to SpO2 90-94% on the ward.,1,0,0,0
+syn-pulmonology-00202#46,1,CRITICAL,ASSESSMENT AND PLAN,We will advise no smoking and no open flames or heat sources within 6 feet of the oxygen after discharge.,1,1,1,1
+syn-pulmonology-00202#47,1,CRITICAL,ASSESSMENT AND PLAN,Suggest a pulmonary rehabilitation referral.,1,1,1,1
+syn-pulmonology-00202#48,0,OTHER,ASSESSMENT AND PLAN,Chronic Lung Status:,1,0,0,0
+syn-pulmonology-00202#49,0,HISTORY,ASSESSMENT AND PLAN,"He is a former smoker with 10 pack-years, having quit 20 years ago.",1,0,0,0
+syn-pulmonology-00202#50,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,The current pulmonary findings will be monitored as the infection resolves.,1,0,0,0
+syn-pulmonology-00076#13,1,CRITICAL,HISTORY OF PRESENT ILLNESS,First apixaban 10 mg dose given this morning when heparin was stopped.,0,1,1,1
+syn-pulmonology-00076#36,0,OTHER,ASSESSMENT AND PLAN,Acute PE and DVT:,1,0,0,0
+syn-pulmonology-00076#37,1,CRITICAL,ASSESSMENT AND PLAN,"Apixaban 10 mg BID for 7 days, then 5 mg BID for at least 3 months.",1,1,1,1
+syn-pulmonology-00076#38,1,CRITICAL,ASSESSMENT AND PLAN,She will need to stop aspirin 81 mg while on apixaban (primary prevention only) after discharge.,1,1,1,1
+syn-pulmonology-00076#39,0,OTHER,ASSESSMENT AND PLAN,Monitoring:,1,0,0,0
+syn-pulmonology-00076#40,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,CBC tomorrow morning.,1,0,0,0
+syn-hematology_oncology-00100#30,0,OTHER,ASSESSMENT/PLAN,"The clinical presentation is highly suspicious for lymphoma given the presence of B symptoms, significant lymphadenopathy, and splenomegaly.",1,0,0,0
+syn-hematology_oncology-00100#31,0,OTHER,ASSESSMENT/PLAN,An 8.5 cm retroperitoneal nodal mass was identified on imaging.,1,0,0,0
+syn-hematology_oncology-00100#32,0,OTHER,ASSESSMENT/PLAN,"Differential diagnoses include lymphoma, infectious processes, or other lymphoproliferative disorders.",1,0,0,0
+syn-hematology_oncology-00100#37,0,INPATIENT_PLAN,PLAN,"Hold all steroids, including dexamethasone as an emetic, until biopsy tissue is obtained during this admission.",1,1,1,1
+syn-hematology_oncology-00100#38,0,INPATIENT_PLAN,PLAN,"Check uric acid, LDH, potassium, phosphorus and creatinine daily while inpatient.",1,0,0,0
+syn-hematology_oncology-00100#39,1,CRITICAL,PLAN,We recommend no corticosteroids until the pathology is final.,1,1,1,1
+syn-hematology_oncology-00100#40,1,CRITICAL,PLAN,"The patient should have CBC, CMP, LDH and uric acid checked at the oncology visit after discharge.",1,1,1,1
+syn-hematology_oncology-00100#41,1,CRITICAL,PLAN,She will need a bone marrow biopsy only if the PET-CT or the lymphoma subtype requires it as an outpatient.,1,1,1,1
+syn-cardiology-00023#8,0,OTHER,,"Medications on Admission: Home heart failure regimen (lisinopril, carvedilol) continued; no new agents yet started.",0,0,1,0
+syn-cardiology-00023#22,1,CRITICAL,RECOMMENDATIONS,Start dapagliflozin 10 mg orally once daily.,1,1,1,1
+syn-cardiology-00023#23,1,CRITICAL,RECOMMENDATIONS,Begin dapagliflozin tomorrow morning once creatinine is confirmed stable.,1,0,0,1
+syn-cardiology-00023#24,0,INPATIENT_PLAN,RECOMMENDATIONS,Daily standing weights on the ward scale before breakfast until discharge.,1,0,0,0
+syn-cardiology-00023#25,1,CRITICAL,RECOMMENDATIONS,"low-sodium diet, under 2 g sodium per day.",1,1,1,1
+syn-cardiology-00023#26,1,CRITICAL,RECOMMENDATIONS,We will obtain daily morning weights at home and call the heart failure clinic for a gain over 1 kg in a day or 2 kg in a week.,1,1,1,1
+syn-cardiology-00023#27,0,OTHER,RECOMMENDATIONS,Please let us know if further assistance is needed.,1,0,0,0
+syn-pulmonology-00087#39,1,CRITICAL,IMAGING,first apixaban 10 mg dose given this morning when heparin was stopped.,0,1,1,1
+syn-pulmonology-00087#41,0,OTHER,ASSESSMENT/PLAN,"Acute pulmonary embolism, low-risk (sPESI 0), with isolated subsegmental disease and no RV strain.",1,0,0,0
+syn-pulmonology-00087#42,1,CRITICAL,ASSESSMENT/PLAN,"apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00087#43,0,INPATIENT_PLAN,ASSESSMENT/PLAN,CBC tomorrow morning.,1,0,0,0
+syn-pulmonology-00087#44,1,CRITICAL,ASSESSMENT/PLAN,CBC and creatinine 4 weeks after starting apixaban.,1,1,1,1
+syn-pulmonology-00087#45,0,INPATIENT_PLAN,ASSESSMENT/PLAN,pulmonary embolism response team will see the patient again tomorrow.,1,0,0,0
+syn-pulmonology-00087#46,1,CRITICAL,ASSESSMENT/PLAN,Would consider ventilation-perfusion scan and echocardiogram at 3 months if dyspnea persists to screen for chronic thromboembolic pulmonary hypertension.,1,1,1,1
+syn-pulmonology-00087#47,0,RULED_OUT,ASSESSMENT/PLAN,no hypotension or shock; systemic thrombolysis not indicated.,1,0,0,0
+syn-hematology_oncology-00095#34,1,CRITICAL,ASSESSMENT/PLAN,Start allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH.,1,1,1,1
+syn-hematology_oncology-00095#35,1,CRITICAL,ASSESSMENT/PLAN,Fertility-preservation counseling before chemo if patient wishes.,1,0,1,0
+syn-hematology_oncology-00095#36,1,CRITICAL,ASSESSMENT/PLAN,We recommend no corticosteroids until the pathology is final (they can obscure the diagnosis).,1,1,1,1
+syn-hematology_oncology-00095#37,1,CRITICAL,ASSESSMENT/PLAN,"CBC, CMP, LDH and uric acid at the oncology visit.",1,1,0,1
+syn-hematology_oncology-00095#38,0,INPATIENT_PLAN,ASSESSMENT/PLAN,"Uric acid, LDH, potassium, phosphorus and creatinine daily.",1,0,0,0
+syn-hematology_oncology-00095#39,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Continue supportive care and await tissue diagnosis.,1,0,0,0
+syn-gastroenterology-00295#30,0,OTHER,ASSESSMENT/PLAN,"Indeterminate hepatic lesion, 2.4 cm, solid-appearing, segment 6, in the setting of diffuse steatosis and low-risk fibrosis (FIB-4 1.6).",1,0,0,0
+syn-gastroenterology-00295#31,0,OTHER,ASSESSMENT/PLAN,"No prior cancer, no symptoms.",1,0,0,0
+syn-gastroenterology-00295#32,0,OTHER,ASSESSMENT/PLAN,"Differential includes focal fat sparing, benign adenoma, or early HCC; however, imaging characteristics are not definitive.",1,0,0,0
+syn-gastroenterology-00295#33,0,OTHER,ASSESSMENT/PLAN,Recommend continued surveillance rather than immediate intervention.,1,0,0,0
+syn-gastroenterology-00295#34,1,CRITICAL,ASSESSMENT/PLAN,We would consider repeating liver panel in 3 months.,1,1,1,1
+syn-gastroenterology-00295#35,1,CRITICAL,ASSESSMENT/PLAN,"Follow up in hepatology clinic within 6 weeks, after the MRI.",1,1,1,1
+syn-gastroenterology-00295#36,1,CRITICAL,ASSESSMENT/PLAN,We recommend outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease.,1,1,1,1
+syn-gastroenterology-00295#37,0,INPATIENT_PLAN,ASSESSMENT/PLAN,A dietitian consult should be obtained before discharge for nutrition counseling.,1,0,0,0
+syn-gastroenterology-00295#39,0,OTHER,DISPOSITION,The patient will remain on the trauma service for monitoring of orthopedic injuries.,1,0,0,0
+syn-gastroenterology-00295#40,0,OTHER,DISPOSITION,Gastroenterology will follow the outpatient plan as outlined.,1,0,0,0
+syn-gastroenterology-00295#41,0,OTHER,DISPOSITION,No immediate invasive procedures are indicated at this time.,1,0,0,0
+syn-neurology-00071#47,1,CRITICAL,RECOMMENDATIONS,no driving until seizure-free for 6 months,1,1,1,1
+syn-neurology-00071#48,1,CRITICAL,RECOMMENDATIONS,"We recommend restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily",1,1,1,1
+syn-neurology-00071#49,0,INPATIENT_PLAN,RECOMMENDATIONS,repeat CK and creatinine tomorrow morning,1,0,0,0
+syn-neurology-00071#50,0,OTHER,RECOMMENDATIONS,Please let us know if further clarification is needed.,1,0,0,0
+syn-neurology-00071#51,0,OTHER,RECOMMENDATIONS,"Respectfully,",1,0,0,0
+syn-neurology-00071#52,0,OTHER,RECOMMENDATIONS,"Dr. [Name], MD",1,0,0,0
+syn-neurology-00071#53,0,OTHER,RECOMMENDATIONS,Neurology Attending,1,0,0,0
+syn-gastroenterology-00033#37,1,CRITICAL,RECOMMENDATIONS,Addiction medicine referral for alcohol use disorder treatment after discharge.,1,1,1,1
+syn-gastroenterology-00033#38,1,CRITICAL,RECOMMENDATIONS,"Carvedilol 6.25 mg daily, increase to 6.25 mg BID after 3 days if SBP >90 mmHg after discharge.",1,1,1,1
+syn-gastroenterology-00033#39,1,CRITICAL,RECOMMENDATIONS,We will monitor home heart rate and blood pressure; hold carvedilol and call if SBP <90 mmHg or HR <55 after discharge.,1,1,1,1
+syn-gastroenterology-00033#40,1,CRITICAL,RECOMMENDATIONS,We recommend liver ultrasound with AFP every 6 months for HCC surveillance.,1,1,1,1
+syn-gastroenterology-00033#41,1,CRITICAL,RECOMMENDATIONS,First carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00033#42,0,INPATIENT_PLAN,RECOMMENDATIONS,CIWA-guided lorazepam and IV thiamine 100 mg daily on the ward.,1,0,0,0
+syn-gastroenterology-00033#43,0,OTHER,RECOMMENDATIONS,Please let me know if further clarification is needed.,1,0,0,0
+syn-gastroenterology-00033#44,0,OTHER,RECOMMENDATIONS,Thank you for asking us to see this patient.,1,0,0,0
+syn-gastroenterology-00043#35,1,CRITICAL,IMPRESSION,"Secondary prophylaxis with non-selective beta-blocker is indicated. carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg.",0,1,1,1
+syn-gastroenterology-00043#37,1,CRITICAL,RECOMMENDATIONS,First carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00043#38,1,CRITICAL,RECOMMENDATIONS,Start home heart rate and blood pressure checks; hold carvedilol and call if systolic BP is below 90 mmHg or heart rate below 55.,1,1,1,1
+syn-gastroenterology-00043#39,0,INPATIENT_PLAN,RECOMMENDATIONS,CIWA-guided lorazepam and IV thiamine 100 mg daily on the ward.,1,0,0,0
+syn-gastroenterology-00043#40,1,CRITICAL,RECOMMENDATIONS,The patient should obtain an addiction medicine referral for alcohol use disorder treatment.,1,1,1,1
+syn-cardiology-00055#29,0,OTHER,ASSESSMENT/PLAN,"NSTEMI, medically managed.",1,0,0,0
+syn-cardiology-00055#30,0,INPATIENT_PLAN,ASSESSMENT/PLAN,"Sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00055#31,1,CRITICAL,ASSESSMENT/PLAN,Avoid NSAIDs.,1,1,1,1
+syn-cardiology-00055#32,0,RULED_OUT,ASSESSMENT/PLAN,No melena or hematochezia; stool test without occult blood.,1,0,0,0
+syn-cardiology-00055#33,1,CRITICAL,ASSESSMENT/PLAN,"Would consider clopidogrel 75 mg orally daily together with aspirin for 12 months, then stop clopidogrel after discharge.",1,1,1,1
+syn-cardiology-00055#34,1,CRITICAL,ASSESSMENT/PLAN,"The patient should obtain outpatient pharmacologic stress myocardial perfusion imaging if angina recurs on medical therapy, and reconsideration of angiography after discharge.",1,1,1,1
+syn-cardiology-00067#58,0,OTHER,ASSESSMENT AND PLAN,NSTEMI - continue guideline-directed medical therapy.,1,0,0,0
+syn-cardiology-00067#59,0,DONE_INPATIENT,ASSESSMENT AND PLAN,Initiated clopidogrel 300 mg loading dose on day 1.,1,0,0,0
+syn-cardiology-00067#60,0,OTHER,ASSESSMENT AND PLAN,"Continue aspirin, statin, beta-blocker as tolerated, and monitor renal function.",1,0,0,0
+syn-cardiology-00067#61,0,OTHER,ASSESSMENT AND PLAN,"Chronic kidney disease - avoid nephrotoxic agents, adjust medication doses as needed.",1,0,0,0
+syn-cardiology-00067#62,0,OTHER,ASSESSMENT AND PLAN,Hypertension - continue amlodipine 5 mg daily; monitor blood pressure.,1,0,0,0
+syn-cardiology-00067#63,1,CRITICAL,ASSESSMENT AND PLAN,Hyperlipidemia - high-intensity statin initiated; Would consider lipid panel and ALT 4-8 weeks after discharge (LDL goal below 55-70 mg/dL).,1,1,1,1
+syn-cardiology-00067#65,1,CRITICAL,FOLLOW-UP AND RECOMMENDATIONS,We will see the patient in cardiology clinic in 2-4 weeks.,1,1,1,1
+syn-cardiology-00067#66,1,CRITICAL,FOLLOW-UP AND RECOMMENDATIONS,"avoid NSAIDs (recent ACS, CKD, antiplatelet therapy).",1,1,1,1
+syn-cardiology-00067#67,1,CRITICAL,FOLLOW-UP AND RECOMMENDATIONS,Would consider outpatient pharmacologic stress myocardial perfusion imaging if angina recurs on medical therapy and reconsideration of angiography.,1,1,1,1
+syn-cardiology-00067#69,0,OTHER,DISPOSITION,Patient remains inpatient under geriatric service.,1,0,0,0
+syn-cardiology-00067#70,0,INPATIENT_PLAN,DISPOSITION,"Continue medical management, daily telemetry for arrhythmia surveillance, and reassess troponin trend.",1,0,0,0
+syn-cardiology-00067#71,0,OTHER,DISPOSITION,Plan to discharge to home with home health services once stable.,1,0,0,1
+syn-neurology-00063#29,1,CRITICAL,IMPRESSION,"restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",0,1,1,1
+syn-neurology-00063#31,0,INPATIENT_PLAN,RECOMMENDATIONS,levetiracetam 1000 mg IV every 12 hours until the swallow evaluation is passed.,1,0,0,0
+syn-neurology-00063#32,1,CRITICAL,RECOMMENDATIONS,no driving until seizure-free for 6 months.,1,1,1,1
+syn-cardiology-00029#18,0,HISTORY,HOME MEDICATIONS,Furosemide 40 mg by mouth once daily at home.,0,1,0,0
+syn-cardiology-00029#46,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Volume overload secondary to heart failure with reduced ejection fraction.,1,0,0,0
+syn-cardiology-00029#47,0,DONE_INPATIENT,IMPRESSION AND RECOMMENDATIONS,"IV furosemide 80 mg twice daily for 4 days, net negative 6 L.",1,1,0,0
+syn-cardiology-00029#48,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output while inpatient.,1,0,0,0
+syn-cardiology-00029#49,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,Daily standing weights on the ward scale before breakfast until discharge.,1,0,0,0
+syn-cardiology-00029#50,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,We recommend furosemide increased from 40 mg once daily to 40 mg twice daily by mouth.,1,1,1,1
+syn-cardiology-00029#51,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,Avoid NSAIDs and nondihydropyridine calcium-channel blockers (worsen HFrEF).,1,1,1,1
+syn-cardiology-00029#52,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,Daily morning weights at home; call the heart failure clinic for a gain over 1 kg in a day or 2 kg in a week.,1,1,1,1
+syn-cardiology-00029#53,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Optimization of guideline-directed medical therapy for HFrEF.,1,0,0,0
+syn-cardiology-00029#54,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Continue current lisinopril and metoprolol; consider uptitration when euvolemic and renal function permits (no new orders at this time).,1,0,0,0
+syn-cardiology-00029#55,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Orthopedic postoperative care.,1,0,0,0
+syn-cardiology-00029#56,0,OTHER,IMPRESSION AND RECOMMENDATIONS,No cardiovascular contraindications to early mobilization; coordinate with physical therapy.,1,0,0,0
+syn-cardiology-00029#58,0,OTHER,PLAN SUMMARY,The patient will receive continued intravenous diuresis for the next 1-2 days with close monitoring of fluid balance.,1,0,0,0
+syn-cardiology-00029#59,0,OTHER,PLAN SUMMARY,"Oral furosemide dose will be doubled prior to discharge, and outpatient monitoring of weight will be instituted with clear instructions for rapid escalation to the heart failure clinic if significant ",1,1,0,1
+syn-cardiology-00029#60,0,OTHER,PLAN SUMMARY,She is instructed to avoid non-steroidal anti-inflammatory drugs and nondihydropyridine calcium-channel blockers.,1,1,1,1
+syn-cardiology-00029#61,0,OTHER,PLAN SUMMARY,All other chronic cardiac medications will be maintained.,1,0,0,0
+syn-gastroenterology-00037#30,0,OTHER,ASSESSMENT/PLAN,Acute upper GI bleed in cirrhosis; variceal source most likely.,1,0,0,0
+syn-gastroenterology-00037#31,0,INPATIENT_PLAN,ASSESSMENT/PLAN,"Continue IV octreotide infusion, monitor hemodynamics, maintain MAP >65 mmHg.",1,0,0,0
+syn-gastroenterology-00037#32,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Endoscopy scheduled for tomorrow.,1,0,0,0
+syn-gastroenterology-00037#33,1,CRITICAL,ASSESSMENT/PLAN,"Carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg.",1,1,1,1
+syn-gastroenterology-00037#34,1,CRITICAL,ASSESSMENT/PLAN,First carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00037#35,1,CRITICAL,ASSESSMENT/PLAN,Avoid NSAIDs; acetaminophen up to 2 g/day is the preferred analgesic.,1,1,1,1
+syn-gastroenterology-00037#36,0,OTHER,ASSESSMENT/PLAN,Continue lactulose and diuretics as prior.,1,0,0,0
+syn-gastroenterology-00037#37,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Monitor electrolytes and renal function daily.,1,0,0,0
+syn-gastroenterology-00037#39,0,INPATIENT_PLAN,DISPOSITION,"Patient to remain on the ward, repeat hemoglobin q12 h, reassess for repeat endoscopy if bleeding recurs.",1,0,0,0
+syn-neurology-00249#29,0,INPATIENT_PLAN,ASSESSMENT/PLAN,"Small subdural hematoma in the setting of therapeutic anticoagulation; continue close neurologic monitoring, repeat head CT if any change in mental status.",1,0,0,0
+syn-neurology-00249#30,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Aim to keep systolic blood pressure below 160 mmHg on the ward.,1,0,0,0
+syn-neurology-00249#31,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees.,1,0,1,0
+syn-neurology-00249#32,1,CRITICAL,ASSESSMENT/PLAN,The patient should perform home blood pressure checks with a systolic target below 140 mmHg.,1,1,1,1
+syn-neurology-00249#33,1,CRITICAL,ASSESSMENT/PLAN,Neurosurgery clinic 3-4 wk.,1,1,1,1
+syn-pulmonology-00197#30,1,CRITICAL,RECOMMENDATIONS,"After discharge, obtain full pulmonary function tests with DLCO at 3 months.",1,1,1,1
+syn-pulmonology-00197#31,1,CRITICAL,RECOMMENDATIONS,No air travel until oxygen needs are reassessed; in-flight oxygen required if still hypoxemic.,1,1,1,1
+syn-pulmonology-00197#32,1,CRITICAL,RECOMMENDATIONS,We will arrange pulmonary rehabilitation referral.,1,1,1,1
+syn-pulmonology-00197#33,0,INPATIENT_PLAN,RECOMMENDATIONS,Early mobilization with physical therapy and incentive spirometry.,1,0,0,0
+syn-pulmonology-00197#34,0,OTHER,RECOMMENDATIONS,Please let us know if further assistance is needed.,1,0,0,0
+syn-nephrology-00143#29,1,CRITICAL,RENAL CONSULTATION,The patient should attend nephrology clinic in 1-2 weeks to review kidney biopsy and serology results and decide on immunosuppression.,0,1,1,1
+syn-nephrology-00143#31,1,CRITICAL,RECOMMENDATIONS,Stop amlodipine 10 mg daily (worsens edema); blood pressure to be managed with RAAS blockade.,1,1,1,1
+syn-nephrology-00143#32,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs.,1,1,1,1
+syn-neurology-00055#29,1,CRITICAL,IMPRESSION,"restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily",0,1,1,1
+syn-neurology-00055#30,1,CRITICAL,IMPRESSION,We will trough lamotrigine level 2 weeks after reaching 150 mg twice daily,0,1,1,1
+syn-neurology-00055#33,0,INPATIENT_PLAN,PLAN,"Continue current supportive care, monitor CK trend, and reassess neurologic status daily.",1,0,0,0
+syn-neurology-00055#34,0,OTHER,PLAN,Education regarding medication adherence provided to patient and family.,1,0,0,0
+syn-nephrology-00147#39,1,CRITICAL,IMPRESSION,The patient should take atorvastatin 20 mg daily for nephrotic dyslipidemia.,0,1,1,1
+syn-nephrology-00147#40,1,CRITICAL,IMPRESSION,Stop amlodipine 10 mg daily (worsens edema); blood pressure to be managed with RAAS blockade.,0,1,1,1
+syn-nephrology-00147#42,1,CRITICAL,RECOMMENDATIONS,Dietary sodium should be limited to below 2 g/day.,1,1,1,1
+syn-nephrology-00147#43,0,DONE_INPATIENT,RECOMMENDATIONS,Furosemide 80 mg IV was given in the emergency department with brisk diuresis.,1,0,0,0
+syn-nephrology-00147#44,0,INPATIENT_PLAN,RECOMMENDATIONS,Standing weight should be obtained every morning with strict intake and output monitoring.,1,0,0,0
+syn-nephrology-00147#46,0,INPATIENT_PLAN,PLAN,"Continue diuretic regimen as needed, monitor electrolytes, and reassess volume status daily.",1,0,0,0
+syn-nephrology-00147#47,0,OTHER,PLAN,END OF NOTE,1,0,0,0
+syn-pulmonology-00205#6,0,OTHER,HPI,"Ambulatory SpO2 84% on RA, 90% on 3 L/min NC.",0,0,0,1
+syn-pulmonology-00205#42,1,CRITICAL,IMPRESSION,repeat resting and ambulatory oximetry at 6-8 weeks to decide whether oxygen can be stopped,0,1,1,1
+syn-pulmonology-00205#43,1,CRITICAL,IMPRESSION,We will prohibit air travel until oxygen needs are reassessed; in-flight oxygen required if still hypoxemic after discharge.,0,1,1,1
+syn-pulmonology-00205#45,1,CRITICAL,RECOMMENDATIONS,"We recommend home oxygen by nasal cannula, 2 L/min at rest and 3 L/min with exertion (resting PaO2 52 mmHg) after discharge.",1,1,1,1
+syn-pulmonology-00205#46,1,CRITICAL,RECOMMENDATIONS,Start CT chest in 8-12 weeks to assess residual opacities or fibrosis.,1,1,1,1
+syn-pulmonology-00205#47,1,CRITICAL,RECOMMENDATIONS,Case management to arrange home oxygen delivery before discharge.,1,1,1,1
+syn-pulmonology-00205#48,1,CRITICAL,RECOMMENDATIONS,repeat resting and ambulatory oximetry at 6-8 weeks to decide whether oxygen can be stopped.,1,1,1,1
+syn-pulmonology-00205#49,1,CRITICAL,RECOMMENDATIONS,We will prohibit air travel until oxygen needs are reassessed; in-flight oxygen required if still hypoxemic after discharge.,1,1,1,1
+syn-gastroenterology-00047#37,0,OTHER,ASSESSMENT/PLAN,Acute variceal hemorrhage in the setting of decompensated cirrhosis.,1,0,0,0
+syn-gastroenterology-00047#38,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Continue IV PPI and octreotide; repeat CBC q12h.,1,0,0,0
+syn-gastroenterology-00047#39,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Consider repeat EGD if re-bleeding occurs.,1,0,0,1
+syn-gastroenterology-00047#40,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Coagulopathy secondary to liver disease; hold any invasive procedures until INR improves.,1,0,1,0
+syn-gastroenterology-00047#41,1,CRITICAL,ASSESSMENT/PLAN,Alcohol use disorder; Addiction medicine referral for alcohol use disorder treatment.,1,1,1,1
+syn-gastroenterology-00047#42,1,CRITICAL,ASSESSMENT/PLAN,Avoid NSAIDs; acetaminophen up to 2 g/day is the preferred analgesic.,1,1,1,1
+syn-gastroenterology-00047#43,0,INPATIENT_PLAN,ASSESSMENT/PLAN,CIWA-guided lorazepam and IV thiamine 100 mg daily on the ward.,1,0,0,0
+syn-nephrology-00067#38,1,CRITICAL,IMPRESSION,We recommend sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued.,0,1,1,1
+syn-nephrology-00067#40,1,CRITICAL,RECOMMENDATIONS,low-potassium diet (about 2-3 g/day) and no potassium-based salt substitutes,1,1,1,1
+syn-nephrology-00067#41,1,CRITICAL,RECOMMENDATIONS,"BMP 3 days after discharge, then weekly for 4 weeks",1,1,1,1
+syn-nephrology-00067#42,0,INPATIENT_PLAN,RECOMMENDATIONS,sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry,1,0,1,0
+syn-nephrology-00067#43,0,INPATIENT_PLAN,RECOMMENDATIONS,2 g potassium renal diet on the meal trays,1,0,0,0
+syn-neurology-00263#38,0,OTHER,ASSESSMENT AND PLAN,"Subdural hematoma, small, stable, no surgical indication.",1,0,0,0
+syn-neurology-00263#39,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Continue neurologic checks q4h while inpatient.,1,0,0,0
+syn-neurology-00263#40,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Avoid further anticoagulation escalation; apixaban held pending neurosurgery input.,1,0,0,0
+syn-neurology-00263#41,1,CRITICAL,ASSESSMENT AND PLAN,stop aspirin 81 mg (no coronary indication; bleeding risk) after discharge,1,1,1,1
+syn-neurology-00263#42,1,CRITICAL,ASSESSMENT AND PLAN,We recommend neurosurgery clinic in 3-4 weeks.,1,1,1,1
+syn-neurology-00263#43,1,CRITICAL,ASSESSMENT AND PLAN,avoid NSAIDs; acetaminophen for pain after discharge,1,1,1,1
+syn-neurology-00263#44,0,OTHER,ASSESSMENT AND PLAN,"Hypertension, currently controlled with oral labetalol PRN; monitor blood pressure and titrate as needed.",1,0,0,0
+syn-neurology-00263#45,0,OTHER,ASSESSMENT AND PLAN,"Atrial fibrillation, CHA2DS2-VASc 4; anticoagulation plan to be re-evaluated after neurosurgical follow-up.",1,0,0,1
+syn-neurology-00263#46,0,OTHER,ASSESSMENT AND PLAN,Rehabilitation needs:,1,0,0,0
+syn-neurology-00263#47,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,PT/OT evaluation before discharge,1,0,0,0
+syn-neurology-00263#48,0,OTHER,ASSESSMENT AND PLAN,Disposition:,1,0,0,0
+syn-neurology-00263#49,0,OTHER,ASSESSMENT AND PLAN,"Anticipate discharge to home with family support once stable, pain controlled, and follow-up appointments arranged.",1,0,0,0
+syn-neurology-00263#50,0,OTHER,ASSESSMENT AND PLAN,"Signature: Dr. , MD, Neurology Service",1,0,0,0
+syn-cardiology-00031#29,1,CRITICAL,IMPRESSION,"Acute decompensated HFrEF with volume overload, responding to diuresis (first sacubitril/valsartan 24/26 mg dose given this morning, 36 hours after the last lisinopril dose).",0,1,1,1
+syn-cardiology-00031#33,1,CRITICAL,RECOMMENDATIONS,switch lisinopril 10 mg daily to sacubitril/valsartan 24/26 mg twice daily (36-hour ACE-inhibitor washout) after discharge,1,1,1,1
+syn-cardiology-00031#34,1,CRITICAL,RECOMMENDATIONS,We recommend dapagliflozin 10 mg orally once daily,1,1,1,1
+syn-cardiology-00031#35,1,CRITICAL,RECOMMENDATIONS,repeat TTE after 3 months on optimized therapy to reassess LVEF for a primary-prevention ICD,1,1,1,1
+syn-cardiology-00031#36,1,CRITICAL,RECOMMENDATIONS,begin dapagliflozin tomorrow morning once creatinine is confirmed stable,1,0,0,1
+syn-cardiology-00031#37,0,INPATIENT_PLAN,RECOMMENDATIONS,daily standing weights on the ward scale before breakfast until discharge,1,0,0,0
+syn-cardiology-00031#38,0,OTHER,RECOMMENDATIONS,Please let us know if additional assistance is needed.,1,0,0,0
+syn-hematology_oncology-00289#41,1,CRITICAL,IMPRESSION,The patient should deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload after discharge.,0,1,1,1
+syn-hematology_oncology-00289#42,1,CRITICAL,IMPRESSION,The patient should stop the over-the-counter iron supplement after discharge.,0,1,1,1
+syn-hematology_oncology-00289#45,1,CRITICAL,RECOMMENDATIONS,The patient should deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload after discharge.,1,1,1,1
+syn-hematology_oncology-00289#46,1,CRITICAL,RECOMMENDATIONS,Baseline and then yearly hearing and eye examinations while on deferasirox.,1,1,1,1
+syn-hematology_oncology-00289#47,1,CRITICAL,RECOMMENDATIONS,The patient should stop the over-the-counter iron supplement after discharge.,1,1,1,1
+syn-hematology_oncology-00289#48,0,INPATIENT_PLAN,RECOMMENDATIONS,We will follow along.,1,0,0,0
+syn-hematology_oncology-00289#50,0,INPATIENT_PLAN,PLAN,"Continue supportive care, monitor CBC and iron parameters, and reassess need for further transfusion.",1,0,0,0
+syn-hematology_oncology-00289#51,0,INPATIENT_PLAN,PLAN,Discuss potential eligibility for clinical trials targeting MDS.,1,0,0,0
+syn-hematology_oncology-00289#52,0,INPATIENT_PLAN,PLAN,Continue to hold iron supplement during this admission.,1,0,0,0
+syn-hematology_oncology-00289#53,0,INPATIENT_PLAN,PLAN,Follow up labs daily while inpatient.,1,0,0,0
+syn-hematology_oncology-00289#54,0,OTHER,PLAN,END OF CONSULTATION,1,0,0,0
+syn-nephrology-00061#48,0,OTHER,ASSESSMENT AND PLAN,Hyperkalemia secondary to CKD and ACE-I therapy.,1,0,0,0
+syn-nephrology-00061#49,1,CRITICAL,ASSESSMENT AND PLAN,The patient should discontinue the potassium chloride 20 mEq daily supplement.,1,0,1,1
+syn-nephrology-00061#50,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,We will give sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry.,1,1,1,0
+syn-nephrology-00061#51,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Continuous telemetry until potassium is below 5.5.,1,0,0,0
+syn-nephrology-00061#52,1,CRITICAL,ASSESSMENT AND PLAN,I will prescribe sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued.,1,1,1,1
+syn-nephrology-00061#53,1,CRITICAL,ASSESSMENT AND PLAN,We will obtain daily home weights while on the binder (sodium load); report a gain of more than 2 kg in 3 days.,1,1,1,1
+syn-nephrology-00061#54,1,CRITICAL,ASSESSMENT AND PLAN,We recommend nephrology clinic in 2-3 weeks to review potassium and binder dose.,1,1,1,1
+syn-nephrology-00061#55,0,OTHER,ASSESSMENT AND PLAN,"Chronic kidney disease, stage 3b.",1,0,0,0
+syn-nephrology-00061#56,0,OTHER,ASSESSMENT AND PLAN,No new interventions beyond potassium management; continue current CKD care.,1,0,0,0
+syn-nephrology-00061#57,0,OTHER,ASSESSMENT AND PLAN,"Heart failure, decompensated.",1,0,0,0
+syn-nephrology-00061#58,0,OTHER,ASSESSMENT AND PLAN,Continue guideline-directed medical therapy; diuresis ongoing per primary team.,1,0,0,0
+syn-nephrology-00061#59,0,OTHER,ASSESSMENT AND PLAN,Diabetes mellitus type 2.,1,0,0,0
+syn-nephrology-00061#60,0,OTHER,ASSESSMENT AND PLAN,Continue current regimen; glucose presently 168 mg/dL.,1,0,0,0
+syn-nephrology-00061#61,0,OTHER,ASSESSMENT AND PLAN,"Overall, the acute hyperkalemia is addressed, and a maintenance plan with a potassium binder is instituted to allow continuation of ACE-I therapy.",1,0,0,0
+syn-nephrology-00061#62,0,OTHER,ASSESSMENT AND PLAN,Follow-up in nephrology clinic is arranged.,1,1,0,0
+syn-nephrology-00061#63,0,OTHER,ASSESSMENT AND PLAN,Prepared by: Nephrology Fellow,1,0,0,0
+syn-nephrology-00061#64,0,OTHER,ASSESSMENT AND PLAN,Date: 2026-11-28,1,0,0,0
+syn-hematology_oncology-00101#41,0,OTHER,ASSESSMENT AND PLAN,Lymphoma work-up:,1,0,0,0
+syn-hematology_oncology-00101#42,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Proceed with excisional biopsy of a cervical node as scheduled.,1,0,0,0
+syn-hematology_oncology-00101#43,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Oncology will see the patient again after the biopsy.,1,1,0,0
+syn-hematology_oncology-00101#44,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Uric acid, LDH, potassium, phosphorus and creatinine will be checked daily.",1,0,0,0
+syn-hematology_oncology-00101#45,0,OTHER,ASSESSMENT AND PLAN,Tumor lysis prophylaxis:,1,0,0,0
+syn-hematology_oncology-00101#46,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Monitor electrolytes closely; hydration per standard protocol.,1,0,0,0
+syn-hematology_oncology-00101#47,0,OTHER,ASSESSMENT AND PLAN,Follow-up and monitoring after discharge:,1,0,0,1
+syn-hematology_oncology-00101#48,1,CRITICAL,ASSESSMENT AND PLAN,We would consider scheduling a hematology-oncology clinic visit within 7 days after discharge to review the final pathology and plan treatment.,1,1,1,1
+syn-hematology_oncology-00101#49,1,CRITICAL,ASSESSMENT AND PLAN,"I will arrange for CBC, CMP, LDH and uric acid to be drawn at the oncology visit after discharge.",1,1,1,1
+syn-cardiology-00025#48,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs and nondihydropyridine calcium-channel blockers as they worsen HFrEF.,1,1,1,1
+syn-cardiology-00025#49,0,INPATIENT_PLAN,RECOMMENDATIONS,IV furosemide 80 mg twice daily should be continued for another 24-48 hours with strict intake and output.,1,1,1,0
+syn-cardiology-00025#50,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP every morning while on IV diuretics.,1,0,0,0
+syn-cardiology-00025#51,1,CRITICAL,RECOMMENDATIONS,"We will obtain a basic metabolic panel, including potassium and creatinine, within one week of discharge after the diuretic and heart failure medication changes.",1,1,1,1
+syn-cardiology-00025#52,0,OTHER,RECOMMENDATIONS,Please feel free to contact me with any questions or for further assistance.,1,0,0,0
+syn-cardiology-00025#53,0,OTHER,RECOMMENDATIONS,"Signed,",1,0,0,0
+syn-cardiology-00025#54,0,OTHER,RECOMMENDATIONS,[Attending Cardiologist],1,0,0,0
+syn-cardiology-00059#57,1,CRITICAL,IMPRESSION,We recommend avoid NSAIDs after discharge.,0,1,1,1
+syn-cardiology-00059#60,1,CRITICAL,RECOMMENDATIONS,outpatient cardiac rehab referral at discharge.,1,1,1,1
+syn-cardiology-00059#61,1,CRITICAL,RECOMMENDATIONS,We recommend avoid NSAIDs after discharge.,1,1,1,1
+syn-cardiology-00059#62,0,RULED_OUT,RECOMMENDATIONS,No melena or hematochezia; stool test without occult blood.,1,1,0,1
+syn-cardiology-00059#63,0,DONE_INPATIENT,RECOMMENDATIONS,"IV unfractionated heparin infusion for 48 hours, now stopped.",1,0,0,0
+syn-cardiology-00059#64,0,INPATIENT_PLAN,RECOMMENDATIONS,"Sublingual nitroglycerin PRN for chest pain on the ward, with an ECG during any episode.",1,0,0,0
+syn-cardiology-00059#65,0,INPATIENT_PLAN,RECOMMENDATIONS,Physical therapy mobility assessment before discharge.,1,0,0,0
+syn-pulmonology-00073#34,1,CRITICAL,IMPRESSION,First apixaban 10 mg dose given this morning when heparin was stopped.,0,1,1,1
+syn-pulmonology-00073#36,1,CRITICAL,IMPRESSION,Avoid NSAIDs and aspirin-containing products while anticoagulated.,0,1,1,1
+syn-pulmonology-00073#38,1,CRITICAL,RECOMMENDATIONS,"Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00073#39,1,CRITICAL,RECOMMENDATIONS,Stop aspirin 81 mg while on apixaban.,1,1,1,1
+syn-pulmonology-00073#40,0,INPATIENT_PLAN,RECOMMENDATIONS,Ambulate as tolerated; bed rest not needed while inpatient.,1,0,0,0
+syn-pulmonology-00193#27,0,OTHER,OBJECTIVE,"Ambulatory SpO2 84 % on room air, 90 % on 3 L/min.",0,0,0,1
+syn-pulmonology-00193#40,0,DONE_INPATIENT,FUNCTIONAL TESTING,"6-minute walk oximetry on room air yesterday, nadir 84 %.",0,0,1,0
+syn-pulmonology-00193#42,0,OTHER,ASSESSMENT/PLAN,RSV pneumonia with persistent hypoxemia.,1,0,0,0
+syn-pulmonology-00193#43,0,OTHER,ASSESSMENT/PLAN,Oxygen requirement remains low-flow nasal cannula; SpO2 targets not consistently met.,1,0,0,0
+syn-pulmonology-00193#44,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Titrate oxygen to SpO2 90-94% on the ward.,1,0,0,0
+syn-pulmonology-00193#45,0,DONE_INPATIENT,ASSESSMENT/PLAN,CT chest on day 3.,1,0,0,0
+syn-pulmonology-00193#46,0,RULED_OUT,ASSESSMENT/PLAN,CT pulmonary angiography without pulmonary embolism.,1,0,0,0
+syn-pulmonology-00193#47,1,CRITICAL,ASSESSMENT/PLAN,Home pulse oximetry twice daily; seek care if SpO2 falls below 88% or breathlessness worsens.,1,1,1,1
+syn-pulmonology-00193#48,1,CRITICAL,ASSESSMENT/PLAN,Pulmonology clinic in 4-6 weeks.,1,1,1,1
+syn-pulmonology-00193#49,0,OTHER,ASSESSMENT/PLAN,Continue current antihypertensive regimen.,1,0,0,0
+syn-pulmonology-00193#50,0,OTHER,ASSESSMENT/PLAN,No new medications initiated.,1,0,0,0
+syn-pulmonology-00193#51,0,OTHER,ASSESSMENT/PLAN,Encourage incentive spirometry and gradual ambulation as tolerated.,1,0,0,0
+syn-pulmonology-00193#52,0,OTHER,ASSESSMENT/PLAN,Discuss goals of care with patient and family; emphasize importance of close outpatient follow-up for oxygen weaning.,1,0,0,0
+syn-pulmonology-00193#53,0,OTHER,ASSESSMENT/PLAN,The recommendations above are intended for the current hospitalization and for post-discharge management as indicated.,1,0,0,0
+syn-hematology_oncology-00099#31,0,DONE_INPATIENT,DATA,Hepatitis B surface antigen and core antibody and hepatitis C antibody drawn.,0,0,1,0
+syn-hematology_oncology-00099#32,0,OTHER,DATA,PET-CT pending.,0,0,1,0
+syn-hematology_oncology-00099#35,1,CRITICAL,IMPRESSION,Start allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH.,0,1,1,1
+syn-hematology_oncology-00099#37,1,CRITICAL,RECOMMENDATIONS,The patient should undergo PET-CT for staging within 1-2 weeks of discharge.,1,1,1,1
+syn-hematology_oncology-00099#38,1,CRITICAL,RECOMMENDATIONS,First allopurinol dose today after the morning labs.,1,1,1,1
+syn-hematology_oncology-00099#39,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncology will see the patient again after the biopsy.,1,1,1,0
+syn-pulmonology-00075#10,1,CRITICAL,HPI,First apixaban 10 mg dose given this morning when heparin was stopped.,0,1,1,1
+syn-pulmonology-00075#32,0,OTHER,ASSESSMENT AND PLAN,Acute pulmonary embolism:,1,0,0,0
+syn-pulmonology-00075#33,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00075#34,1,CRITICAL,ASSESSMENT AND PLAN,Recommend avoiding NSAIDs and aspirin-containing products while anticoagulated.,1,1,1,1
+syn-pulmonology-00075#35,1,CRITICAL,ASSESSMENT AND PLAN,The patient should stop aspirin 81 mg while on apixaban.,1,1,1,1
+syn-pulmonology-00075#36,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,CBC tomorrow morning.,1,0,0,0
+syn-pulmonology-00075#37,0,OTHER,ASSESSMENT AND PLAN,Left popliteal deep vein thrombosis:,1,0,0,0
+syn-pulmonology-00075#38,0,OTHER,ASSESSMENT AND PLAN,Continue apixaban per above; no additional inpatient interventions required.,1,0,0,0
+syn-pulmonology-00075#39,0,OTHER,ASSESSMENT AND PLAN,Post-discharge monitoring:,1,0,0,1
+syn-pulmonology-00075#40,1,CRITICAL,ASSESSMENT AND PLAN,I will arrange a ventilation-perfusion scan and echocardiogram at 3 months if dyspnea persists to screen for chronic thromboembolic pulmonary hypertension.,1,1,1,1
+syn-pulmonology-00075#41,0,OTHER,ASSESSMENT AND PLAN,General inpatient care:,1,0,0,0
+syn-pulmonology-00075#42,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Continue routine monitoring, analgesia as needed avoiding NSAIDs, and mobilize as tolerated.",1,0,0,0
+syn-nephrology-00063#37,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Hyperkalemia secondary to CKD and reduced renal excretion.,1,0,0,0
+syn-nephrology-00063#38,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,Repeat BMP 4 hours after treatment and again tomorrow morning.,1,0,0,0
+syn-nephrology-00063#39,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,Stop spironolactone 25 mg daily; consider re-challenge at 12.5 mg only once potassium is below 5.0.,1,1,1,1
+syn-nephrology-00063#40,0,OTHER,IMPRESSION AND RECOMMENDATIONS,"Chronic kidney disease stage 3b, stable.",1,0,0,0
+syn-nephrology-00063#41,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,"BMP 3 days after discharge, then weekly for 4 weeks.",1,1,1,1
+syn-nephrology-00063#42,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Heart failure with reduced ejection fraction.,1,1,0,0
+syn-nephrology-00063#43,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,Continue current guideline-directed medical therapy including lisinopril.,1,0,0,0
+syn-nephrology-00063#44,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Diabetes mellitus type 2.,1,0,0,0
+syn-nephrology-00063#45,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,No changes at this time.,1,0,0,0
+syn-nephrology-00063#46,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,Plan will be communicated to the primary team for implementation.,1,0,0,0
+syn-cardiology-00065#45,0,OTHER,IMPRESSION,Renal function requires avoidance of nephrotoxic agents.,0,0,0,1
+syn-cardiology-00065#47,1,CRITICAL,RECOMMENDATIONS,"Start clopidogrel 75 mg orally daily together with aspirin for 12 months, then stop clopidogrel.",1,1,1,1
+syn-cardiology-00065#48,1,CRITICAL,RECOMMENDATIONS,Increase atorvastatin from 20 mg to 80 mg nightly (high-intensity statin after ACS).,1,1,1,1
+syn-cardiology-00065#49,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP tomorrow morning.,1,0,0,0
+syn-cardiology-00065#50,1,CRITICAL,RECOMMENDATIONS,We will avoid NSAIDs after discharge.,1,1,1,1
+syn-hematology_oncology-00281#48,0,DONE_INPATIENT,RECOMMENDATIONS,Iron supplement was held since admission.,1,0,0,0
+syn-hematology_oncology-00281#49,1,CRITICAL,RECOMMENDATIONS,We recommend luspatercept 1 mg/kg subcutaneously every 3 weeks at the infusion center.,1,1,1,1
+syn-hematology_oncology-00281#50,1,CRITICAL,RECOMMENDATIONS,Start weekly CBC with type and screen; transfuse 2 units at the infusion center for hemoglobin below 8 g/dL or symptoms.,1,1,1,1
+syn-hematology_oncology-00281#51,1,CRITICAL,RECOMMENDATIONS,The patient should avoid iron-containing multivitamins or vitamin C supplements.,1,1,1,1
+syn-hematology_oncology-00281#53,0,OTHER,PLAN,Continue monitoring of hemoglobin and transfusion requirements.,1,0,0,0
+syn-hematology_oncology-00281#54,0,OTHER,PLAN,Discuss goals of care with patient and family.,1,0,0,0
+syn-hematology_oncology-00281#55,0,OTHER,PLAN,Consider enrollment in a clinical trial for MDS if appropriate.,1,0,0,1
+syn-hematology_oncology-00281#56,0,OTHER,PLAN,Coordinate with transfusion service for timely PRBC availability.,1,0,0,0
+syn-neurology-00247#33,0,OTHER,HEENT,"Extremities: No edema, compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees.",0,0,1,0
+syn-neurology-00247#42,1,CRITICAL,IMPRESSION,We recommend no driving until cleared at follow-up.,0,1,1,1
+syn-neurology-00247#44,0,INPATIENT_PLAN,RECOMMENDATIONS,Systolic blood pressure should be kept below 160 mmHg on the ward.,1,0,0,0
+syn-neurology-00247#45,0,INPATIENT_PLAN,RECOMMENDATIONS,Compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees.,1,0,1,0
+syn-neurology-00247#46,1,CRITICAL,RECOMMENDATIONS,Home blood pressure checks with a systolic target below 140 mmHg.,1,1,1,1
+syn-neurology-00247#47,1,CRITICAL,RECOMMENDATIONS,Repeat non-contrast CT head in 3-4 weeks.,1,1,1,1
+syn-gastroenterology-00039#39,0,OTHER,ASSESSMENT AND PLAN,"Acute variceal hemorrhage, now controlled.",1,0,0,0
+syn-gastroenterology-00039#40,1,CRITICAL,ASSESSMENT AND PLAN,First carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00039#41,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Continue octreotide infusion for 48 h and monitor for re-bleed.,1,0,0,0
+syn-gastroenterology-00039#42,0,OTHER,ASSESSMENT AND PLAN,Portal hypertension secondary to cirrhosis.,1,0,0,0
+syn-gastroenterology-00039#43,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg.",1,1,1,1
+syn-gastroenterology-00039#44,0,OTHER,ASSESSMENT AND PLAN,HCC surveillance.,1,0,0,0
+syn-gastroenterology-00039#45,1,CRITICAL,ASSESSMENT AND PLAN,We recommend liver ultrasound with AFP every 6 months for HCC surveillance after discharge.,1,1,1,1
+syn-gastroenterology-00039#46,0,OTHER,ASSESSMENT AND PLAN,Discharge planning and outpatient monitoring.,1,0,0,0
+syn-gastroenterology-00039#47,1,CRITICAL,ASSESSMENT AND PLAN,The patient should perform home heart rate and blood pressure checks; hold carvedilol and call if systolic BP is below 90 mmHg or heart pressure below 55.,1,1,1,1
+syn-gastroenterology-00039#49,0,OTHER,DISPOSITION,"Patient remains hemodynamically stable, tolerating diet, and will be reassessed for discharge tomorrow pending stable vitals and labs.",1,0,0,0
+syn-gastroenterology-00301#53,0,OTHER,ASSESSMENT AND PLAN,Incidental liver lesion:,1,0,0,0
+syn-gastroenterology-00301#54,0,DONE_INPATIENT,ASSESSMENT AND PLAN,"MRI liver attempted on hospital day 2, stopped early because of claustrophobia (d1).",1,0,0,0
+syn-gastroenterology-00301#55,1,CRITICAL,ASSESSMENT AND PLAN,The patient should have a multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion (c1).,1,1,1,1
+syn-gastroenterology-00301#56,1,CRITICAL,ASSESSMENT AND PLAN,"hepatology clinic w/in 6 weeks, after MRI (c3).",1,1,1,1
+syn-gastroenterology-00301#57,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,hepatology will see the patient again tomorrow (d4).,1,0,0,0
+syn-gastroenterology-00301#58,0,OTHER,ASSESSMENT AND PLAN,Metabolic risk factors:,1,0,0,0
+syn-gastroenterology-00301#59,0,OTHER,ASSESSMENT AND PLAN,"Continue atorvastatin 20 mg daily for hyperlipidemia, continued (d2).",1,0,0,0
+syn-gastroenterology-00301#60,1,CRITICAL,ASSESSMENT AND PLAN,We recommend checking HbA1c and a lipid panel in 3 months (c2).,1,1,1,1
+syn-gastroenterology-00301#61,0,OTHER,ASSESSMENT AND PLAN,General:,1,0,0,0
+syn-gastroenterology-00301#62,0,OTHER,ASSESSMENT AND PLAN,No evidence of cirrhosis; continue routine trauma service care.,1,0,0,0
+syn-gastroenterology-00301#63,0,OTHER,ASSESSMENT AND PLAN,Discussed findings with primary team; no immediate intervention required pending outpatient imaging and follow-up.,1,0,0,0
+syn-neurology-00069#30,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Convulsive status epilepticus - resolved.,1,0,0,0
+syn-neurology-00069#31,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,levetiracetam 1000 mg IV every 12 hours until the swallow evaluation is passed,1,0,0,0
+syn-neurology-00069#32,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,"levetiracetam 1000 mg PO twice daily as bridging therapy, to be tapered later by the epilepsy clinic",1,1,1,1
+syn-neurology-00069#33,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,never stop antiseizure medication abruptly; weekly pill organizer and pharmacy auto-refill,1,1,1,1
+syn-neurology-00069#34,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,"restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily",1,1,1,1
+syn-neurology-00069#35,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Medication history.,1,0,0,0
+syn-neurology-00069#36,0,HISTORY,IMPRESSION AND RECOMMENDATIONS,"lamotrigine 150 mg twice daily for 4 years, ran out 10 days before admission",1,1,0,0
+syn-neurology-00069#37,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Infectious work-up.,1,0,0,0
+syn-neurology-00069#38,0,RULED_OUT,IMPRESSION AND RECOMMENDATIONS,"CSF with 1 white cell, normal protein and glucose; HSV PCR not detected",1,0,0,0
+syn-neurology-00069#40,0,INPATIENT_PLAN,PLAN,"Continue inpatient monitoring, transition to oral levetiracetam after swallow clearance, and implement discharge antiseizure plan as outlined.",1,0,0,0
+syn-nephrology-00151#26,1,CRITICAL,RECOMMENDATIONS,dietary sodium below 2 g/day,1,1,1,1
+syn-nephrology-00151#27,1,CRITICAL,RECOMMENDATIONS,Start furosemide 40 mg orally twice daily for edema,1,1,1,1
+syn-nephrology-00151#28,1,CRITICAL,RECOMMENDATIONS,The patient should have BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB,1,1,1,1
+syn-nephrology-00151#29,1,CRITICAL,RECOMMENDATIONS,nephrology clinic in 1-2 weeks to review kidney biopsy and serology results and decide on immunosuppression,1,1,1,1
+syn-nephrology-00151#30,0,DONE_INPATIENT,RECOMMENDATIONS,Done Inpatient: Furosemide 80 mg IV was given in the emergency department with brisk diuresis.,1,0,0,0
+syn-nephrology-00151#31,0,INPATIENT_PLAN,RECOMMENDATIONS,Inpatient Plan: BMP daily during IV diuresis.,1,0,0,0
+syn-nephrology-00151#32,0,INPATIENT_PLAN,RECOMMENDATIONS,Furosemide 80 mg IV twice daily targeting net negative 1-2 L/day.,1,1,0,0
+syn-nephrology-00151#33,0,OTHER,RECOMMENDATIONS,Please let us know if additional input is needed.,1,0,0,0
+syn-neurology-00261#43,1,CRITICAL,ASSESSMENT/PLAN,Would consider stopping aspirin 81 mg given the bleeding risk and lack of coronary indication.,1,1,1,1
+syn-neurology-00261#44,1,CRITICAL,ASSESSMENT/PLAN,No driving until cleared at follow-up.,1,1,1,1
+syn-neurology-00261#45,0,HISTORY,ASSESSMENT/PLAN,"Aspirin 81 mg daily, added by another provider years ago.",1,0,0,0
+syn-neurology-00261#46,0,RULED_OUT,ASSESSMENT/PLAN,CT cervical spine without fracture.,1,0,0,0
+syn-neurology-00261#47,0,DONE_INPATIENT,ASSESSMENT/PLAN,Apixaban reversed with 4-factor prothrombin complex concentrate 50 units/kg in the emergency department.,1,0,0,0
+syn-neurology-00261#48,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Maintain systolic blood pressure below 160 mmHg on the ward.,1,0,0,0
+syn-neurology-00261#49,0,INPATIENT_PLAN,ASSESSMENT/PLAN,PT/OT evaluation before discharge.,1,0,0,0
+syn-neurology-00261#50,0,OTHER,ASSESSMENT/PLAN,The patient will be monitored with serial neurologic exams and repeat head CT in 24 hours per neurosurgery protocol.,1,0,0,0
+syn-neurology-00261#51,0,OTHER,ASSESSMENT/PLAN,Continue to hold apixaban pending further risk-benefit discussion.,1,0,0,0
+syn-neurology-00261#52,0,OTHER,ASSESSMENT/PLAN,Recommendations are limited to the items listed above.,1,0,0,0
+syn-neurology-00251#40,0,OTHER,IMPRESSION,The overall clinical picture is consistent with a low-risk acute subdural bleed that can be managed conservatively with close imaging follow-up and temporary cessation of anticoagulation.,0,0,0,1
+syn-neurology-00251#42,1,CRITICAL,RECOMMENDATIONS,The patient should schedule a neurosurgery clinic appointment in 3-4 weeks.,1,1,1,1
+syn-neurology-00251#43,1,CRITICAL,RECOMMENDATIONS,No driving until cleared at follow-up.,1,1,1,1
+syn-neurology-00251#44,1,CRITICAL,RECOMMENDATIONS,The patient should have a repeat non-contrast CT head in 3-4 weeks.,1,1,1,1
+syn-neurology-00251#45,0,RULED_OUT,RECOMMENDATIONS,INR 1.1 and platelets 210 x 10^9/L.,1,0,0,0
+syn-cardiology-00069#12,1,CRITICAL,MEDICATIONS,Metoprolol tartrate 12.5 mg orally twice daily was administered since day 1.,0,1,1,1
+syn-cardiology-00069#40,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs after discharge.,1,1,1,1
+syn-cardiology-00069#41,1,CRITICAL,RECOMMENDATIONS,We recommend metoprolol succinate 25 mg orally once daily.,1,1,1,1
+syn-nephrology-00059#46,1,CRITICAL,IMPRESSION,We will daily home weights while on the binder (sodium load); report a gain of more than 2 kg in 3 days.,0,1,1,1
+syn-nephrology-00059#48,1,CRITICAL,RECOMMENDATIONS,nephrology clinic in 2-3 weeks to review potassium and binder dose,1,1,1,1
+syn-nephrology-00059#49,1,CRITICAL,RECOMMENDATIONS,The patient should discontinue the potassium chloride 20 mEq daily supplement.,1,1,1,1
+syn-nephrology-00059#50,1,CRITICAL,RECOMMENDATIONS,Start sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued.,1,1,1,1
+syn-neurology-00257#37,0,OTHER,ASSESSMENT AND PLAN,Subdural Hematoma:,1,0,0,0
+syn-neurology-00257#38,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Continue close neurologic monitoring; repeat head CT in 48 hours to assess stability.,1,0,0,1
+syn-neurology-00257#39,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend holding apixaban; the earliest restart should be 4 weeks after the bleed if the repeat CT is stable, with the decision made at the clinic follow-up.",1,1,1,1
+syn-neurology-00257#40,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Compression devices only for deep vein thrombosis prophylaxis; no heparin until neurosurgery agrees.,1,0,1,1
+syn-neurology-00257#41,0,HISTORY,ASSESSMENT AND PLAN,Apixaban 5 mg twice daily for atrial fibrillation since 2021. (historical medication),1,0,0,0
+syn-neurology-00257#42,0,DONE_INPATIENT,ASSESSMENT AND PLAN,Apixaban was reversed with 4-factor prothrombin complex concentrate 50 units/kg in the emergency department.,1,0,0,0
+syn-neurology-00257#43,0,OTHER,ASSESSMENT AND PLAN,Anticoagulation Management:,1,0,0,0
+syn-neurology-00257#44,0,OTHER,ASSESSMENT AND PLAN,Hold apixaban as above; reassess need for anticoagulation at outpatient follow-up.,1,1,0,0
+syn-neurology-00257#45,0,OTHER,ASSESSMENT AND PLAN,Fall Prevention:,1,0,0,0
+syn-neurology-00257#46,0,HISTORY,ASSESSMENT AND PLAN,Two falls at home in the past 6 months.,1,1,0,0
+syn-neurology-00257#47,1,CRITICAL,ASSESSMENT AND PLAN,Home physical therapy and a home safety evaluation for fall prevention should be arranged.,1,1,1,1
+syn-neurology-00257#48,1,CRITICAL,ASSESSMENT AND PLAN,We suggest no driving until cleared at follow-up.,1,1,1,1
+syn-neurology-00257#49,0,OTHER,ASSESSMENT AND PLAN,Hypertension:,1,0,0,0
+syn-neurology-00257#50,0,HISTORY,ASSESSMENT AND PLAN,Hypertension on amlodipine 10 mg daily.,1,0,0,0
+syn-neurology-00257#51,0,OTHER,ASSESSMENT AND PLAN,Continue current regimen.,1,0,0,0
+syn-neurology-00257#52,0,OTHER,ASSESSMENT AND PLAN,Disposition:,1,0,0,0
+syn-neurology-00257#53,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,The patient will remain inpatient for observation and repeat imaging.,1,0,0,0
+syn-neurology-00257#54,0,OTHER,ASSESSMENT AND PLAN,Discharge planning will include coordination of home therapy services and outpatient neurology follow-up.,1,0,0,0
+syn-hematology_oncology-00283#37,1,CRITICAL,PLAN,We recommend deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00283#38,1,CRITICAL,PLAN,baseline and then yearly hearing and eye examinations while on deferasirox.,1,1,1,1
+syn-hematology_oncology-00283#39,1,CRITICAL,PLAN,No iron-containing multivitamins or vitamin C supplements (iron overload) at discharge.,1,1,1,1
+syn-hematology_oncology-00283#40,0,OTHER,PLAN,Discussion with the primary team emphasized that deferasirox is the preferred oral iron chelator in this age group given renal function stability and the need for outpatient monitoring.,1,0,0,0
+syn-hematology_oncology-00283#41,0,OTHER,PLAN,The patient was counseled on potential gastrointestinal side effects and the importance of adherence.,1,0,0,0
+syn-hematology_oncology-00283#42,0,OTHER,PLAN,He declined intravenous chelation at this time.,1,0,0,0
+syn-hematology_oncology-00283#43,0,INPATIENT_PLAN,PLAN,The hematology service will follow his labs weekly while inpatient and will reassess Hgb trends after the next transfusion.,1,0,0,1
+syn-hematology_oncology-00283#44,0,INPATIENT_PLAN,PLAN,No additional inpatient interventions are required at this time.,1,0,0,0
+syn-hematology_oncology-00089#43,1,CRITICAL,RECOMMENDATIONS,"Hold all steroids, including dexamethasone as an antiemetic, until biopsy tissue is obtained.",1,1,1,1
+syn-hematology_oncology-00089#44,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncologists will see the patient again after the biopsy.,1,1,0,1
+syn-hematology_oncology-00089#45,0,INPATIENT_PLAN,RECOMMENDATIONS,"Uric acid, LDH, potassium, phosphorus and creatinine will be drawn daily.",1,0,0,0
+syn-hematology_oncology-00089#46,1,CRITICAL,RECOMMENDATIONS,We will not give corticosteroids until the pathology is final because they can obscure the diagnosis.,1,1,1,1
+syn-hematology_oncology-00089#47,1,CRITICAL,RECOMMENDATIONS,We will arrange a PET-CT for staging within 1-2 weeks of discharge.,1,1,1,1
+syn-hematology_oncology-00089#48,1,CRITICAL,RECOMMENDATIONS,The patient should attend a hematology-oncology clinic within 7 days to review the final pathology and plan treatment.,1,1,1,1
+syn-hematology_oncology-00089#50,0,INPATIENT_PLAN,PLAN,Biopsy of the retroperitoneal mass is scheduled for tomorrow.,1,0,0,0
+syn-hematology_oncology-00089#51,0,INPATIENT_PLAN,PLAN,"Supportive care will be continued, including hydration and analgesia.",1,0,0,0
+syn-hematology_oncology-00089#52,0,INPATIENT_PLAN,PLAN,Daily monitoring of metabolic parameters as ordered.,1,0,0,0
+syn-hematology_oncology-00089#53,0,OTHER,PLAN,Follow-up imaging and outpatient appointments will be coordinated per the above recommendations.,1,0,0,0
+syn-hematology_oncology-00089#54,0,OTHER,PLAN,"SIGNED,",1,0,0,0
+syn-hematology_oncology-00089#55,0,OTHER,PLAN,"[Consulting Nurse Practitioner, NP]",1,0,0,0
+syn-hematology_oncology-00089#56,0,OTHER,PLAN,Hematology/Oncology Service,1,0,0,0
+syn-nephrology-00055#36,1,CRITICAL,IMPRESSION,sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued,0,1,1,1
+syn-nephrology-00055#39,1,CRITICAL,IMPRESSION,heart failure clinic in 1-2 weeks to decide on mineralocorticoid antagonist re-challenge,0,1,1,1
+syn-nephrology-00055#41,0,INPATIENT_PLAN,RECOMMENDATIONS,sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry,1,0,0,0
+syn-nephrology-00055#42,0,INPATIENT_PLAN,RECOMMENDATIONS,continue close cardiac monitoring; telemetry remains active,1,0,0,0
+syn-nephrology-00055#43,0,INPATIENT_PLAN,RECOMMENDATIONS,re-evaluate potassium q6 h until stable,1,0,0,0
+syn-nephrology-00055#44,0,OTHER,RECOMMENDATIONS,Please let us know if additional renal input is needed.,1,0,0,0
+syn-gastroenterology-00297#37,0,INPATIENT_PLAN,RECOMMENDATIONS,dietitian consult before discharge for nutrition counseling,1,0,0,0
+syn-gastroenterology-00297#38,1,CRITICAL,RECOMMENDATIONS,repeat liver panel in 3 months,1,1,1,1
+syn-gastroenterology-00297#39,1,CRITICAL,RECOMMENDATIONS,We recommend outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease,1,1,1,1
+syn-gastroenterology-00297#40,1,CRITICAL,RECOMMENDATIONS,"The patient should follow up in hepatology clinic within 6 weeks, after the MRI",1,1,1,1
+syn-gastroenterology-00297#41,1,CRITICAL,RECOMMENDATIONS,7-10% weight loss through diet and exercise over 6-12 months,1,1,1,1
+syn-pulmonology-00199#25,0,OTHER,OBJECTIVE,"Ambulatory SpO2 84% on room air, 90% on 3 L/min nasal cannula.",0,0,0,1
+syn-pulmonology-00199#35,0,DONE_INPATIENT,DATA,"6-minute walk oximetry on room air yesterday, nadir 84%.",0,0,1,0
+syn-pulmonology-00199#37,0,OTHER,ASSESSMENT/PLAN,The patient has persistent hypoxemic respiratory failure secondary to post-COVID interstitial changes.,1,0,0,0
+syn-pulmonology-00199#38,0,OTHER,ASSESSMENT/PLAN,Oxygen requirement remains at 2 L/min at rest and 3 L/min with activity.,1,0,0,0
+syn-pulmonology-00199#39,1,CRITICAL,ASSESSMENT/PLAN,"Home oxygen by nasal cannula, 2 L/min at rest and 3 L/min with exertion (resting PaO2 52 mmHg).",1,1,1,1
+syn-pulmonology-00199#40,1,CRITICAL,ASSESSMENT/PLAN,Repeat resting and ambulatory oximetry at 6-8 weeks to decide whether oxygen can be stopped.,1,1,1,1
+syn-pulmonology-00199#41,1,CRITICAL,ASSESSMENT/PLAN,Pulmonology clinic in 4-6 weeks.,1,1,1,1
+syn-pulmonology-00199#42,1,CRITICAL,ASSESSMENT/PLAN,Case management to arrange home oxygen delivery before discharge.,1,1,1,1
+syn-pulmonology-00199#43,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Repeat ambulatory oximetry on 3 L/min on the morning of discharge to confirm the exertional flow rate.,1,1,1,1
+syn-neurology-00067#30,1,CRITICAL,RECOMMENDATIONS,"After discharge, restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",1,1,1,1
+syn-neurology-00067#31,1,CRITICAL,RECOMMENDATIONS,Epilepsy clinic within 2 weeks of discharge.,1,1,1,1
+syn-neurology-00067#32,0,INPATIENT_PLAN,RECOMMENDATIONS,"While inpatient, speech-language pathology swallow evaluation before advancing the diet.",1,0,0,0
+syn-gastroenterology-00309#36,0,OTHER,ASSESSMENT AND PLAN,Indeterminate hepatic lesion:,1,0,0,0
+syn-gastroenterology-00309#37,1,CRITICAL,ASSESSMENT AND PLAN,The patient should have a multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion.,1,1,1,1
+syn-gastroenterology-00309#38,1,CRITICAL,ASSESSMENT AND PLAN,Start hepatitis A and B vaccine series because she is non-immune.,1,1,1,1
+syn-gastroenterology-00309#39,0,OTHER,ASSESSMENT AND PLAN,Hepatic steatosis:,1,0,0,0
+syn-gastroenterology-00309#40,0,OTHER,ASSESSMENT AND PLAN,Counsel on weight loss and glycemic control; no immediate pharmacologic intervention required.,1,0,0,0
+syn-gastroenterology-00309#41,0,OTHER,ASSESSMENT AND PLAN,Diabetes mellitus:,1,0,0,0
+syn-gastroenterology-00309#42,0,OTHER,ASSESSMENT AND PLAN,Continue metformin 1000 mg BID unchanged; monitor glucose per routine.,1,0,0,0
+syn-gastroenterology-00309#43,0,OTHER,ASSESSMENT AND PLAN,Follow-up with hepatology:,1,0,0,0
+syn-gastroenterology-00309#44,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Hepatology will see the patient again tomorrow.,1,0,0,0
+syn-cardiology-00063#46,1,CRITICAL,RECOMMENDATIONS,"clopidogrel 75 mg orally daily together with aspirin for 12 months, then stop clopidogrel",1,1,1,1
+syn-cardiology-00063#47,1,CRITICAL,RECOMMENDATIONS,We recommend increase atorvastatin from 20 mg to 80 mg nightly (high-intensity statin after ACS),1,1,1,1
+syn-cardiology-00063#48,1,CRITICAL,RECOMMENDATIONS,We recommend referral to outpatient cardiac rehabilitation,1,1,1,1
+syn-cardiology-00063#49,0,INPATIENT_PLAN,RECOMMENDATIONS,"sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode",1,0,0,0
+syn-cardiology-00063#50,0,INPATIENT_PLAN,RECOMMENDATIONS,physical therapy mobility assessment before discharge,1,0,0,0
+syn-neurology-00065#44,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Post-status epilepticus seizure disorder:,1,0,0,0
+syn-neurology-00065#45,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,We recommend diazepam nasal spray 15 mg for a seizure lasting over 5 minutes; a second dose no sooner than 4 hours later if needed after discharge.,1,1,1,1
+syn-neurology-00065#46,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,"Start restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily after discharge.",1,1,1,1
+syn-neurology-00065#47,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,"stop lamotrigine and seek urgent care for any rash, blistering, mouth sores or fever during the re-titration after discharge.",1,1,1,1
+syn-neurology-00065#48,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Electrolyte and metabolic derangements:,1,0,0,1
+syn-neurology-00065#49,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,CK trending down; continue routine monitoring while inpatient.,1,0,0,0
+syn-neurology-00065#50,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Neurologic baseline deficits:,1,0,0,0
+syn-neurology-00065#51,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,No change; continue physical therapy as ordered.,1,0,0,0
+syn-neurology-00065#52,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Education:,1,0,0,0
+syn-neurology-00065#53,0,OTHER,IMPRESSION AND RECOMMENDATIONS,"Discussed seizure rescue plan with patient and family, emphasized prompt use of nasal spray and need for urgent evaluation of any skin reactions during lamotrigine re-titration.",1,0,0,0
+syn-neurology-00065#54,0,OTHER,IMPRESSION AND RECOMMENDATIONS,The above plan addresses seizure control and safety for discharge.,1,0,0,0
+syn-nephrology-00069#40,1,CRITICAL,IMPRESSION,avoid NSAIDs and trimethoprim-containing antibiotics (both raise potassium),0,1,1,1
+syn-nephrology-00069#42,1,CRITICAL,RECOMMENDATIONS,We recommend discontinuing the potassium chloride 20 mEq daily supplement.,1,1,1,1
+syn-nephrology-00069#43,1,CRITICAL,RECOMMENDATIONS,We recommend starting sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued.,1,1,1,1
+syn-nephrology-00069#44,0,INPATIENT_PLAN,RECOMMENDATIONS,We recommend sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry.,1,1,1,0
+syn-nephrology-00069#46,0,INPATIENT_PLAN,PLAN,Continue close cardiac monitoring until potassium stabilizes below 5.0 mmol/L.,1,0,0,0
+syn-nephrology-00069#47,0,INPATIENT_PLAN,PLAN,"Maintain current diuretic regimen, adjust as needed for volume status.",1,0,0,0
+syn-nephrology-00069#48,0,INPATIENT_PLAN,PLAN,Re-check BMP and ECG in 12 hours.,1,0,0,0
+syn-nephrology-00069#49,0,OTHER,PLAN,Educate patient on dietary potassium restriction and avoidance of over-the-counter potassium-sparing agents.,1,0,0,0
+syn-nephrology-00069#50,0,OTHER,PLAN,Arrange outpatient follow-up with nephrology within two weeks of discharge to reassess chronic potassium management and renal function.,1,1,1,1
+syn-nephrology-00069#51,0,OTHER,PLAN,END OF NOTE,1,0,0,0
+syn-cardiology-00071#37,0,OTHER,ASSESSMENT/PLAN,NSTEMI on conservative strategy - patient declined coronary angiography after shared decision-making; continue medical therapy and close monitoring.,1,0,0,0
+syn-cardiology-00071#38,1,CRITICAL,ASSESSMENT/PLAN,"Dual antiplatelet therapy - Start clopidogrel 75 mg orally daily together with aspirin for 12 months, then stop clopidogrel after discharge.",1,1,1,1
+syn-cardiology-00071#39,1,CRITICAL,ASSESSMENT/PLAN,Lipid management - Increase atorvastatin from 20 mg to 80 mg nightly (high-intensity statin after ACS).,1,1,1,1
+syn-cardiology-00071#40,1,CRITICAL,ASSESSMENT/PLAN,Post-discharge laboratory monitoring - Obtain lipid panel and ALT 4-8 weeks after discharge (LDL goal below 55-70 mg/dL).,1,1,1,1
+syn-cardiology-00071#41,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Renal function - Monitor creatinine daily while inpatient; adjust renally cleared drugs as needed.,1,0,0,0
+syn-cardiology-00071#42,0,OTHER,ASSESSMENT/PLAN,Anemia - Observe hemoglobin trend; no transfusion required at this time.,1,0,0,0
+syn-cardiology-00071#43,0,OTHER,ASSESSMENT/PLAN,"Education - Reviewed signs of bleeding, importance of medication adherence, and activity restrictions with patient and family.",1,0,0,0
+syn-cardiology-00071#44,0,INPATIENT_PLAN,ASSESSMENT/PLAN,The consult team will re-evaluate in 24 hours or sooner if clinical status changes.,1,0,0,0
+syn-nephrology-00155#45,1,CRITICAL,IMPRESSION,dietary sodium below 2 g/day,0,1,1,1
+syn-nephrology-00155#48,1,CRITICAL,RECOMMENDATIONS,"losartan 25 mg daily for proteinuria, titrating toward 100 mg as blood pressure and potassium allow",1,1,1,1
+syn-nephrology-00155#49,0,INPATIENT_PLAN,RECOMMENDATIONS,furosemide 80 mg IV twice daily targeting net negative 1-2 L/day,1,1,1,0
+syn-nephrology-00155#50,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP daily during IV diuresis,1,0,0,0
+syn-nephrology-00155#51,0,INPATIENT_PLAN,RECOMMENDATIONS,standing weight every morning with strict intake and output,1,0,1,0
+syn-nephrology-00155#52,1,CRITICAL,RECOMMENDATIONS,We recommend BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB,1,1,1,1
+syn-nephrology-00155#53,1,CRITICAL,RECOMMENDATIONS,The patient should follow up in nephrology clinic in 1-2 weeks to review kidney biopsy and serology results and decide on immunosuppression,1,1,1,1
+syn-gastroenterology-00303#35,1,CRITICAL,IMPRESSION,"Indeterminate 2.4 cm solid lesion in segment 6; low suspicion for hepatocellular carcinoma given normal AFP (not ordered), low FIB-4, and lack of risk factors. outpatient vibration-controlled transien",0,0,1,1
+syn-gastroenterology-00303#39,1,CRITICAL,RECOMMENDATIONS,repeat liver panel in 3 months,1,1,1,1
+syn-gastroenterology-00303#40,1,CRITICAL,RECOMMENDATIONS,7-10% weight loss through diet and exercise over 6-12 months,1,1,1,1
+syn-gastroenterology-00303#41,0,INPATIENT_PLAN,RECOMMENDATIONS,dietitian consult before discharge for nutrition counseling,1,0,0,0
+syn-nephrology-00149#46,0,OTHER,ASSESSMENT AND PLAN,"Nephrotic syndrome, presumed primary glomerular disease (likely membranous nephropathy given age, lipid profile, and lack of secondary causes).",1,0,0,0
+syn-nephrology-00149#47,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Furosemide 80 mg IV twice daily targeting net negative 1-2 L/day while inpatient.,1,0,0,0
+syn-nephrology-00149#48,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Standing weight every morning with strict intake and output while inpatient.,1,0,0,0
+syn-nephrology-00149#49,0,OTHER,ASSESSMENT AND PLAN,Continue lisinopril for RAAS blockade.,1,0,0,0
+syn-nephrology-00149#50,1,CRITICAL,ASSESSMENT AND PLAN,The patient should stop amlodipine 10 mg daily (worsens edema); blood pressure to be managed with RAAS blockade.,1,1,1,1
+syn-nephrology-00149#51,0,RULED_OUT,ASSESSMENT AND PLAN,"No monoclonal protein on serum immunofixation, normal free light chain ratio.",1,0,0,0
+syn-nephrology-00149#52,0,OTHER,ASSESSMENT AND PLAN,Hyperlipidemia secondary to nephrotic syndrome.,1,0,0,0
+syn-nephrology-00149#53,0,OTHER,ASSESSMENT AND PLAN,Continue atorvastatin; consider addition of a PCSK9 inhibitor if LDL remains >190 mg/dL after proteinuria improves (no new orders at this time).,1,0,0,0
+syn-nephrology-00149#54,0,OTHER,ASSESSMENT AND PLAN,Edema management and fluid balance.,1,0,0,0
+syn-nephrology-00149#55,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Furosemide 80 mg IV twice daily targeting net negative 1-2 L/day while inpatient.,1,0,0,0
+syn-nephrology-00149#56,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Standing weight every morning with strict intake and output while inpatient.,1,0,0,0
+syn-nephrology-00149#57,0,OTHER,ASSESSMENT AND PLAN,Discharge planning for long-term edema control.,1,0,0,0
+syn-nephrology-00149#58,1,CRITICAL,ASSESSMENT AND PLAN,Would consider furosemide 40 mg orally twice daily for edema after discharge.,1,1,1,1
+syn-nephrology-00149#59,1,CRITICAL,ASSESSMENT AND PLAN,Daily home weights; call if weight changes by more than 1 kg/day or 2 kg/week after discharge.,1,1,1,1
+syn-nephrology-00149#60,1,CRITICAL,ASSESSMENT AND PLAN,Dietary sodium below 2 g/day after discharge.,1,1,1,1
+syn-nephrology-00149#61,0,OTHER,ASSESSMENT AND PLAN,Follow-up.,1,0,0,0
+syn-nephrology-00149#62,0,OTHER,ASSESSMENT AND PLAN,"Outpatient nephrology follow-up in 2 weeks to reassess proteinuria, albumin, and response to diuretics.",1,1,1,1
+syn-nephrology-00149#63,0,OTHER,ASSESSMENT AND PLAN,Lipid clinic referral as needed.,1,1,1,1
+syn-nephrology-00149#64,0,OTHER,ASSESSMENT AND PLAN,The above plan addresses the acute inpatient needs and outlines clear post-discharge actions.,1,0,0,0
+syn-nephrology-00149#65,0,OTHER,ASSESSMENT AND PLAN,No further recommendations are indicated at this time.,1,0,0,0
+syn-cardiology-00061#10,0,DONE_INPATIENT,HISTORY OF PRESENT ILLNESS,The patient declined coronary angiography after shared decision-making and elected a conservative medical strategy. clopidogrel 300 mg loading dose on day 1.,0,0,1,0
+syn-cardiology-00061#45,0,OTHER,ASSESSMENT AND PLAN,"NSTEMI, medically managed:",1,0,0,0
+syn-cardiology-00061#46,1,CRITICAL,ASSESSMENT AND PLAN,increase atorvastatin from 20 mg to 80 mg nightly (high-intensity statin after ACS),1,1,1,1
+syn-cardiology-00061#47,1,CRITICAL,ASSESSMENT AND PLAN,"The patient should take clopidogrel 75 mg orally daily together with aspirin for 12 months, then stop clopidogrel.",1,1,1,1
+syn-cardiology-00061#48,1,CRITICAL,ASSESSMENT AND PLAN,We will prescribe pantoprazole 40 mg orally daily for GI protection while on dual antiplatelet therapy.,1,1,1,1
+syn-cardiology-00061#49,0,OTHER,ASSESSMENT AND PLAN,"Continue metoprolol, lisinopril, and furosemide as tolerated.",1,0,0,0
+syn-cardiology-00061#50,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Monitor renal function daily.,1,0,0,0
+syn-cardiology-00061#51,0,OTHER,ASSESSMENT AND PLAN,Chronic kidney disease stage 3:,1,0,0,0
+syn-cardiology-00061#52,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Maintain current renally-adjusted medication doses, avoid nephrotoxic agents, repeat BMP in 48 hours.",1,0,0,0
+syn-cardiology-00061#53,0,OTHER,ASSESSMENT AND PLAN,Hyperlipidemia:,1,0,0,0
+syn-cardiology-00061#54,0,HISTORY,ASSESSMENT AND PLAN,atorvastatin 20 mg nightly for hyperlipidemia for years (now intensified per above).,1,0,0,0
+syn-cardiology-00061#55,0,OTHER,ASSESSMENT AND PLAN,Mobility and discharge planning:,1,0,0,0
+syn-cardiology-00061#56,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,physical therapy mobility assessment before discharge,1,0,0,0
+syn-cardiology-00061#57,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Arrange home health nursing for medication reconciliation.,1,0,1,1
+syn-cardiology-00061#58,0,OTHER,ASSESSMENT AND PLAN,Gastrointestinal safety:,1,0,0,0
+syn-cardiology-00061#59,0,RULED_OUT,ASSESSMENT AND PLAN,no melena or hematochezia; stool test without occult blood,1,0,0,0
+syn-hematology_oncology-00087#41,0,OTHER,ASSESSMENT AND PLAN,Suspected lymphoma:,1,0,0,0
+syn-hematology_oncology-00087#42,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Oncology will see the patient again after the biopsy.,1,1,0,0
+syn-hematology_oncology-00087#43,1,CRITICAL,ASSESSMENT AND PLAN,Transthoracic echocardiogram before anthracycline-based chemotherapy.,1,0,1,1
+syn-hematology_oncology-00087#44,1,CRITICAL,ASSESSMENT AND PLAN,Hematology-oncology clinic within 7 days to review the final pathology and plan treatment.,1,1,1,1
+syn-hematology_oncology-00087#45,0,OTHER,ASSESSMENT AND PLAN,Tumor lysis syndrome prophylaxis:,1,0,0,0
+syn-hematology_oncology-00087#46,1,CRITICAL,ASSESSMENT AND PLAN,Allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH.,1,1,1,1
+syn-hematology_oncology-00087#47,1,CRITICAL,ASSESSMENT AND PLAN,First allopurinol dose today after the morning labs.,1,1,1,1
+syn-hematology_oncology-00087#48,1,CRITICAL,ASSESSMENT AND PLAN,"CBC, CMP, LDH and uric acid at the oncology visit.",1,1,0,1
+syn-hematology_oncology-00087#49,0,OTHER,ASSESSMENT AND PLAN,General inpatient care:,1,0,0,0
+syn-hematology_oncology-00087#50,0,OTHER,ASSESSMENT AND PLAN,"Continue supportive care, pain management, and monitor vitals.",1,0,0,0
+syn-hematology_oncology-00087#51,0,OTHER,ASSESSMENT AND PLAN,Thank you.,1,0,0,0
+syn-hematology_oncology-00287#48,1,CRITICAL,RECOMMENDATIONS,Would consider deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00287#49,1,CRITICAL,RECOMMENDATIONS,Baseline and then yearly hearing and eye examinations while on deferasirox.,1,1,1,1
+syn-hematology_oncology-00287#50,1,CRITICAL,RECOMMENDATIONS,We will stop the over-the-counter iron supplement.,1,1,1,1
+syn-hematology_oncology-00287#51,0,INPATIENT_PLAN,RECOMMENDATIONS,Furosemide 20 mg IV with each further unit.,1,0,0,0
+syn-nephrology-00139#36,0,OTHER,ASSESSMENT AND PLAN,"Nephrotic syndrome, likely primary glomerular disease.",1,0,0,0
+syn-nephrology-00139#37,1,CRITICAL,ASSESSMENT AND PLAN,Start furosemide 40 mg orally twice daily for edema after discharge.,1,1,1,1
+syn-nephrology-00139#38,1,CRITICAL,ASSESSMENT AND PLAN,The patient should avoid NSAIDs after discharge.,1,1,1,1
+syn-nephrology-00139#39,1,CRITICAL,ASSESSMENT AND PLAN,BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB.,1,1,1,1
+syn-nephrology-00139#40,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,BMP daily during IV diuresis.,1,0,0,0
+syn-nephrology-00139#41,0,OTHER,ASSESSMENT AND PLAN,Volume overload.,1,0,0,0
+syn-nephrology-00139#42,0,DONE_INPATIENT,ASSESSMENT AND PLAN,Furosemide 80 mg IV in the emergency department with brisk diuresis.,1,0,0,0
+syn-nephrology-00139#43,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Furosemide 80 mg IV twice daily targeting net negative 1-2 L/day.,1,1,1,0
+syn-nephrology-00139#44,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Continue daily BMP monitoring while inpatient.,1,0,0,0
+syn-nephrology-00139#45,0,OTHER,ASSESSMENT AND PLAN,Dyslipidemia secondary to nephrotic syndrome.,1,0,0,0
+syn-nephrology-00139#46,0,OTHER,ASSESSMENT AND PLAN,No immediate pharmacologic intervention; re-evaluate lipid panel after edema improves.,1,0,0,0
+syn-nephrology-00139#47,0,OTHER,ASSESSMENT AND PLAN,Hypertension.,1,0,0,0
+syn-nephrology-00139#48,0,OTHER,ASSESSMENT AND PLAN,Blood pressure will be managed with titration of an angiotensin receptor blocker once volume status is optimized; outpatient monitoring planned.,1,0,0,0
+syn-nephrology-00139#49,0,OTHER,ASSESSMENT AND PLAN,Rule out monoclonal gammopathy.,1,0,0,0
+syn-nephrology-00139#50,0,RULED_OUT,ASSESSMENT AND PLAN,"No monoclonal protein on serum immunofixation, normal free light chain ratio.",1,0,0,0
+syn-nephrology-00139#52,0,OTHER,DISPOSITION,Patient will remain inpatient for diuretic titration and electrolyte monitoring.,1,0,0,0
+syn-nephrology-00139#53,0,OTHER,DISPOSITION,"Education provided regarding fluid restriction, low-sodium diet, and the importance of avoiding NSAIDs.",1,0,0,0
+syn-pulmonology-00089#45,0,OTHER,ASSESSMENT AND PLAN,Pulmonary embolism:,1,0,0,0
+syn-pulmonology-00089#46,1,CRITICAL,ASSESSMENT AND PLAN,"The patient should take apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00089#47,1,CRITICAL,ASSESSMENT AND PLAN,Stop aspirin 81 mg while on apixaban.,1,1,1,1
+syn-pulmonology-00089#48,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Pulmonary embolism response team will see the patient again tomorrow.,1,0,0,0
+syn-pulmonology-00089#49,0,OTHER,ASSESSMENT AND PLAN,Deep vein thrombosis:,1,0,0,0
+syn-pulmonology-00089#50,0,OTHER,ASSESSMENT AND PLAN,"Continue apixaban as above, which will also treat the popliteal DVT.",1,0,0,0
+syn-pulmonology-00089#51,0,OTHER,ASSESSMENT AND PLAN,Outpatient follow-up:,1,0,0,0
+syn-pulmonology-00089#52,1,CRITICAL,ASSESSMENT AND PLAN,We will arrange a ventilation-perfusion scan and echocardiogram at 3 months if dyspnea persists to screen for chronic thromboembolic pulmonary hypertension.,1,1,1,1
+syn-pulmonology-00089#53,1,CRITICAL,ASSESSMENT AND PLAN,"We will advise the patient to walk every 1-2 hours, stay hydrated and wear compression stockings on journeys over 4 hours.",1,1,1,1
+syn-pulmonology-00089#54,0,OTHER,ASSESSMENT AND PLAN,Education:,1,0,0,0
+syn-pulmonology-00089#55,0,OTHER,ASSESSMENT AND PLAN,"Discussed signs of bleeding, importance of adherence, and activity modifications.",1,0,0,0
+syn-pulmonology-00089#56,0,OTHER,ASSESSMENT AND PLAN,Disposition:,1,0,0,0
+syn-pulmonology-00089#57,0,OTHER,ASSESSMENT AND PLAN,Patient will be discharged on apixaban per plan; outpatient hematology/vascular follow-up to be coordinated by primary team.,1,0,0,0
+syn-pulmonology-00089#59,1,CRITICAL,HOSPITAL COURSE (HPI),First apixaban 10 mg dose was given this morning when heparin was stopped.,0,1,1,1
+syn-hematology_oncology-00085#35,1,CRITICAL,RECOMMENDATIONS,"Hold all steroids, including dexamethasone as an antiemetic, until biopsy tissue is obtained.",1,1,1,1
+syn-hematology_oncology-00085#36,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncology will see the patient again after the biopsy.,1,1,0,1
+syn-hematology_oncology-00085#37,1,CRITICAL,RECOMMENDATIONS,"After discharge, no corticosteroids until the pathology is final (they can obscure the diagnosis).",1,1,1,1
+syn-hematology_oncology-00085#38,1,CRITICAL,RECOMMENDATIONS,"After discharge, we recommend a transthoracic echocardiogram before anthracycline-based chemotherapy.",1,1,1,1
+syn-hematology_oncology-00085#39,1,CRITICAL,RECOMMENDATIONS,"CBC, CMP, LDH and uric acid at the oncology visit.",1,1,1,1
+syn-pulmonology-00081#13,0,HISTORY,MEDICATIONS ON ADMISSION,"Enoxaparin 40 mg SC daily started on day 1, acetaminophen PRN, ondansetron PRN.",0,0,1,0
+syn-pulmonology-00081#42,1,CRITICAL,RECOMMENDATIONS,"on journeys over 4 hours, walk every 1-2 hours, stay hydrated and wear compression stockings",1,0,1,1
+syn-pulmonology-00081#43,1,CRITICAL,RECOMMENDATIONS,PCP visit within 1-2 weeks to review symptoms and medication access,1,1,1,1
+syn-pulmonology-00081#44,0,INPATIENT_PLAN,RECOMMENDATIONS,CBC tomorrow morning,1,0,0,0
+syn-pulmonology-00081#45,0,OTHER,RECOMMENDATIONS,The patient will continue therapeutic anticoagulation with transition to oral agent per standard protocol.,1,0,0,0
+syn-pulmonology-00081#46,0,OTHER,RECOMMENDATIONS,No additional imaging or interventions are indicated at this time.,1,0,0,0
+syn-hematology_oncology-00277#44,1,CRITICAL,RECOMMENDATIONS,Start deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00277#45,1,CRITICAL,RECOMMENDATIONS,Baseline and then yearly hearing and eye examinations while on deferasirox.,1,1,1,1
+syn-hematology_oncology-00277#46,0,INPATIENT_PLAN,RECOMMENDATIONS,We will follow along.,1,0,0,0
+syn-hematology_oncology-00277#47,0,OTHER,RECOMMENDATIONS,Please let us know if additional information is needed.,1,0,0,0
+syn-cardiology-00021#42,0,INPATIENT_PLAN,RECOMMENDATIONS,IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output should be administered while inpatient.,1,0,0,0
+syn-cardiology-00021#43,1,CRITICAL,RECOMMENDATIONS,The patient should have furosemide increased from 40 mg once daily to 40 mg twice daily by mouth.,1,1,1,1
+syn-cardiology-00021#44,1,CRITICAL,RECOMMENDATIONS,We will avoid NSAIDs and nondihydropyridine calcium-channel blockers after discharge.,1,1,1,1
+syn-cardiology-00021#45,0,OTHER,RECOMMENDATIONS,Please let us know if further assistance is needed.,1,0,0,0
+syn-cardiology-00021#46,0,OTHER,RECOMMENDATIONS,"Respectfully,",1,0,0,0
+syn-cardiology-00021#47,0,OTHER,RECOMMENDATIONS,Cardiology Consult Fellow,1,0,0,0
+syn-hematology_oncology-00291#42,0,OTHER,ASSESSMENT/PLAN,Symptomatic anemia secondary to iron overload in transfusion-dependent MDS.,1,0,0,0
+syn-hematology_oncology-00291#43,1,CRITICAL,ASSESSMENT/PLAN,Deferasirox 14 mg/kg PO daily after discharge.,1,1,1,1
+syn-hematology_oncology-00291#44,1,CRITICAL,ASSESSMENT/PLAN,"We recommend creatinine weekly for the first month then monthly, and liver enzymes every 2 weeks for the first month then monthly while on deferasirox.",1,1,1,1
+syn-hematology_oncology-00291#45,1,CRITICAL,ASSESSMENT/PLAN,Stop the over-the-counter iron supplement.,1,1,1,1
+syn-hematology_oncology-00291#46,0,HISTORY,ASSESSMENT/PLAN,Ferrous sulfate 325 mg PO daily self-started 6 months ago.,1,1,0,0
+syn-hematology_oncology-00291#47,0,DONE_INPATIENT,ASSESSMENT/PLAN,Iron supplement held since admission.,1,0,0,0
+syn-hematology_oncology-00291#48,0,RULED_OUT,ASSESSMENT/PLAN,No circulating blasts on peripheral smear.,1,0,0,0
+syn-hematology_oncology-00291#49,0,INPATIENT_PLAN,ASSESSMENT/PLAN,We will follow along during this admission.,1,0,0,0
+syn-hematology_oncology-00291#50,0,DONE_INPATIENT,ASSESSMENT/PLAN,Received 2 units of leukoreduced PRBCs with furosemide 20 mg IV between units.,1,0,0,0
+syn-hematology_oncology-00291#51,0,RULED_OUT,ASSESSMENT/PLAN,Vitamin B12 and folate within normal limits.,1,0,0,0
+syn-hematology_oncology-00291#52,0,OTHER,ASSESSMENT/PLAN,"The plan focuses on iron chelation, monitoring for renal and hepatic toxicity, and cessation of unnecessary oral iron.",1,0,0,0
+syn-hematology_oncology-00291#53,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Continue current supportive care and transfusion as needed.,1,0,0,0
+syn-hematology_oncology-00291#54,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Will reassess labs in 3 days and adjust chelation dose if toxicity emerges.,1,1,0,1
+syn-gastroenterology-00305#30,1,CRITICAL,IMPRESSIONS,Repeat liver panel in 3 months.,0,1,1,1
+syn-gastroenterology-00305#32,1,CRITICAL,IMPRESSIONS,"Hepatology clinic within 6 weeks, after the MRI.",0,1,1,1
+syn-gastroenterology-00305#34,1,CRITICAL,RECOMMENDATIONS,The patient should receive hepatitis A and B vaccine series because he is non-immune.,1,1,1,1
+syn-gastroenterology-00305#35,1,CRITICAL,RECOMMENDATIONS,Outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease.,1,1,1,1
+syn-gastroenterology-00305#36,1,CRITICAL,RECOMMENDATIONS,"Hepatology clinic within 6 weeks, after the MRI.",1,1,1,1
+syn-pulmonology-00077#35,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Acute pulmonary embolism with low-risk sPESI:,1,0,0,0
+syn-pulmonology-00077#36,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,Ambulate as tolerated; bed rest not needed.,1,0,0,0
+syn-pulmonology-00077#37,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,Telemetry overnight.,1,0,0,0
+syn-pulmonology-00077#38,0,INPATIENT_PLAN,IMPRESSION AND RECOMMENDATIONS,Pulmonary embolism response team will see the patient again tomorrow.,1,0,0,0
+syn-pulmonology-00077#39,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Continue therapeutic anticoagulation with low-molecular-weight heparin; transition to oral anticoagulant per standard protocol when stable.,1,0,0,0
+syn-pulmonology-00077#40,0,RULED_OUT,IMPRESSION AND RECOMMENDATIONS,No mass or lymphadenopathy on the chest CT.,1,0,0,0
+syn-pulmonology-00077#41,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,"We will on journeys over 4 hours, walk every 1-2 hours, stay hydrated and wear compression stockings.",1,1,1,1
+syn-pulmonology-00077#42,1,CRITICAL,IMPRESSION AND RECOMMENDATIONS,PCP visit within 1-2 weeks to review symptoms and medication access.,1,1,1,1
+syn-pulmonology-00077#43,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Deep vein thrombosis of left popliteal vein:,1,0,0,0
+syn-pulmonology-00077#44,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Managed with same anticoagulation regimen; encourage early ambulation.,1,0,0,0
+syn-pulmonology-00077#45,0,OTHER,IMPRESSION AND RECOMMENDATIONS,"Asthma, mild:",1,0,0,0
+syn-pulmonology-00077#46,0,OTHER,IMPRESSION AND RECOMMENDATIONS,Continue inhaled corticosteroid/long-acting beta-agonist; no change needed.,1,0,0,0
+syn-pulmonology-00077#48,0,OTHER,PLAN SUMMARY,The patient will remain inpatient for observation while anticoagulation is bridged.,1,0,0,0
+syn-pulmonology-00077#49,0,OTHER,PLAN SUMMARY,Daily assessment of bleeding risk and renal function will be performed.,1,0,0,0
+syn-pulmonology-00077#50,0,OTHER,PLAN SUMMARY,Education on signs of recurrence and bleeding provided.,1,0,0,0
+syn-pulmonology-00077#51,0,OTHER,PLAN SUMMARY,"Discharge planning will include prescription for a direct oral anticoagulant, instructions for compression stockings, and the outpatient follow-up outlined above.",1,0,0,0
+syn-neurology-00253#51,0,OTHER,ASSESSMENT AND PLAN,Subdural hematoma:,1,0,0,0
+syn-neurology-00253#52,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Continue neurologic checks q4h while inpatient, monitor for any increase in headache, focal deficit, or decline in GCS.",1,0,0,0
+syn-neurology-00253#53,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees.,1,0,1,0
+syn-neurology-00253#54,1,CRITICAL,ASSESSMENT AND PLAN,neurosurgery clinic in 3-4 weeks,1,1,1,1
+syn-neurology-00253#55,1,CRITICAL,ASSESSMENT AND PLAN,We recommend home blood pressure checks with a systolic target below 140 mmHg after discharge.,1,1,1,1
+syn-neurology-00253#56,0,OTHER,ASSESSMENT AND PLAN,Anticoagulation management:,1,0,0,0
+syn-neurology-00253#57,0,OTHER,ASSESSMENT AND PLAN,Apixaban held during acute bleed; will reassess need for resumption after neurosurgery clearance.,1,0,0,0
+syn-neurology-00253#58,0,OTHER,ASSESSMENT AND PLAN,No further reversal agents needed now that coagulation parameters are normalized.,1,0,0,0
+syn-neurology-00253#59,0,OTHER,ASSESSMENT AND PLAN,Hypertension:,1,0,0,0
+syn-neurology-00253#60,0,OTHER,ASSESSMENT AND PLAN,Maintain current oral antihypertensives; target systolic <140 mmHg per discharge plan.,1,0,0,1
+syn-neurology-00253#61,0,OTHER,ASSESSMENT AND PLAN,Orthopedic injury:,1,0,0,0
+syn-neurology-00253#62,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Orthopedics to continue cast management; physical therapy as tolerated.,1,0,0,0
+syn-neurology-00253#63,0,OTHER,ASSESSMENT AND PLAN,Disposition:,1,0,0,0
+syn-neurology-00253#64,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,"Remain inpatient for neurologic observation until stable, then coordinate discharge with primary team and arrange outpatient follow-up as above.",1,0,0,0
+syn-hematology_oncology-00097#15,0,HISTORY,MEDICATIONS,"Lisinopril 20 mg daily, atorvastatin 40 mg nightly, aspirin 81 mg daily, prednisone burst 2 months ago from urgent care for a presumed allergic reaction.",0,1,0,0
+syn-hematology_oncology-00097#48,1,CRITICAL,RECOMMENDATIONS,"CBC, CMP, LDH and uric acid at the oncology visit.",1,1,0,1
+syn-hematology_oncology-00097#49,1,CRITICAL,RECOMMENDATIONS,Start allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH.,1,1,1,1
+syn-hematology_oncology-00097#50,1,CRITICAL,RECOMMENDATIONS,The patient should have a bone marrow biopsy only if the PET-CT or the lymphoma subtype requires it.,1,1,1,1
+syn-hematology_oncology-00097#51,1,CRITICAL,RECOMMENDATIONS,Suggest no corticosteroids until the pathology is final (they can obscure the diagnosis).,1,1,1,1
+syn-hematology_oncology-00097#52,1,CRITICAL,RECOMMENDATIONS,first allopurinol dose today after the morning labs.,1,1,1,1
+syn-hematology_oncology-00097#53,0,OTHER,RECOMMENDATIONS,END OF NOTE,1,0,0,0
+syn-cardiology-00033#23,0,DONE_INPATIENT,PLAN/ASSESSMENT,"IV furosemide 80 mg twice daily for 4 days, net negative 6 liters.",1,0,0,0
+syn-cardiology-00033#24,0,INPATIENT_PLAN,PLAN/ASSESSMENT,BMP every morning while on IV diuretics.,1,0,0,0
+syn-cardiology-00033#25,1,CRITICAL,PLAN/ASSESSMENT,"BMP (potassium, creatinine) within 1 week of discharge after the diuretic and heart failure medication changes.",1,1,1,1
+syn-cardiology-00033#26,1,CRITICAL,PLAN/ASSESSMENT,Would consider dapagliflozin 10 mg orally once daily.,1,1,1,1
+syn-cardiology-00033#27,1,CRITICAL,PLAN/ASSESSMENT,Repeat TTE after 3 months on optimized therapy to reassess LVEF for a primary-prevention ICD.,1,1,1,1
+syn-cardiology-00033#28,0,OTHER,PLAN/ASSESSMENT,"Continue current GDMT (ACE-I/ARB/ARNI, beta-blocker) unchanged; no new inpatient orders beyond above.",1,0,0,0
+syn-cardiology-00033#29,0,OTHER,PLAN/ASSESSMENT,"Overall, patient is responding to aggressive diuresis with net negative balance and modest symptom improvement.",1,0,0,0
+syn-gastroenterology-00045#50,0,OTHER,ASSESSMENT/PLAN,Acute variceal hemorrhage now controlled after endoscopic band ligation; patient is hemodynamically stable.,1,0,0,0
+syn-gastroenterology-00045#51,0,RULED_OUT,ASSESSMENT/PLAN,No gastric varices or bleeding portal hypertensive gastropathy.,1,0,0,0
+syn-gastroenterology-00045#52,0,INPATIENT_PLAN,ASSESSMENT/PLAN,Continue ceftriaxone 1 g IV daily until discharge.,1,0,0,0
+syn-gastroenterology-00045#53,1,CRITICAL,ASSESSMENT/PLAN,"We recommend repeat EGD with band ligation in 2-4 weeks, then every 2-4 weeks until the varices are eradicated after discharge.",1,1,1,1
+syn-gastroenterology-00045#54,1,CRITICAL,ASSESSMENT/PLAN,We recommend complete and permanent alcohol abstinence after discharge.,1,1,1,1
+syn-gastroenterology-00045#55,0,OTHER,ASSESSMENT/PLAN,Maintain current beta-blocker therapy for primary prophylaxis of variceal re-bleed.,1,0,0,0
+syn-gastroenterology-00045#56,0,INPATIENT_PLAN,ASSESSMENT/PLAN,"Monitor hemoglobin daily, platelets and INR every 48 hours, and adjust transfusion thresholds per protocol.",1,0,0,0
+syn-gastroenterology-00045#57,0,OTHER,ASSESSMENT/PLAN,"Counsel patient and family on liver disease trajectory, need for abstinence, and potential referral for transplant evaluation if decompensation recurs.",1,1,0,1
+syn-gastroenterology-00041#45,0,OTHER,ASSESSMENT AND PLAN,Acute variceal hemorrhage secondary to portal hypertension:,1,0,0,0
+syn-gastroenterology-00041#46,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Continue octreotide infusion while inpatient.,1,0,0,0
+syn-gastroenterology-00041#47,0,DONE_INPATIENT,ASSESSMENT AND PLAN,She received 2 units of packed red cells with a restrictive hemoglobin target of 7-8 g/dL.,1,0,0,0
+syn-gastroenterology-00041#48,1,CRITICAL,ASSESSMENT AND PLAN,"The patient should repeat esophagogastroduodenoscopy with band ligation in 2-4 weeks, then every 2-4 weeks until the varices are eradicated.",1,1,1,1
+syn-gastroenterology-00041#49,0,OTHER,ASSESSMENT AND PLAN,Secondary prophylaxis of spontaneous bacterial peritonitis:,1,0,0,0
+syn-gastroenterology-00041#50,1,CRITICAL,ASSESSMENT AND PLAN,We will prescribe ciprofloxacin 500 mg by mouth twice daily to complete 7 days of antibiotic prophylaxis.,1,1,1,1
+syn-gastroenterology-00041#51,0,OTHER,ASSESSMENT AND PLAN,Alcohol use disorder:,1,0,0,0
+syn-gastroenterology-00041#52,1,CRITICAL,ASSESSMENT AND PLAN,She must maintain complete and permanent alcohol abstinence.,1,1,1,1
+syn-gastroenterology-00041#53,0,OTHER,ASSESSMENT AND PLAN,Referral to inpatient addiction counseling has been arranged; outpatient support groups will be discussed at discharge.,1,1,1,1
+syn-gastroenterology-00041#54,0,OTHER,ASSESSMENT AND PLAN,Cirrhosis management:,1,0,0,0
+syn-gastroenterology-00041#55,0,OTHER,ASSESSMENT AND PLAN,Continue lactulose for encephalopathy prophylaxis.,1,0,0,0
+syn-gastroenterology-00041#56,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Monitor electrolytes and renal function daily.,1,0,0,0
+syn-gastroenterology-00041#57,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Repeat liver panel and coagulation profile every 48 hours.,1,0,0,0
+syn-gastroenterology-00041#58,0,OTHER,ASSESSMENT AND PLAN,Disposition and follow-up:,1,0,0,0
+syn-gastroenterology-00041#59,0,OTHER,ASSESSMENT AND PLAN,Ensure that the patient has a prescription for ciprofloxacin and instructions for alcohol abstinence.,1,1,0,1
+syn-pulmonology-00079#27,1,CRITICAL,DATA,First apixaban 10 mg dose given this morning when heparin was stopped.,0,1,1,1
+syn-pulmonology-00079#31,1,CRITICAL,RECOMMENDATIONS,"On journeys over 4 hours, walk every 1-2 hours, stay hydrated and wear compression stockings.",1,0,1,1
+syn-pulmonology-00079#32,1,CRITICAL,RECOMMENDATIONS,"Would consider apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months.",1,1,1,1
+syn-pulmonology-00079#33,1,CRITICAL,RECOMMENDATIONS,CBC and creatinine 4 weeks after starting apixaban.,1,1,1,1
+syn-pulmonology-00079#34,0,INPATIENT_PLAN,RECOMMENDATIONS,CBC tomorrow morning.,1,0,0,0
+syn-pulmonology-00079#35,0,RULED_OUT,RECOMMENDATIONS,No hypotension or shock; systemic thrombolysis not indicated.,1,0,0,0
+syn-gastroenterology-00307#39,0,OTHER,ASSESSMENT AND PLAN,"Indeterminate hepatic lesion, segment 6:",1,0,0,0
+syn-gastroenterology-00307#40,0,OTHER,ASSESSMENT AND PLAN,"Imaging characteristics are non-specific; differential includes focal fat sparing, hepatic adenoma, focal nodular hyperplasia, or early hepatocellular carcinoma.",1,0,0,0
+syn-gastroenterology-00307#41,0,RULED_OUT,ASSESSMENT AND PLAN,"No primary tumor on CT chest, abdomen and pelvis; CEA normal.",1,0,0,0
+syn-gastroenterology-00307#42,1,CRITICAL,ASSESSMENT AND PLAN,The patient should obtain an outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease.,1,1,1,1
+syn-gastroenterology-00307#43,0,OTHER,ASSESSMENT AND PLAN,Hepatic steatosis / metabolic liver disease:,1,0,0,0
+syn-gastroenterology-00307#44,0,OTHER,ASSESSMENT AND PLAN,FIB-4 1.6 suggests low risk for advanced fibrosis but staging is warranted given the lesion.,1,0,0,0
+syn-gastroenterology-00307#45,1,CRITICAL,ASSESSMENT AND PLAN,"We recommend limiting alcohol, ideally abstain, given steatotic liver disease.",1,1,1,1
+syn-gastroenterology-00307#46,1,CRITICAL,ASSESSMENT AND PLAN,Start HbA1c and lipid panel in 3 months.,1,1,1,1
+syn-gastroenterology-00307#47,0,OTHER,ASSESSMENT AND PLAN,Hyperlipidemia:,1,0,0,0
+syn-gastroenterology-00307#48,0,HISTORY,ASSESSMENT AND PLAN,"Atorvastatin 20 mg daily for hyperlipidemia, continued.",1,0,0,0
+syn-gastroenterology-00307#49,0,OTHER,ASSESSMENT AND PLAN,Nutrition and lifestyle:,1,0,0,0
+syn-gastroenterology-00307#50,0,INPATIENT_PLAN,ASSESSMENT AND PLAN,Dietitian consult before discharge for nutrition counseling.,1,0,0,0
+syn-gastroenterology-00307#51,0,OTHER,ASSESSMENT AND PLAN,Follow-up:,1,0,0,0
+syn-gastroenterology-00307#52,1,CRITICAL,ASSESSMENT AND PLAN,"hepatology clinic within 6 weeks, after the MRI",1,1,1,1
+syn-gastroenterology-00307#54,0,OTHER,DISPOSITION,The patient will remain on the trauma service for ongoing orthopedic and surgical care.,1,0,0,0
+syn-gastroenterology-00307#55,0,OTHER,DISPOSITION,Gastroenterology recommendations will be communicated to the primary team.,1,0,0,0
+syn-gastroenterology-00307#56,0,OTHER,DISPOSITION,All pending outpatient studies and follow-up appointments will be arranged prior to discharge.,1,0,0,0
+syn-neurology-00057#39,1,CRITICAL,IMPRESSION,We will not drive until seizure-free for 6 months.,0,1,1,1
+syn-neurology-00057#41,1,CRITICAL,RECOMMENDATIONS,"Would consider restarting lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily.",1,1,1,1
+syn-neurology-00057#42,1,CRITICAL,RECOMMENDATIONS,"Stop lamotrigine and seek urgent care for any rash, blistering, mouth sores or fever during the re-titration.",1,1,1,1
+syn-neurology-00059#4,0,OTHER,REASON FOR CONSULTATION,Convulsive status epilepticus now resolved; need recommendations for outpatient seizure management and safety.,0,0,1,0
+syn-neurology-00059#44,1,CRITICAL,RECOMMENDATIONS,We recommend an epilepsy clinic visit within 2 weeks of discharge.,1,1,1,1
+syn-neurology-00059#45,1,CRITICAL,RECOMMENDATIONS,No driving until seizure-free for 6 months.,1,1,1,1
+syn-neurology-00059#46,1,CRITICAL,RECOMMENDATIONS,Start diazepam nasal spray 15 mg for a seizure lasting over 5 minutes; a second dose no sooner than 4 hours later if needed.,1,1,1,1
+syn-neurology-00059#47,0,INPATIENT_PLAN,RECOMMENDATIONS,We recommend a speech-language pathology swallow evaluation before advancing the diet.,1,1,1,0
+syn-neurology-00059#48,0,OTHER,RECOMMENDATIONS,Please let us know if additional assistance is needed.,1,0,0,0
+syn-neurology-00059#49,0,OTHER,RECOMMENDATIONS,"Sincerely,",1,0,0,0
+syn-neurology-00059#50,0,OTHER,RECOMMENDATIONS,Neurology Consulting Senior Resident,1,0,0,0
+syn-nephrology-00057#41,1,CRITICAL,RECOMMENDATIONS,Avoid NSAIDs and trimethoprim-containing antibiotics because both raise potassium.,1,1,1,1
+syn-nephrology-00057#42,1,CRITICAL,RECOMMENDATIONS,Discontinue potassium chloride 20 mEq daily supplement.,1,0,1,1
+syn-nephrology-00057#43,1,CRITICAL,RECOMMENDATIONS,Suggest sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued.,1,1,1,1
+syn-nephrology-00057#44,1,CRITICAL,RECOMMENDATIONS,Daily home weights while on the binder; report a gain of more than 2 kg in 3 days.,1,1,1,1
+syn-nephrology-00057#45,0,INPATIENT_PLAN,RECOMMENDATIONS,Sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry.,1,0,1,0
+syn-nephrology-00057#49,0,OTHER,DISPOSITION,"Continue current heart failure regimen, monitor electrolytes daily, and follow the above plan.",1,0,0,0
+syn-hematology_oncology-00093#36,1,CRITICAL,IMPRESSION,Bone marrow involvement is uncertain; would consider bone marrow biopsy only if the PET-CT or the lymphoma subtype requires it after discharge.,0,1,1,1
+syn-hematology_oncology-00093#39,1,CRITICAL,RECOMMENDATIONS,We recommend hematology-oncology clinic within 7 days to review the final pathology and plan treatment after discharge.,1,1,1,1
+syn-hematology_oncology-00093#40,1,CRITICAL,RECOMMENDATIONS,"CBC, CMP, LDH and uric acid at the oncology visit after discharge.",1,1,1,1
+syn-hematology_oncology-00093#41,0,INPATIENT_PLAN,RECOMMENDATIONS,"Uric acid, LDH, potassium, phosphorus and creatinine daily.",1,0,0,0
+syn-hematology_oncology-00093#42,0,INPATIENT_PLAN,RECOMMENDATIONS,Oncology will see the patient again after the biopsy while inpatient.,1,1,0,0
+syn-hematology_oncology-00091#40,0,DONE_INPATIENT,HOSPITAL COURSE,Hepatitis B surface antigen and core antibody and hepatitis C antibody drawn.,0,0,1,0
+syn-hematology_oncology-00091#46,0,INPATIENT_PLAN,INPATIENT PLAN,"Hold all steroids, including dexamethasone as an antiemetic, until biopsy tissue is obtained.",1,1,1,1
+syn-hematology_oncology-00091#47,0,INPATIENT_PLAN,INPATIENT PLAN,"Excisional biopsy of the most accessible enlarged node (core biopsy if not feasible), fresh tissue for flow cytometry.",1,0,0,1
+syn-hematology_oncology-00091#48,0,INPATIENT_PLAN,INPATIENT PLAN,Oncology will see the patient again after the biopsy.,1,1,0,0
+syn-hematology_oncology-00091#50,1,CRITICAL,RECOMMENDATIONS,We recommend a transthoracic echocardiogram before anthracycline-based chemotherapy.,1,1,1,1
+syn-hematology_oncology-00091#51,1,CRITICAL,RECOMMENDATIONS,No corticosteroids until the pathology is final.,1,0,1,1
+syn-hematology_oncology-00091#52,1,CRITICAL,RECOMMENDATIONS,We will provide fertility-preservation counseling before chemotherapy if the patient wishes.,1,1,1,0
+syn-gastroenterology-00311#49,1,CRITICAL,RECOMMENDATIONS,Recommend outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease after discharge.,1,1,1,1
+syn-gastroenterology-00311#50,1,CRITICAL,RECOMMENDATIONS,"I will arrange hepatology clinic follow-up within 6 weeks, after the MRI.",1,1,1,1
+syn-gastroenterology-00311#51,1,CRITICAL,RECOMMENDATIONS,Suggest repeat liver panel in 3 months.,1,1,1,1
+syn-gastroenterology-00311#52,0,OTHER,RECOMMENDATIONS,Please let me know if additional information is needed.,1,0,0,0
+syn-gastroenterology-00311#53,0,OTHER,RECOMMENDATIONS,Thank you for asking us to evaluate this patient.,1,0,0,0
+syn-neurology-00061#29,1,CRITICAL,RECOMMENDATIONS,Never stop antiseizure medication abruptly; use a weekly pill organizer and arrange pharmacy auto-refill.,1,1,1,1
+syn-neurology-00061#30,1,CRITICAL,RECOMMENDATIONS,Follow up in the epilepsy clinic within 2 weeks of discharge.,1,1,1,1
+syn-neurology-00061#31,0,INPATIENT_PLAN,RECOMMENDATIONS,Repeat CK and creatinine tomorrow morning.,1,0,0,0
+syn-neurology-00061#32,0,OTHER,RECOMMENDATIONS,Prepared by: Neurology Fellow,1,0,0,0
+syn-neurology-00061#33,0,OTHER,RECOMMENDATIONS,Date: 2026-11-28,1,0,0,0
+syn-nephrology-00071#31,1,CRITICAL,RECOMMENDATIONS,Discontinue the potassium chloride 20 mEq daily supplement.,1,0,1,0
+syn-nephrology-00071#32,0,INPATIENT_PLAN,RECOMMENDATIONS,Repeat BMP 4 hours after treatment and again tomorrow morning.,1,0,0,0
+syn-nephrology-00071#33,1,CRITICAL,RECOMMENDATIONS,"Consider obtaining a BMP 3 days after discharge, then weekly for 4 weeks.",1,1,1,1
+syn-nephrology-00071#34,1,CRITICAL,RECOMMENDATIONS,Arrange heart failure clinic follow up in 1-2 weeks to decide on mineralocorticoid antagonist re-challenge.,1,1,1,1
+syn-pulmonology-00207#7,0,OTHER,HPI,"She required high-flow nasal cannula (HFNC) up to 50 L/min and FiO2 0.6 from day 1 through day 5, and was subsequently weaned to 2 L/min nasal cannula.",0,1,1,1
+syn-pulmonology-00207#10,0,OTHER,HPI,"With ambulation, SpO2 drops to 84% on room air and rises to only 90% on 3 L/min.",0,0,0,1
+syn-pulmonology-00207#35,0,DONE_INPATIENT,HPI,"High-flow nasal cannula up to 50 L/min and FiO2 0.6 was used on days 1-5, and the patient was weaned to 2 L/min nasal cannula.",0,0,0,1
+syn-pulmonology-00207#39,1,CRITICAL,RECOMMENDATIONS,Pulmonary rehabilitation referral.,1,1,1,1
+syn-pulmonology-00207#40,1,CRITICAL,RECOMMENDATIONS,"Start home oxygen by nasal cannula, 2 L/min at rest and 3 L/min with exertion (resting PaO2 52 mmHg) after discharge.",1,1,1,1
+syn-pulmonology-00207#41,1,CRITICAL,RECOMMENDATIONS,Suggest home pulse oximetry twice daily; seek care if SpO2 falls below 88% or breathlessness worsens after discharge.,1,1,1,1
+syn-pulmonology-00207#42,0,INPATIENT_PLAN,RECOMMENDATIONS,Titrate oxygen to SpO2 90-94% on the ward while inpatient.,1,0,0,0
+syn-pulmonology-00207#43,0,OTHER,RECOMMENDATIONS,Please let us know if additional input is needed.,1,0,0,0
+syn-hematology_oncology-00279#28,0,OTHER,ASSESSMENT/PLAN,Severe transfusion-related iron overload in the setting of MDS.,1,0,0,0
+syn-hematology_oncology-00279#29,1,CRITICAL,ASSESSMENT/PLAN,Start deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00279#30,0,DONE_INPATIENT,ASSESSMENT/PLAN,Iron supplement held since admission.,1,0,0,0
+syn-hematology_oncology-00279#31,0,RULED_OUT,ASSESSMENT/PLAN,No circulating blasts on the peripheral smear.,1,0,0,0
+syn-hematology_oncology-00279#32,0,INPATIENT_PLAN,ASSESSMENT/PLAN,We will follow along while inpatient.,1,0,0,0
+syn-hematology_oncology-00279#33,1,CRITICAL,ASSESSMENT/PLAN,Hematology clinic in 1-2 weeks after discharge.,1,1,1,1
+syn-hematology_oncology-00279#34,0,OTHER,ASSESSMENT/PLAN,The above recommendations address iron chelation and outpatient follow-up; all other findings are documented for continuity of care.,1,0,0,0
+syn-gastroenterology-00035#42,1,CRITICAL,IMPRESSION,The patient should do home heart rate and blood pressure checks; hold carvedilol and call if systolic BP is below 90 mmHg or heart pressure below 55.,0,1,1,1
+syn-gastroenterology-00035#45,1,CRITICAL,RECOMMENDATIONS,First carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00035#46,1,CRITICAL,RECOMMENDATIONS,"carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg.",1,1,1,1
+syn-gastroenterology-00299#52,0,OTHER,ASSESSMENT AND PLAN,"Indeterminate hepatic lesion, segment 6, 2.4 cm.",1,0,0,0
+syn-gastroenterology-00299#53,0,OTHER,ASSESSMENT AND PLAN,"Likely benign given solid appearance, low AFP, absence of risk factors, and low FIB-4.",1,0,0,0
+syn-gastroenterology-00299#54,0,OTHER,ASSESSMENT AND PLAN,"However, cannot exclude early HCC or focal nodular hyperplasia.",1,0,0,0
+syn-gastroenterology-00299#55,1,CRITICAL,ASSESSMENT AND PLAN,"Follow up hepatology clinic within 6 weeks, after the MRI.",1,1,1,1
+syn-gastroenterology-00299#56,1,CRITICAL,ASSESSMENT AND PLAN,We will arrange outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease.,1,1,1,1
+syn-gastroenterology-00299#57,0,OTHER,ASSESSMENT AND PLAN,Non-alcoholic fatty liver disease (NAFLD) with steatosis.,1,0,0,0
+syn-gastroenterology-00299#58,0,OTHER,ASSESSMENT AND PLAN,Continue current diabetic and lipid management.,1,0,0,0
+syn-gastroenterology-00299#59,0,OTHER,ASSESSMENT AND PLAN,"Encourage weight loss, diet modification, and exercise.",1,0,0,0
+syn-gastroenterology-00299#60,0,RULED_OUT,ASSESSMENT AND PLAN,"Smooth liver contour, normal spleen and platelets 250 × 10^9/L; no features of cirrhosis.",1,0,0,0
+syn-gastroenterology-00299#61,0,OTHER,ASSESSMENT AND PLAN,Diabetes mellitus type 2.,1,0,0,0
+syn-gastroenterology-00299#62,0,OTHER,ASSESSMENT AND PLAN,No change to metformin; monitor glycemic control.,1,0,0,0
+syn-gastroenterology-00299#63,0,OTHER,ASSESSMENT AND PLAN,Hyperlipidemia.,1,0,0,0
+syn-gastroenterology-00299#64,0,OTHER,ASSESSMENT AND PLAN,Continue atorvastatin; no adjustment needed.,1,0,0,0
+syn-gastroenterology-00299#65,0,OTHER,ASSESSMENT AND PLAN,Discharge monitoring.,1,0,0,0
+syn-gastroenterology-00299#66,1,CRITICAL,ASSESSMENT AND PLAN,HbA1c and lipid panel in 3 months.,1,1,1,1
+syn-gastroenterology-00299#68,0,OTHER,DISPOSITION,Patient will be discharged to home with outpatient hepatology follow-up as outlined.,1,0,0,0
+syn-gastroenterology-00299#69,0,OTHER,DISPOSITION,No immediate invasive intervention required at this time.,1,0,0,0
+syn-pulmonology-00203#6,0,OTHER,HISTORY OF PRESENT ILLNESS,Ambulatory testing shows SpO2 84% on room air and 90% on 3 L/min NC.,0,0,0,1
+syn-pulmonology-00203#41,1,CRITICAL,IMPRESSION,We suggest no air travel until oxygen needs are reassessed; in-flight oxygen will be required if still hypoxemic.,0,1,1,1
+syn-pulmonology-00203#43,0,INPATIENT_PLAN,RECOMMENDATIONS,Repeat ambulatory oximetry on 3 L/min on the morning of discharge to confirm the exertional flow rate.,1,1,1,1
+syn-pulmonology-00203#44,0,RULED_OUT,RECOMMENDATIONS,CT pulmonary angiography without pulmonary embolism.,1,0,0,0
+syn-pulmonology-00203#45,1,CRITICAL,RECOMMENDATIONS,We recommend a pulmonology clinic follow-up in 4-6 weeks.,1,1,1,1
+syn-pulmonology-00203#46,1,CRITICAL,RECOMMENDATIONS,We suggest no air travel until oxygen needs are reassessed; in-flight oxygen will be required if still hypoxemic.,1,1,1,1
+syn-gastroenterology-00031#45,1,CRITICAL,RECOMMENDATIONS,First carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg.,1,1,1,1
+syn-gastroenterology-00031#46,1,CRITICAL,RECOMMENDATIONS,"She will need carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg.",1,1,1,1
+syn-gastroenterology-00031#47,1,CRITICAL,RECOMMENDATIONS,"We recommend hepatology clinic follow-up within 2-4 weeks after discharge, including referral for liver transplant evaluation.",1,1,1,1
+syn-gastroenterology-00031#48,1,CRITICAL,RECOMMENDATIONS,I will arrange liver ultrasound with AFP every 6 months after discharge for HCC surveillance.,1,1,1,1
+syn-cardiology-00019#33,0,INPATIENT_PLAN,RECOMMENDATIONS,BMP every morning while on IV diuretics.,1,0,0,0
+syn-cardiology-00019#34,1,CRITICAL,RECOMMENDATIONS,"BMP (potassium, creatinine) within 1 week of discharge after the diuretic and heart failure medication changes.",1,1,1,1
+syn-cardiology-00019#35,1,CRITICAL,RECOMMENDATIONS,avoid NSAIDs and nondihydropyridine calcium-channel blockers (worsen HFrEF).,1,1,1,1
+syn-cardiology-00019#37,0,DONE_INPATIENT,OTHER ACTIONS,oral potassium chloride 40 mEq twice on day 2 for potassium 3.4.,0,0,0,1
+syn-pulmonology-00083#31,1,CRITICAL,RECOMMENDATIONS,"apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months",1,1,1,1
+syn-pulmonology-00083#32,1,CRITICAL,RECOMMENDATIONS,stop aspirin 81 mg while on apixaban,1,1,1,1
+syn-pulmonology-00083#33,1,CRITICAL,RECOMMENDATIONS,PCP visit within 1-2 weeks to review symptoms and medication access,1,1,1,1
+syn-pulmonology-00083#34,1,CRITICAL,RECOMMENDATIONS,CBC and creatinine 4 weeks after starting apixaban,1,1,1,1
+syn-pulmonology-00083#36,1,CRITICAL,INPATIENT PLAN,first apixaban 10 mg dose given this morning when heparin was stopped,1,1,1,1
+syn-pulmonology-00083#37,0,INPATIENT_PLAN,INPATIENT PLAN,CBC tomorrow morning,1,0,0,0
+syn-pulmonology-00083#38,0,INPATIENT_PLAN,INPATIENT PLAN,pulmonary embolism response team will see the patient again tomorrow,1,0,0,0
+syn-pulmonology-00083#39,0,OTHER,INPATIENT PLAN,Thank you for asking us to see this patient.,1,0,0,0
+syn-pulmonology-00083#40,0,OTHER,INPATIENT PLAN,Please let us know of any changes in her clinical status.,1,0,0,0
+syn-hematology_oncology-00285#39,1,CRITICAL,RECOMMENDATIONS,The patient should take deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload.,1,1,1,1
+syn-hematology_oncology-00285#40,1,CRITICAL,RECOMMENDATIONS,We recommend baseline and then yearly hearing and eye examinations while on deferasirox.,1,1,1,1
+syn-hematology_oncology-00285#41,1,CRITICAL,RECOMMENDATIONS,stop the over-the-counter iron supplement.,1,1,1,1
+syn-hematology_oncology-00285#42,1,CRITICAL,RECOMMENDATIONS,"The patient should have creatinine weekly for the first month then monthly, and liver enzymes every 2 weeks for the first month then monthly, while on deferasirox.",1,1,1,1
+syn-hematology_oncology-00285#43,0,INPATIENT_PLAN,RECOMMENDATIONS,Furosemide 20 mg IV with each further unit.,1,0,0,0
+syn-pulmonology-00209#6,0,OTHER,HPI,Ambulatory SpO2 fell to 84% on RA and rose to 90% on 3 L/min NC.,0,0,0,1
+syn-pulmonology-00209#10,0,DONE_INPATIENT,HPI,"Ceftriaxone and azithromycin for 3 days, stopped when procalcitonin returned low.",0,1,0,1
+syn-pulmonology-00209#45,1,CRITICAL,RECOMMENDATIONS,No air travel until oxygen needs are reassessed; in-flight oxygen required if still hypoxemic.,1,1,1,1
+syn-pulmonology-00209#46,1,CRITICAL,RECOMMENDATIONS,Pulmonology clinic in 4-6 weeks.,1,1,1,1
+syn-pulmonology-00209#47,1,CRITICAL,RECOMMENDATIONS,Full pulmonary function tests with DLCO at 3 months.,1,1,1,1
+syn-pulmonology-00209#48,0,INPATIENT_PLAN,RECOMMENDATIONS,Titrate oxygen to SpO2 90-94% on the ward.,1,0,0,0
+syn-pulmonology-00209#49,0,INPATIENT_PLAN,RECOMMENDATIONS,Repeat ambulatory oximetry on 3 L/min on the morning of discharge to confirm the exertional flow rate.,1,1,1,1

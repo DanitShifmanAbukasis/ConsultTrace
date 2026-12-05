@@ -1,0 +1,7 @@
+{
+ "model": "tfidf_lr trained without planted distractor statements (ablation)",
+ "C": 3.0,
+ "n_train_statements": 32276,
+ "threshold_synthetic_dev": 0.6310359970735299,
+ "threshold_real": 0.14679656895039098
+}

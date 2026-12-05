@@ -1,0 +1,998 @@
+{
+ "registered": "configs/primary_comparisons.yaml, sensitivity block (decision D25)",
+ "split": "real_test",
+ "subset_sizes": {
+  "all": {
+   "n_statements": 3336,
+   "n_critical": 115,
+   "n_notes": 60
+  },
+  "without_a1_decided": {
+   "n_statements": 3317,
+   "n_critical": 101,
+   "n_notes": 60
+  },
+  "both_annotators_critical": {
+   "n_statements": 91,
+   "n_critical": 91,
+   "n_notes": 37
+  },
+  "adjudication_decided_positives": {
+   "n_statements": 24,
+   "n_critical": 24,
+   "n_notes": 14
+  },
+  "screened_yes_notes": {
+   "n_statements": 2325,
+   "n_critical": 82,
+   "n_notes": 43
+  },
+  "without_uncertain": {
+   "n_statements": 3319,
+   "n_critical": 98,
+   "n_notes": 60
+  },
+  "a1_decided": {
+   "n_statements": 19,
+   "n_critical": 14
+  }
+ },
+ "primary": {
+  "qwen2.5-1.5b_lora@realdev:qwen2.5-1.5b_yesno_zero@realdev": {
+   "all": {
+    "n_notes": 60,
+    "n_statements": 3336,
+    "n_critical": 115,
+    "a_f2": 0.639686684073107,
+    "a_recall": 0.8521739130434782,
+    "a_precision": 0.3202614379084967,
+    "b_f2": 0.5120828538550057,
+    "b_recall": 0.7739130434782608,
+    "b_precision": 0.2176039119804401,
+    "delta_f2": {
+     "value": 0.1276038302181013,
+     "ci95": [
+      0.05661160516840478,
+      0.20546730205773625
+     ]
+    },
+    "delta_recall": {
+     "value": 0.07826086956521738,
+     "ci95": [
+      -0.02608695652173909,
+      0.19658119658119655
+     ]
+    },
+    "delta_precision": {
+     "value": 0.1026575259280566,
+     "ci95": [
+      0.053731802709059084,
+      0.15765265569167128
+     ]
+    }
+   },
+   "without_a1_decided": {
+    "n_notes": 60,
+    "n_statements": 3317,
+    "n_critical": 101,
+    "a_f2": 0.6580829756795422,
+    "a_recall": 0.9108910891089109,
+    "a_precision": 0.31186440677966104,
+    "b_f2": 0.5,
+    "b_recall": 0.7920792079207921,
+    "b_precision": 0.20202020202020202,
+    "delta_f2": {
+     "value": 0.15808297567954221,
+     "ci95": [
+      0.09122007188933072,
+      0.22783605426114445
+     ]
+    },
+    "delta_recall": {
+     "value": 0.1188118811881188,
+     "ci95": [
+      0.019403736948158997,
+      0.2298879310344828
+     ]
+    },
+    "delta_precision": {
+     "value": 0.10984420475945902,
+     "ci95": [
+      0.06342752699993462,
+      0.16410562206696583
+     ]
+    }
+   },
+   "both_annotators_critical": {
+    "n_notes": 37,
+    "n_statements": 91,
+    "n_critical": 91,
+    "a_f2": 0.9555555555555555,
+    "a_recall": 0.945054945054945,
+    "a_precision": 1.0,
+    "b_f2": 0.8447488584474886,
+    "b_recall": 0.8131868131868132,
+    "b_precision": 1.0,
+    "delta_f2": {
+     "value": 0.1108066971080669,
+     "ci95": [
+      0.03201271842564839,
+      0.21648222687067958
+     ]
+    },
+    "delta_recall": {
+     "value": 0.13186813186813184,
+     "ci95": [
+      0.0384259259259259,
+      0.2527504105090312
+     ]
+    },
+    "delta_precision": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "adjudication_decided_positives": {
+    "n_notes": 14,
+    "n_statements": 24,
+    "n_critical": 24,
+    "a_f2": 0.5555555555555556,
+    "a_recall": 0.5,
+    "a_precision": 1.0,
+    "b_f2": 0.6756756756756757,
+    "b_recall": 0.625,
+    "b_precision": 1.0,
+    "delta_f2": {
+     "value": -0.12012012012012008,
+     "ci95": [
+      -0.315357754759977,
+      0.105204872646733
+     ]
+    },
+    "delta_recall": {
+     "value": -0.125,
+     "ci95": [
+      -0.3228494623655914,
+      0.10526315789473684
+     ]
+    },
+    "delta_precision": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "screened_yes_notes": {
+    "n_notes": 43,
+    "n_statements": 2325,
+    "n_critical": 82,
+    "a_f2": 0.6138790035587188,
+    "a_recall": 0.8414634146341463,
+    "a_precision": 0.2948717948717949,
+    "b_f2": 0.4893964110929853,
+    "b_recall": 0.7317073170731707,
+    "b_precision": 0.21052631578947367,
+    "delta_f2": {
+     "value": 0.12448259246573351,
+     "ci95": [
+      0.04839020369898289,
+      0.20645262180471333
+     ]
+    },
+    "delta_recall": {
+     "value": 0.1097560975609756,
+     "ci95": [
+      -0.010755610098176818,
+      0.23656621392190139
+     ]
+    },
+    "delta_precision": {
+     "value": 0.0843454790823212,
+     "ci95": [
+      0.037784092305586325,
+      0.14430390859950784
+     ]
+    }
+   },
+   "without_uncertain": {
+    "n_notes": 60,
+    "n_statements": 3319,
+    "n_critical": 98,
+    "a_f2": 0.6204379562043796,
+    "a_recall": 0.8673469387755102,
+    "a_precision": 0.2901023890784983,
+    "b_f2": 0.5050505050505051,
+    "b_recall": 0.8163265306122449,
+    "b_precision": 0.2,
+    "delta_f2": {
+     "value": 0.1153874511538745,
+     "ci95": [
+      0.05249926760075573,
+      0.1857337307975667
+     ]
+    },
+    "delta_recall": {
+     "value": 0.05102040816326525,
+     "ci95": [
+      -0.040414347557204626,
+      0.1571512935883014
+     ]
+    },
+    "delta_precision": {
+     "value": 0.09010238907849827,
+     "ci95": [
+      0.046153422445654166,
+      0.1428939554517851
+     ]
+    }
+   }
+  },
+  "bioclinicalbert@realdev:llm_llama70b_zero": {
+   "all": {
+    "n_notes": 60,
+    "n_statements": 3336,
+    "n_critical": 115,
+    "a_f2": 0.461441213653603,
+    "a_recall": 0.6347826086956522,
+    "a_precision": 0.22054380664652568,
+    "b_f2": 0.6108202443280978,
+    "b_recall": 0.6086956521739131,
+    "b_precision": 0.6194690265486725,
+    "delta_f2": {
+     "value": -0.14937903067449476,
+     "ci95": [
+      -0.2430329529816803,
+      -0.06434371573675293
+     ]
+    },
+    "delta_recall": {
+     "value": 0.02608695652173909,
+     "ci95": [
+      -0.08730158730158732,
+      0.1333333333333333
+     ]
+    },
+    "delta_precision": {
+     "value": -0.39892521990214685,
+     "ci95": [
+      -0.49871407022649117,
+      -0.2982268423604673
+     ]
+    }
+   },
+   "without_a1_decided": {
+    "n_notes": 60,
+    "n_statements": 3317,
+    "n_critical": 101,
+    "a_f2": 0.45580110497237575,
+    "a_recall": 0.6534653465346535,
+    "a_precision": 0.20625,
+    "b_f2": 0.6627680311890838,
+    "b_recall": 0.6732673267326733,
+    "b_precision": 0.6238532110091743,
+    "delta_f2": {
+     "value": -0.20696692621670804,
+     "ci95": [
+      -0.29877363065558443,
+      -0.12391244404663614
+     ]
+    },
+    "delta_recall": {
+     "value": -0.01980198019801982,
+     "ci95": [
+      -0.14289396170839475,
+      0.09639525845316754
+     ]
+    },
+    "delta_precision": {
+     "value": -0.41760321100917436,
+     "ci95": [
+      -0.5168676066407318,
+      -0.3163055133738278
+     ]
+    }
+   },
+   "both_annotators_critical": {
+    "n_notes": 37,
+    "n_statements": 91,
+    "n_critical": 91,
+    "a_f2": 0.7476635514018692,
+    "a_recall": 0.7032967032967034,
+    "a_precision": 1.0,
+    "b_f2": 0.7674418604651163,
+    "b_recall": 0.7252747252747253,
+    "b_precision": 1.0,
+    "delta_f2": {
+     "value": -0.019778309063247068,
+     "ci95": [
+      -0.1385087906339934,
+      0.08854193920872964
+     ]
+    },
+    "delta_recall": {
+     "value": -0.0219780219780219,
+     "ci95": [
+      -0.15296380090497738,
+      0.09784957058507769
+     ]
+    },
+    "delta_precision": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "adjudication_decided_positives": {
+    "n_notes": 14,
+    "n_statements": 24,
+    "n_critical": 24,
+    "a_f2": 0.42857142857142855,
+    "a_recall": 0.375,
+    "a_precision": 1.0,
+    "b_f2": 0.19999999999999996,
+    "b_recall": 0.16666666666666666,
+    "b_precision": 1.0,
+    "delta_f2": {
+     "value": 0.2285714285714286,
+     "ci95": [
+      0.08731124570866926,
+      0.37687596742714846
+     ]
+    },
+    "delta_recall": {
+     "value": 0.20833333333333334,
+     "ci95": [
+      0.07692307692307693,
+      0.34782608695652173
+     ]
+    },
+    "delta_precision": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "screened_yes_notes": {
+    "n_notes": 43,
+    "n_statements": 2325,
+    "n_critical": 82,
+    "a_f2": 0.4359430604982206,
+    "a_recall": 0.5975609756097561,
+    "a_precision": 0.2094017094017094,
+    "b_f2": 0.5717761557177615,
+    "b_recall": 0.573170731707317,
+    "b_precision": 0.5662650602409639,
+    "delta_f2": {
+     "value": -0.1358330952195409,
+     "ci95": [
+      -0.2456366086695771,
+      -0.03599660642322697
+     ]
+    },
+    "delta_recall": {
+     "value": 0.024390243902439046,
+     "ci95": [
+      -0.10871798689696252,
+      0.1494396551724137
+     ]
+    },
+    "delta_precision": {
+     "value": -0.35686335083925447,
+     "ci95": [
+      -0.4748229656786462,
+      -0.24681646563049417
+     ]
+    }
+   },
+   "without_uncertain": {
+    "n_notes": 60,
+    "n_statements": 3319,
+    "n_critical": 98,
+    "a_f2": 0.4481792717086834,
+    "a_recall": 0.6530612244897959,
+    "a_precision": 0.19875776397515527,
+    "b_f2": 0.6237424547283703,
+    "b_recall": 0.6326530612244898,
+    "b_precision": 0.5904761904761905,
+    "delta_f2": {
+     "value": -0.17556318301968693,
+     "ci95": [
+      -0.2688761530056055,
+      -0.08769302026078837
+     ]
+    },
+    "delta_recall": {
+     "value": 0.020408163265306034,
+     "ci95": [
+      -0.10002100840336144,
+      0.13235737065910708
+     ]
+    },
+    "delta_precision": {
+     "value": -0.3917184265010352,
+     "ci95": [
+      -0.4966274251799497,
+      -0.28168359841378143
+     ]
+    }
+   }
+  }
+ },
+ "threshold_variant": {
+  "bioclinicalbert:llm_llama70b_zero": {
+   "n_notes": 60,
+   "n_statements": 3336,
+   "n_critical": 115,
+   "a_f2": 0.4923076923076922,
+   "a_recall": 0.5565217391304348,
+   "a_precision": 0.3368421052631579,
+   "b_f2": 0.6108202443280978,
+   "b_recall": 0.6086956521739131,
+   "b_precision": 0.6194690265486725,
+   "delta_f2": {
+    "value": -0.11851255202040556,
+    "ci95": [
+     -0.21031135487274707,
+     -0.036810187423532155
+    ]
+   },
+   "delta_recall": {
+    "value": -0.05217391304347829,
+    "ci95": [
+     -0.16279069767441856,
+     0.052248625294579715
+    ]
+   },
+   "delta_precision": {
+    "value": -0.28262692128551464,
+    "ci95": [
+     -0.3853872879222717,
+     -0.18615045384722803
+    ]
+   }
+  },
+  "qwen2.5-1.5b_lora:qwen2.5-1.5b_yesno_zero": {
+   "n_notes": 60,
+   "n_statements": 3336,
+   "n_critical": 115,
+   "a_f2": 0.492831541218638,
+   "a_recall": 0.4782608695652174,
+   "a_precision": 0.5612244897959183,
+   "b_f2": 0.5048409405255878,
+   "b_recall": 0.6347826086956522,
+   "b_precision": 0.27756653992395436,
+   "delta_f2": {
+    "value": -0.01200939930694983,
+    "ci95": [
+     -0.11764195899880381,
+     0.0979017728029989
+    ]
+   },
+   "delta_recall": {
+    "value": -0.15652173913043477,
+    "ci95": [
+     -0.2872370995353387,
+     -0.026741071428571687
+    ]
+   },
+   "delta_precision": {
+    "value": 0.28365794987196397,
+    "ci95": [
+     0.17900089738237565,
+     0.3962209024506791
+    ]
+   }
+  }
+ },
+ "threshold_free": {
+  "qwen2.5-1.5b_lora:qwen2.5-1.5b_yesno_zero": {
+   "n_notes": 60,
+   "n_statements": 3336,
+   "a_pr_auc": 0.5183683118897712,
+   "b_pr_auc": 0.37595476410782275,
+   "delta_pr_auc": {
+    "value": 0.14241354778194842,
+    "ci95": [
+     0.021022725590145657,
+     0.25513154638828733
+    ]
+   }
+  }
+ },
+ "prompt_variant": {
+  "bioclinicalbert@realdev:llm_llama70b_rules_zero": {
+   "n_notes": 60,
+   "n_statements": 3336,
+   "n_critical": 115,
+   "a_f2": 0.461441213653603,
+   "a_recall": 0.6347826086956522,
+   "a_precision": 0.22054380664652568,
+   "b_f2": 0.5887521968365553,
+   "b_recall": 0.5826086956521739,
+   "b_precision": 0.6146788990825688,
+   "delta_f2": {
+    "value": -0.1273109831829523,
+    "ci95": [
+     -0.2381953620097385,
+     -0.022448122248031582
+    ]
+   },
+   "delta_recall": {
+    "value": 0.05217391304347829,
+    "ci95": [
+     -0.07377049180327866,
+     0.17824350831309527
+    ]
+   },
+   "delta_precision": {
+    "value": -0.3941350924360431,
+    "ci95": [
+     -0.4919874610910749,
+     -0.29758994466182526
+    ]
+   }
+  },
+  "llm_llama70b_rules_zero:llm_llama70b_zero": {
+   "n_notes": 60,
+   "n_statements": 3336,
+   "n_critical": 115,
+   "a_f2": 0.5887521968365553,
+   "a_recall": 0.5826086956521739,
+   "a_precision": 0.6146788990825688,
+   "b_f2": 0.6108202443280978,
+   "b_recall": 0.6086956521739131,
+   "b_precision": 0.6194690265486725,
+   "delta_f2": {
+    "value": -0.022068047491542453,
+    "ci95": [
+     -0.08864843647639552,
+     0.050940003919530186
+    ]
+   },
+   "delta_recall": {
+    "value": -0.026086956521739202,
+    "ci95": [
+     -0.10274132633465623,
+     0.05814235719123964
+    ]
+   },
+   "delta_precision": {
+    "value": -0.004790127466103744,
+    "ci95": [
+     -0.07473672402859376,
+     0.061144343952572094
+    ]
+   }
+  }
+ },
+ "synthetic_shared_critical": {
+  "test_id": {
+   "bioclinicalbert": {
+    "n_critical": 649,
+    "n_shared": 27,
+    "recall_all": 0.975346687211094,
+    "recall_without_shared": 0.9742765273311897
+   },
+   "qwen2.5-1.5b_lora": {
+    "n_critical": 649,
+    "n_shared": 27,
+    "recall_all": 0.9799691833590138,
+    "recall_without_shared": 0.9790996784565916
+   },
+   "tfidf_lr": {
+    "n_critical": 649,
+    "n_shared": 27,
+    "recall_all": 0.9491525423728814,
+    "recall_without_shared": 0.9469453376205788
+   }
+  },
+  "test_ood_generator": {
+   "bioclinicalbert": {
+    "n_critical": 393,
+    "n_shared": 19,
+    "recall_all": 0.9796437659033079,
+    "recall_without_shared": 0.9786096256684492
+   },
+   "qwen2.5-1.5b_lora": {
+    "n_critical": 393,
+    "n_shared": 19,
+    "recall_all": 0.9694656488549618,
+    "recall_without_shared": 0.9679144385026738
+   },
+   "tfidf_lr": {
+    "n_critical": 393,
+    "n_shared": 19,
+    "recall_all": 0.9465648854961832,
+    "recall_without_shared": 0.9438502673796791
+   }
+  }
+ },
+ "exploratory_threshold_bootstrap": {
+  "note": "exploratory (review L2-32), not pre-registered; real-dev thresholds re-chosen on note-level bootstrap resamples of the 20 real dev notes, real-test scores fixed",
+  "n_boot": 1000,
+  "pairs": {
+   "qwen2.5-1.5b_lora@realdev:qwen2.5-1.5b_yesno_zero@realdev": {
+    "observed_delta_f2": 0.1276038302181013,
+    "median_delta_f2": 0.12844002196198767,
+    "threshold_range95": [
+     0.0282789450651717,
+     0.2564236742278187
+    ],
+    "share_positive": 0.98,
+    "share_negative": 0.02,
+    "a_f2_range95": [
+     0.46788990825688076,
+     0.6405228758169934
+    ],
+    "threshold_range": {
+     "qwen2.5-1.5b_lora@realdev": [
+      0.02931429259479046,
+      0.8354796171188354
+     ],
+     "qwen2.5-1.5b_yesno_zero@realdev": [
+      0.03736171871423721,
+      0.8811519145965576
+     ]
+    }
+   },
+   "bioclinicalbert@realdev:llm_llama70b_zero": {
+    "observed_delta_f2": -0.14937903067449476,
+    "median_delta_f2": -0.14937903067449476,
+    "threshold_range95": [
+     -0.15990700231896537,
+     -0.12168980954548908
+    ],
+    "share_positive": 0.0,
+    "share_negative": 1.0,
+    "a_f2_range95": [
+     0.4509132420091324,
+     0.4891304347826087
+    ],
+    "threshold_range": {
+     "bioclinicalbert@realdev": [
+      7.163428381318226e-05,
+      0.9986442923545837
+     ]
+    }
+   }
+  }
+ },
+ "exploratory_ablation_lenses": {
+  "note": "exploratory (review L3-02), not pre-registered; one seed per configuration; the no-look-alike training sets also have a higher share of positives (class prior shift)",
+  "pairs": {
+   "bioclinicalbert:bioclinicalbert_no_distractors": {
+    "real_dev_threshold": {
+     "n_notes": 60,
+     "n_statements": 3336,
+     "n_critical": 115,
+     "a_f2": 0.461441213653603,
+     "a_recall": 0.6347826086956522,
+     "a_precision": 0.22054380664652568,
+     "b_f2": 0.5487804878048781,
+     "b_recall": 0.7043478260869566,
+     "b_precision": 0.29136690647482016,
+     "delta_f2": {
+      "value": -0.08733927415127507,
+      "ci95": [
+       -0.14141255516625442,
+       -0.0363954913087425
+      ]
+     },
+     "delta_recall": {
+      "value": -0.06956521739130439,
+      "ci95": [
+       -0.14608545510772078,
+       0.0
+      ]
+     },
+     "delta_precision": {
+      "value": -0.07082309982829449,
+      "ci95": [
+       -0.11132071259163392,
+       -0.03926942064742287
+      ]
+     }
+    },
+    "synthetic_dev_threshold": {
+     "n_notes": 60,
+     "n_statements": 3336,
+     "n_critical": 115,
+     "a_f2": 0.4923076923076922,
+     "a_recall": 0.5565217391304348,
+     "a_precision": 0.3368421052631579,
+     "b_f2": 0.3617810760667904,
+     "b_recall": 0.3391304347826087,
+     "b_precision": 0.4936708860759494,
+     "delta_f2": {
+      "value": 0.13052661624090184,
+      "ci95": [
+       0.037291648643216935,
+       0.22635601865530167
+      ]
+     },
+     "delta_recall": {
+      "value": 0.2173913043478261,
+      "ci95": [
+       0.125,
+       0.31958762886597936
+      ]
+     },
+     "delta_precision": {
+      "value": -0.1568287808127915,
+      "ci95": [
+       -0.24405871274156565,
+       -0.05697422710940897
+      ]
+     }
+    },
+    "pr_auc": {
+     "n_notes": 60,
+     "n_statements": 3336,
+     "a_pr_auc": 0.41423310541263697,
+     "b_pr_auc": 0.36284054421323914,
+     "delta_pr_auc": {
+      "value": 0.051392561199397835,
+      "ci95": [
+       -0.00673976129307892,
+       0.10176157246982162
+      ]
+     }
+    }
+   },
+   "tfidf_lr:tfidf_lr_no_distractors": {
+    "real_dev_threshold": {
+     "n_notes": 60,
+     "n_statements": 3336,
+     "n_critical": 115,
+     "a_f2": 0.4827586206896552,
+     "a_recall": 0.6086956521739131,
+     "a_precision": 0.2641509433962264,
+     "b_f2": 0.5033112582781456,
+     "b_recall": 0.6608695652173913,
+     "b_precision": 0.2576271186440678,
+     "delta_f2": {
+      "value": -0.020552637588490408,
+      "ci95": [
+       -0.07000613045672863,
+       0.02351633136809248
+      ]
+     },
+     "delta_recall": {
+      "value": -0.05217391304347818,
+      "ci95": [
+       -0.1208874458874459,
+       0.008198414848936457
+      ]
+     },
+     "delta_precision": {
+      "value": 0.0065238247521586246,
+      "ci95": [
+       -0.020744630202196548,
+       0.03415165510290483
+      ]
+     }
+    },
+    "synthetic_dev_threshold": {
+     "n_notes": 60,
+     "n_statements": 3336,
+     "n_critical": 115,
+     "a_f2": 0.42832167832167833,
+     "a_recall": 0.4260869565217391,
+     "a_precision": 0.4375,
+     "b_f2": 0.33575317604355714,
+     "b_recall": 0.3217391304347826,
+     "b_precision": 0.4065934065934066,
+     "delta_f2": {
+      "value": 0.09256850227812119,
+      "ci95": [
+       0.018620890673999465,
+       0.16960778408700194
+      ]
+     },
+     "delta_recall": {
+      "value": 0.10434782608695653,
+      "ci95": [
+       0.027015068165510647,
+       0.1864406779661017
+      ]
+     },
+     "delta_precision": {
+      "value": 0.030906593406593408,
+      "ci95": [
+       -0.04030827097823971,
+       0.11117002215778758
+      ]
+     }
+    },
+    "pr_auc": {
+     "n_notes": 60,
+     "n_statements": 3336,
+     "a_pr_auc": 0.36209367411350807,
+     "b_pr_auc": 0.32805768716622125,
+     "delta_pr_auc": {
+      "value": 0.03403598694728682,
+      "ci95": [
+       -0.0062475237102695745,
+       0.07210174431170714
+      ]
+     }
+    }
+   }
+  }
+ },
+ "exploratory_construct": {
+  "note": "exploratory (review L3-07), not pre-registered; removes positives in current/inpatient medication lists, HPI and ROS sections (discharge-medication lines kept)",
+  "n_removed": 15,
+  "n_critical_left": 100,
+  "pairs": {
+   "qwen2.5-1.5b_lora@realdev:qwen2.5-1.5b_yesno_zero@realdev": {
+    "n_notes": 60,
+    "n_statements": 3321,
+    "n_critical": 100,
+    "a_f2": 0.6633380884450785,
+    "a_recall": 0.93,
+    "a_precision": 0.3089700996677741,
+    "b_f2": 0.511221945137157,
+    "b_recall": 0.82,
+    "b_precision": 0.20398009950248755,
+    "delta_f2": {
+     "value": 0.15211614330792145,
+     "ci95": [
+      0.08605469675607227,
+      0.22058007793978024
+     ]
+    },
+    "delta_recall": {
+     "value": 0.1100000000000001,
+     "ci95": [
+      0.01769141977683727,
+      0.22093582289803224
+     ]
+    },
+    "delta_precision": {
+     "value": 0.10499000016528656,
+     "ci95": [
+      0.059436618969059066,
+      0.15904877893800695
+     ]
+    }
+   },
+   "bioclinicalbert@realdev:llm_llama70b_zero": {
+    "n_notes": 60,
+    "n_statements": 3321,
+    "n_critical": 100,
+    "a_f2": 0.44951590594744134,
+    "a_recall": 0.65,
+    "a_precision": 0.20123839009287925,
+    "b_f2": 0.6568627450980393,
+    "b_recall": 0.67,
+    "b_precision": 0.6090909090909091,
+    "delta_f2": {
+     "value": -0.20734683915059798,
+     "ci95": [
+      -0.30307025157296474,
+      -0.1179912021087487
+     ]
+    },
+    "delta_recall": {
+     "value": -0.020000000000000018,
+     "ci95": [
+      -0.14433276059564723,
+      0.10112715118759778
+     ]
+    },
+    "delta_precision": {
+     "value": -0.4078525189980299,
+     "ci95": [
+      -0.5077608861710854,
+      -0.30887416285494385
+     ]
+    }
+   }
+  }
+ },
+ "exploratory_seed_ensemble": {
+  "note": "exploratory (review L3F-02): the final's registered seed-ensemble systems on silver labels; threshold = max F2 on real_dev silver (the final uses gold); comparator unchanged",
+  "pairs": {
+   "qwen2.5-1.5b_lora_seed_ensemble:qwen2.5-1.5b_yesno_zero@realdev": {
+    "n_notes": 60,
+    "n_statements": 3336,
+    "n_critical": 115,
+    "a_f2": 0.5906593406593407,
+    "a_recall": 0.7478260869565218,
+    "a_precision": 0.3208955223880597,
+    "b_f2": 0.5120828538550057,
+    "b_recall": 0.7739130434782608,
+    "b_precision": 0.2176039119804401,
+    "delta_f2": {
+     "value": 0.07857648680433493,
+     "ci95": [
+      0.007424534084702725,
+      0.15248461233860658
+     ],
+     "ci_final": [
+      -0.006038075768709961,
+      0.1702808549516013
+     ]
+    },
+    "delta_recall": {
+     "value": -0.02608695652173909,
+     "ci95": [
+      -0.12690348931020576,
+      0.07894736842105265
+     ]
+    },
+    "delta_precision": {
+     "value": 0.10329161040761958,
+     "ci95": [
+      0.057127795801587826,
+      0.15914503613403683
+     ]
+    },
+    "final_level": 0.9833333333333333,
+    "threshold_real_dev": 0.0656639370135963,
+    "pr_auc": {
+     "n_notes": 60,
+     "n_statements": 3336,
+     "a_pr_auc": 0.5542446270537547,
+     "b_pr_auc": 0.37595476410782275,
+     "delta_pr_auc": {
+      "value": 0.1782898629459319,
+      "ci95": [
+       0.05620444984707021,
+       0.28883757137171423
+      ]
+     }
+    }
+   },
+   "bioclinicalbert_seed_ensemble:llm_llama70b_zero": {
+    "n_notes": 60,
+    "n_statements": 3336,
+    "n_critical": 115,
+    "a_f2": 0.4953145917001339,
+    "a_recall": 0.6434782608695652,
+    "a_precision": 0.2578397212543554,
+    "b_f2": 0.6108202443280978,
+    "b_recall": 0.6086956521739131,
+    "b_precision": 0.6194690265486725,
+    "delta_f2": {
+     "value": -0.11550565262796386,
+     "ci95": [
+      -0.20189816326238053,
+      -0.03587535615169284
+     ],
+     "ci_final": [
+      -0.23020701769930027,
+      -0.020431110620071993
+     ]
+    },
+    "delta_recall": {
+     "value": 0.034782608695652084,
+     "ci95": [
+      -0.06862932195779073,
+      0.13187331536388136
+     ]
+    },
+    "delta_precision": {
+     "value": -0.36162930529431714,
+     "ci95": [
+      -0.4620515930042439,
+      -0.2616231570147439
+     ]
+    },
+    "final_level": 0.9833333333333333,
+    "threshold_real_dev": 0.0001291952818670931,
+    "pr_auc": null
+   }
+  }
+ }
+}
