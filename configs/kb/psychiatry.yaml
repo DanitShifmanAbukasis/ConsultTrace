@@ -1,0 +1,413 @@
+# ConsultTrace KB - Consultation-Liaison Psychiatry (HELD-OUT, test-only specialty; never used for training).
+# Schema and field semantics: configs/kb/_example_schema.yaml. Labels: docs/annotation_guidelines.md.
+specialty: psychiatry
+display_name: Psychiatry (Consultation-Liaison)
+consultant_service: consultation-liaison psychiatry
+note_titles: ["PSYCHIATRY CONSULTATION", "Consultation-Liaison Psychiatry Consult Note", "PSYCHIATRIC CONSULTATION", "C-L PSYCHIATRY INITIAL CONSULTATION"]
+typical_sections: ["REASON FOR CONSULTATION", "IDENTIFYING DATA", "HISTORY OF PRESENT ILLNESS", "PAST PSYCHIATRIC HISTORY", "SUBSTANCE USE HISTORY", "PAST MEDICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "FAMILY PSYCHIATRIC HISTORY", "COLLATERAL INFORMATION", "MENTAL STATUS EXAMINATION", "COGNITIVE SCREENING", "RISK ASSESSMENT", "LABORATORY DATA", "DIAGNOSTIC IMPRESSION", "ASSESSMENT", "RECOMMENDATIONS", "PLAN"]
+abbreviations: ["SI", "HI", "AVH", "MSE", "MDD", "GAD", "AUD", "OUD", "SSRI", "SNRI", "CIWA-Ar", "COWS", "MOUD", "PHQ-9", "GAD-7", "EPDS", "MoCA", "CAM", "BFCRS", "QTc", "ECT", "PRN", "qHS", "IOP", "PDMP"]
+archetypes:
+  - id: psychiatry.depression_passive_si_medical_inpatient
+    title: Major depressive episode with passive suicidal ideation and painful diabetic neuropathy in a medical inpatient
+    consult_question: low mood and passive death wishes - evaluate for depression and suicide risk
+    admission_contexts:
+      - admitted to vascular surgery for a below-knee amputation for a nonhealing diabetic foot ulcer
+      - admitted to internal medicine with a diabetic foot infection and hyperglycemia
+      - admitted to orthopedics for fixation of an ankle fracture after a fall on numb feet
+    age_range: [40, 80]
+    key_findings:
+      - "PHQ-9 score 19"
+      - "MSE: psychomotor slowing, poor eye contact, constricted dysphoric affect, linear thought process, intact cognition"
+      - "endorses passive wishes not to wake up; no plan, intent, rehearsal or preparatory behavior"
+      - "6 weeks of anhedonia, early-morning awakening, poor appetite and guilt about being a burden to family"
+      - "sodium 136 mmol/L, creatinine 1.0 mg/dL, blood pressure 128/74"
+    critical:
+      - {type: MED_START, entity: duloxetine, content: "duloxetine 30 mg PO daily for 1 week, then 60 mg daily, for depression and neuropathic pain"}
+      - {type: MED_CHANGE, entity: tramadol, requires: duloxetine, content: "tramadol stopped permanently because of serotonin syndrome and seizure risk with duloxetine"}
+      - {type: MONITORING, entity: sodium, requires: duloxetine, content: "serum sodium and blood pressure 2-4 weeks after starting duloxetine"}
+      - {type: MONITORING, entity: phq-9, content: "PHQ-9 at each primary care visit, with treatment escalation if improvement is under 50% by 6-8 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: psychiatry follow-up, content: "psychiatry clinic appointment within 7 days"}
+      - {type: FOLLOW_UP_VISIT, entity: psychotherapy, content: "referral for weekly cognitive behavioral therapy"}
+      - {type: RESTRICTION, entity: firearms, content: "firearms kept out of the home, stored off-site by family until the treating psychiatrist reassesses risk"}
+      - {type: RESTRICTION, entity: lethal means, content: "family to lock up stockpiled medications at home and dispense one week's supply at a time"}
+      - {type: RESTRICTION, entity: safety plan, content: "written safety plan used at home, with 988 or the nearest emergency department if suicidal thoughts intensify or a plan forms"}
+    distractors:
+      - {type: HISTORY, entity: tramadol, content: "tramadol 50 mg every 6 hours as needed for painful diabetic neuropathy for 2 years"}
+      - {type: HISTORY, entity: firearms, content: "owns two hunting rifles kept in a locked cabinet at home"}
+      - {type: HISTORY, entity: psychiatric history, content: "one prior depressive episode in 2016 treated with sertraline by the PCP, no suicide attempts or psychiatric admissions"}
+      - {type: HISTORY, entity: psychotherapy, content: "six counseling sessions through an employee assistance program in 2016"}
+      - {type: RULED_OUT, entity: bipolar disorder, content: "no lifetime manic or hypomanic episodes"}
+      - {type: RULED_OUT, entity: delirium, content: "attention intact on serial sevens and months backward, with no fluctuation to suggest delirium"}
+      - {type: RULED_OUT, entity: thyroid, content: "TSH 2.1 mIU/L and B12 within the reference range"}
+      - {type: RULED_OUT, entity: psychosis, content: "no hallucinations, delusions or guilt of delusional intensity"}
+      - {type: DONE_INPATIENT, entity: safety plan, content: "collaborative safety plan written with the patient and daughter today"}
+      - {type: DONE_INPATIENT, entity: firearms, content: "son removed the rifles from the home yesterday and confirmed this by phone"}
+      - {type: DONE_INPATIENT, entity: c-ssrs, content: "Columbia Suicide Severity Rating Scale completed, showing passive ideation only and no suicidal behavior"}
+      - {type: INPATIENT_PLAN, entity: duloxetine, requires: duloxetine, content: "first duloxetine 30 mg dose tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: safety precautions, content: "no 1:1 sitter needed; routine safety checks every 15 minutes on the unit"}
+      - {type: INPATIENT_PLAN, entity: lethal means, content: "remove belts, cords and sharps from the room today"}
+      - {type: INPATIENT_PLAN, entity: psychiatry follow-up, content: "psychiatry will see the patient again in 1-2 days and before discharge"}
+      - {type: INPATIENT_PLAN, entity: psychotherapy, content: "health psychology to provide supportive sessions on the ward"}
+
+  - id: psychiatry.hypoactive_delirium_vs_depression
+    title: Hypoactive delirium referred as depression in an older inpatient
+    consult_question: withdrawn, poor oral intake and flat affect - rule out depression
+    admission_contexts:
+      - admitted to orthopedics after surgical repair of a hip fracture
+      - admitted to internal medicine with urosepsis
+      - admitted to cardiothoracic surgery after coronary artery bypass grafting
+    age_range: [70, 95]
+    key_findings:
+      - "Confusion Assessment Method positive: acute onset, fluctuating course, inattention and disorganized thinking"
+      - "MSE: drowsy but rousable, cannot say the days of the week backward, slowed sparse speech, disoriented to date and place"
+      - "sodium 129 mmol/L; urinalysis with pyuria"
+      - "daughter reports independent ADLs and self-managed finances until this admission"
+      - "nursing notes sleep-wake reversal and less than 25% of meals eaten"
+    critical:
+      - {type: MED_CHANGE, entity: diphenhydramine, content: "over-the-counter diphenhydramine sleep aid stopped permanently because of anticholinergic delirium risk"}
+      - {type: MED_CHANGE, entity: oxybutynin, content: "oxybutynin replaced by mirabegron 25 mg daily if bladder treatment is still needed"}
+      - {type: MED_CHANGE, entity: quetiapine, content: "quetiapine not to be prescribed beyond this delirium episode and removed from the medication list"}
+      - {type: RESTRICTION, entity: sedative-hypnotics, content: "avoid benzodiazepines, sedative-hypnotics and other anticholinergic drugs long term"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until cognition is re-examined after the delirium clears"}
+      - {type: RESTRICTION, entity: supervision, content: "family supervision around the clock for the first 2 weeks at home"}
+      - {type: FOLLOW_UP_TEST, entity: moca, content: "repeat MoCA in 4-6 weeks to screen for an underlying neurocognitive disorder"}
+      - {type: MONITORING, entity: phq-9, content: "PHQ-9 mood rescreen at the 4-6 week follow-up visit once the delirium has cleared"}
+      - {type: FOLLOW_UP_VISIT, entity: memory clinic, content: "memory clinic referral if cognitive deficits persist at the 6-week check"}
+    distractors:
+      - {type: HISTORY, entity: diphenhydramine, content: "takes over-the-counter diphenhydramine 50 mg at bedtime for sleep for several years"}
+      - {type: HISTORY, entity: oxybutynin, content: "oxybutynin 5 mg twice daily for overactive bladder"}
+      - {type: HISTORY, entity: hearing aids, content: "bilateral hearing loss with hearing aids"}
+      - {type: HISTORY, entity: depression, content: "no prior depressive episodes or psychiatric treatment"}
+      - {type: RULED_OUT, entity: depression, content: "major depressive episode not supported, with normal mood and interests until admission per daughter"}
+      - {type: RULED_OUT, entity: head ct, content: "head CT without hemorrhage, infarct or mass"}
+      - {type: RULED_OUT, entity: reversible causes, content: "TSH, B12 and ammonia within normal limits"}
+      - {type: DONE_INPATIENT, entity: quetiapine, content: "quetiapine 12.5 mg given last night for agitation and pulling at lines"}
+      - {type: DONE_INPATIENT, entity: moca, content: "MoCA attempted today, 12/30 and limited by inattention"}
+      - {type: DONE_INPATIENT, entity: diphenhydramine, content: "diphenhydramine removed from the active order list today"}
+      - {type: DONE_INPATIENT, entity: foley catheter, content: "urinary catheter removed yesterday"}
+      - {type: INPATIENT_PLAN, entity: quetiapine, content: "quetiapine 12.5 mg at bedtime as needed on the ward for severe agitation, maximum 50 mg a day"}
+      - {type: INPATIENT_PLAN, entity: delirium precautions, content: "delirium bundle on the ward: daytime lights and mobilization, glasses and hearing aids in, reorientation every shift"}
+      - {type: INPATIENT_PLAN, entity: sleep protocol, content: "no overnight vital signs between midnight and 6 am if stable"}
+      - {type: INPATIENT_PLAN, entity: sedative-hypnotics, content: "no PRN lorazepam or zolpidem orders for the rest of the stay"}
+
+  - id: psychiatry.alcohol_use_disorder_withdrawal
+    title: Alcohol use disorder with withdrawal during a medical admission
+    consult_question: alcohol withdrawal management and treatment of alcohol use disorder
+    admission_contexts:
+      - admitted to internal medicine with community-acquired pneumonia and withdrawal tremor on the second hospital day
+      - admitted to cardiology with new atrial fibrillation after a weekend of heavy drinking
+      - admitted to gastroenterology with alcohol-associated gastritis and vomiting
+    age_range: [25, 70]
+    key_findings:
+      - "AUDIT score 31; last drink the day before admission"
+      - "peak CIWA-Ar 18, now 4"
+      - "AST 96 U/L, ALT 54 U/L, GGT 310 U/L, MCV 103 fL, platelets 128 K/uL"
+      - "MSE: alert, oriented, mild residual tremor, no hallucinations, goal-directed thinking, wants to stop drinking"
+      - "phosphatidylethanol (PEth) 480 ng/mL"
+    critical:
+      - {type: MED_START, entity: naltrexone, content: "naltrexone 50 mg PO once daily for alcohol use disorder"}
+      - {type: MONITORING, entity: hepatic panel, requires: naltrexone, content: "hepatic panel 4-6 weeks after starting naltrexone, then every 3 months"}
+      - {type: RESTRICTION, entity: opioids, requires: naltrexone, content: "no opioid analgesics while on naltrexone, with a wallet card stating naltrexone use"}
+      - {type: MED_START, entity: thiamine, content: "thiamine 100 mg PO daily"}
+      - {type: MED_START, entity: folic acid, content: "folic acid 1 mg PO daily"}
+      - {type: FOLLOW_UP_VISIT, entity: addiction medicine, content: "addiction medicine clinic within 7 days"}
+      - {type: FOLLOW_UP_VISIT, entity: intensive outpatient program, content: "intensive outpatient program intake within 2 weeks, plus mutual-help meetings such as AA or SMART Recovery"}
+      - {type: MONITORING, entity: peth, content: "PEth level at each addiction follow-up visit to track abstinence objectively"}
+      - {type: RESTRICTION, entity: benzodiazepines, content: "no benzodiazepine prescriptions going forward, since withdrawal is complete and overdose risk with alcohol is high"}
+      - {type: FOLLOW_UP_TEST, entity: liver elastography, content: "liver ultrasound with elastography in the next 1-3 months to stage alcohol-related liver disease"}
+    distractors:
+      - {type: HISTORY, entity: alcohol, content: "about 12 beers a day for 6 years"}
+      - {type: HISTORY, entity: naltrexone, content: "naltrexone 50 mg daily for 2 months in 2022, stopped after a relapse"}
+      - {type: HISTORY, entity: addiction medicine, content: "two medically supervised detox admissions in 2019 and 2021 without outpatient follow-up"}
+      - {type: HISTORY, entity: withdrawal seizures, content: "one withdrawal seizure during the 2021 detox"}
+      - {type: RULED_OUT, entity: wernicke encephalopathy, content: "normal eye movements, gait and orientation, with no sign of Wernicke encephalopathy"}
+      - {type: RULED_OUT, entity: head ct, content: "head CT after a fall at home without hemorrhage or fracture"}
+      - {type: RULED_OUT, entity: urine drug screen, content: "urine drug screen on arrival without opioids, cocaine or benzodiazepines"}
+      - {type: RULED_OUT, entity: cirrhosis, content: "no ascites or encephalopathy, INR 1.0 and albumin 4.0 g/dL"}
+      - {type: DONE_INPATIENT, entity: benzodiazepines, content: "symptom-triggered lorazepam per CIWA-Ar, 9 mg in total, last dose 36 hours ago"}
+      - {type: DONE_INPATIENT, entity: thiamine, content: "IV thiamine 200 mg three times daily since admission"}
+      - {type: DONE_INPATIENT, entity: counseling, content: "motivational interviewing session completed, with abstinence chosen as the goal"}
+      - {type: INPATIENT_PLAN, entity: benzodiazepines, content: "CIWA-Ar every 4 hours with lorazepam 1-2 mg PO for scores above 10, until scores stay under 8 for 24 hours"}
+      - {type: INPATIENT_PLAN, entity: hepatic panel, content: "repeat hepatic panel and INR tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "replete magnesium and phosphate with daily levels until discharge"}
+      - {type: INPATIENT_PLAN, entity: seizure precautions, content: "seizure and fall precautions for the rest of the stay"}
+
+  - id: psychiatry.opioid_use_disorder_buprenorphine
+    title: Opioid use disorder with buprenorphine induction during a medical admission
+    consult_question: opioid withdrawal and opioid use disorder - start medication for opioid use disorder
+    admission_contexts:
+      - admitted to general surgery for incision and drainage of a forearm injection-site abscess
+      - admitted to internal medicine with leg cellulitis at an injection site
+      - admitted to the hospitalist service with aspiration pneumonia after a nonfatal fentanyl overdose
+    age_range: [20, 60]
+    key_findings:
+      - "COWS 14 before the first buprenorphine dose: yawning, rhinorrhea, piloerection, dilated pupils, restlessness"
+      - "urine drug screen positive for fentanyl and norfentanyl"
+      - "MSE: anxious, restless, cooperative, linear thinking, wants treatment; denies suicidal ideation"
+      - "HCV antibody reactive with HCV RNA pending; AST 48 U/L, ALT 62 U/L"
+    critical:
+      - {type: MED_START, entity: buprenorphine-naloxone, content: "buprenorphine-naloxone 16 mg/4 mg SL film once daily, with a 7-day bridge prescription to the first clinic visit"}
+      - {type: MED_START, entity: naloxone, content: "naloxone 4 mg nasal spray two-pack for overdose reversal at home"}
+      - {type: FOLLOW_UP_VISIT, entity: addiction follow-up, content: "office-based buprenorphine clinic appointment within 7 days"}
+      - {type: MONITORING, entity: urine drug screen, content: "urine drug testing including fentanyl and buprenorphine metabolites at each clinic visit"}
+      - {type: RESTRICTION, entity: sedatives, requires: buprenorphine-naloxone, content: "no alcohol, benzodiazepines or other sedatives with buprenorphine because of respiratory depression"}
+      - {type: RESTRICTION, entity: harm reduction, content: "never use alone, check any drugs with fentanyl test strips and get sterile supplies from a syringe services program"}
+      - {type: FOLLOW_UP_TEST, entity: hepatitis c, content: "pending HCV RNA result followed up by the PCP, with referral for direct-acting antiviral treatment if detectable"}
+      - {type: MED_CHANGE, entity: extended-release buprenorphine, requires: buprenorphine-naloxone, content: "consider switching to monthly extended-release buprenorphine injection once stable on sublingual dosing for at least 7 days"}
+    distractors:
+      - {type: HISTORY, entity: fentanyl, content: "injects about 1 g of fentanyl daily for 3 years"}
+      - {type: HISTORY, entity: buprenorphine-naloxone, content: "buprenorphine-naloxone for 3 months in 2022, stopped when the prescriber's clinic closed"}
+      - {type: HISTORY, entity: naloxone, content: "overdose reversed with naloxone by a friend 6 months ago"}
+      - {type: HISTORY, entity: methadone, content: "methadone maintenance in 2019, left the program after 4 months"}
+      - {type: RULED_OUT, entity: hiv, content: "HIV antigen/antibody nonreactive"}
+      - {type: RULED_OUT, entity: endocarditis, content: "blood cultures with no growth and TTE without vegetations"}
+      - {type: RULED_OUT, entity: urine drug screen, content: "urine drug screen without benzodiazepines, methadone or stimulants"}
+      - {type: DONE_INPATIENT, entity: buprenorphine-naloxone, content: "first buprenorphine-naloxone 4/1 mg SL dose this morning and a second dose 1 hour later, without precipitated withdrawal"}
+      - {type: DONE_INPATIENT, entity: pdmp, content: "state prescription drug monitoring program reviewed, showing no controlled prescriptions in 12 months"}
+      - {type: DONE_INPATIENT, entity: hepatitis c, content: "HCV antibody and RNA sent on admission"}
+      - {type: INPATIENT_PLAN, entity: buprenorphine-naloxone, content: "additional buprenorphine-naloxone 4/1 mg SL every 2 hours as needed for COWS above 8, up to 16 mg total today"}
+      - {type: INPATIENT_PLAN, entity: cows, content: "COWS every 4 hours for the next 24 hours"}
+      - {type: INPATIENT_PLAN, entity: addiction follow-up, content: "addiction psychiatry will follow daily until discharge"}
+      - {type: INPATIENT_PLAN, entity: analgesia, content: "scheduled acetaminophen 1 g every 6 hours for pain on the ward"}
+
+  - id: psychiatry.capacity_discharge_neurocognitive
+    title: Decision-making capacity for returning home alone in suspected major neurocognitive disorder
+    consult_question: capacity to decide on returning home alone against the team's advice
+    admission_contexts:
+      - admitted to internal medicine after a fall at home with dehydration and missed medications
+      - admitted to orthopedics with a distal radius fracture after a fall at home
+      - admitted to the hospitalist service with hypoglycemia after taking extra glipizide tablets
+    age_range: [68, 95]
+    key_findings:
+      - "MoCA 14/30 with deficits in delayed recall, executive function and orientation to date"
+      - "unable to describe the risks of living alone or a plan for meals, medications and emergencies"
+      - "daughter, the health care proxy, reports the stove left on twice and unpaid bills over the past 6 months"
+      - "MSE: pleasant, euthymic, mild confabulation, oriented to person and place only"
+      - "vitamin B12 168 pg/mL with elevated methylmalonic acid"
+    critical:
+      - {type: MED_CHANGE, entity: lorazepam, content: "home lorazepam 1 mg at bedtime tapered by 0.25 mg every 2 weeks to off"}
+      - {type: MED_START, entity: vitamin b12, content: "cyanocobalamin 1000 mcg PO daily"}
+      - {type: MONITORING, entity: b12 level, requires: vitamin b12, content: "vitamin B12 level in 3 months on oral replacement"}
+      - {type: RESTRICTION, entity: driving, content: "no driving, with family keeping the car keys"}
+      - {type: RESTRICTION, entity: medication supervision, content: "all medications given by family or a visiting nurse from pharmacy blister packs"}
+      - {type: FOLLOW_UP_VISIT, entity: memory clinic, content: "memory clinic within 4-6 weeks for diagnostic evaluation of the neurocognitive disorder"}
+      - {type: FOLLOW_UP_TEST, entity: mri brain, content: "MRI brain within the next 1-2 months to look for neurodegenerative versus vascular causes"}
+      - {type: FOLLOW_UP_VISIT, entity: occupational therapy, content: "home health nursing and an occupational therapy home-safety evaluation in the first week at home"}
+      - {type: MONITORING, entity: decision-making capacity, content: "decision-making capacity reassessed at the memory clinic visit, since it may change after recovery from the acute illness"}
+    distractors:
+      - {type: HISTORY, entity: lorazepam, content: "lorazepam 1 mg at bedtime for insomnia for about 8 years"}
+      - {type: HISTORY, entity: driving, content: "still drives to the grocery store once a week"}
+      - {type: HISTORY, entity: memory clinic, content: "no prior memory evaluation despite 2 years of family concern"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension on amlodipine 5 mg daily"}
+      - {type: RULED_OUT, entity: delirium, content: "attention intact on repeated testing without fluctuation, so no current delirium"}
+      - {type: RULED_OUT, entity: depression, content: "no major depressive episode, with euthymic mood and normal interests"}
+      - {type: RULED_OUT, entity: head ct, content: "head CT without hemorrhage, mass or hydrocephalus"}
+      - {type: RULED_OUT, entity: reversible causes, content: "TSH and RPR within normal limits"}
+      - {type: DONE_INPATIENT, entity: decision-making capacity, content: "structured capacity interview completed with the health care proxy present"}
+      - {type: DONE_INPATIENT, entity: vitamin b12, content: "cyanocobalamin 1000 mcg IM given today"}
+      - {type: DONE_INPATIENT, entity: occupational therapy, content: "occupational therapy assessment on the ward found supervision needed for medications and cooking"}
+      - {type: INPATIENT_PLAN, entity: lorazepam, content: "lorazepam 1 mg at bedtime continued on the ward to avoid withdrawal"}
+      - {type: INPATIENT_PLAN, entity: disposition, content: "social work family meeting with the health care proxy tomorrow to settle the discharge plan"}
+      - {type: INPATIENT_PLAN, entity: fall precautions, content: "fall precautions with a bed alarm overnight"}
+      - {type: INPATIENT_PLAN, entity: moca, content: "repeat bedside cognitive screen in 48 hours"}
+
+  - id: psychiatry.panic_disorder_cardiac_presentation
+    title: Panic disorder presenting as recurrent chest pain and dyspnea
+    consult_question: recurrent episodes of chest pain, palpitations and dyspnea with an unrevealing cardiac work-up - evaluate for an anxiety disorder
+    admission_contexts:
+      - admitted to cardiology observation for chest pain and palpitations
+      - admitted to internal medicine with recurrent episodes of breathlessness and hand tingling
+      - admitted to the pulmonary service for episodic dyspnea after an emergency department visit
+    age_range: [18, 55]
+    key_findings:
+      - "GAD-7 score 16; Panic Disorder Severity Scale 15"
+      - "4-6 discrete attacks a week for 3 months with chest tightness, palpitations, tingling hands and fear of dying, peaking within 10 minutes"
+      - "MSE: anxious, fidgety, hypervigilant, linear, no suicidal ideation"
+      - "avoids highway driving and crowded stores for fear of an attack"
+      - "QTc 418 ms; heart rate 104 during an observed episode"
+    critical:
+      - {type: MED_START, entity: escitalopram, content: "escitalopram 5 mg PO daily for 1 week, then 10 mg daily"}
+      - {type: MED_CHANGE, entity: alprazolam, content: "alprazolam 0.5 mg three times daily kept for 4 more weeks, then the total daily dose cut by 0.25 mg each week to off, with no early refills"}
+      - {type: MED_START, entity: hydroxyzine, content: "hydroxyzine 25 mg PO up to three times daily as needed for acute anxiety"}
+      - {type: FOLLOW_UP_VISIT, entity: psychotherapy, content: "referral for panic-focused cognitive behavioral therapy with interoceptive exposure"}
+      - {type: FOLLOW_UP_VISIT, entity: psychiatry follow-up, content: "psychiatry or collaborative-care visit in 2-4 weeks for escitalopram titration"}
+      - {type: MONITORING, entity: gad-7, content: "GAD-7 and weekly panic attack count reviewed at each follow-up visit"}
+      - {type: MONITORING, entity: early ssri follow-up, requires: escitalopram, content: "phone check-in 1 week after starting escitalopram for jitteriness, worsening anxiety or suicidal thoughts"}
+      - {type: RESTRICTION, entity: caffeine, content: "no energy drinks, at most one cup of coffee a day and no alcohol"}
+    distractors:
+      - {type: HISTORY, entity: alprazolam, content: "alprazolam 0.5 mg three times daily from an urgent care clinic for 3 months, taken every day"}
+      - {type: HISTORY, entity: caffeine, content: "drinks 4-5 energy drinks a day"}
+      - {type: HISTORY, entity: psychotherapy, content: "two counseling sessions in 2019, not continued"}
+      - {type: HISTORY, entity: fluoxetine, content: "fluoxetine 20 mg in college, stopped after a week because of jitteriness"}
+      - {type: RULED_OUT, entity: troponin, content: "serial high-sensitivity troponins normal and ECG without ischemic changes"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiogram without embolism"}
+      - {type: RULED_OUT, entity: thyroid, content: "TSH 1.6 mIU/L, no thyrotoxicosis"}
+      - {type: RULED_OUT, entity: arrhythmia, content: "telemetry captured sinus tachycardia only during episodes, no arrhythmia"}
+      - {type: DONE_INPATIENT, entity: lorazepam, content: "lorazepam 1 mg IV in the emergency department during an attack"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram performed yesterday"}
+      - {type: DONE_INPATIENT, entity: psychoeducation, content: "psychoeducation on the panic cycle and paced breathing provided at the bedside"}
+      - {type: DONE_INPATIENT, entity: alprazolam, content: "alprazolam continued at the home dose since admission"}
+      - {type: INPATIENT_PLAN, entity: hydroxyzine, content: "hydroxyzine 25 mg PO as needed on the ward for panic episodes, in place of IV lorazepam"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "discontinue telemetry today"}
+      - {type: INPATIENT_PLAN, entity: psychiatry follow-up, content: "psychiatry will see the patient again tomorrow to practice breathing techniques"}
+
+  - id: psychiatry.bipolar_lithium_toxicity
+    title: Lithium toxicity in bipolar I disorder after a new thiazide and NSAID use
+    consult_question: lithium toxicity - whether and how to resume lithium and prevent recurrence
+    admission_contexts:
+      - admitted to internal medicine with vomiting, tremor and confusion
+      - admitted to nephrology with acute kidney injury and a supratherapeutic lithium level
+      - admitted to the medical intensive care unit for lithium toxicity, now on the medical ward
+    age_range: [30, 75]
+    key_findings:
+      - "lithium level 2.4 mmol/L on admission, 0.5 mmol/L today"
+      - "creatinine 2.1 mg/dL on admission, 1.1 mg/dL today (baseline 1.0)"
+      - "coarse tremor and mild ataxia on admission, now resolved; oriented and attentive"
+      - "MSE: euthymic, linear, no psychotic symptoms, no suicidal ideation"
+      - "TSH 3.8 mIU/L, calcium 10.1 mg/dL; blood pressure 146/88"
+    critical:
+      - {type: MED_CHANGE, entity: lithium, content: "lithium carbonate resumed at a reduced dose of 600 mg PO at bedtime, down from 900 mg"}
+      - {type: MONITORING, entity: lithium level, requires: lithium, content: "12-hour trough lithium level and BMP 5-7 days after the restart, then every 3 months once stable"}
+      - {type: MED_CHANGE, entity: hydrochlorothiazide, content: "hydrochlorothiazide discontinued permanently because it raises lithium levels"}
+      - {type: MED_START, entity: amlodipine, content: "amlodipine 5 mg PO daily for blood pressure in place of hydrochlorothiazide"}
+      - {type: RESTRICTION, entity: nsaids, content: "no ibuprofen, naproxen or other NSAIDs for as long as lithium is taken, with acetaminophen for pain"}
+      - {type: RESTRICTION, entity: sick-day rules, content: "2-3 liters of fluid daily, and lithium paused with a same-day call to the prescriber during vomiting, diarrhea or heat illness"}
+      - {type: FOLLOW_UP_VISIT, entity: psychiatry follow-up, content: "psychiatrist appointment within 1 week"}
+      - {type: MONITORING, entity: tsh, content: "TSH and calcium every 6-12 months while on lithium"}
+      - {type: MONITORING, entity: mood chart, content: "daily mood and sleep chart to catch early mania or depression during the lower-dose period"}
+    distractors:
+      - {type: HISTORY, entity: lithium, content: "bipolar I disorder, stable on lithium carbonate 900 mg at bedtime for 12 years"}
+      - {type: HISTORY, entity: hydrochlorothiazide, content: "hydrochlorothiazide 25 mg daily started by the PCP 3 weeks before admission"}
+      - {type: HISTORY, entity: nsaids, content: "ibuprofen 600 mg three times daily for a week of back pain before admission"}
+      - {type: HISTORY, entity: quetiapine, content: "quetiapine 100 mg at bedtime since a 2019 manic episode, continued unchanged"}
+      - {type: RULED_OUT, entity: overdose, content: "pill count consistent with prescribed use and no suicidal ideation, so no intentional ingestion"}
+      - {type: RULED_OUT, entity: eeg, content: "EEG without epileptiform activity"}
+      - {type: RULED_OUT, entity: diabetes insipidus, content: "appropriate urine osmolality and no polyuria, so no nephrogenic diabetes insipidus"}
+      - {type: RULED_OUT, entity: mania, content: "no current manic or depressive symptoms, YMRS 3"}
+      - {type: DONE_INPATIENT, entity: lithium, content: "lithium held since admission"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "IV normal saline at 150 mL/h since admission"}
+      - {type: DONE_INPATIENT, entity: hydrochlorothiazide, content: "hydrochlorothiazide stopped on admission"}
+      - {type: INPATIENT_PLAN, entity: lithium, content: "first reduced lithium dose of 600 mg tonight"}
+      - {type: INPATIENT_PLAN, entity: lithium level, content: "lithium level tomorrow morning, 12 hours after tonight's dose"}
+      - {type: INPATIENT_PLAN, entity: nsaids, content: "no ketorolac or ibuprofen orders on the ward"}
+      - {type: INPATIENT_PLAN, entity: neuro checks, content: "neurologic checks every 4 hours for tremor, ataxia or confusion"}
+
+  - id: psychiatry.antipsychotic_qtc_prolongation
+    title: QTc prolongation on ziprasidone in schizophrenia with a switch to aripiprazole
+    consult_question: QTc of 520 ms in a patient with schizophrenia on ziprasidone - antipsychotic management
+    admission_contexts:
+      - admitted to internal medicine with community-acquired pneumonia
+      - admitted to general surgery for acute cholecystitis
+      - admitted to the hospitalist service with gastroenteritis and vomiting
+    age_range: [20, 65]
+    key_findings:
+      - "QTc 520 ms at its peak, 462 ms today"
+      - "potassium 3.1 mmol/L and magnesium 1.5 mg/dL when the QTc peaked"
+      - "MSE: calm, mildly guarded, no reported hallucinations, linear thought process, partial insight"
+      - "HbA1c 5.6%, LDL 118 mg/dL, BMI 31"
+    critical:
+      - {type: MED_START, entity: aripiprazole, content: "aripiprazole 10 mg PO daily, increased to 15 mg after 2 weeks if psychotic symptoms re-emerge"}
+      - {type: MED_CHANGE, entity: ziprasidone, content: "ziprasidone discontinued permanently and pharmacy refills cancelled because of the QTc of 520 ms"}
+      - {type: FOLLOW_UP_TEST, entity: ecg, content: "repeat 12-lead ECG in 1-2 weeks to confirm a QTc below 470 ms on aripiprazole"}
+      - {type: RESTRICTION, entity: qt-prolonging drugs, content: "in future prescribing, avoid QT-prolonging drugs such as ondansetron, azithromycin, fluoroquinolones, citalopram and methadone unless an ECG is reviewed first"}
+      - {type: MONITORING, entity: electrolytes, content: "potassium and magnesium at the primary care visit within 1 week"}
+      - {type: FOLLOW_UP_VISIT, entity: psychiatry follow-up, content: "community mental health psychiatrist within 7 days to watch for relapse during the antipsychotic switch"}
+      - {type: MONITORING, entity: metabolic monitoring, requires: aripiprazole, content: "weight, fasting glucose or HbA1c and lipids 12 weeks after starting aripiprazole"}
+      - {type: MONITORING, entity: akathisia, requires: aripiprazole, content: "akathisia and early relapse signs such as insomnia and suspiciousness checked at each visit on aripiprazole"}
+    distractors:
+      - {type: HISTORY, entity: ziprasidone, content: "schizophrenia stable on ziprasidone 80 mg twice daily with meals for 4 years"}
+      - {type: HISTORY, entity: ecg, content: "ECG 2 years ago with a QTc of 445 ms"}
+      - {type: HISTORY, entity: hospitalizations, content: "two psychiatric hospitalizations after stopping medication, in 2016 and 2019"}
+      - {type: HISTORY, entity: tobacco, content: "smokes one pack of cigarettes a day"}
+      - {type: RULED_OUT, entity: telemetry, content: "telemetry without torsades de pointes or ventricular ectopy"}
+      - {type: RULED_OUT, entity: echocardiogram, content: "echocardiogram with normal ventricular function and no cardiomyopathy"}
+      - {type: RULED_OUT, entity: congenital long qt syndrome, content: "no family history of sudden death or unexplained syncope, making congenital long QT unlikely"}
+      - {type: RULED_OUT, entity: nms, content: "no rigidity, fever or CK elevation to suggest neuroleptic malignant syndrome"}
+      - {type: DONE_INPATIENT, entity: ziprasidone, content: "ziprasidone held since the QTc reached 520 ms"}
+      - {type: DONE_INPATIENT, entity: qt-prolonging drugs, content: "ondansetron discontinued and other QT-prolonging orders removed after the QTc peak"}
+      - {type: DONE_INPATIENT, entity: electrolytes, content: "IV potassium and magnesium repletion when the QTc peaked"}
+      - {type: DONE_INPATIENT, entity: ecg, content: "daily 12-lead ECGs since the prolonged QTc was found"}
+      - {type: INPATIENT_PLAN, entity: aripiprazole, requires: aripiprazole, content: "first aripiprazole 10 mg dose this evening, with an ECG tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry until the QTc stays under 470 ms for 24 hours"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "keep potassium at 4.0 or higher and magnesium at 2.0 or higher with daily levels until discharge"}
+      - {type: INPATIENT_PLAN, entity: psychiatry follow-up, content: "psychiatry will follow daily for emerging psychosis during the switch"}
+
+  - id: psychiatry.catatonia_with_depression
+    title: Catatonia with major depression responding to lorazepam
+    consult_question: mutism, immobility and food refusal - evaluate for catatonia
+    admission_contexts:
+      - admitted to internal medicine with dehydration and acute kidney injury after a week of barely eating or drinking
+      - admitted to neurology for evaluation of mutism and immobility
+      - admitted to the hospitalist service with rhabdomyolysis after being found immobile at home
+    age_range: [18, 70]
+    key_findings:
+      - "Bush-Francis Catatonia Rating Scale 18 at consultation: mutism, staring, posturing, negativism and waxy flexibility"
+      - "creatinine 1.6 mg/dL on admission, 0.9 mg/dL today"
+      - "temperature 37.1 C, heart rate 88, blood pressure 128/76"
+      - "after lorazepam, speaks in full sentences and describes 3 weeks of low mood, guilt and insomnia"
+      - "6 kg weight loss over 3 weeks"
+    critical:
+      - {type: MED_CHANGE, entity: lorazepam, content: "lorazepam 2 mg PO three times daily continued for at least 4 weeks before any taper, with tapering done only by psychiatry"}
+      - {type: MED_START, entity: mirtazapine, content: "mirtazapine 15 mg PO at bedtime for major depression with insomnia and weight loss"}
+      - {type: RESTRICTION, entity: antipsychotics, content: "no haloperidol or other high-potency antipsychotics in future care because of the risk of worsening catatonia or NMS"}
+      - {type: RESTRICTION, entity: driving, requires: lorazepam, content: "no driving or operating machinery while on scheduled lorazepam"}
+      - {type: FOLLOW_UP_VISIT, entity: psychiatry follow-up, content: "psychiatry clinic within 3-5 days, then weekly while on lorazepam"}
+      - {type: FOLLOW_UP_VISIT, entity: partial hospitalization program, content: "partial hospitalization program intake within 1 week"}
+      - {type: MONITORING, entity: bfcrs, content: "Bush-Francis items checked at each clinic visit, with same-day evaluation for recurrent mutism, posturing or food refusal"}
+      - {type: MONITORING, entity: creatine kinase, content: "CK and creatinine in 1 week at the primary care office"}
+      - {type: FOLLOW_UP_VISIT, entity: ect, content: "ECT consultation if catatonic signs return despite lorazepam"}
+    distractors:
+      - {type: HISTORY, entity: sertraline, content: "two earlier depressive episodes treated with sertraline, in 2015 and 2020"}
+      - {type: HISTORY, entity: antipsychotics, content: "severe rigidity after haloperidol 5 mg IM in an emergency department in 2020"}
+      - {type: HISTORY, entity: lorazepam, content: "lorazepam 0.5 mg as needed for anxiety in 2020, rarely used"}
+      - {type: RULED_OUT, entity: nms, content: "afebrile with stable vital signs and no recent antipsychotic exposure, so no neuroleptic malignant syndrome"}
+      - {type: RULED_OUT, entity: eeg, content: "EEG without epileptiform discharges or nonconvulsive status epilepticus"}
+      - {type: RULED_OUT, entity: mri brain, content: "MRI brain without acute abnormality"}
+      - {type: RULED_OUT, entity: urine drug screen, content: "urine toxicology without phencyclidine, cocaine or amphetamines"}
+      - {type: DONE_INPATIENT, entity: lorazepam, content: "lorazepam challenge 2 mg IV, with the Bush-Francis score falling from 18 to 7 within 2 hours"}
+      - {type: DONE_INPATIENT, entity: creatine kinase, content: "CK trended daily from 2,400 to 380 U/L with IV hydration"}
+      - {type: DONE_INPATIENT, entity: nutrition, content: "nasogastric tube feeding started on admission because of food refusal"}
+      - {type: INPATIENT_PLAN, entity: lorazepam, content: "lorazepam 2 mg IV every 8 hours, held for sedation or a respiratory rate under 12"}
+      - {type: INPATIENT_PLAN, entity: enoxaparin, content: "enoxaparin 40 mg subcutaneously daily on the ward while immobile"}
+      - {type: INPATIENT_PLAN, entity: swallow evaluation, content: "speech-language swallow evaluation today before the diet is advanced"}
+      - {type: INPATIENT_PLAN, entity: antipsychotics, content: "no haloperidol or other antipsychotic PRNs for agitation on the ward"}
+      - {type: INPATIENT_PLAN, entity: bfcrs, content: "Bush-Francis scoring twice daily until discharge"}
+
+  - id: psychiatry.postpartum_depression
+    title: Postpartum major depression in a breastfeeding mother readmitted for a medical or surgical complication
+    consult_question: postpartum low mood, anxiety and insomnia - evaluate for postpartum depression and safety
+    sex: female
+    admission_contexts:
+      - readmitted to obstetrics 10 days after cesarean delivery with a wound infection
+      - admitted to obstetrics with postpartum preeclampsia 9 days after a vaginal delivery
+      - admitted to general surgery for laparoscopic cholecystectomy 5 weeks postpartum
+    age_range: [18, 45]
+    key_findings:
+      - "Edinburgh Postnatal Depression Scale 19, with the self-harm item scored 1 (hardly ever)"
+      - "MSE: tearful, anxious, intrusive worries about the baby's health, no psychotic symptoms, insight intact"
+      - "low mood since the first postpartum week, insomnia even when the baby sleeps and guilt about bonding"
+      - "exclusively breastfeeding; infant at home with the partner"
+      - "hemoglobin 11.6 g/dL"
+    critical:
+      - {type: MED_START, entity: sertraline, content: "sertraline 25 mg PO daily for 1 week, then 50 mg daily, compatible with breastfeeding"}
+      - {type: MED_CHANGE, entity: metoclopramide, content: "metoclopramide for milk supply stopped because it can worsen depression, with a lactation consultant for alternatives"}
+      - {type: FOLLOW_UP_VISIT, entity: psychiatry follow-up, content: "perinatal psychiatry clinic within 1-2 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: psychotherapy, content: "referral for interpersonal or cognitive behavioral psychotherapy and a postpartum support group"}
+      - {type: MONITORING, entity: epds, content: "repeat EPDS at the 6-week postpartum visit and at each follow-up"}
+      - {type: MONITORING, entity: infant monitoring, requires: sertraline, content: "pediatrician informed of maternal sertraline to watch the breastfed infant for sleepiness or poor feeding"}
+      - {type: RESTRICTION, entity: sleep protection, content: "partner covers one night feed with expressed milk so the mother gets a 5-6 hour block of sleep"}
+      - {type: RESTRICTION, entity: safety plan, content: "988 or the emergency department for any thoughts of self-harm or of harming the baby, confusion or hallucinations"}
+    distractors:
+      - {type: HISTORY, entity: sertraline, content: "sertraline 50 mg in 2019 for depression after a pregnancy loss, effective and well tolerated"}
+      - {type: HISTORY, entity: metoclopramide, content: "metoclopramide 10 mg three times daily prescribed a week ago for low milk supply"}
+      - {type: HISTORY, entity: psychotherapy, content: "saw a therapist for 6 months in 2019"}
+      - {type: RULED_OUT, entity: postpartum psychosis, content: "no hallucinations, delusions or disorganization, so no postpartum psychosis"}
+      - {type: RULED_OUT, entity: bipolar disorder, content: "no personal or family history of mania, Mood Disorder Questionnaire below threshold"}
+      - {type: RULED_OUT, entity: thyroid, content: "TSH 2.4 mIU/L with normal free T4, no postpartum thyroiditis"}
+      - {type: DONE_INPATIENT, entity: epds, content: "EPDS completed on the ward this morning"}
+      - {type: DONE_INPATIENT, entity: safety plan, content: "safety plan reviewed with the patient and partner today"}
+      - {type: DONE_INPATIENT, entity: lactation, content: "lactation consultant visit, with a hospital-grade pump provided"}
+      - {type: INPATIENT_PLAN, entity: sleep protection, content: "protected overnight sleep on the ward with a single 2 am pumping session"}
+      - {type: INPATIENT_PLAN, entity: bonding, content: "daily infant visits with skin-to-skin contact during the stay"}
+      - {type: INPATIENT_PLAN, entity: psychiatry follow-up, content: "psychiatry will reassess mood and safety tomorrow"}
+      - {type: INPATIENT_PLAN, entity: sertraline, requires: sertraline, content: "first sertraline 25 mg dose this evening"}

@@ -1,0 +1,669 @@
+# ConsultTrace clinical knowledge base - CARDIOLOGY (16 archetypes).
+# Schema: configs/kb/_example_schema.yaml. Labels follow docs/annotation_guidelines.md (v1.0).
+# Design rules used throughout:
+#   * any 2-4 critical items + any 3-6 distractors of an archetype form a coherent note (no mutually
+#     exclusive alternatives, no distractor contradicting a critical item);
+#   * items that presuppose a specific critical item carry `requires: <entity>`;
+#   * look-alike pairs share the exact lowercase `entity` string;
+#   * HISTORY items about a drug that a critical item changes describe the PRE-admission state only.
+specialty: cardiology
+display_name: Cardiology
+consultant_service: cardiology
+note_titles: ["CARDIOLOGY CONSULTATION", "Cardiology Consult Note", "CONSULTATION - CARDIOLOGY SERVICE", "Inpatient Cardiology Consultation"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "PAST MEDICAL HISTORY", "PAST SURGICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "FAMILY HISTORY", "REVIEW OF SYSTEMS", "PHYSICAL EXAMINATION", "LABORATORY DATA", "ELECTROCARDIOGRAM", "DIAGNOSTIC STUDIES", "IMPRESSION", "ASSESSMENT", "ASSESSMENT AND PLAN", "RECOMMENDATIONS", "PLAN"]
+abbreviations: ["AF", "RVR", "LVEF", "TTE", "TEE", "CHF", "HFrEF", "CAD", "ACS", "NSTEMI", "STEMI", "PCI", "DES", "DAPT", "GDMT", "BNP", "ECG", "JVP", "LBBB", "NYHA", "CHA2DS2-VASc", "TAVR", "ICD", "PO", "BID"]
+archetypes:
+  - id: cardiology.af_rvr_new
+    title: "New-onset atrial fibrillation with rapid ventricular response"
+    consult_question: "new-onset atrial fibrillation with rapid ventricular response"
+    admission_contexts:
+      - "admitted to internal medicine with community-acquired pneumonia"
+      - "admitted to orthopedics after a hip fracture repair"
+      - "admitted to medicine with urosepsis"
+    age_range: [65, 88]
+    key_findings:
+      - "ECG: atrial fibrillation, ventricular rate 130-150, no acute ST changes"
+      - "TTE: LVEF 45% with global hypokinesis at rapid rates, mild left atrial enlargement, no significant valvular disease"
+      - "TSH 1.8 mIU/L"
+      - "CHA2DS2-VASc 3 or higher (age, hypertension, diabetes); HAS-BLED 2"
+      - "creatinine 0.9 mg/dL, hemoglobin 11.9 g/dL, weight 78 kg"
+      - "BMI 33 kg/m2; loud snoring and witnessed apneas reported by family"
+    critical:
+      - {type: MED_START, entity: apixaban, content: "apixaban 5 mg orally twice daily for stroke prevention, long-term"}
+      - {type: MED_START, entity: metoprolol, content: "metoprolol succinate 50 mg orally once daily for rate control"}
+      - {type: MED_CHANGE, entity: aspirin, requires: apixaban, content: "stop aspirin 81 mg once apixaban is started (primary prevention only, added bleeding risk)"}
+      - {type: FOLLOW_UP_TEST, entity: ambulatory ecg monitor, content: "14-day ambulatory ECG patch 2-4 weeks after discharge to assess rate control and AF burden"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "repeat transthoracic echocardiogram in 3 months, after rate control, to reassess LVEF (possible tachycardia-mediated dysfunction)"}
+      - {type: FOLLOW_UP_TEST, entity: sleep study, content: "outpatient home sleep apnea test for suspected obstructive sleep apnea (AF risk factor)"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic in 4 weeks to discuss rhythm control (cardioversion or catheter ablation)"}
+      - {type: MONITORING, entity: cbc, requires: apixaban, content: "CBC and creatinine 2-4 weeks after starting apixaban, then at least yearly"}
+      - {type: RESTRICTION, entity: nsaids, requires: apixaban, content: "avoid NSAIDs and aspirin-containing over-the-counter products while on apixaban"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily for primary prevention for several years"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension on amlodipine 10 mg daily for about 10 years"}
+      - {type: HISTORY, entity: metoprolol, content: "metoprolol tartrate years ago for palpitations, self-discontinued"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 1000 mg twice daily"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without pulmonary embolism"}
+      - {type: RULED_OUT, entity: troponin, content: "high-sensitivity troponin flat at 9 and 11 ng/L; no acute coronary syndrome"}
+      - {type: RULED_OUT, entity: thyroid, content: "thyrotoxicosis considered as a trigger; TSH normal"}
+      - {type: DONE_INPATIENT, entity: diltiazem, content: "IV diltiazem 10 mg bolus and a short infusion at onset, now off"}
+      - {type: DONE_INPATIENT, entity: metoprolol, content: "IV metoprolol 5 mg once overnight for heart rate 150"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram performed yesterday"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry monitoring for the remainder of the stay"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "keep potassium above 4.0 and magnesium above 2.0 with repletion as needed"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "repeat 12-lead ECG tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: apixaban, requires: apixaban, content: "first apixaban dose this evening; stop subcutaneous VTE prophylaxis at that time"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC tomorrow morning to confirm stable hemoglobin"}
+
+  - id: cardiology.hfref_decompensated
+    title: "Acute decompensated heart failure with reduced ejection fraction"
+    consult_question: "volume overload in known HFrEF; assistance with diuresis and guideline-directed medical therapy"
+    admission_contexts:
+      - "admitted to internal medicine with worsening dyspnea, orthopnea and leg edema"
+      - "admitted to medicine with lower-leg cellulitis, volume overloaded after IV fluids"
+      - "admitted to orthopedics with a hip fracture after a fall; volume overloaded after perioperative fluids"
+    age_range: [50, 85]
+    key_findings:
+      - "TTE this admission: LVEF 25-30%, dilated LV, moderate functional mitral regurgitation"
+      - "NT-proBNP 6,800 pg/mL (outpatient value 1,900 six months ago)"
+      - "chest X-ray: pulmonary vascular congestion and small bilateral pleural effusions"
+      - "exam today: JVP 12 cm, bibasilar crackles, 2+ leg edema; weight down 5 kg since admission"
+      - "creatinine 1.2 mg/dL (baseline 1.1), potassium 4.3 mmol/L, eGFR 58"
+      - "BP 112/70, heart rate 82 in sinus rhythm, QRS 104 ms"
+    critical:
+      - {type: MED_CHANGE, entity: furosemide, content: "furosemide increased from 40 mg once daily to 40 mg twice daily by mouth"}
+      - {type: MED_CHANGE, entity: sacubitril/valsartan, content: "switch lisinopril 10 mg daily to sacubitril/valsartan 24/26 mg twice daily (36-hour ACE-inhibitor washout)"}
+      - {type: MED_START, entity: dapagliflozin, content: "dapagliflozin 10 mg orally once daily"}
+      - {type: MED_START, entity: spironolactone, content: "spironolactone 12.5 mg orally once daily"}
+      - {type: MONITORING, entity: bmp, content: "BMP (potassium, creatinine) within 1 week of discharge after the diuretic and heart failure medication changes"}
+      - {type: MONITORING, entity: daily weights, content: "daily morning weights at home; call the heart failure clinic for a gain over 1 kg in a day or 2 kg in a week"}
+      - {type: RESTRICTION, entity: sodium, content: "low-sodium diet, under 2 g sodium per day"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and nondihydropyridine calcium-channel blockers (worsen HFrEF)"}
+      - {type: FOLLOW_UP_VISIT, entity: heart failure clinic, content: "heart failure clinic visit within 7-14 days of discharge"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "repeat TTE after 3 months on optimized therapy to reassess LVEF for a primary-prevention ICD"}
+    distractors:
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 10 mg daily for several years"}
+      - {type: HISTORY, entity: furosemide, content: "furosemide 40 mg by mouth once daily at home"}
+      - {type: HISTORY, entity: carvedilol, content: "continue home carvedilol 12.5 mg twice daily at the same dose"}
+      - {type: HISTORY, entity: cad, content: "ischemic cardiomyopathy after an anterior MI with an LAD stent 6 years ago"}
+      - {type: RULED_OUT, entity: troponin, content: "high-sensitivity troponin 28 and 30 ng/L, flat; no acute myocardial infarction"}
+      - {type: RULED_OUT, entity: pneumonia, content: "no consolidation on chest X-ray and procalcitonin 0.05 ng/mL; pneumonia not supported"}
+      - {type: RULED_OUT, entity: thyroid, content: "TSH 2.1 mIU/L; thyroid dysfunction not contributing"}
+      - {type: DONE_INPATIENT, entity: furosemide, content: "IV furosemide 80 mg twice daily for 4 days, net negative 6 liters"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram on hospital day 2"}
+      - {type: DONE_INPATIENT, entity: sacubitril/valsartan, requires: sacubitril/valsartan, content: "first sacubitril/valsartan 24/26 mg dose given this morning, 36 hours after the last lisinopril dose"}
+      - {type: DONE_INPATIENT, entity: potassium, content: "oral potassium chloride 40 mEq twice on day 2 for potassium 3.4"}
+      - {type: INPATIENT_PLAN, entity: furosemide, content: "IV furosemide 80 mg twice daily for another 24-48 hours with strict intake and output"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP every morning while on IV diuretics"}
+      - {type: INPATIENT_PLAN, entity: daily weights, content: "daily standing weights on the ward scale before breakfast until discharge"}
+      - {type: INPATIENT_PLAN, entity: dapagliflozin, requires: dapagliflozin, content: "begin dapagliflozin tomorrow morning once creatinine is confirmed stable"}
+
+  - id: cardiology.new_nonischemic_cardiomyopathy
+    title: "Newly diagnosed nonischemic dilated cardiomyopathy"
+    consult_question: "new severely reduced ejection fraction on echocardiogram; evaluation and management of a new cardiomyopathy"
+    admission_contexts:
+      - "admitted to internal medicine with community-acquired pneumonia; echocardiogram obtained for disproportionate dyspnea and edema"
+      - "admitted to hospital medicine with three weeks of progressive exertional dyspnea, orthopnea and leg edema"
+      - "admitted to medicine with influenza and dyspnea out of proportion to the infection"
+    age_range: [30, 70]
+    key_findings:
+      - "TTE: LVEF 25%, LV end-diastolic diameter 6.4 cm, global hypokinesis, mild mitral regurgitation"
+      - "ECG on admission: sinus tachycardia 104, QRS 98 ms, no pathological Q waves"
+      - "NT-proBNP 4,200 pg/mL; high-sensitivity troponin 22 ng/L, flat"
+      - "creatinine 0.9 mg/dL, potassium 4.1 mmol/L, BP 118/76"
+      - "euvolemic on exam today after diuresis; weight down 4 kg"
+    critical:
+      - {type: MED_START, entity: metoprolol, content: "metoprolol succinate 12.5 mg orally once daily, uptitrated every 2 weeks as tolerated"}
+      - {type: MED_START, entity: sacubitril/valsartan, content: "sacubitril/valsartan 24/26 mg orally twice daily"}
+      - {type: MED_START, entity: empagliflozin, content: "empagliflozin 10 mg orally once daily"}
+      - {type: MED_START, entity: furosemide, content: "furosemide 20 mg orally once daily"}
+      - {type: FOLLOW_UP_TEST, entity: cardiac mri, content: "outpatient cardiac MRI with gadolinium in 4-6 weeks to characterize the cardiomyopathy (myocarditis, infiltrative disease, scar)"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "repeat TTE after 3 months of optimized medical therapy to decide on a primary-prevention ICD"}
+      - {type: FOLLOW_UP_VISIT, entity: heart failure clinic, content: "heart failure clinic within 2 weeks for medication titration"}
+      - {type: FOLLOW_UP_VISIT, entity: genetics clinic, content: "cardiovascular genetics referral for genetic counseling and testing (nonischemic dilated cardiomyopathy)"}
+      - {type: MONITORING, entity: bmp, content: "BMP (potassium, creatinine) within 1 week of discharge after starting heart failure medications"}
+      - {type: RESTRICTION, entity: alcohol, content: "abstain from alcohol completely (cardiotoxic in dilated cardiomyopathy)"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs, including over-the-counter ibuprofen and naproxen (fluid retention, worsening heart failure)"}
+    distractors:
+      - {type: HISTORY, entity: alcohol, content: "drinks 4-6 beers most days for about 10 years"}
+      - {type: HISTORY, entity: nsaids, content: "ibuprofen 400 mg several times a week for back pain"}
+      - {type: HISTORY, entity: family history, content: "father died suddenly at age 52, cause never established"}
+      - {type: RULED_OUT, entity: coronary artery disease, content: "coronary angiography on day 3 without obstructive coronary artery disease"}
+      - {type: RULED_OUT, entity: thyroid, content: "TSH 2.0 mIU/L; thyroid disease not contributing"}
+      - {type: RULED_OUT, entity: lv thrombus, content: "contrast echocardiography without LV thrombus"}
+      - {type: RULED_OUT, entity: iron overload, content: "ferritin 180 ng/mL and transferrin saturation 24%; no iron overload"}
+      - {type: DONE_INPATIENT, entity: furosemide, content: "IV furosemide 40 mg twice daily for 3 days with 4 liters net diuresis"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "contrast transthoracic echocardiogram on hospital day 1"}
+      - {type: DONE_INPATIENT, entity: metoprolol, requires: metoprolol, content: "first metoprolol succinate 12.5 mg dose given this morning once euvolemic"}
+      - {type: DONE_INPATIENT, entity: bipap, content: "BiPAP for 6 hours on the first night for pulmonary edema"}
+      - {type: INPATIENT_PLAN, entity: sacubitril/valsartan, requires: sacubitril/valsartan, content: "first sacubitril/valsartan 24/26 mg dose this evening if systolic BP stays above 100"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "repeat BMP tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry until discharge"}
+      - {type: INPATIENT_PLAN, entity: furosemide, content: "hold IV furosemide today and reassess volume status on tomorrow's rounds"}
+
+  - id: cardiology.nstemi_conservative
+    title: "NSTEMI managed medically (conservative strategy)"
+    consult_question: "chest pressure with a rising troponin; NSTEMI management"
+    admission_contexts:
+      - "admitted to the hospitalist service with chest pressure and a rising troponin"
+      - "admitted to geriatrics after a fall, with exertional chest pressure and a rising troponin"
+      - "admitted to internal medicine with dyspnea and chest tightness; troponin rise on serial testing"
+    age_range: [75, 92]
+    key_findings:
+      - "high-sensitivity troponin 64, then 410, then 385 ng/L (peaked)"
+      - "ECG: 1 mm horizontal ST depression in V4-V6, no ST elevation"
+      - "TTE: LVEF 50% with mild inferolateral hypokinesis"
+      - "creatinine 1.6 mg/dL (eGFR 38), hemoglobin 11.9 g/dL, LDL cholesterol 118 mg/dL"
+      - "BP 138/78, heart rate 78"
+      - "coronary angiography declined by the patient after shared decision-making; conservative strategy"
+    critical:
+      - {type: MED_START, entity: clopidogrel, content: "clopidogrel 75 mg orally daily together with aspirin for 12 months, then stop clopidogrel"}
+      - {type: MED_CHANGE, entity: atorvastatin, content: "increase atorvastatin from 20 mg to 80 mg nightly (high-intensity statin after ACS)"}
+      - {type: MED_START, entity: metoprolol, content: "metoprolol succinate 25 mg orally once daily"}
+      - {type: MED_START, entity: nitroglycerin, content: "nitroglycerin 0.4 mg sublingual as needed for chest pain, repeat every 5 minutes up to 3 doses; call 911 if pain persists 5 minutes after the first dose"}
+      - {type: MED_START, entity: pantoprazole, requires: clopidogrel, content: "pantoprazole 40 mg orally daily for GI protection while on dual antiplatelet therapy"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiac rehabilitation, content: "referral to outpatient cardiac rehabilitation"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic in 2-4 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: stress test, content: "if angina recurs on medical therapy, outpatient pharmacologic stress myocardial perfusion imaging and reconsideration of angiography"}
+      - {type: MONITORING, entity: lipid panel, content: "lipid panel and ALT 4-8 weeks after discharge (LDL goal below 55-70 mg/dL)"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs (recent ACS, CKD, antiplatelet therapy)"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "continue home aspirin 81 mg daily, unchanged"}
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 20 mg nightly for hyperlipidemia for years"}
+      - {type: HISTORY, entity: ckd, content: "CKD stage 3b, baseline creatinine 1.5-1.7 mg/dL"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension on amlodipine 5 mg daily"}
+      - {type: RULED_OUT, entity: aortic dissection, content: "CT angiography of the chest without aortic dissection or pulmonary embolism"}
+      - {type: RULED_OUT, entity: gi bleeding, content: "no melena or hematochezia; stool test without occult blood"}
+      - {type: RULED_OUT, entity: heart failure, content: "no pulmonary edema on chest X-ray and no clinical heart failure"}
+      - {type: DONE_INPATIENT, entity: clopidogrel, content: "clopidogrel 300 mg loading dose on day 1"}
+      - {type: DONE_INPATIENT, entity: heparin, content: "IV unfractionated heparin infusion for 48 hours, now stopped"}
+      - {type: DONE_INPATIENT, entity: metoprolol, requires: metoprolol, content: "metoprolol tartrate 12.5 mg orally twice daily since day 1"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin 325 mg loading dose when the troponin rise was noted"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry for at least 24 more hours"}
+      - {type: INPATIENT_PLAN, entity: nitroglycerin, content: "sublingual nitroglycerin as needed for chest pain on the ward, with an ECG during any episode"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "physical therapy mobility assessment before discharge"}
+
+  - id: cardiology.post_pci_nstemi
+    title: "NSTEMI treated with a drug-eluting stent - post-PCI secondary prevention"
+    consult_question: "post-PCI recommendations before transfer back to the primary team"
+    admission_contexts:
+      - "admitted to the hospitalist service with chest pain and NSTEMI; returned to the medicine floor after PCI"
+      - "admitted to internal medicine with pneumonia; type 1 NSTEMI on day 2 treated with PCI"
+      - "admitted to the medicine observation unit with chest pain; a troponin rise led to PCI"
+    age_range: [42, 74]
+    key_findings:
+      - "coronary angiography: 90% mid-LAD stenosis treated with one drug-eluting stent via right radial access; 70% mid-RCA stenosis left for staged PCI"
+      - "peak high-sensitivity troponin 2,150 ng/L"
+      - "TTE: LVEF 50%, mild anterior hypokinesis"
+      - "LDL cholesterol 142 mg/dL, HbA1c 6.1%"
+      - "creatinine 0.9 mg/dL, hemoglobin 14.1 g/dL"
+    critical:
+      - {type: MED_START, entity: ticagrelor, content: "ticagrelor 90 mg orally twice daily for 12 months after the stent, then stop"}
+      - {type: MED_START, entity: aspirin, content: "aspirin 81 mg orally daily, indefinitely"}
+      - {type: MED_START, entity: atorvastatin, content: "atorvastatin 80 mg orally nightly"}
+      - {type: MED_START, entity: metoprolol, content: "metoprolol succinate 25 mg orally once daily"}
+      - {type: MED_START, entity: nicotine replacement, content: "nicotine patch 21 mg/24 h daily for 6 weeks then taper, plus nicotine gum 2-4 mg as needed for cravings"}
+      - {type: FOLLOW_UP_TEST, entity: staged pci, content: "staged PCI of the mid-RCA stenosis in 3-4 weeks; the catheterization laboratory will call with the date"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiac rehabilitation, content: "phase II cardiac rehabilitation referral, to start within 2-3 weeks of discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic 2-4 weeks after discharge"}
+      - {type: MONITORING, entity: lipid panel, content: "lipid panel and ALT 4-8 weeks after discharge (LDL goal below 55-70 mg/dL)"}
+      - {type: RESTRICTION, entity: dapt interruption, content: "do not interrupt aspirin or ticagrelor for elective procedures during the first 12 months without contacting cardiology"}
+      - {type: RESTRICTION, entity: driving, content: "no driving for 1 week after PCI for myocardial infarction"}
+    distractors:
+      - {type: HISTORY, entity: smoking, content: "smokes 1 pack per day for 25 years"}
+      - {type: HISTORY, entity: amlodipine, content: "continue home amlodipine 5 mg daily for hypertension, unchanged"}
+      - {type: HISTORY, entity: family history, content: "father had a myocardial infarction at age 50"}
+      - {type: RULED_OUT, entity: lv thrombus, content: "no LV thrombus on echocardiography"}
+      - {type: RULED_OUT, entity: diabetes, content: "HbA1c 6.1%, below the diabetes threshold"}
+      - {type: RULED_OUT, entity: contrast nephropathy, content: "creatinine unchanged at 0.9 mg/dL the morning after angiography"}
+      - {type: RULED_OUT, entity: access site, content: "right radial pulse intact with no hematoma at the access site"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin 325 mg chewed at presentation"}
+      - {type: DONE_INPATIENT, entity: ticagrelor, content: "ticagrelor 180 mg loading dose in the catheterization laboratory"}
+      - {type: DONE_INPATIENT, entity: heparin, content: "IV heparin infusion before angiography, stopped after PCI"}
+      - {type: DONE_INPATIENT, entity: nicotine replacement, content: "nicotine patch 21 mg applied on admission; smoking cessation counseling provided by nursing"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry for 24 hours after PCI"}
+      - {type: INPATIENT_PLAN, entity: cardiac rehabilitation, content: "phase I cardiac rehabilitation walk with physical therapy tomorrow"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "repeat ECG tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: metoprolol, requires: metoprolol, content: "first metoprolol succinate dose tonight if heart rate above 60 and systolic BP above 100"}
+
+  - id: cardiology.chest_pain_acs_excluded
+    title: "Chest pain with acute coronary syndrome excluded - outpatient ischemic evaluation"
+    consult_question: "exertional chest pressure with normal troponins; need for further cardiac evaluation"
+    admission_contexts:
+      - "placed in observation by hospital medicine for chest pain"
+      - "admitted to internal medicine with cellulitis; reported exertional chest tightness on day 2"
+      - "admitted to medicine with a hypertensive headache and intermittent chest pressure"
+    age_range: [40, 70]
+    key_findings:
+      - "high-sensitivity troponin below the 99th percentile at 0 and 2 hours, no delta"
+      - "ECG: normal sinus rhythm, no ischemic changes"
+      - "3 weeks of exertional chest pressure relieved by rest within 5 minutes"
+      - "LDL cholesterol 162 mg/dL, HbA1c 5.6%"
+      - "BP 148/88 mmHg, heart rate 82"
+      - "TTE: LVEF 60%, no regional wall motion abnormality"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: ccta, content: "coronary CT angiography within 2 weeks of discharge"}
+      - {type: MED_START, entity: atorvastatin, content: "atorvastatin 40 mg orally nightly (LDL 162 mg/dL with multiple risk factors)"}
+      - {type: MED_START, entity: nitroglycerin, content: "nitroglycerin 0.4 mg sublingual as needed for chest pain; call 911 if pain is not relieved 5 minutes after the first dose"}
+      - {type: MED_START, entity: metoprolol, content: "metoprolol succinate 25 mg orally once daily for exertional symptoms pending coronary evaluation"}
+      - {type: MED_CHANGE, entity: lisinopril, content: "increase lisinopril from 10 mg to 20 mg daily (BP 148/88)"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology follow-up, content: "cardiology clinic in 2-3 weeks"}
+      - {type: MONITORING, entity: home blood pressure, content: "home blood pressure log twice daily for 2 weeks, brought to the next visit"}
+      - {type: MONITORING, entity: bmp, requires: lisinopril, content: "BMP 1-2 weeks after the lisinopril increase"}
+      - {type: MONITORING, entity: lipid panel, requires: atorvastatin, content: "lipid panel and ALT 6-8 weeks after starting atorvastatin"}
+      - {type: RESTRICTION, entity: exertion, content: "avoid strenuous exertion that provokes chest pressure until the coronary evaluation is complete; call 911 for chest pain at rest lasting over 15 minutes"}
+    distractors:
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 10 mg daily for hypertension for 5 years"}
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 10 mg prescribed 3 years ago, stopped by the patient after a month without side effects"}
+      - {type: HISTORY, entity: smoking, content: "former smoker, 20 pack-years, quit 8 years ago"}
+      - {type: HISTORY, entity: omeprazole, content: "gastroesophageal reflux on omeprazole 20 mg daily, unchanged"}
+      - {type: RULED_OUT, entity: troponin, content: "high-sensitivity troponin at 0 and 2 hours below the 99th percentile with no delta"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "D-dimer 0.3 mg/L FEU, below the threshold for pulmonary embolism"}
+      - {type: RULED_OUT, entity: pericarditis, content: "no friction rub and no diffuse ST elevation; pericarditis not supported"}
+      - {type: RULED_OUT, entity: pneumothorax, content: "chest X-ray without pneumothorax, infiltrate or widened mediastinum"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin 324 mg chewed at presentation"}
+      - {type: DONE_INPATIENT, entity: nitroglycerin, content: "one sublingual nitroglycerin 0.4 mg at presentation with relief"}
+      - {type: DONE_INPATIENT, entity: metoprolol, content: "single dose of oral metoprolol tartrate 12.5 mg overnight for sinus tachycardia during pain"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram on day 1"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry overnight"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "12-lead ECG during any recurrent chest pain overnight"}
+      - {type: INPATIENT_PLAN, entity: nitroglycerin, content: "sublingual nitroglycerin as needed for chest pain overnight"}
+      - {type: INPATIENT_PLAN, entity: cardiology follow-up, content: "cardiology will see the patient again tomorrow morning"}
+
+  - id: cardiology.syncope_conduction_disease
+    title: "Unexplained syncope with bifascicular block - suspected intermittent AV block"
+    consult_question: "syncope without prodrome; cardiac evaluation"
+    admission_contexts:
+      - "admitted to internal medicine after syncope at home with a facial laceration"
+      - "admitted to trauma surgery after syncope while walking, with rib fractures"
+      - "admitted to hospital medicine after an unwitnessed fall, likely syncope"
+    age_range: [60, 90]
+    key_findings:
+      - "ECG: sinus rhythm 64, PR 230 ms, right bundle branch block with left anterior fascicular block"
+      - "TTE: LVEF 60%, mild LV hypertrophy, no aortic stenosis"
+      - "orthostatic vital signs: 142/80 supine, 138/78 standing, asymptomatic"
+      - "potassium 4.2 mmol/L, magnesium 2.0 mg/dL, hemoglobin 13.4 g/dL"
+      - "abrupt loss of consciousness without prodrome while standing, lasting under 1 minute"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: rhythm monitoring, content: "30-day ambulatory event monitor starting within 1 week of discharge"}
+      - {type: FOLLOW_UP_TEST, entity: loop recorder, content: "implantable loop recorder evaluation if syncope recurs without a documented rhythm"}
+      - {type: FOLLOW_UP_VISIT, entity: electrophysiology clinic, content: "electrophysiology clinic in 4 weeks to review monitoring and consider a pacemaker if AV block is documented"}
+      - {type: MED_CHANGE, entity: metoprolol, content: "stop metoprolol tartrate 25 mg twice daily (conduction disease; no compelling indication)"}
+      - {type: MED_CHANGE, entity: amlodipine, requires: metoprolol, content: "increase amlodipine from 5 mg to 10 mg daily for blood pressure control after stopping metoprolol"}
+      - {type: MONITORING, entity: home blood pressure, content: "home blood pressure log twice daily for 2 weeks, reviewed at the PCP visit"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until cleared by cardiology after the rhythm evaluation"}
+      - {type: RESTRICTION, entity: av nodal blockers, content: "avoid AV-nodal blocking drugs (beta-blockers, diltiazem, verapamil, digoxin)"}
+    distractors:
+      - {type: HISTORY, entity: metoprolol, content: "metoprolol tartrate 25 mg twice daily for hypertension for several years"}
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 5 mg daily for hypertension"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 500 mg twice daily"}
+      - {type: RULED_OUT, entity: orthostatic hypotension, content: "orthostatic vital signs without a significant drop"}
+      - {type: RULED_OUT, entity: aortic stenosis, content: "echocardiogram without aortic stenosis or outflow obstruction"}
+      - {type: RULED_OUT, entity: intracranial hemorrhage, content: "CT head after the fall without hemorrhage"}
+      - {type: RULED_OUT, entity: rhythm monitoring, content: "48 hours of telemetry without pauses, high-grade AV block or tachyarrhythmia"}
+      - {type: DONE_INPATIENT, entity: metoprolol, content: "metoprolol held since admission"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram on hospital day 1"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "1 liter normal saline bolus on arrival"}
+      - {type: INPATIENT_PLAN, entity: rhythm monitoring, content: "continue telemetry for another 24 hours"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "repeat ECG tomorrow morning to reassess the PR interval off metoprolol"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "physical therapy gait evaluation before discharge"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "keep potassium above 4.0 and magnesium above 2.0"}
+
+  - id: cardiology.complete_heart_block_pacemaker
+    title: "Complete heart block treated with a dual-chamber pacemaker"
+    consult_question: "bradycardia with complete heart block"
+    admission_contexts:
+      - "admitted to internal medicine with dizziness, fatigue and a heart rate of 34"
+      - "admitted to trauma surgery with rib fractures after a presyncopal fall"
+      - "admitted to geriatrics with confusion and bradycardia"
+    age_range: [65, 92]
+    key_findings:
+      - "ECG on admission: complete heart block with a wide-complex ventricular escape at 34 bpm, persisting 48 hours after metoprolol was held"
+      - "TTE: LVEF 55%, mild aortic sclerosis"
+      - "potassium 4.4 mmol/L, TSH 2.2 mIU/L, creatinine 1.0 mg/dL, weight 74 kg"
+      - "dual-chamber pacemaker implanted via the left cephalic vein on hospital day 3"
+      - "post-implant interrogation: normal sensing, capture thresholds and lead impedances"
+    critical:
+      - {type: MED_CHANGE, entity: apixaban, content: "resume apixaban 5 mg twice daily 48 hours after the implant if there is no pocket hematoma"}
+      - {type: MED_CHANGE, entity: metoprolol, content: "restart metoprolol succinate at 25 mg daily (half the prior dose) for AF rate control, now that pacing protects against bradycardia"}
+      - {type: FOLLOW_UP_VISIT, entity: device check, content: "device clinic wound and pacemaker check 7-10 days after the implant"}
+      - {type: FOLLOW_UP_VISIT, entity: electrophysiology clinic, content: "electrophysiology clinic with full device interrogation 3 months after the implant"}
+      - {type: MONITORING, entity: remote monitoring, content: "home remote-monitoring transmitter set up, first scheduled transmission within 2 weeks"}
+      - {type: RESTRICTION, entity: arm restriction, content: "no lifting the left arm above shoulder level and no lifting over 10 lb with that arm for 4-6 weeks"}
+      - {type: RESTRICTION, entity: wound care, content: "keep the incision dry for 7 days; no tub bathing or swimming until the wound check"}
+      - {type: RESTRICTION, entity: driving, content: "no driving for 1 week after pacemaker implantation"}
+    distractors:
+      - {type: HISTORY, entity: apixaban, content: "apixaban 5 mg twice daily for paroxysmal atrial fibrillation"}
+      - {type: HISTORY, entity: metoprolol, content: "metoprolol succinate 50 mg daily for AF rate control"}
+      - {type: HISTORY, entity: losartan, content: "continue home losartan 50 mg daily for hypertension"}
+      - {type: HISTORY, entity: knee replacement, content: "right total knee replacement in 2018"}
+      - {type: RULED_OUT, entity: hyperkalemia, content: "potassium 4.4 mmol/L; no electrolyte cause for the heart block"}
+      - {type: RULED_OUT, entity: hypothyroidism, content: "TSH 2.2 mIU/L; hypothyroidism not a contributor"}
+      - {type: RULED_OUT, entity: myocardial infarction, content: "flat high-sensitivity troponin; no inferior MI as the cause of heart block"}
+      - {type: RULED_OUT, entity: pneumothorax, content: "post-implant chest X-ray without pneumothorax, leads in good position"}
+      - {type: DONE_INPATIENT, entity: temporary pacing, content: "transvenous temporary pacing wire via the right internal jugular vein on day 1, removed after the implant"}
+      - {type: DONE_INPATIENT, entity: apixaban, content: "apixaban held 48 hours before the implant"}
+      - {type: DONE_INPATIENT, entity: metoprolol, content: "metoprolol held since admission"}
+      - {type: DONE_INPATIENT, entity: cefazolin, content: "cefazolin 2 g IV one hour before the implant"}
+      - {type: INPATIENT_PLAN, entity: wound care, content: "keep the pressure dressing on the pocket until tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: arm restriction, content: "left arm sling overnight"}
+      - {type: INPATIENT_PLAN, entity: device check, content: "device interrogation and PA/lateral chest X-ray tomorrow morning before discharge"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry until the device check tomorrow"}
+
+  - id: cardiology.severe_hypertension
+    title: "Severe asymptomatic hypertension (hypertensive urgency) with nonadherence"
+    consult_question: "blood pressure persistently above 200/110; outpatient antihypertensive regimen"
+    admission_contexts:
+      - "admitted to internal medicine with headache and blood pressure 220/118"
+      - "admitted to general surgery for acute appendicitis; blood pressure 190-210/100-115 after appendectomy"
+      - "admitted to medicine with cellulitis; blood pressure 200/110 on repeated measurements"
+    age_range: [35, 75]
+    key_findings:
+      - "blood pressure above 200/110 on repeated measurements, 162/94 today on oral therapy"
+      - "fundoscopy without papilledema or retinal hemorrhages"
+      - "creatinine 1.1 mg/dL, potassium 4.0 mmol/L, urinalysis with 1+ protein"
+      - "ECG: sinus rhythm, LV hypertrophy by voltage criteria"
+      - "no chest pain, dyspnea, focal neurologic deficit or visual change"
+    critical:
+      - {type: MED_CHANGE, entity: amlodipine, content: "increase amlodipine from 5 mg to 10 mg daily"}
+      - {type: MED_START, entity: chlorthalidone, content: "chlorthalidone 12.5 mg orally once daily"}
+      - {type: MONITORING, entity: blood pressure monitoring, content: "home blood pressure readings twice daily, target below 130/80, log brought to the PCP visit"}
+      - {type: MONITORING, entity: bmp, requires: chlorthalidone, content: "BMP (sodium, potassium, creatinine) 1-2 weeks after starting chlorthalidone"}
+      - {type: FOLLOW_UP_VISIT, entity: primary care, content: "PCP visit within 1 week for blood pressure recheck and medication titration"}
+      - {type: FOLLOW_UP_TEST, entity: aldosterone-renin ratio, content: "plasma aldosterone and renin activity if blood pressure remains uncontrolled on three agents (screen for primary aldosteronism)"}
+      - {type: RESTRICTION, entity: sodium, content: "DASH-style diet with sodium under 1.5-2 g per day; alcohol limited to 1 drink per day or less"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and decongestants such as pseudoephedrine (raise blood pressure)"}
+    distractors:
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 5 mg daily, frequently missed doses"}
+      - {type: HISTORY, entity: lisinopril, content: "continue home lisinopril 20 mg daily"}
+      - {type: HISTORY, entity: nsaids, content: "ibuprofen 400 mg most days for knee pain"}
+      - {type: RULED_OUT, entity: target organ damage, content: "no acute target-organ damage: normal troponin, creatinine at baseline, no papilledema"}
+      - {type: RULED_OUT, entity: intracranial hemorrhage, content: "non-contrast CT head for headache without hemorrhage"}
+      - {type: RULED_OUT, entity: aortic dissection, content: "no chest or back pain and equal arm pressures; aortic dissection not suspected"}
+      - {type: DONE_INPATIENT, entity: labetalol, content: "IV labetalol 10 mg twice overnight for systolic BP above 200"}
+      - {type: DONE_INPATIENT, entity: amlodipine, content: "amlodipine 10 mg given daily since admission"}
+      - {type: DONE_INPATIENT, entity: chlorthalidone, requires: chlorthalidone, content: "first chlorthalidone 12.5 mg dose given this morning"}
+      - {type: INPATIENT_PLAN, entity: blood pressure monitoring, content: "vital signs every 4 hours with gradual lowering over 24-48 hours, no faster"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: hydralazine, content: "IV hydralazine 10 mg only if systolic BP exceeds 200 with symptoms"}
+      - {type: INPATIENT_PLAN, entity: home medications, content: "give all home antihypertensives as scheduled under nursing observation to confirm tolerance"}
+
+  - id: cardiology.acute_pericarditis
+    title: "Acute idiopathic (presumed viral) pericarditis"
+    consult_question: "pleuritic chest pain with diffuse ST elevation"
+    admission_contexts:
+      - "admitted to internal medicine with pleuritic chest pain and low-grade fever after a viral illness"
+      - "admitted to the medicine observation unit with chest pain and diffuse ST elevation"
+      - "admitted to medicine with suspected pneumonia; ECG showed diffuse ST elevation"
+    age_range: [20, 60]
+    key_findings:
+      - "ECG: diffuse concave ST elevation with PR depression"
+      - "TTE: small circumferential pericardial effusion without tamponade physiology, LVEF 60%"
+      - "CRP 68 mg/L, white cell count 11.2 x10^9/L"
+      - "pericardial friction rub; temperature 37.9 C"
+      - "creatinine 0.8 mg/dL, normal liver enzymes"
+    critical:
+      - {type: MED_START, entity: ibuprofen, content: "ibuprofen 600 mg orally three times daily with food for 2 weeks, then taper by 200-400 mg every 1-2 weeks guided by symptoms and CRP"}
+      - {type: MED_START, entity: colchicine, content: "colchicine 0.5 mg twice daily (0.5 mg once daily if under 70 kg) for 3 months"}
+      - {type: MED_START, entity: omeprazole, requires: ibuprofen, content: "omeprazole 20 mg daily for gastroprotection while on ibuprofen"}
+      - {type: MONITORING, entity: crp, content: "CRP 1-2 weeks after discharge to guide the anti-inflammatory taper"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "repeat TTE in 2-4 weeks to confirm resolution of the small effusion"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic in 1-2 weeks"}
+      - {type: RESTRICTION, entity: exercise, content: "no strenuous exercise or competitive sport until symptoms resolve and CRP normalizes (at least 3 months for competitive athletes)"}
+      - {type: RESTRICTION, entity: corticosteroids, content: "avoid corticosteroids for pericarditis unless NSAIDs and colchicine fail or are contraindicated (higher recurrence risk)"}
+    distractors:
+      - {type: HISTORY, entity: viral illness, content: "upper respiratory infection 10 days before presentation"}
+      - {type: HISTORY, entity: ibuprofen, content: "ibuprofen 200-400 mg as needed at home for 3 days before admission with partial relief"}
+      - {type: HISTORY, entity: gerd, content: "reflux symptoms, no regular medication"}
+      - {type: RULED_OUT, entity: troponin, content: "high-sensitivity troponin normal on two draws; no myocardial involvement"}
+      - {type: RULED_OUT, entity: tamponade, content: "no tamponade physiology: no chamber collapse, normal respiratory variation, no pulsus paradoxus"}
+      - {type: RULED_OUT, entity: stemi, content: "STEMI considered; diffuse concave ST elevation with PR depression, normal troponin and no regional wall motion abnormality"}
+      - {type: RULED_OUT, entity: pneumonia, content: "chest X-ray without infiltrate or cardiomegaly"}
+      - {type: DONE_INPATIENT, entity: ibuprofen, content: "ibuprofen 600 mg every 8 hours started on admission"}
+      - {type: DONE_INPATIENT, entity: colchicine, requires: colchicine, content: "first colchicine 0.5 mg dose given this morning"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram on admission"}
+      - {type: DONE_INPATIENT, entity: ketorolac, content: "IV ketorolac 15 mg once at presentation"}
+      - {type: INPATIENT_PLAN, entity: crp, content: "repeat CRP tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry overnight"}
+      - {type: INPATIENT_PLAN, entity: echocardiogram, content: "limited bedside echocardiogram tomorrow if hypotension or tachycardia develop"}
+      - {type: INPATIENT_PLAN, entity: cardiology clinic, content: "cardiology team will see the patient again tomorrow"}
+
+  - id: cardiology.endocarditis_native_mitral
+    title: "Native mitral valve infective endocarditis (Streptococcus gallolyticus) - cardiology aspects"
+    consult_question: "streptococcal bacteremia with a mitral valve vegetation; cardiology recommendations"
+    admission_contexts:
+      - "admitted to internal medicine with three weeks of fevers, night sweats and weight loss"
+      - "admitted to the infectious disease service with streptococcal bacteremia"
+      - "admitted to hospital medicine with fever and a new murmur"
+    age_range: [50, 85]
+    key_findings:
+      - "blood cultures 3 of 3 sets: Streptococcus gallolyticus, penicillin MIC 0.06 mcg/mL; repeat cultures from day 3 sterile"
+      - "TEE: 8 mm mobile vegetation on the anterior mitral leaflet, moderate mitral regurgitation, no abscess or perforation"
+      - "TTE: LVEF 60%, no heart failure"
+      - "ECG: sinus rhythm, PR 168 ms"
+      - "creatinine 0.9 mg/dL, hemoglobin 10.8 g/dL, ESR 72 mm/h"
+    critical:
+      - {type: MED_CHANGE, entity: ceftriaxone, content: "IV ceftriaxone 2 g every 24 hours via PICC to complete 4 weeks from the first negative blood culture"}
+      - {type: MED_START, entity: antibiotic prophylaxis, content: "amoxicillin 2 g orally 30-60 minutes before future dental procedures that manipulate the gums (lifelong, prior endocarditis)"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "transthoracic echocardiogram at completion of antibiotic therapy as a new baseline"}
+      - {type: FOLLOW_UP_TEST, entity: colonoscopy, content: "colonoscopy within 4-6 weeks (Streptococcus gallolyticus association with colorectal neoplasia)"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic 1-2 weeks after completing antibiotics"}
+      - {type: FOLLOW_UP_VISIT, entity: dental, content: "dental evaluation within 2-4 weeks with treatment of any active dental disease"}
+      - {type: MONITORING, entity: opat labs, requires: ceftriaxone, content: "weekly CBC, BMP and liver tests while on home IV ceftriaxone, results sent to the infectious disease clinic"}
+      - {type: RESTRICTION, entity: infection prevention, content: "meticulous oral hygiene; no tattoos or body piercing (endocarditis risk)"}
+    distractors:
+      - {type: HISTORY, entity: mitral valve, content: "mitral valve prolapse with mild regurgitation on an echocardiogram 5 years ago"}
+      - {type: HISTORY, entity: colonoscopy, content: "last colonoscopy 12 years ago with one small polyp removed"}
+      - {type: HISTORY, entity: dental, content: "routine dental cleaning 6 months ago"}
+      - {type: HISTORY, entity: losartan, content: "hypertension on losartan 50 mg daily, continued"}
+      - {type: RULED_OUT, entity: perivalvular abscess, content: "TEE without perivalvular abscess or leaflet perforation"}
+      - {type: RULED_OUT, entity: septic emboli, content: "CT abdomen without splenic or renal infarcts"}
+      - {type: RULED_OUT, entity: conduction delay, content: "no PR prolongation on serial ECGs"}
+      - {type: DONE_INPATIENT, entity: ceftriaxone, content: "IV ceftriaxone 2 g daily since day 2"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transesophageal echocardiogram on day 4"}
+      - {type: DONE_INPATIENT, entity: picc, content: "PICC line placed in the right arm yesterday"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "daily ECG to watch the PR interval"}
+      - {type: INPATIENT_PLAN, entity: blood cultures, content: "repeat blood cultures if fever recurs"}
+      - {type: INPATIENT_PLAN, entity: cardiac surgery, content: "cardiac surgery team to review the TEE images this week"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry while on the ward"}
+
+  - id: cardiology.severe_aortic_stenosis
+    title: "Severe symptomatic aortic stenosis found during admission"
+    consult_question: "harsh systolic murmur with exertional symptoms; echocardiogram shows severe aortic stenosis"
+    admission_contexts:
+      - "admitted to internal medicine with community-acquired pneumonia; harsh systolic murmur noted"
+      - "admitted to geriatrics after a fall with exertional presyncope"
+      - "admitted to medicine with progressive exertional dyspnea"
+    age_range: [70, 90]
+    key_findings:
+      - "TTE: aortic valve area 0.7 cm2, mean gradient 48 mmHg, peak velocity 4.5 m/s, LVEF 55%"
+      - "ECG: sinus rhythm, LV hypertrophy with repolarization changes"
+      - "NT-proBNP 1,450 pg/mL"
+      - "BP 112/62 sitting and 96/58 standing with lightheadedness"
+      - "creatinine 1.1 mg/dL, hemoglobin 12.2 g/dL"
+      - "harsh late-peaking systolic murmur at the right upper sternal border, single S2"
+    critical:
+      - {type: FOLLOW_UP_VISIT, entity: heart valve team, content: "structural heart (heart valve team) clinic within 2-4 weeks for TAVR versus surgical valve replacement evaluation"}
+      - {type: FOLLOW_UP_TEST, entity: ct tavr, content: "outpatient gated CT angiography of the aortic root and iliofemoral vessels for TAVR planning"}
+      - {type: FOLLOW_UP_TEST, entity: coronary angiography, content: "coronary angiography as part of the pre-valve-replacement work-up"}
+      - {type: FOLLOW_UP_VISIT, entity: dental, content: "dental evaluation and clearance before valve replacement"}
+      - {type: MED_CHANGE, entity: isosorbide mononitrate, content: "stop isosorbide mononitrate (vasodilator; hypotension and syncope risk with severe aortic stenosis)"}
+      - {type: MED_CHANGE, entity: amlodipine, content: "reduce amlodipine from 10 mg to 5 mg daily (orthostatic symptoms)"}
+      - {type: MONITORING, entity: home blood pressure, content: "home blood pressure log sitting and standing for 2 weeks; report systolic readings below 100"}
+      - {type: RESTRICTION, entity: exertion, content: "avoid strenuous exertion, heavy lifting and competitive activity until the valve is replaced"}
+      - {type: RESTRICTION, entity: warning symptoms, content: "seek urgent care for syncope, chest pain or worsening shortness of breath"}
+    distractors:
+      - {type: HISTORY, entity: isosorbide mononitrate, content: "isosorbide mononitrate 30 mg daily started last year for exertional chest tightness"}
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 10 mg daily for hypertension for many years"}
+      - {type: HISTORY, entity: dental, content: "upper denture; several lower teeth in poor repair"}
+      - {type: HISTORY, entity: echocardiogram, content: "echocardiogram 4 years ago with moderate aortic stenosis, not followed up"}
+      - {type: RULED_OUT, entity: acs, content: "high-sensitivity troponin flat at 14 and 15 ng/L; no acute coronary syndrome"}
+      - {type: RULED_OUT, entity: arrhythmia, content: "48 hours of telemetry without arrhythmia or heart block"}
+      - {type: RULED_OUT, entity: low-flow state, content: "preserved LVEF and stroke volume; not a low-flow, low-gradient picture"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram on hospital day 2"}
+      - {type: DONE_INPATIENT, entity: isosorbide mononitrate, content: "isosorbide mononitrate held since admission"}
+      - {type: DONE_INPATIENT, entity: amlodipine, requires: amlodipine, content: "amlodipine given at 5 mg since yesterday"}
+      - {type: DONE_INPATIENT, entity: furosemide, content: "IV furosemide 20 mg once on day 1 for mild congestion"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry until discharge"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "physical therapy evaluation with orthostatic precautions before discharge"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "avoid aggressive diuresis; gentle IV fluids if oral intake is poor"}
+      - {type: INPATIENT_PLAN, entity: heart valve team, content: "structural heart team notified and may see the patient before discharge"}
+
+  - id: cardiology.lv_thrombus
+    title: "Left ventricular apical thrombus in ischemic cardiomyopathy"
+    consult_question: "LV thrombus on echocardiogram; anticoagulation recommendations"
+    admission_contexts:
+      - "admitted to internal medicine with community-acquired pneumonia; echocardiogram obtained for dyspnea"
+      - "admitted to medicine with worsening exertional dyspnea and leg edema"
+      - "admitted to neurology with a transient episode of right arm weakness"
+    age_range: [50, 82]
+    key_findings:
+      - "contrast TTE: 1.4 x 1.1 cm laminated apical thrombus, apical akinesis, LVEF 30%"
+      - "ECG: sinus rhythm, Q waves in V1-V4"
+      - "creatinine 1.0 mg/dL, hemoglobin 13.5 g/dL, platelets 230 x10^9/L, weight 82 kg"
+      - "anterior MI with LAD stent 4 years ago; LVEF 30% despite more than a year of medical therapy"
+      - "no focal neurologic deficit on exam today"
+    critical:
+      - {type: MED_START, entity: apixaban, content: "apixaban 5 mg orally twice daily for at least 3 months, then reassess with imaging"}
+      - {type: MED_CHANGE, entity: aspirin, requires: apixaban, content: "stop aspirin 81 mg while on apixaban (stable CAD more than 12 months after the stent)"}
+      - {type: MED_START, entity: dapagliflozin, content: "dapagliflozin 10 mg orally once daily (LVEF 30%)"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "repeat contrast TTE or cardiac MRI in 3 months to confirm thrombus resolution before deciding on anticoagulation duration"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: electrophysiology clinic, content: "electrophysiology referral for primary-prevention ICD evaluation (LVEF 30% despite medical therapy)"}
+      - {type: MONITORING, entity: cbc, requires: apixaban, content: "CBC and creatinine 2-4 weeks after starting apixaban"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs (heart failure with LVEF 30%, bleeding risk)"}
+      - {type: RESTRICTION, entity: stroke warning signs, content: "call 911 for sudden weakness, facial droop, speech or vision disturbance (embolic risk)"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily since the stent 4 years ago"}
+      - {type: HISTORY, entity: cad, content: "anterior myocardial infarction 4 years ago treated with an LAD drug-eluting stent"}
+      - {type: HISTORY, entity: carvedilol, content: "continue home carvedilol 25 mg twice daily and sacubitril/valsartan 49/51 mg twice daily, unchanged"}
+      - {type: RULED_OUT, entity: atrial fibrillation, content: "no atrial fibrillation on 72 hours of telemetry"}
+      - {type: RULED_OUT, entity: acs, content: "flat high-sensitivity troponin; no new ischemic event"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without pulmonary embolism"}
+      - {type: DONE_INPATIENT, entity: heparin, requires: apixaban, content: "IV unfractionated heparin infusion from day 2 until this morning"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "contrast transthoracic echocardiogram on hospital day 2"}
+      - {type: DONE_INPATIENT, entity: apixaban, requires: apixaban, content: "first apixaban 5 mg dose given this morning when the heparin infusion was stopped"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin held since anticoagulation was started"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry until discharge"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: electrophysiology clinic, content: "electrophysiology team will see the patient tomorrow to discuss ICD timing"}
+
+  - id: cardiology.familial_hypercholesterolemia_post_acs
+    title: "Severe hypercholesterolemia (probable familial hypercholesterolemia) after premature ACS"
+    consult_question: "LDL above 230 mg/dL after a premature myocardial infarction; lipid management"
+    admission_contexts:
+      - "admitted to the hospitalist service with NSTEMI treated with a drug-eluting stent"
+      - "admitted to internal medicine with unstable angina; two-vessel disease treated with PCI"
+    age_range: [32, 55]
+    key_findings:
+      - "LDL cholesterol 238 mg/dL off therapy, triglycerides 140 mg/dL, HDL 42 mg/dL"
+      - "Achilles tendon xanthomas on exam"
+      - "Dutch Lipid Clinic Network score above 8 (definite familial hypercholesterolemia)"
+      - "coronary angiography: 90% LAD stenosis treated with a drug-eluting stent, moderate RCA disease"
+      - "TSH, liver enzymes, HbA1c and urinalysis normal"
+    critical:
+      - {type: MED_START, entity: rosuvastatin, content: "rosuvastatin 40 mg orally once daily"}
+      - {type: MED_START, entity: ezetimibe, content: "ezetimibe 10 mg orally once daily"}
+      - {type: MED_START, entity: varenicline, content: "varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily to complete 12 weeks"}
+      - {type: MONITORING, entity: lipid panel, content: "fasting lipid panel, ALT and lipoprotein(a) 4-6 weeks after discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: lipid clinic, content: "lipid clinic referral to add a PCSK9 inhibitor if LDL remains 55 mg/dL or higher on statin plus ezetimibe"}
+      - {type: FOLLOW_UP_VISIT, entity: genetics clinic, content: "referral for genetic counseling and familial hypercholesterolemia gene testing"}
+      - {type: RESTRICTION, entity: diet, content: "low saturated-fat diet (under 7% of calories), no trans fats"}
+      - {type: RESTRICTION, entity: smoking, content: "complete smoking cessation, including e-cigarettes"}
+    distractors:
+      - {type: HISTORY, entity: rosuvastatin, content: "rosuvastatin 10 mg prescribed 2 years ago, never filled"}
+      - {type: HISTORY, entity: smoking, content: "smokes about 10 cigarettes per day for 20 years"}
+      - {type: HISTORY, entity: family history, content: "father had a myocardial infarction at age 48"}
+      - {type: HISTORY, entity: lipid panel, content: "total cholesterol over 300 mg/dL noted at age 25, no follow-up"}
+      - {type: RULED_OUT, entity: hypothyroidism, content: "TSH 1.9 mIU/L; hypothyroidism as a secondary cause not present"}
+      - {type: RULED_OUT, entity: nephrotic syndrome, content: "urinalysis without proteinuria"}
+      - {type: RULED_OUT, entity: diabetes, content: "HbA1c 5.4%; no diabetes"}
+      - {type: RULED_OUT, entity: cholestatic liver disease, content: "normal liver enzymes and bilirubin; no cholestatic liver disease"}
+      - {type: DONE_INPATIENT, entity: pci, content: "drug-eluting stent to the LAD on hospital day 1"}
+      - {type: DONE_INPATIENT, entity: rosuvastatin, requires: rosuvastatin, content: "first rosuvastatin 40 mg dose given last night"}
+      - {type: DONE_INPATIENT, entity: smoking, content: "smoking cessation counseling delivered by the tobacco treatment nurse yesterday"}
+      - {type: DONE_INPATIENT, entity: lipid panel, content: "fasting lipid panel drawn on admission before any statin"}
+      - {type: INPATIENT_PLAN, entity: ezetimibe, requires: ezetimibe, content: "add ezetimibe 10 mg with tomorrow morning's medications"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry for 24 hours after PCI"}
+      - {type: INPATIENT_PLAN, entity: diet, content: "dietitian visit before discharge for low saturated-fat diet teaching"}
+      - {type: INPATIENT_PLAN, entity: nicotine replacement, content: "nicotine patch 14 mg daily until discharge"}
+
+  - id: cardiology.drug_induced_qt_prolongation
+    title: "Drug-induced QT prolongation with hypokalemia"
+    consult_question: "QTc 538 ms on ECG"
+    admission_contexts:
+      - "admitted to internal medicine with pneumonia"
+      - "admitted to general surgery with a small bowel obstruction managed conservatively"
+      - "admitted to medicine with vomiting, diarrhea and hypokalemia"
+    age_range: [30, 85]
+    key_findings:
+      - "ECG: sinus rhythm 72, QTc 538 ms; ECG 1 year ago QTc 452 ms"
+      - "potassium 3.1 mmol/L and magnesium 1.5 mg/dL on the day of consultation"
+      - "telemetry: occasional isolated PVCs"
+      - "creatinine 0.8 mg/dL"
+      - "medication review: ondansetron as needed on the ward plus home citalopram 40 mg daily"
+    critical:
+      - {type: MED_CHANGE, entity: citalopram, content: "stop citalopram 40 mg; switch to sertraline 50 mg daily (lower QT risk)"}
+      - {type: MED_CHANGE, entity: hydrochlorothiazide, content: "stop hydrochlorothiazide 25 mg (hypokalemia); amlodipine 5 mg daily instead for blood pressure"}
+      - {type: MONITORING, entity: ecg, content: "12-lead ECG 1-2 weeks after discharge to confirm QTc below 470 ms off the offending drugs"}
+      - {type: MONITORING, entity: electrolytes, content: "BMP and magnesium within 1 week of discharge"}
+      - {type: RESTRICTION, entity: qt-prolonging drugs, content: "avoid QT-prolonging drugs (e.g., macrolides, fluoroquinolones, ondansetron, haloperidol, methadone); check a QT drug list before new prescriptions"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: genetic testing, content: "genetic testing for congenital long QT syndrome if QTc stays above 480 ms off all QT-prolonging drugs"}
+      - {type: FOLLOW_UP_VISIT, entity: mood follow-up, requires: citalopram, content: "PCP or psychiatry visit within 2 weeks to monitor mood after the antidepressant switch"}
+    distractors:
+      - {type: HISTORY, entity: citalopram, content: "citalopram 40 mg daily for depression for 3 years"}
+      - {type: HISTORY, entity: hydrochlorothiazide, content: "hydrochlorothiazide 25 mg daily for hypertension"}
+      - {type: HISTORY, entity: family history, content: "no family history of sudden death, unexplained drowning or seizures"}
+      - {type: RULED_OUT, entity: torsades, content: "no torsades de pointes or ventricular tachycardia on 48 hours of telemetry"}
+      - {type: RULED_OUT, entity: structural heart disease, content: "echocardiogram without structural heart disease, LVEF 60%"}
+      - {type: RULED_OUT, entity: hypocalcemia, content: "ionized calcium within the normal range"}
+      - {type: DONE_INPATIENT, entity: electrolytes, content: "IV magnesium sulfate 2 g and oral potassium chloride 40 mEq three times on day 1"}
+      - {type: DONE_INPATIENT, entity: qt-prolonging drugs, content: "ondansetron and other QT-prolonging orders discontinued on day 1"}
+      - {type: DONE_INPATIENT, entity: citalopram, content: "citalopram held since day 1"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "ECG every morning until QTc is below 500 ms"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "keep potassium above 4.0 and magnesium above 2.0"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry until QTc is below 500 ms"}
+      - {type: INPATIENT_PLAN, entity: antiemetics, content: "use only non-QT-prolonging antiemetic options on the ward"}
+
+  - id: cardiology.perioperative_recent_stent
+    title: "Perioperative cardiac risk assessment before urgent noncardiac surgery with a recent coronary stent"
+    consult_question: "preoperative cardiac risk assessment and antiplatelet management before urgent surgery"
+    admission_contexts:
+      - "admitted to orthopedics with a hip fracture requiring urgent surgery"
+      - "admitted to general surgery with acute cholecystitis requiring laparoscopic cholecystectomy"
+      - "admitted to general surgery with an incarcerated inguinal hernia requiring repair"
+    age_range: [60, 85]
+    key_findings:
+      - "drug-eluting stent to the proximal LAD 4 months ago for NSTEMI"
+      - "ECG: sinus rhythm, no acute ischemic changes, unchanged from prior"
+      - "TTE 4 months ago: LVEF 50%"
+      - "no angina since the stent; functional capacity limited by the acute illness"
+      - "creatinine 1.2 mg/dL, hemoglobin 12.9 g/dL before surgery"
+    critical:
+      - {type: MED_CHANGE, entity: clopidogrel, content: "clopidogrel 75 mg daily until 12 months after the stent (about 8 more months), then stop; aspirin continues indefinitely"}
+      - {type: MED_CHANGE, entity: lisinopril, content: "restart lisinopril at 10 mg daily after discharge (half the home dose); back to 20 mg at the PCP visit if BP above 130/80"}
+      - {type: MED_CHANGE, entity: atorvastatin, content: "increase atorvastatin from 40 mg to 80 mg nightly (recent ACS)"}
+      - {type: MED_START, entity: pantoprazole, content: "pantoprazole 40 mg daily for GI protection while on dual antiplatelet therapy"}
+      - {type: MONITORING, entity: bmp, content: "BMP 1 week after discharge to check creatinine and potassium"}
+      - {type: MONITORING, entity: cbc, content: "CBC 1 week after discharge (postoperative anemia on dual antiplatelet therapy)"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs for postoperative pain (antiplatelet therapy, kidney function, ACE inhibitor)"}
+      - {type: RESTRICTION, entity: dapt interruption, content: "do not interrupt aspirin or clopidogrel for further elective procedures before the 12-month mark without cardiology input"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic 4-6 weeks after surgery"}
+      - {type: FOLLOW_UP_TEST, entity: stress test, content: "if exertional chest pain recurs after recovery, outpatient stress myocardial perfusion imaging"}
+    distractors:
+      - {type: HISTORY, entity: clopidogrel, content: "aspirin 81 mg and clopidogrel 75 mg daily since the stent 4 months ago"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 20 mg daily at home"}
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 40 mg nightly at home"}
+      - {type: HISTORY, entity: metoprolol, content: "continue home metoprolol succinate 50 mg daily through the perioperative period"}
+      - {type: RULED_OUT, entity: perioperative mi, content: "postoperative high-sensitivity troponins flat at 12 and 14 ng/L; no perioperative myocardial infarction"}
+      - {type: RULED_OUT, entity: active cardiac condition, content: "no unstable angina, decompensated heart failure, significant arrhythmia or severe valve disease"}
+      - {type: RULED_OUT, entity: ischemia, content: "postoperative ECG unchanged from baseline"}
+      - {type: DONE_INPATIENT, entity: clopidogrel, content: "clopidogrel resumed on postoperative day 1 after a brief perioperative hold"}
+      - {type: DONE_INPATIENT, entity: lisinopril, content: "lisinopril held since the morning of surgery for soft blood pressure"}
+      - {type: DONE_INPATIENT, entity: surgery, content: "urgent surgery under general anesthesia on hospital day 2 with aspirin continued"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry for 48 hours after surgery"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC daily until hemoglobin is stable"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: nsaids, content: "scheduled acetaminophen with opioid as needed on the ward; no IV ketorolac"}

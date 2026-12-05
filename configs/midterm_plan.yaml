@@ -1,0 +1,107 @@
+# Completion plan shown on both midterm decks (slide "Completion plan"; `short` = the short deck's cells).
+# Owners and dates are a PROPOSAL until the team sets `confirmed: true` (the deck then drops the "to confirm" caveat,
+# and `build_midterm_deck --final` stops failing on it). Owner = the accountable person; the other member reviews.
+confirmed: true   # owners and dates confirmed by the team on 2026-11-30
+week1: "2026-10-25"   # assumed semester week 1 (midterm week 9 = Dec 20–24, 2026)
+rows:
+  - id: human_check
+    when: "Wk 9 · Dec 20–24"
+    task: "Blind check: 10 real dev notes × 2 raters in a label-free file (these labels become their gold); each reads 15 synthetic notes"
+    owner: "Danit (both rate)"
+    output: "Human–human and human–silver κ (dev); synthetic error rate"
+    risk: "589 statements each; wide CIs"
+    fallback: "≥ 5 notes with CIs; wk 10"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Blind human check: 10 real dev notes, 2 raters; 15 synthetic notes each"
+      output: "Human vs silver κ; synthetic error rate"
+      risk: "589 statements each → at least 5 notes"
+  - id: gold
+    when: "Wk 10 · Dec 27–31"
+    task: "Dev gold (blind) for the other 10 dev notes: gold set + system flags + decoys; adjudicate, freeze"
+    owner: "David (both label)"
+    output: "Dev gold + manifest; thresholds re-set on dev gold"
+    risk: "Boundary disputes"
+    fallback: "Named adjudicator (rules v1.2.1)"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Dev gold labels for the other 10 dev notes; thresholds re-set on gold"
+      output: "Dev gold set"
+      risk: "Boundary disputes → named adjudicator"
+  - id: seeds
+    when: "Wk 10 · Dec 27–31"
+    task: "BERT and LoRA: 3 seeds each; threshold stability across seeds"
+    task_if_bert_seeds_done: "LoRA: 3 seeds (BERT's 3 seeds done); threshold stability across seeds"
+    drop_if_all_seeds_done: true
+    owner: "David"
+    output: "Mean ± sd on every split"
+    risk: "GPU time (shared machine)"
+    fallback: "Overnight runs; report the range"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "LoRA: 3 seeds; threshold stability"
+      output: "Mean ± sd per split"
+      risk: "GPU time → overnight runs"
+  - id: ablations
+    when: "Wk 11 · Jan 3–7"
+    task: "Ablations: look-alikes, BERT + LoRA (size- and prior-matched); + real dev (2-fold cross-fit); leave-one-specialty-out; first-dose rule"
+    owner: "Danit"
+    output: "Ablation table, paired CIs"
+    risk: "Small real set → wide CIs"
+    fallback: "Pool seeds; paired bootstrap"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Ablations: look-alikes (BERT + LoRA), + real dev, leave-one-specialty-out"
+      output: "Ablation table, paired CIs"
+      risk: "Wide CIs → pool seeds"
+  - id: tuning
+    when: "Wk 10–11 · Dec 27–Jan 7"
+    task: "Rank-changing fixes: early stopping on real-dev PR-AUC, label smoothing, domain-adaptive MLM (unlabelled MTSamples); 3 seeds each"
+    owner: "David"
+    output: "Tuned configs; calibrated scores (readability only)"
+    risk: "Overfitting 20 real dev notes"
+    fallback: "PR-AUC tie-break; nested bootstrap"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Model fixes: early stopping on real dev, label smoothing, domain-adaptive pre-training"
+      output: "Tuned configs"
+      risk: "Overfitting 20 dev notes → nested bootstrap"
+  - id: data_v2
+    when: "Wk 11 · Jan 3–9"
+    task: "Data v2: exemplars from real dev + unlabelled MTSamples; no timing words in prompt or look-alikes; stricter audit"
+    owner: "Danit (David reviews)"
+    output: "Accepted by Jan 9 if C2ST AUC and cue rate improve on real dev"
+    risk: "v2 drifts from v1"
+    fallback: "Rejected → v1; v2 secondary"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Data v2: real-note style, no timing words, stricter audit"
+      output: "Accepted only if realism and cue rate improve"
+      risk: "Drift → keep v1"
+  - id: freeze_test_gold
+    when: "Wk 12 · Jan 10–16"
+    task: "Freeze every system (Jan 9, hashed manifest) → test gold (blind) Jan 10–14 → adjudicate Jan 15 → registered final analysis Jan 16"
+    owner: "David (both label)"
+    output: "Test gold; κ on 25 double notes; the three primaries on gold"
+    risk: "≈ 855 statements each in 5 days"
+    fallback: "Dev gold at talk; test later"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Freeze all systems (Jan 9) → human test labels → registered final analysis (Jan 16)"
+      output: "Final results on human labels"
+      risk: "≈ 855 statements each → dev gold at the final talk, test later"
+  - id: stage2
+    when: "Wk 12 · Jan 10–14"
+    task: "Stage 2 on the letters pilot: embedding match, LLM judge, fine-tuned"
+    owner: "Danit"
+    output: "Omission recall, false alarms"
+    risk: "Few letters; overlaps test gold"
+    fallback: "Dropped first if week 12 overflows"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Stage 2: find omissions in discharge letters (pilot)"
+      output: "Omission recall, false alarms"
+      risk: "Few letters → dropped first"
+  - id: final
+    when: "Wk 13–15 · Jan 17–Feb 4"
+    task: "Final presentation (wk 13); repository submission (README, results, slides)"
+    owner: "David (Danit reviews)"
+    output: "Final talk; reproducible repo"
+    risk: "Late result changes"
+    fallback: "Results frozen Jan 16"
+    short:   # the short deck's cells (slides/midterm/ConsultTrace_Midterm_short.pptx); same owners and dates
+      task: "Final talk (week 13) and repository submission"
+      output: "Talk + reproducible repo"
+      risk: "Late changes → results frozen Jan 16"

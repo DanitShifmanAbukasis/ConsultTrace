@@ -1,0 +1,11 @@
+seed: 99
+p_matched: 0.55
+specialties:
+  - {name: cardiology, n_notes: 1, generators: [x]}
+  - {name: pulmonology, n_notes: 1, generators: [x]}
+  - {name: neurology, n_notes: 1, generators: [x]}
+  - {name: gastroenterology, n_notes: 1, generators: [x]}
+  - {name: nephrology, n_notes: 1, generators: [x]}
+  - {name: hematology_oncology, n_notes: 1, generators: [x]}
+  - {name: infectious_disease, n_notes: 1, generators: [x]}
+  - {name: psychiatry, n_notes: 1, generators: [x]}

@@ -1,0 +1,646 @@
+# ConsultTrace clinical knowledge base - PULMONOLOGY (16 archetypes).
+# Schema: configs/kb/_example_schema.yaml. Labels follow docs/annotation_guidelines.md (v1.0).
+# Design rules used throughout:
+#   * any 2-4 critical items + any 3-6 distractors of an archetype form a coherent note (no mutually
+#     exclusive alternatives, no distractor contradicting a critical item);
+#   * items that presuppose a specific critical item carry `requires: <entity>`;
+#   * look-alike pairs share the exact lowercase `entity` string;
+#   * HISTORY items about a drug that a critical item changes describe the PRE-admission state only.
+specialty: pulmonology
+display_name: Pulmonology
+consultant_service: pulmonary medicine
+note_titles: ["PULMONARY CONSULTATION", "Pulmonology Consult Note", "CONSULTATION - PULMONARY MEDICINE", "Pulmonary and Critical Care Consultation"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "PAST MEDICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "OCCUPATIONAL AND EXPOSURE HISTORY", "FAMILY HISTORY", "REVIEW OF SYSTEMS", "PHYSICAL EXAMINATION", "LABORATORY DATA", "IMAGING", "PULMONARY FUNCTION TESTS", "IMPRESSION", "ASSESSMENT", "ASSESSMENT AND PLAN", "RECOMMENDATIONS", "PLAN"]
+abbreviations: ["COPD", "ILD", "PE", "CTPA", "PFTs", "FEV1", "FVC", "DLCO", "ABG", "SpO2", "FiO2", "NC", "HFNC", "BiPAP", "CPAP", "OSA", "LAMA", "LABA", "ICS", "SABA", "EBUS", "TBNA", "HRCT", "CXR", "BID"]
+archetypes:
+  - id: pulmonology.copd_exacerbation
+    title: "Acute exacerbation of COPD"
+    consult_question: "COPD exacerbation; inhaler optimization and discharge planning"
+    admission_contexts:
+      - "admitted to internal medicine with worsening dyspnea, wheeze and purulent sputum"
+      - "admitted to hospital medicine with dyspnea, drowsiness and mild hypercapnia"
+      - "admitted to general surgery after an inguinal hernia repair, with a postoperative COPD exacerbation"
+    age_range: [50, 85]
+    key_findings:
+      - "ABG on admission: pH 7.33, PaCO2 54 mmHg, PaO2 58 mmHg"
+      - "chest X-ray: hyperinflation, no consolidation"
+      - "spirometry 1 year ago: FEV1 42% predicted, FEV1/FVC 0.48"
+      - "blood eosinophils 350 cells/uL"
+      - "SpO2 92% on room air at rest today"
+    critical:
+      - {type: MED_CHANGE, entity: tiotropium, content: "stop tiotropium; replace with single-inhaler triple therapy fluticasone furoate/umeclidinium/vilanterol 100/62.5/25 mcg, 1 inhalation once daily"}
+      - {type: MED_CHANGE, entity: prednisone, content: "prednisone 40 mg daily to complete 5 days in total, then stop (no taper)"}
+      - {type: MED_CHANGE, entity: doxycycline, content: "doxycycline 100 mg twice daily to complete a 5-day course"}
+      - {type: MED_START, entity: nicotine replacement, content: "nicotine patch 21 mg/24 h daily plus nicotine lozenge 4 mg as needed, for 8-12 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonary rehabilitation, content: "pulmonary rehabilitation referral, to start within 4 weeks of discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonology clinic, content: "pulmonology clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: pfts, content: "full pulmonary function tests with DLCO in 8-12 weeks, once stable"}
+      - {type: RESTRICTION, entity: smoking, content: "complete smoking cessation; avoid secondhand smoke and fume exposure"}
+      - {type: MONITORING, entity: action plan, content: "written COPD action plan: contact the clinic within 24 hours for increased breathlessness or sputum purulence"}
+    distractors:
+      - {type: HISTORY, entity: tiotropium, content: "tiotropium 18 mcg inhaled once daily for 3 years"}
+      - {type: HISTORY, entity: smoking, content: "current smoker, 45 pack-years"}
+      - {type: HISTORY, entity: prednisone, content: "two exacerbations treated with prednisone in the past year"}
+      - {type: HISTORY, entity: albuterol, content: "albuterol inhaler as needed, used 4-6 times daily this week"}
+      - {type: RULED_OUT, entity: pneumonia, content: "no consolidation on chest X-ray; procalcitonin 0.08 ng/mL"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without pulmonary embolism"}
+      - {type: RULED_OUT, entity: heart failure, content: "BNP 45 pg/mL; no heart failure"}
+      - {type: RULED_OUT, entity: home oxygen, content: "ambulatory oximetry without desaturation below 88%; home oxygen not required"}
+      - {type: DONE_INPATIENT, entity: prednisone, content: "prednisone 40 mg daily since admission, today is day 3"}
+      - {type: DONE_INPATIENT, entity: doxycycline, content: "doxycycline 100 mg twice daily started on admission"}
+      - {type: DONE_INPATIENT, entity: nebulizers, content: "ipratropium-albuterol nebulizers every 4 hours on days 1 and 2"}
+      - {type: DONE_INPATIENT, entity: bipap, content: "BiPAP for 12 hours on the first night for hypercapnia, now off"}
+      - {type: DONE_INPATIENT, entity: influenza vaccine, content: "influenza vaccine given on day 2"}
+      - {type: INPATIENT_PLAN, entity: nebulizers, content: "change scheduled nebulizers to as-needed today"}
+      - {type: INPATIENT_PLAN, entity: tiotropium, requires: tiotropium, content: "respiratory therapist to teach the new Ellipta inhaler technique before discharge"}
+      - {type: INPATIENT_PLAN, entity: pulmonary rehabilitation, content: "ward physiotherapy and mobilization twice daily"}
+      - {type: INPATIENT_PLAN, entity: abg, content: "repeat ABG tomorrow morning"}
+
+  - id: pulmonology.asthma_exacerbation
+    title: "Severe asthma exacerbation in an adult"
+    consult_question: "severe asthma exacerbation; controller therapy and discharge plan"
+    admission_contexts:
+      - "admitted to internal medicine with a severe asthma exacerbation after a viral illness"
+      - "admitted to medicine observation for an asthma exacerbation not improving after emergency treatment"
+      - "transferred from the ICU to medicine after a severe exacerbation treated with high-flow oxygen"
+    age_range: [18, 55]
+    key_findings:
+      - "peak expiratory flow 45% of predicted on arrival, 75% today"
+      - "blood eosinophils 480 cells/uL, total IgE 310 IU/mL"
+      - "chest X-ray: hyperinflation, no infiltrate"
+      - "SpO2 96% on room air today; no wheeze at rest"
+      - "two emergency visits for asthma in the past 6 months"
+    critical:
+      - {type: MED_START, entity: budesonide-formoterol, content: "budesonide-formoterol 160/4.5 mcg 2 inhalations twice daily plus 1-2 inhalations as needed (maintenance and reliever therapy, maximum 12 inhalations per day)"}
+      - {type: MED_CHANGE, entity: albuterol, requires: budesonide-formoterol, content: "stop albuterol as the reliever; budesonide-formoterol is used for symptom relief instead"}
+      - {type: MED_CHANGE, entity: prednisone, content: "prednisone 40 mg daily to complete 5 days in total, then stop without taper"}
+      - {type: FOLLOW_UP_VISIT, entity: asthma clinic, content: "pulmonology asthma clinic within 2-4 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: spirometry, content: "spirometry with bronchodilator response in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: allergy clinic, content: "allergy referral for aeroallergen testing and evaluation for biologic therapy (eosinophils 480, IgE 310)"}
+      - {type: MONITORING, entity: peak flow, content: "home peak flow twice daily with a written asthma action plan; seek care if below 60% of personal best"}
+      - {type: RESTRICTION, entity: triggers, content: "avoid tobacco smoke, vaping and identified triggers"}
+    distractors:
+      - {type: HISTORY, entity: albuterol, content: "albuterol inhaler as needed, used several times daily for 2 weeks"}
+      - {type: HISTORY, entity: budesonide-formoterol, content: "budesonide-formoterol prescribed 2 years ago, used intermittently and then stopped"}
+      - {type: HISTORY, entity: prednisone, content: "two prednisone bursts in the past 6 months"}
+      - {type: HISTORY, entity: allergic rhinitis, content: "allergic rhinitis, cetirizine as needed"}
+      - {type: RULED_OUT, entity: pneumonia, content: "no infiltrate on chest X-ray"}
+      - {type: RULED_OUT, entity: pneumothorax, content: "no pneumothorax or pneumomediastinum on chest X-ray"}
+      - {type: RULED_OUT, entity: influenza, content: "respiratory viral panel without influenza or SARS-CoV-2"}
+      - {type: DONE_INPATIENT, entity: prednisone, content: "IV methylprednisolone 40 mg every 12 hours for 2 days, switched to oral prednisone 40 mg yesterday"}
+      - {type: DONE_INPATIENT, entity: magnesium, content: "IV magnesium sulfate 2 g once on arrival"}
+      - {type: DONE_INPATIENT, entity: albuterol, content: "continuous albuterol nebulization for 2 hours on arrival"}
+      - {type: DONE_INPATIENT, entity: budesonide-formoterol, requires: budesonide-formoterol, content: "budesonide-formoterol started yesterday with inhaler and spacer teaching"}
+      - {type: INPATIENT_PLAN, entity: peak flow, content: "peak flow before and after bronchodilator twice daily until discharge"}
+      - {type: INPATIENT_PLAN, entity: albuterol, content: "albuterol nebulizer every 4 hours as needed today"}
+      - {type: INPATIENT_PLAN, entity: inhaler technique, content: "respiratory therapist to recheck inhaler technique before discharge"}
+
+  - id: pulmonology.incidental_pulmonary_nodule
+    title: "Incidental solid pulmonary nodule"
+    consult_question: "incidental 9 mm right upper lobe nodule on CT"
+    admission_contexts:
+      - "admitted to internal medicine with pleuritic chest pain; CT pulmonary angiography showed an incidental nodule"
+      - "admitted to cardiology with atrial fibrillation and dyspnea; CT angiography of the chest showed a nodule"
+      - "admitted to trauma surgery after a fall; contrast CT of the chest showed an incidental nodule"
+    age_range: [50, 80]
+    key_findings:
+      - "CT: 9 mm solid spiculated nodule in the right upper lobe, no prior imaging for comparison"
+      - "mild upper-lobe centrilobular emphysema"
+      - "intermediate pretest probability of malignancy (smoking history, spiculation, upper-lobe location)"
+      - "SpO2 96% on room air"
+      - "no hemoptysis or weight loss"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: pet-ct, content: "PET-CT within 2-4 weeks to characterize the 9 mm nodule"}
+      - {type: FOLLOW_UP_TEST, entity: ct chest, requires: pet-ct, content: "if the nodule is not FDG-avid, non-contrast CT chest in 3 months to assess for growth"}
+      - {type: FOLLOW_UP_VISIT, entity: nodule clinic, content: "pulmonary nodule clinic in 2-4 weeks to review imaging and discuss biopsy"}
+      - {type: FOLLOW_UP_TEST, entity: pfts, content: "pulmonary function tests with DLCO before any biopsy or resection"}
+      - {type: MED_START, entity: varenicline, content: "varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"}
+      - {type: RESTRICTION, entity: smoking, content: "complete smoking cessation"}
+      - {type: FOLLOW_UP_VISIT, entity: quitline, content: "referral to the state tobacco quitline"}
+      - {type: FOLLOW_UP_TEST, entity: ldct screening, content: "annual low-dose CT lung cancer screening once the nodule work-up shows a benign or stable result"}
+    distractors:
+      - {type: HISTORY, entity: smoking, content: "current smoker, about 40 pack-years"}
+      - {type: HISTORY, entity: pfts, content: "spirometry 2 years ago: FEV1 78% predicted"}
+      - {type: HISTORY, entity: asbestos, content: "20 years in construction with asbestos exposure"}
+      - {type: HISTORY, entity: tiotropium, content: "continue home tiotropium 18 mcg daily for COPD"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT angiography without pulmonary embolism"}
+      - {type: RULED_OUT, entity: lymphadenopathy, content: "no mediastinal or hilar lymphadenopathy on CT"}
+      - {type: RULED_OUT, entity: metastatic disease, content: "no other nodules, pleural effusion or bone lesions on CT"}
+      - {type: DONE_INPATIENT, entity: ct chest, content: "contrast CT of the chest on admission"}
+      - {type: DONE_INPATIENT, entity: smoking, content: "smoking cessation counseling delivered by the tobacco treatment nurse"}
+      - {type: DONE_INPATIENT, entity: nicotine replacement, content: "nicotine patch 21 mg applied daily since admission"}
+      - {type: INPATIENT_PLAN, entity: pfts, content: "bedside spirometry tomorrow if able"}
+      - {type: INPATIENT_PLAN, entity: nicotine replacement, content: "continue the nicotine patch until discharge"}
+      - {type: INPATIENT_PLAN, entity: nodule clinic, content: "pulmonary team will sign off; available for questions while the patient is on the ward"}
+
+  - id: pulmonology.malignant_pleural_effusion_ipc
+    title: "Recurrent malignant pleural effusion managed with an indwelling pleural catheter"
+    consult_question: "recurrent symptomatic right pleural effusion in known metastatic lung adenocarcinoma"
+    admission_contexts:
+      - "admitted to oncology with dyspnea from a recurrent right pleural effusion"
+      - "admitted to internal medicine with progressive dyspnea; known metastatic lung adenocarcinoma"
+    age_range: [40, 85]
+    key_findings:
+      - "chest X-ray: large right pleural effusion, reaccumulated 10 days after a 1.5 L thoracentesis"
+      - "previous pleural fluid: exudate with cytology positive for adenocarcinoma"
+      - "lung fully re-expanded on the post-procedure film"
+      - "SpO2 92% on 2 L before drainage, 96% on room air after"
+      - "platelets 210 x10^9/L, INR 1.1"
+    critical:
+      - {type: MONITORING, entity: ipc drainage, content: "indwelling pleural catheter drainage at home three times weekly (Mon/Wed/Fri), up to 1,000 mL per session, by home health nursing with a volume log"}
+      - {type: MONITORING, entity: drainage volume, content: "call the pleural clinic when drainage is under 150 mL on three consecutive sessions (possible auto-pleurodesis and catheter removal)"}
+      - {type: FOLLOW_UP_VISIT, entity: pleural clinic, content: "interventional pulmonology pleural clinic in 2 weeks for catheter check and suture removal"}
+      - {type: FOLLOW_UP_TEST, entity: chest x-ray, content: "chest X-ray at the 2-week pleural clinic visit"}
+      - {type: RESTRICTION, entity: catheter care, content: "keep the catheter site dry and covered; no swimming or bathtub soaking while the catheter is in place"}
+      - {type: RESTRICTION, entity: catheter infection, content: "seek urgent care for fever, redness, pus or increasing pain at the catheter site"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology clinic, content: "oncology follow-up within 1-2 weeks to plan systemic therapy"}
+      - {type: FOLLOW_UP_VISIT, entity: palliative care, content: "outpatient palliative care referral for dyspnea and symptom management"}
+    distractors:
+      - {type: HISTORY, entity: thoracentesis, content: "two therapeutic thoracenteses in the past month (1.5 L and 1.2 L)"}
+      - {type: HISTORY, entity: cancer, content: "metastatic lung adenocarcinoma diagnosed 8 months ago, on systemic therapy"}
+      - {type: HISTORY, entity: pleural clinic, content: "seen in the pulmonary clinic last month for the effusion"}
+      - {type: RULED_OUT, entity: trapped lung, content: "lung fully re-expanded after drainage; no trapped lung"}
+      - {type: RULED_OUT, entity: empyema, content: "pleural fluid pH 7.38, glucose 92 mg/dL, no organisms on Gram stain"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without pulmonary embolism"}
+      - {type: RULED_OUT, entity: chest x-ray, content: "post-procedure chest X-ray without pneumothorax"}
+      - {type: DONE_INPATIENT, entity: ipc drainage, content: "tunneled indwelling pleural catheter placed on the right on hospital day 2, 1.4 L drained"}
+      - {type: DONE_INPATIENT, entity: catheter care, content: "catheter care and drainage teaching completed with the patient and family"}
+      - {type: DONE_INPATIENT, entity: pleural fluid, content: "pleural fluid from the catheter sent for cell count and cytology"}
+      - {type: INPATIENT_PLAN, entity: ipc drainage, content: "drain the catheter again tomorrow morning before discharge (maximum 1,000 mL)"}
+      - {type: INPATIENT_PLAN, entity: chest x-ray, content: "chest X-ray tomorrow morning after drainage"}
+      - {type: INPATIENT_PLAN, entity: home health, content: "case management to arrange home nursing and drainage bottles before discharge"}
+      - {type: INPATIENT_PLAN, entity: analgesia, content: "acetaminophen and low-dose oxycodone as needed for catheter-site pain on the ward"}
+
+  - id: pulmonology.acute_pulmonary_embolism
+    title: "Acute pulmonary embolism, intermediate-low risk"
+    consult_question: "acute pulmonary embolism; anticoagulation and follow-up plan"
+    admission_contexts:
+      - "admitted to internal medicine with pleuritic chest pain and dyspnea"
+      - "admitted to orthopedics 2 weeks after tibial plateau fracture fixation, with new dyspnea and tachycardia"
+      - "admitted to general surgery after laparoscopic sigmoid colectomy for diverticular disease, with a postoperative pulmonary embolism"
+    age_range: [30, 80]
+    key_findings:
+      - "CT pulmonary angiography: bilateral segmental and subsegmental emboli, RV/LV ratio 0.9"
+      - "TTE: normal RV size and function"
+      - "high-sensitivity troponin and BNP normal; sPESI 0 (heart rate 96, systolic BP 128, SpO2 93% on room air)"
+      - "lower-extremity duplex: left popliteal deep vein thrombosis"
+      - "creatinine 0.8 mg/dL, hemoglobin 13.8 g/dL, platelets 245 x10^9/L, weight 82 kg"
+    critical:
+      - {type: MED_START, entity: apixaban, content: "apixaban 10 mg twice daily for 7 days, then 5 mg twice daily for at least 3 months"}
+      - {type: MED_CHANGE, entity: aspirin, requires: apixaban, content: "stop aspirin 81 mg while on apixaban (primary prevention only)"}
+      - {type: FOLLOW_UP_VISIT, entity: thrombosis clinic, content: "pulmonary embolism follow-up clinic at 3 months to decide on extended anticoagulation"}
+      - {type: FOLLOW_UP_VISIT, entity: primary care, content: "PCP visit within 1-2 weeks to review symptoms and medication access"}
+      - {type: FOLLOW_UP_TEST, entity: v/q scan, content: "if dyspnea persists at 3 months, ventilation-perfusion scan and echocardiogram to screen for chronic thromboembolic pulmonary hypertension"}
+      - {type: MONITORING, entity: cbc, requires: apixaban, content: "CBC and creatinine 4 weeks after starting apixaban"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and aspirin-containing products while anticoagulated"}
+      - {type: RESTRICTION, entity: travel, content: "on journeys over 4 hours, walk every 1-2 hours, stay hydrated and wear compression stockings"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily for primary prevention"}
+      - {type: HISTORY, entity: vte, content: "no previous venous thromboembolism"}
+      - {type: HISTORY, entity: family history, content: "mother had a deep vein thrombosis after surgery"}
+      - {type: RULED_OUT, entity: rv strain, content: "normal RV size and function on echocardiography with normal troponin and BNP"}
+      - {type: RULED_OUT, entity: malignancy, content: "no mass or lymphadenopathy on the chest CT"}
+      - {type: RULED_OUT, entity: thrombolysis, content: "no hypotension or shock; systemic thrombolysis not indicated"}
+      - {type: DONE_INPATIENT, entity: heparin, requires: apixaban, content: "IV unfractionated heparin infusion for 36 hours, stopped this morning"}
+      - {type: DONE_INPATIENT, entity: apixaban, requires: apixaban, content: "first apixaban 10 mg dose given this morning when heparin was stopped"}
+      - {type: DONE_INPATIENT, entity: duplex, content: "bilateral lower-extremity venous duplex on day 1"}
+      - {type: DONE_INPATIENT, entity: ctpa, content: "CT pulmonary angiography at presentation"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "telemetry overnight"}
+      - {type: INPATIENT_PLAN, entity: ambulation, content: "ambulate as tolerated; bed rest not needed"}
+      - {type: INPATIENT_PLAN, entity: thrombosis clinic, content: "pulmonary embolism response team will see the patient again tomorrow"}
+
+  - id: pulmonology.suspected_osa
+    title: "Suspected obstructive sleep apnea discovered during admission"
+    consult_question: "loud snoring, witnessed apneas and nocturnal desaturation; evaluate for sleep apnea"
+    admission_contexts:
+      - "admitted to internal medicine with cellulitis; nocturnal desaturations to 78% noted by nursing"
+      - "admitted to cardiology with new atrial fibrillation; loud snoring and witnessed apneas"
+      - "admitted to orthopedics after a knee replacement; desaturations overnight on opioid analgesia"
+    age_range: [35, 75]
+    key_findings:
+      - "BMI 41 kg/m2, neck circumference 46 cm, crowded oropharynx (Mallampati 4)"
+      - "STOP-BANG score 6 or higher"
+      - "overnight oximetry: oxygen desaturation index 38 events/hour, nadir SpO2 76%"
+      - "ABG on room air: PaCO2 44 mmHg; serum bicarbonate 26 mmol/L"
+      - "daytime SpO2 95% on room air; Epworth Sleepiness Scale 14"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: polysomnography, content: "in-laboratory split-night polysomnography with CPAP titration within 2-4 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: sleep clinic, content: "sleep medicine clinic referral"}
+      - {type: MED_CHANGE, entity: zolpidem, content: "stop zolpidem 5 mg at bedtime (respiratory depression with untreated sleep apnea)"}
+      - {type: RESTRICTION, entity: driving, content: "do not drive when drowsy; avoid driving until sleep apnea is treated given daytime sleepiness"}
+      - {type: RESTRICTION, entity: alcohol and sedatives, content: "avoid alcohol and sedating medications in the evening"}
+      - {type: RESTRICTION, entity: positional therapy, content: "sleep on the side with the head of the bed elevated until CPAP is started"}
+      - {type: FOLLOW_UP_VISIT, entity: weight management, content: "referral to a medical weight management program (BMI 41)"}
+      - {type: MONITORING, entity: cpap adherence, content: "if CPAP is started, adherence and residual AHI download 4-6 weeks later"}
+    distractors:
+      - {type: HISTORY, entity: zolpidem, content: "zolpidem 5 mg at bedtime for insomnia for 2 years"}
+      - {type: HISTORY, entity: hypertension, content: "hypertension on amlodipine, losartan and chlorthalidone, unchanged"}
+      - {type: HISTORY, entity: polysomnography, content: "loud snoring for over 10 years; no prior sleep study"}
+      - {type: HISTORY, entity: alcohol and sedatives, content: "2-3 alcoholic drinks most evenings"}
+      - {type: RULED_OUT, entity: obesity hypoventilation, content: "PaCO2 44 mmHg and bicarbonate 26; no obesity hypoventilation"}
+      - {type: RULED_OUT, entity: heart failure, content: "echocardiogram with normal LV function and normal RV size"}
+      - {type: RULED_OUT, entity: hypothyroidism, content: "TSH 2.4 mIU/L; no hypothyroidism"}
+      - {type: DONE_INPATIENT, entity: overnight oximetry, content: "overnight oximetry on night 2"}
+      - {type: DONE_INPATIENT, entity: cpap, content: "auto-CPAP trial overnight with respiratory therapy, tolerated for 5 hours"}
+      - {type: DONE_INPATIENT, entity: zolpidem, content: "zolpidem held since admission"}
+      - {type: INPATIENT_PLAN, entity: cpap, content: "auto-CPAP every night for the rest of the stay with continuous pulse oximetry"}
+      - {type: INPATIENT_PLAN, entity: alcohol and sedatives, content: "minimize opioids and avoid sedatives on the ward"}
+      - {type: INPATIENT_PLAN, entity: positional therapy, content: "head of bed elevated 30 degrees overnight"}
+
+  - id: pulmonology.new_fibrotic_ild
+    title: "Newly recognized fibrotic interstitial lung disease (probable UIP pattern)"
+    consult_question: "bilateral basal reticulation on CT; evaluate for interstitial lung disease"
+    admission_contexts:
+      - "admitted to internal medicine with community-acquired pneumonia; CT showed basal reticulation and honeycombing"
+      - "admitted to cardiology for suspected heart failure; dyspnea out of proportion and fibrosis on CT"
+      - "admitted to medicine with progressive exertional dyspnea and hypoxemia"
+    age_range: [55, 85]
+    key_findings:
+      - "HRCT: basal-predominant subpleural reticulation with honeycombing and traction bronchiectasis (UIP pattern)"
+      - "bibasilar velcro-like crackles; digital clubbing"
+      - "SpO2 94% at rest and 85% after 3 minutes of walking on room air"
+      - "TTE: normal LV function, estimated PASP 35 mmHg"
+      - "creatinine 0.9 mg/dL, liver enzymes normal"
+    critical:
+      - {type: MED_START, entity: oxygen, content: "home oxygen 2 L/min by nasal cannula with exertion (exertional desaturation to 85%)"}
+      - {type: FOLLOW_UP_TEST, entity: pfts, content: "full pulmonary function tests with DLCO and a 6-minute walk test within 4 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: ild clinic, content: "ILD clinic in 2-4 weeks for multidisciplinary discussion and antifibrotic therapy (nintedanib or pirfenidone)"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonary rehabilitation, content: "pulmonary rehabilitation referral"}
+      - {type: MED_CHANGE, entity: prednisone, content: "stop prednisone at discharge (short course; corticosteroids not beneficial in IPF-pattern fibrosis)"}
+      - {type: RESTRICTION, entity: oxygen safety, requires: oxygen, content: "no smoking or open flames near the oxygen; keep it at least 6 feet from heat sources"}
+      - {type: RESTRICTION, entity: air travel, content: "no air travel without a fit-to-fly assessment (hypoxia altitude simulation test)"}
+      - {type: MONITORING, entity: ambulatory oximetry, requires: oxygen, content: "repeat ambulatory oximetry at the ILD visit to re-titrate exertional oxygen"}
+    distractors:
+      - {type: HISTORY, entity: smoking, content: "former smoker, 30 pack-years, quit 15 years ago"}
+      - {type: HISTORY, entity: omeprazole, content: "gastroesophageal reflux on omeprazole 20 mg daily, unchanged"}
+      - {type: HISTORY, entity: pfts, content: "no prior pulmonary function testing"}
+      - {type: RULED_OUT, entity: connective tissue disease, content: "rheumatoid factor, anti-CCP, myositis and scleroderma antibodies without autoimmune disease; ANA low titer 1:80"}
+      - {type: RULED_OUT, entity: hypersensitivity pneumonitis, content: "no bird, mold, feather or occupational dust exposure and no mosaic attenuation on HRCT"}
+      - {type: RULED_OUT, entity: heart failure, content: "BNP 60 pg/mL and normal LV function on echocardiography"}
+      - {type: DONE_INPATIENT, entity: prednisone, content: "prednisone 40 mg daily started on day 1 by the admitting team"}
+      - {type: DONE_INPATIENT, entity: hrct, content: "high-resolution CT with prone and expiratory images on day 2"}
+      - {type: DONE_INPATIENT, entity: autoimmune serologies, content: "autoimmune serology panel sent on day 2"}
+      - {type: DONE_INPATIENT, entity: ambulatory oximetry, content: "walking oximetry with respiratory therapy: nadir 85% on room air"}
+      - {type: INPATIENT_PLAN, entity: oxygen, content: "titrate oxygen to SpO2 90-94% on the ward"}
+      - {type: INPATIENT_PLAN, entity: ild clinic, content: "pulmonary team will present the CT at this week's ILD conference and see the patient again tomorrow"}
+      - {type: INPATIENT_PLAN, entity: pulmonary rehabilitation, content: "physical therapy for mobility before discharge"}
+
+  - id: pulmonology.complicated_parapneumonic_effusion
+    title: "Complicated parapneumonic effusion (empyema) after chest tube drainage"
+    consult_question: "pneumonia with a loculated left pleural effusion"
+    admission_contexts:
+      - "admitted to internal medicine with community-acquired pneumonia not improving on antibiotics"
+      - "admitted to hospital medicine with pneumonia and an enlarging left pleural effusion"
+      - "admitted to medicine with suspected aspiration pneumonia"
+    age_range: [30, 85]
+    key_findings:
+      - "CT chest: loculated left pleural effusion with pleural enhancement (split pleura sign) and left lower lobe consolidation"
+      - "pleural fluid: pH 6.98, glucose 32 mg/dL, LDH 1,850 U/L; culture Streptococcus intermedius, penicillin-susceptible"
+      - "CRP 250 mg/L at admission, 48 mg/L today; afebrile for 72 hours"
+      - "chest X-ray today: small residual left pleural thickening"
+      - "creatinine 0.9 mg/dL, normal liver enzymes"
+    critical:
+      - {type: MED_CHANGE, entity: antibiotics, content: "oral amoxicillin-clavulanate 875/125 mg twice daily to complete 4 weeks of total antibiotic therapy"}
+      - {type: FOLLOW_UP_TEST, entity: chest x-ray, content: "chest X-ray in 4-6 weeks, around completion of antibiotics"}
+      - {type: FOLLOW_UP_TEST, entity: ct chest, content: "CT chest at 6-8 weeks if pleural thickening or opacity persists on X-ray (exclude trapped lung or an underlying lesion)"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonology clinic, content: "pulmonology clinic in 2-3 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: dental, content: "dental evaluation (Streptococcus intermedius, poor dentition)"}
+      - {type: FOLLOW_UP_VISIT, entity: suture removal, content: "chest tube site suture removal at the PCP office 7-10 days after tube removal"}
+      - {type: MONITORING, entity: labs, requires: antibiotics, content: "CBC, CRP and liver tests 2 weeks into oral amoxicillin-clavulanate"}
+      - {type: RESTRICTION, entity: return precautions, content: "seek urgent care for recurrent fever, pleuritic chest pain or worsening breathlessness"}
+      - {type: RESTRICTION, entity: smoking, content: "complete smoking cessation"}
+    distractors:
+      - {type: HISTORY, entity: smoking, content: "smokes 1 pack per day"}
+      - {type: HISTORY, entity: dental, content: "poor dentition, last dental visit many years ago"}
+      - {type: HISTORY, entity: alcohol, content: "drinks 3-4 beers daily"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin, unchanged"}
+      - {type: RULED_OUT, entity: tuberculosis, content: "pleural fluid AFB smear without acid-fast bacilli; tuberculosis unlikely"}
+      - {type: RULED_OUT, entity: malignancy, content: "pleural fluid cytology without malignant cells"}
+      - {type: RULED_OUT, entity: lung abscess, content: "no lung abscess or bronchopleural fistula on CT"}
+      - {type: RULED_OUT, entity: chest x-ray, content: "chest X-ray after tube removal without pneumothorax"}
+      - {type: DONE_INPATIENT, entity: antibiotics, content: "IV ampicillin-sulbactam 3 g every 6 hours for 9 days"}
+      - {type: DONE_INPATIENT, entity: chest tube, content: "14 Fr chest tube placed on day 2 and removed on day 7"}
+      - {type: DONE_INPATIENT, entity: intrapleural therapy, content: "intrapleural tPA 10 mg and DNase 5 mg twice daily for 3 days (6 doses)"}
+      - {type: DONE_INPATIENT, entity: ct chest, content: "contrast CT of the chest on day 2"}
+      - {type: INPATIENT_PLAN, entity: antibiotics, requires: antibiotics, content: "first oral amoxicillin-clavulanate dose tonight, stopping IV ampicillin-sulbactam"}
+      - {type: INPATIENT_PLAN, entity: chest x-ray, content: "repeat chest X-ray tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: labs, content: "CBC and CRP tomorrow"}
+      - {type: INPATIENT_PLAN, entity: incentive spirometry, content: "incentive spirometry hourly while awake"}
+
+  - id: pulmonology.hemoptysis_on_anticoagulation
+    title: "Hemoptysis on anticoagulation without an endobronchial lesion"
+    consult_question: "hemoptysis in a patient taking apixaban"
+    admission_contexts:
+      - "admitted to internal medicine with blood-streaked sputum and about a cup of bright red blood"
+      - "admitted to cardiology for atrial fibrillation management; hemoptysis on day 2"
+      - "admitted to medicine with acute bronchitis and hemoptysis"
+    age_range: [55, 85]
+    key_findings:
+      - "CT angiography of the chest: right lower lobe ground-glass opacity consistent with aspirated blood, mild cylindrical bronchiectasis, no mass or arteriovenous malformation"
+      - "bronchoscopy: fresh blood in the right lower lobe segments, no endobronchial lesion"
+      - "hemoglobin 12.1 g/dL (from 13.0), platelets 230 x10^9/L, INR 1.1, creatinine 0.9 mg/dL, weight 76 kg"
+      - "about 50-100 mL of hemoptysis over 24 hours; none in the last 48 hours"
+      - "atrial fibrillation with a prior TIA; high stroke risk"
+    critical:
+      - {type: MED_CHANGE, entity: apixaban, content: "resume apixaban 5 mg twice daily once 72 hours have passed without hemoptysis"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg (no coronary indication; adds bleeding risk on top of apixaban)"}
+      - {type: FOLLOW_UP_TEST, entity: ct chest, content: "CT chest in 6-8 weeks to confirm resolution of the ground-glass opacity"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonology clinic, content: "pulmonology clinic in 2-4 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: anticoagulation clinic, content: "cardiology or anticoagulation clinic within 2 weeks to review the long-term stroke-prevention plan"}
+      - {type: MONITORING, entity: cbc, content: "CBC 1 week after discharge"}
+      - {type: RESTRICTION, entity: return precautions, content: "return immediately for more than a tablespoon of blood or any breathing difficulty"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs (bleeding risk)"}
+    distractors:
+      - {type: HISTORY, entity: apixaban, content: "apixaban 5 mg twice daily for atrial fibrillation for 2 years"}
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily added by another provider years ago"}
+      - {type: HISTORY, entity: smoking, content: "former smoker, 25 pack-years, quit 10 years ago"}
+      - {type: RULED_OUT, entity: malignancy, content: "no endobronchial lesion at bronchoscopy and no mass on CT angiography"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT angiography without pulmonary embolism"}
+      - {type: RULED_OUT, entity: coagulopathy, content: "INR 1.1 and platelets 230; no coagulopathy"}
+      - {type: DONE_INPATIENT, entity: apixaban, content: "apixaban held since admission"}
+      - {type: DONE_INPATIENT, entity: tranexamic acid, content: "nebulized tranexamic acid 500 mg three times daily for 48 hours"}
+      - {type: DONE_INPATIENT, entity: bronchoscopy, content: "flexible bronchoscopy with right lower lobe lavage on day 2"}
+      - {type: DONE_INPATIENT, entity: ct chest, content: "CT angiography of the chest on admission"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC every 12 hours until stable"}
+      - {type: INPATIENT_PLAN, entity: positioning, content: "if bleeding recurs, lie right side down and call the pulmonary team"}
+      - {type: INPATIENT_PLAN, entity: apixaban, content: "keep apixaban held for the rest of the stay"}
+      - {type: INPATIENT_PLAN, entity: bronchial artery embolization, content: "interventional radiology aware for bronchial artery embolization if bleeding becomes massive"}
+
+  - id: pulmonology.sarcoidosis_hypercalcemia
+    title: "Pulmonary sarcoidosis presenting with hypercalcemia"
+    consult_question: "bilateral hilar lymphadenopathy and hypercalcemia"
+    admission_contexts:
+      - "admitted to internal medicine with hypercalcemia (calcium 12.4 mg/dL) and acute kidney injury"
+      - "admitted to medicine with fatigue, polyuria and hypercalcemia"
+    age_range: [25, 60]
+    key_findings:
+      - "CT chest: bilateral hilar and mediastinal lymphadenopathy with perilymphatic micronodules"
+      - "EBUS-TBNA of stations 7 and 11R: non-necrotizing granulomas"
+      - "calcium 12.4 mg/dL on admission, 10.6 mg/dL today; creatinine 1.6, now 1.1 mg/dL"
+      - "1,25-dihydroxyvitamin D elevated, PTH suppressed"
+      - "ECG: sinus rhythm, PR 160 ms, no conduction block"
+    critical:
+      - {type: MED_START, entity: prednisone, content: "prednisone 30 mg daily for 4 weeks, then taper by 5 mg every 2 weeks as directed in clinic"}
+      - {type: MED_CHANGE, entity: vitamin d, content: "stop calcium carbonate and vitamin D3 supplements"}
+      - {type: MONITORING, entity: calcium, content: "calcium and creatinine 1 week after discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: ophthalmology, content: "ophthalmology slit-lamp examination within 4-6 weeks to screen for uveitis"}
+      - {type: FOLLOW_UP_TEST, entity: pfts, content: "full pulmonary function tests with DLCO within 4-6 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: cardiac screening, content: "Holter monitor and cardiac MRI if palpitations, presyncope or a new conduction abnormality develop"}
+      - {type: FOLLOW_UP_VISIT, entity: sarcoidosis clinic, content: "pulmonology sarcoidosis clinic in 2-4 weeks to guide the steroid taper"}
+      - {type: RESTRICTION, entity: sun exposure, content: "limit sun exposure and keep fluid intake at 2-3 L per day while calcium is elevated"}
+    distractors:
+      - {type: HISTORY, entity: vitamin d, content: "calcium carbonate 600 mg with vitamin D3 2,000 IU daily, self-started for bone health"}
+      - {type: HISTORY, entity: skin, content: "painful nodules on both shins 2 months ago, resolved"}
+      - {type: HISTORY, entity: smoking, content: "never smoker"}
+      - {type: HISTORY, entity: pfts, content: "spirometry at a workplace screening 3 years ago reportedly normal"}
+      - {type: RULED_OUT, entity: tuberculosis, content: "AFB stains and cultures from EBUS samples without mycobacteria; interferon-gamma release assay negative"}
+      - {type: RULED_OUT, entity: lymphoma, content: "flow cytometry of the node aspirate without lymphoma"}
+      - {type: RULED_OUT, entity: hyperparathyroidism, content: "PTH suppressed at 8 pg/mL; not parathyroid-mediated"}
+      - {type: RULED_OUT, entity: fungal infection, content: "fungal stains and Histoplasma antigen without fungal infection"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "IV normal saline, about 4 L over the first 48 hours, for hypercalcemia"}
+      - {type: DONE_INPATIENT, entity: ebus, content: "EBUS-TBNA of stations 7 and 11R on day 3"}
+      - {type: DONE_INPATIENT, entity: prednisone, requires: prednisone, content: "prednisone 30 mg daily started on day 4"}
+      - {type: DONE_INPATIENT, entity: calcitonin, content: "subcutaneous calcitonin 4 units/kg every 12 hours for 48 hours"}
+      - {type: DONE_INPATIENT, entity: cardiac screening, content: "12-lead ECG on admission"}
+      - {type: INPATIENT_PLAN, entity: calcium, content: "calcium and creatinine every morning until discharge"}
+      - {type: INPATIENT_PLAN, entity: cardiac screening, content: "telemetry for 24 hours to screen for conduction disease"}
+      - {type: INPATIENT_PLAN, entity: vitamin d, content: "hold calcium and vitamin D supplements on the ward"}
+
+  - id: pulmonology.post_pneumonia_hypoxemia_home_oxygen
+    title: "Persistent hypoxemia after severe viral pneumonia requiring home oxygen"
+    consult_question: "unable to wean oxygen before discharge"
+    admission_contexts:
+      - "admitted to internal medicine with COVID-19 pneumonia"
+      - "admitted to medicine with influenza pneumonia, stepped down from the ICU"
+      - "admitted with RSV pneumonia complicated by hypoxemic respiratory failure"
+    age_range: [45, 85]
+    key_findings:
+      - "SpO2 86% on room air at rest, 93% on 2 L/min nasal cannula"
+      - "ambulatory SpO2 84% on room air, 90% on 3 L/min"
+      - "CT chest: bilateral peripheral ground-glass opacities with early reticulation"
+      - "ABG on room air: PaO2 52 mmHg"
+      - "TTE: normal LV function, normal RV size, estimated PASP 32 mmHg"
+    critical:
+      - {type: MED_START, entity: oxygen, content: "home oxygen by nasal cannula, 2 L/min at rest and 3 L/min with exertion (resting PaO2 52 mmHg)"}
+      - {type: MONITORING, entity: ambulatory oximetry, requires: oxygen, content: "repeat resting and ambulatory oximetry at 6-8 weeks to decide whether oxygen can be stopped"}
+      - {type: MONITORING, entity: home pulse oximetry, content: "home pulse oximetry twice daily; seek care if SpO2 falls below 88% or breathlessness worsens"}
+      - {type: FOLLOW_UP_TEST, entity: ct chest, content: "CT chest in 8-12 weeks to assess residual opacities or fibrosis"}
+      - {type: FOLLOW_UP_TEST, entity: pfts, content: "full pulmonary function tests with DLCO at 3 months"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonology clinic, content: "pulmonology clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonary rehabilitation, content: "pulmonary rehabilitation referral"}
+      - {type: RESTRICTION, entity: oxygen safety, requires: oxygen, content: "no smoking and no open flames or heat sources within 6 feet of the oxygen"}
+      - {type: RESTRICTION, entity: air travel, content: "no air travel until oxygen needs are reassessed; in-flight oxygen required if still hypoxemic"}
+    distractors:
+      - {type: HISTORY, entity: smoking, content: "former smoker, 10 pack-years, quit 20 years ago"}
+      - {type: HISTORY, entity: pfts, content: "no prior lung disease or pulmonary function testing"}
+      - {type: HISTORY, entity: vaccination, content: "not vaccinated against respiratory viruses this season"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without pulmonary embolism"}
+      - {type: RULED_OUT, entity: heart failure, content: "normal LV function and BNP 80 pg/mL"}
+      - {type: RULED_OUT, entity: bacterial superinfection, content: "procalcitonin 0.1 ng/mL and sputum culture with normal flora"}
+      - {type: DONE_INPATIENT, entity: oxygen, content: "high-flow nasal cannula up to 50 L/min and FiO2 0.6 on days 1-5, weaned to 2 L/min nasal cannula"}
+      - {type: DONE_INPATIENT, entity: ct chest, content: "CT chest on day 3"}
+      - {type: DONE_INPATIENT, entity: antibiotics, content: "ceftriaxone and azithromycin for 3 days, stopped when procalcitonin returned low"}
+      - {type: DONE_INPATIENT, entity: ambulatory oximetry, content: "6-minute walk oximetry on room air yesterday, nadir 84%"}
+      - {type: INPATIENT_PLAN, entity: oxygen, content: "titrate oxygen to SpO2 90-94% on the ward"}
+      - {type: INPATIENT_PLAN, entity: ambulatory oximetry, content: "repeat ambulatory oximetry on 3 L/min on the morning of discharge to confirm the exertional flow rate"}
+      - {type: INPATIENT_PLAN, entity: mobilization, content: "early mobilization with physical therapy and incentive spirometry"}
+      - {type: INPATIENT_PLAN, entity: case management, content: "case management to arrange home oxygen delivery before discharge"}
+
+  - id: pulmonology.chronic_cough
+    title: "Chronic cough from an ACE inhibitor with upper-airway and reflux contributions"
+    consult_question: "four months of persistent dry cough"
+    admission_contexts:
+      - "admitted to internal medicine after cough syncope"
+      - "admitted to trauma surgery with rib fractures sustained during coughing fits"
+      - "admitted to internal medicine with cellulitis; persistent dry cough noted"
+    age_range: [40, 80]
+    key_findings:
+      - "dry cough for 4 months, beginning about 6 weeks after lisinopril was started"
+      - "chest X-ray: clear lungs"
+      - "postnasal drip and frequent throat clearing; cobblestoning of the posterior pharynx"
+      - "weekly heartburn and regurgitation"
+      - "no hemoptysis, fever or weight loss; blood eosinophils 150 cells/uL"
+    critical:
+      - {type: MED_CHANGE, entity: lisinopril, content: "stop lisinopril 20 mg; switch to losartan 50 mg daily (ACE-inhibitor cough; may take up to 4 weeks, occasionally 3 months, to resolve)"}
+      - {type: MED_START, entity: fluticasone nasal, content: "fluticasone nasal spray 50 mcg, 2 sprays in each nostril once daily"}
+      - {type: MED_START, entity: omeprazole, content: "omeprazole 20 mg twice daily before meals for 8 weeks for cough with reflux symptoms, then reassess"}
+      - {type: FOLLOW_UP_TEST, entity: spirometry, content: "spirometry with bronchodilator response; methacholine challenge if spirometry is normal"}
+      - {type: FOLLOW_UP_VISIT, entity: cough clinic, content: "pulmonary cough clinic in 6-8 weeks to reassess the cough after treatment"}
+      - {type: MONITORING, entity: bmp, requires: lisinopril, content: "BMP 1-2 weeks after switching to losartan"}
+      - {type: MONITORING, entity: home blood pressure, requires: lisinopril, content: "home blood pressure log for 2 weeks after the switch to losartan"}
+      - {type: RESTRICTION, entity: ace inhibitors, content: "avoid all ACE inhibitors in the future; document the intolerance"}
+    distractors:
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 20 mg daily for hypertension, started about 6 months ago"}
+      - {type: HISTORY, entity: omeprazole, content: "omeprazole 20 mg once daily taken intermittently in the past"}
+      - {type: HISTORY, entity: fluticasone nasal, content: "seasonal allergies; fluticasone nasal spray used only in spring"}
+      - {type: HISTORY, entity: smoking, content: "never smoker"}
+      - {type: RULED_OUT, entity: lung cancer, content: "CT chest without nodule, mass or lymphadenopathy"}
+      - {type: RULED_OUT, entity: heart failure, content: "BNP 40 pg/mL and normal echocardiogram"}
+      - {type: RULED_OUT, entity: pneumonia, content: "no infiltrate on chest X-ray"}
+      - {type: DONE_INPATIENT, entity: lisinopril, content: "lisinopril held since admission"}
+      - {type: DONE_INPATIENT, entity: spirometry, content: "bedside spirometry on day 2: FEV1 92% predicted, FEV1/FVC 0.78"}
+      - {type: DONE_INPATIENT, entity: benzonatate, content: "benzonatate 100 mg three times daily for cough since admission"}
+      - {type: INPATIENT_PLAN, entity: lisinopril, requires: lisinopril, content: "first losartan 50 mg dose tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: fluticasone nasal, requires: fluticasone nasal, content: "start fluticasone nasal spray tonight with nursing teaching"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: cough clinic, content: "pulmonary team will see the patient again tomorrow"}
+
+  - id: pulmonology.primary_spontaneous_pneumothorax
+    title: "Primary spontaneous pneumothorax treated with a small-bore chest drain"
+    consult_question: "first-episode spontaneous pneumothorax; discharge and recurrence-prevention plan"
+    admission_contexts:
+      - "admitted to general surgery with a large right pneumothorax after sudden chest pain"
+      - "admitted to internal medicine with acute dyspnea and a right pneumothorax"
+    age_range: [18, 40]
+    key_findings:
+      - "chest X-ray on arrival: large right pneumothorax, 3.5 cm rim at the level of the hilum"
+      - "CT chest after re-expansion: two small right apical blebs, otherwise normal lungs"
+      - "tall, slim build (BMI 19 kg/m2)"
+      - "SpO2 98% on room air after drainage"
+      - "small-bore drain removed on day 3 after full re-expansion without air leak"
+    critical:
+      - {type: RESTRICTION, entity: air travel, content: "no air travel until 1 week after a follow-up chest X-ray confirms full resolution"}
+      - {type: RESTRICTION, entity: diving, content: "no scuba diving for life unless a definitive surgical pleurodesis is performed"}
+      - {type: RESTRICTION, entity: smoking, content: "complete cessation of tobacco and cannabis smoking to reduce recurrence"}
+      - {type: RESTRICTION, entity: exertion, content: "no contact sports or heavy lifting until the follow-up chest X-ray confirms resolution"}
+      - {type: RESTRICTION, entity: recurrence warning, content: "seek emergency care immediately for sudden chest pain or breathlessness"}
+      - {type: MED_START, entity: varenicline, content: "varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: chest x-ray, content: "chest X-ray in 2-4 weeks at the pulmonary clinic visit"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonary clinic, content: "pulmonary clinic in 2-4 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: thoracic surgery, content: "thoracic surgery referral if the pneumothorax recurs, or sooner if the patient's job involves flying or diving"}
+    distractors:
+      - {type: HISTORY, entity: smoking, content: "smokes 10 cigarettes per day and cannabis on weekends"}
+      - {type: HISTORY, entity: pneumothorax, content: "no previous pneumothorax"}
+      - {type: HISTORY, entity: family history, content: "a sibling had a spontaneous pneumothorax at age 22"}
+      - {type: RULED_OUT, entity: tension pneumothorax, content: "no mediastinal shift or hemodynamic compromise"}
+      - {type: RULED_OUT, entity: underlying lung disease, content: "CT without emphysema or cystic lung disease apart from two small apical blebs"}
+      - {type: RULED_OUT, entity: chest x-ray, content: "chest X-ray 4 hours after drain removal without recurrent pneumothorax"}
+      - {type: RULED_OUT, entity: hemothorax, content: "no fluid level on chest X-ray"}
+      - {type: DONE_INPATIENT, entity: chest drain, content: "12 Fr Seldinger chest drain placed on arrival, removed on day 3"}
+      - {type: DONE_INPATIENT, entity: smoking, content: "brief smoking cessation advice delivered on day 1"}
+      - {type: DONE_INPATIENT, entity: ct chest, content: "CT chest on day 2 after re-expansion"}
+      - {type: INPATIENT_PLAN, entity: chest x-ray, content: "repeat chest X-ray tomorrow morning before discharge"}
+      - {type: INPATIENT_PLAN, entity: pulmonary clinic, content: "pulmonary team will review the morning film before discharge"}
+      - {type: INPATIENT_PLAN, entity: varenicline, requires: varenicline, content: "first varenicline 0.5 mg dose tomorrow morning with food"}
+      - {type: INPATIENT_PLAN, entity: analgesia, content: "acetaminophen and ibuprofen as needed for drain-site pain"}
+
+  - id: pulmonology.lung_mass_workup
+    title: "New lung mass with mediastinal lymphadenopathy - suspected lung cancer"
+    consult_question: "new right upper lobe mass; diagnostic and staging plan"
+    admission_contexts:
+      - "admitted to internal medicine with cough, weight loss and a right upper lobe opacity"
+      - "admitted to cardiology with atrial fibrillation; chest CT showed a lung mass"
+      - "admitted to hospital medicine after a fall; chest imaging showed a lung mass"
+    age_range: [50, 85]
+    key_findings:
+      - "CT chest: 4.2 cm spiculated right upper lobe mass with enlarged right paratracheal (4R, 1.8 cm) and subcarinal (7, 1.5 cm) lymph nodes"
+      - "calcium 9.4 mg/dL, sodium 138 mmol/L, alkaline phosphatase normal"
+      - "ECOG performance status 1"
+      - "SpO2 95% on room air"
+      - "no headache or focal neurologic symptoms"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: pet-ct, content: "PET-CT within 1-2 weeks for staging"}
+      - {type: FOLLOW_UP_TEST, entity: ebus, content: "EBUS-TBNA (endobronchial ultrasound-guided nodal sampling) within 2 weeks for diagnosis and mediastinal staging"}
+      - {type: FOLLOW_UP_TEST, entity: brain mri, content: "MRI brain with contrast for staging"}
+      - {type: FOLLOW_UP_TEST, entity: pfts, content: "full pulmonary function tests with DLCO to assess fitness for possible resection"}
+      - {type: FOLLOW_UP_VISIT, entity: thoracic oncology clinic, content: "thoracic oncology multidisciplinary clinic within 2 weeks; the nurse navigator will call"}
+      - {type: MED_START, entity: varenicline, content: "varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"}
+      - {type: RESTRICTION, entity: smoking, content: "complete smoking cessation"}
+      - {type: RESTRICTION, entity: warning symptoms, content: "seek urgent care for coughing up blood, new headache, weakness or confusion"}
+    distractors:
+      - {type: HISTORY, entity: smoking, content: "current smoker, 50 pack-years"}
+      - {type: HISTORY, entity: tiotropium, content: "COPD; continue home tiotropium 18 mcg daily"}
+      - {type: HISTORY, entity: pfts, content: "spirometry 3 years ago: FEV1 68% predicted"}
+      - {type: HISTORY, entity: occupational exposure, content: "retired welder"}
+      - {type: RULED_OUT, entity: atelectasis, content: "no post-obstructive consolidation or lobar collapse"}
+      - {type: RULED_OUT, entity: pleural effusion, content: "no pleural effusion on CT"}
+      - {type: RULED_OUT, entity: hypercalcemia, content: "calcium 9.4 mg/dL; no hypercalcemia"}
+      - {type: RULED_OUT, entity: adrenal metastasis, content: "adrenal glands and liver unremarkable on CT"}
+      - {type: DONE_INPATIENT, entity: ct chest, content: "contrast CT of the chest on day 1"}
+      - {type: DONE_INPATIENT, entity: ct abdomen, content: "contrast CT of the abdomen and pelvis on day 2"}
+      - {type: DONE_INPATIENT, entity: smoking, content: "smoking cessation counseling delivered by the tobacco treatment specialist"}
+      - {type: DONE_INPATIENT, entity: nicotine replacement, content: "nicotine patch 21 mg daily since admission"}
+      - {type: INPATIENT_PLAN, entity: ebus, content: "bronchoscopy team to confirm the EBUS date with the patient before discharge"}
+      - {type: INPATIENT_PLAN, entity: pfts, content: "bedside spirometry tomorrow if feasible"}
+      - {type: INPATIENT_PLAN, entity: nicotine replacement, content: "continue the nicotine patch until discharge"}
+      - {type: INPATIENT_PLAN, entity: thoracic oncology clinic, content: "nurse navigator to meet the patient before discharge"}
+
+  - id: pulmonology.bronchiectasis_pseudomonas
+    title: "Bronchiectasis exacerbation with Pseudomonas aeruginosa"
+    consult_question: "bronchiectasis exacerbation; antibiotic course and long-term management"
+    admission_contexts:
+      - "admitted to internal medicine with increased purulent sputum, fever and dyspnea"
+      - "admitted to hospital medicine with a lower respiratory infection not responding to outpatient amoxicillin"
+    age_range: [40, 85]
+    key_findings:
+      - "CT chest: bilateral lower-lobe cylindrical bronchiectasis with mucus plugging"
+      - "sputum culture: first-ever isolation of Pseudomonas aeruginosa (prior cultures Haemophilus influenzae), susceptible to ciprofloxacin and piperacillin-tazobactam"
+      - "three exacerbations requiring antibiotics in the past year"
+      - "CRP 96 mg/L at admission, 22 mg/L today"
+      - "creatinine 0.9 mg/dL; no hearing loss reported"
+    critical:
+      - {type: MED_CHANGE, entity: antibiotics, content: "oral ciprofloxacin 750 mg twice daily to complete 14 days (exacerbation treatment and eradication of the new Pseudomonas isolate)"}
+      - {type: RESTRICTION, entity: ciprofloxacin precautions, requires: antibiotics, content: "stop ciprofloxacin and call for tendon pain; take it 2 hours apart from calcium, iron or antacids"}
+      - {type: MED_START, entity: hypertonic saline, content: "7% hypertonic saline 4 mL nebulized twice daily, preceded by albuterol, before airway clearance"}
+      - {type: MED_START, entity: azithromycin, content: "azithromycin 500 mg three times weekly for exacerbation prevention once sputum cultures exclude nontuberculous mycobacteria"}
+      - {type: MONITORING, entity: sputum culture, content: "sputum culture 2-4 weeks after the antibiotic course to confirm Pseudomonas eradication, then every 3-6 months"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonology clinic, content: "bronchiectasis clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: pulmonary rehabilitation, content: "pulmonary rehabilitation referral"}
+      - {type: FOLLOW_UP_TEST, entity: pfts, content: "spirometry when stable, 6-8 weeks after the exacerbation"}
+    distractors:
+      - {type: HISTORY, entity: antibiotics, content: "three outpatient antibiotic courses for exacerbations in the past year"}
+      - {type: HISTORY, entity: pfts, content: "spirometry 1 year ago: FEV1 62% predicted"}
+      - {type: HISTORY, entity: bronchiectasis, content: "bronchiectasis diagnosed 6 years ago, attributed to severe childhood pneumonia"}
+      - {type: HISTORY, entity: albuterol, content: "albuterol inhaler as needed"}
+      - {type: RULED_OUT, entity: cystic fibrosis, content: "sweat chloride 22 mmol/L; cystic fibrosis not supported"}
+      - {type: RULED_OUT, entity: abpa, content: "total IgE 45 IU/mL; allergic bronchopulmonary aspergillosis not supported"}
+      - {type: RULED_OUT, entity: immunodeficiency, content: "serum IgG, IgA and IgM within normal limits"}
+      - {type: RULED_OUT, entity: pneumonia, content: "no new consolidation on chest X-ray"}
+      - {type: DONE_INPATIENT, entity: antibiotics, content: "IV piperacillin-tazobactam 4.5 g every 6 hours for 5 days"}
+      - {type: DONE_INPATIENT, entity: sputum culture, content: "sputum culture on admission grew Pseudomonas; three AFB sputum cultures sent"}
+      - {type: DONE_INPATIENT, entity: airway clearance, content: "respiratory therapy taught the active cycle of breathing technique and oscillating PEP device use"}
+      - {type: DONE_INPATIENT, entity: hypertonic saline, requires: hypertonic saline, content: "test dose of 7% hypertonic saline after albuterol, tolerated without bronchospasm"}
+      - {type: INPATIENT_PLAN, entity: antibiotics, requires: antibiotics, content: "switch to oral ciprofloxacin tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: airway clearance, content: "chest physiotherapy twice daily on the ward"}
+      - {type: INPATIENT_PLAN, entity: azithromycin, requires: azithromycin, content: "baseline ECG for QTc before discharge, ahead of the planned macrolide"}
+
+  - id: pulmonology.tobacco_dependence
+    title: "Tobacco dependence in a hospitalized heavy smoker"
+    consult_question: "tobacco treatment consultation"
+    admission_contexts:
+      - "admitted to vascular surgery for critical limb ischemia"
+      - "admitted to internal medicine with community-acquired pneumonia"
+      - "admitted to cardiology with unstable angina"
+    age_range: [35, 75]
+    key_findings:
+      - "smokes 25 cigarettes per day for 30 years; first cigarette within 5 minutes of waking"
+      - "Fagerstrom Test for Nicotine Dependence score 8 (high dependence)"
+      - "exhaled carbon monoxide 28 ppm on admission"
+      - "productive morning cough for several years"
+      - "creatinine 0.9 mg/dL; PHQ-2 screen negative"
+    critical:
+      - {type: MED_START, entity: varenicline, content: "varenicline 0.5 mg daily on days 1-3, 0.5 mg twice daily on days 4-7, then 1 mg twice daily for 12 weeks (extend to 24 weeks if abstinent)"}
+      - {type: MED_START, entity: nicotine patch, content: "nicotine patch 21 mg/24 h daily for 8-12 weeks, then taper"}
+      - {type: MED_START, entity: nicotine lozenge, content: "nicotine lozenge 4 mg as needed for cravings, up to 20 per day"}
+      - {type: FOLLOW_UP_VISIT, entity: quitline, content: "referral to the state quitline (1-800-QUIT-NOW) with a proactive call within 1 week"}
+      - {type: FOLLOW_UP_VISIT, entity: tobacco treatment clinic, content: "tobacco treatment clinic or PCP visit 2-4 weeks after discharge to adjust pharmacotherapy"}
+      - {type: FOLLOW_UP_TEST, entity: ldct screening, content: "annual low-dose CT lung cancer screening if aged 50-80"}
+      - {type: FOLLOW_UP_TEST, entity: spirometry, content: "spirometry within 3 months to evaluate the productive cough for COPD"}
+      - {type: MONITORING, entity: varenicline side effects, requires: varenicline, content: "check for nausea, sleep disturbance or mood change at follow-up; call sooner for agitation or suicidal thoughts"}
+      - {type: RESTRICTION, entity: smoking, content: "set a quit date within 1 week of discharge; no cigarettes, cigars or e-cigarettes after that date"}
+    distractors:
+      - {type: HISTORY, entity: nicotine patch, content: "nicotine patch alone twice in the past, relapsed within 3 weeks each time"}
+      - {type: HISTORY, entity: varenicline, content: "never tried varenicline or bupropion"}
+      - {type: HISTORY, entity: smoking, content: "started smoking at age 15"}
+      - {type: HISTORY, entity: alcohol, content: "1-2 beers on weekends"}
+      - {type: RULED_OUT, entity: lung mass, content: "chest X-ray without mass or nodule"}
+      - {type: RULED_OUT, entity: depression, content: "PHQ-9 score 2; no active depression"}
+      - {type: RULED_OUT, entity: renal impairment, content: "creatinine clearance above 60 mL/min; no renal impairment"}
+      - {type: DONE_INPATIENT, entity: nicotine patch, content: "nicotine patch 21 mg applied daily since admission"}
+      - {type: DONE_INPATIENT, entity: nicotine lozenge, content: "nicotine gum 4 mg as needed on the ward, 6-8 pieces daily"}
+      - {type: DONE_INPATIENT, entity: smoking, content: "20-minute motivational counseling session delivered today by the tobacco treatment specialist"}
+      - {type: INPATIENT_PLAN, entity: nicotine patch, content: "add a 7 mg patch to the 21 mg patch on the ward if cravings persist"}
+      - {type: INPATIENT_PLAN, entity: varenicline, requires: varenicline, content: "first varenicline 0.5 mg dose tomorrow morning with food"}
+      - {type: INPATIENT_PLAN, entity: quitline, content: "complete the quitline e-referral form with the patient before discharge"}
+      - {type: INPATIENT_PLAN, entity: smoking, content: "no smoking on hospital grounds; nicotine replacement offered for breakthrough cravings"}

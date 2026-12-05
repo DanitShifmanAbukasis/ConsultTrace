@@ -1,0 +1,402 @@
+# ConsultTrace KB - Infectious Diseases (HELD-OUT, test-only specialty; never used for training).
+# Schema and field semantics: configs/kb/_example_schema.yaml. Labels: docs/annotation_guidelines.md.
+specialty: infectious_disease
+display_name: Infectious Diseases
+consultant_service: infectious diseases
+note_titles: ["INFECTIOUS DISEASE CONSULTATION", "Infectious Diseases Consult Note", "ID CONSULT NOTE", "CONSULTATION - INFECTIOUS DISEASES SERVICE"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "PAST MEDICAL HISTORY", "PAST SURGICAL HISTORY", "MEDICATIONS", "ANTIMICROBIAL HISTORY", "ALLERGIES", "SOCIAL HISTORY", "EXPOSURE HISTORY", "REVIEW OF SYSTEMS", "PHYSICAL EXAMINATION", "LABORATORY DATA", "MICROBIOLOGY", "IMAGING", "IMPRESSION", "ASSESSMENT AND PLAN", "RECOMMENDATIONS"]
+abbreviations: ["ID", "MSSA", "MRSA", "OPAT", "PICC", "TEE", "TTE", "ESR", "CRP", "CBC", "BMP", "CK", "ESBL", "PJI", "DAIR", "CDI", "ART", "LTBI", "IGRA", "TMP-SMX", "MIC", "IV", "PO", "q8h", "q24h"]
+archetypes:
+  - id: infectious_disease.mrsa_bacteremia_opat
+    title: Persistent MRSA bacteremia from septic thrombophlebitis requiring outpatient IV daptomycin
+    consult_question: methicillin-resistant Staphylococcus aureus bacteremia - antibiotic choice, duration and outpatient IV therapy planning
+    admission_contexts:
+      - readmitted to internal medicine with fever and rigors 10 days after a hospitalization for a COPD exacerbation
+      - admitted to general surgery for small-bowel obstruction, with fever and positive blood cultures on postoperative day 5
+      - admitted to the hospitalist service with sepsis and a painful, swollen forearm one week after an outpatient iron infusion
+    age_range: [35, 85]
+    key_findings:
+      - "blood cultures: methicillin-resistant Staphylococcus aureus in 4/4 bottles (vancomycin MIC 1 mcg/mL, daptomycin susceptible)"
+      - "blood cultures stayed positive for 3 consecutive days before clearing"
+      - "left forearm: tender, erythematous palpable cord at a former peripheral IV site; duplex shows a thrombosed cephalic vein"
+      - "WBC 16.8 K/uL on admission, 9.4 K/uL today; creatinine 0.9 mg/dL"
+      - "afebrile for 3 days; weight 82 kg"
+    critical:
+      - {type: MED_CHANGE, entity: daptomycin, content: "daptomycin 8 mg/kg IV every 24 hours via PICC to complete 4 weeks from the first negative blood culture, stop date written on the OPAT orders"}
+      - {type: MED_CHANGE, entity: atorvastatin, requires: daptomycin, content: "atorvastatin 40 mg held for the whole daptomycin course and restarted the day after the last dose"}
+      - {type: MONITORING, entity: creatine kinase, requires: daptomycin, content: "weekly CK during daptomycin, with a call to ID for CK above 5 times normal with myalgias or above 10 times normal without symptoms"}
+      - {type: MONITORING, entity: cbc and bmp, content: "weekly CBC with differential and BMP drawn by home infusion nursing and faxed to the OPAT clinic until IV therapy ends"}
+      - {type: FOLLOW_UP_VISIT, entity: id follow-up, content: "Infectious Diseases clinic visit in 2 weeks and again during the final week of IV therapy"}
+      - {type: FOLLOW_UP_TEST, entity: picc line, content: "PICC removal on the day of the final daptomycin dose"}
+      - {type: RESTRICTION, entity: picc line, content: "PICC arm kept dry under a shower cover, no swimming or tub baths and no blood pressure cuffs on that arm until the line is removed"}
+      - {type: FOLLOW_UP_TEST, entity: blood cultures, content: "two sets of blood cultures before any antibiotic if a fever of 38.0 C or higher recurs at home, with a same-day call to ID"}
+    distractors:
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 40 mg nightly for hyperlipidemia for about 8 years"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 1000 mg twice daily, last HbA1c 7.4%"}
+      - {type: HISTORY, entity: mrsa, content: "MRSA abscess of the thigh drained at an urgent care clinic 2 years ago"}
+      - {type: RULED_OUT, entity: echocardiogram, content: "transesophageal echocardiogram without valvular vegetation or perivalvular abscess"}
+      - {type: RULED_OUT, entity: mri spine, content: "lumbar spine MRI for back pain: no discitis, vertebral osteomyelitis or epidural abscess"}
+      - {type: RULED_OUT, entity: ct chest, content: "CT chest without septic pulmonary emboli or empyema"}
+      - {type: DONE_INPATIENT, entity: daptomycin, content: "vancomycin changed to daptomycin 8 mg/kg IV yesterday to allow once-daily home dosing"}
+      - {type: DONE_INPATIENT, entity: vancomycin, content: "AUC-guided IV vancomycin from admission until yesterday"}
+      - {type: DONE_INPATIENT, entity: picc line, content: "right basilic PICC placed this morning, tip at the cavoatrial junction on chest X-ray"}
+      - {type: INPATIENT_PLAN, entity: creatine kinase, content: "CK tomorrow morning before the next daptomycin dose"}
+      - {type: INPATIENT_PLAN, entity: cbc and bmp, content: "CBC and BMP each morning until discharge"}
+      - {type: INPATIENT_PLAN, entity: id follow-up, content: "ID will continue to see the patient daily until discharge"}
+      - {type: INPATIENT_PLAN, entity: venous duplex, content: "repeat left arm venous duplex tomorrow to check for thrombus extension"}
+
+  - id: infectious_disease.vertebral_osteomyelitis_gram_negative
+    title: Escherichia coli lumbar vertebral osteomyelitis and discitis with bacteremia
+    consult_question: L3-L4 discitis and vertebral osteomyelitis with E. coli bacteremia - antibiotic choice, route and duration
+    admission_contexts:
+      - admitted to internal medicine with fever, dysuria and progressive low back pain
+      - admitted to neurosurgery for severe low back pain with an abnormal lumbar MRI
+      - admitted to the hospitalist service with urosepsis and new focal back pain on the second hospital day
+    age_range: [50, 80]
+    key_findings:
+      - "MRI lumbar spine with gadolinium: L3-L4 discitis with endplate erosion, vertebral body edema and a small paravertebral phlegmon"
+      - "blood cultures 2/2 sets and urine culture: Escherichia coli susceptible to ceftriaxone, levofloxacin and TMP-SMX"
+      - "ESR 92 mm/h, CRP 148 mg/L, WBC 13.1 K/uL"
+      - "focal tenderness over L3-L4; strength 5/5 in both legs with intact perineal sensation"
+      - "creatinine 0.7 mg/dL (estimated CrCl above 50 mL/min); QTc 436 ms"
+    critical:
+      - {type: MED_START, entity: levofloxacin, content: "levofloxacin 750 mg PO once daily to complete 6 weeks of therapy counted from the first dose of IV ceftriaxone"}
+      - {type: RESTRICTION, entity: calcium carbonate, requires: levofloxacin, content: "calcium carbonate, iron, magnesium and antacids taken at least 2 hours apart from levofloxacin"}
+      - {type: RESTRICTION, entity: tendon rupture, requires: levofloxacin, content: "levofloxacin stopped and ID called for any tendon pain or swelling, with no strenuous exercise during the course"}
+      - {type: MONITORING, entity: esr and crp, content: "ESR and CRP after 4 weeks of therapy, results sent to the ID clinic"}
+      - {type: FOLLOW_UP_VISIT, entity: id follow-up, content: "ID clinic at 4 weeks and again at the end of the 6-week course"}
+      - {type: FOLLOW_UP_VISIT, entity: neurosurgery, content: "neurosurgery clinic in 4 weeks to reassess pain, spinal alignment and need for bracing"}
+      - {type: FOLLOW_UP_TEST, entity: mri lumbar spine, content: "repeat lumbar MRI only if back pain worsens, a new neurologic deficit appears or CRP fails to fall"}
+      - {type: RESTRICTION, entity: neurologic warning signs, content: "same-day emergency evaluation for new leg weakness, saddle numbness or urinary retention"}
+    distractors:
+      - {type: HISTORY, entity: calcium carbonate, content: "calcium carbonate 600 mg with vitamin D twice daily for osteopenia"}
+      - {type: HISTORY, entity: mri lumbar spine, content: "lumbar MRI 3 years ago showing multilevel degenerative disc disease"}
+      - {type: HISTORY, entity: urinary tract infection, content: "two episodes of cystitis in the past year treated by the PCP"}
+      - {type: RULED_OUT, entity: mri lumbar spine, content: "no epidural abscess or cauda equina compression on the current MRI"}
+      - {type: RULED_OUT, entity: psoas abscess, content: "CT abdomen and pelvis without psoas abscess or renal collection"}
+      - {type: RULED_OUT, entity: blood cultures, content: "repeat blood cultures after 48 hours of ceftriaxone without growth"}
+      - {type: DONE_INPATIENT, entity: ceftriaxone, content: "ceftriaxone 2 g IV every 24 hours since admission"}
+      - {type: DONE_INPATIENT, entity: neurosurgery, content: "neurosurgery evaluation this week favored nonoperative management"}
+      - {type: DONE_INPATIENT, entity: mri lumbar spine, content: "lumbar MRI with and without contrast performed this admission"}
+      - {type: INPATIENT_PLAN, entity: levofloxacin, requires: levofloxacin, content: "first oral levofloxacin dose tomorrow morning, with tonight's ceftriaxone as the last IV dose"}
+      - {type: INPATIENT_PLAN, entity: esr and crp, content: "trend ESR and CRP every 48 hours while on IV ceftriaxone"}
+      - {type: INPATIENT_PLAN, entity: id follow-up, content: "ID will follow along daily for the rest of the hospital stay"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "physical therapy evaluation for safe ambulation tomorrow"}
+
+  - id: infectious_disease.diabetic_foot_osteomyelitis
+    title: Diabetic foot osteomyelitis after partial ray amputation with residual infected bone at the margin
+    consult_question: diabetic foot osteomyelitis - antibiotic choice and duration after partial second-ray amputation
+    admission_contexts:
+      - admitted to podiatric surgery with an infected plantar ulcer under the right second metatarsal head
+      - admitted to internal medicine with hyperglycemia and a foul-smelling right forefoot ulcer
+      - admitted to the hospitalist service with sepsis from a right forefoot ulcer that probes to bone
+    age_range: [45, 85]
+    key_findings:
+      - "proximal bone margin culture: methicillin-susceptible Staphylococcus aureus and Streptococcus agalactiae, both susceptible to amoxicillin-clavulanate"
+      - "proximal margin pathology: acute osteomyelitis extending to the resection margin"
+      - "HbA1c 9.6%, creatinine 1.0 mg/dL, WBC 9.8 K/uL"
+      - "ankle-brachial index 0.68 on the right with monophasic pedal Doppler signals"
+      - "surgical site clean with sutures intact and minimal serous drainage"
+    critical:
+      - {type: MED_START, entity: amoxicillin-clavulanate, content: "amoxicillin-clavulanate 875/125 mg PO twice daily for 3 weeks from the date of amputation for residual osteomyelitis at the margin"}
+      - {type: MED_CHANGE, entity: doxycycline, content: "doxycycline from urgent care stopped for good and not to be resumed"}
+      - {type: FOLLOW_UP_VISIT, entity: podiatry, content: "podiatry clinic within 1 week for wound check, with suture removal at about 3 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: vascular surgery, content: "vascular surgery evaluation within 2-4 weeks for peripheral arterial disease with an ABI of 0.68"}
+      - {type: FOLLOW_UP_VISIT, entity: id follow-up, content: "ID clinic visit in the last week of the 3-week antibiotic course"}
+      - {type: RESTRICTION, entity: offloading, content: "no weight-bearing on the right forefoot, heel weight-bearing only in a post-operative shoe until podiatry clears it"}
+      - {type: MONITORING, entity: esr and crp, content: "ESR and CRP at the end of the antibiotic course as a baseline for judging remission"}
+      - {type: FOLLOW_UP_TEST, entity: foot x-ray, content: "right foot radiographs in 6 weeks to look for progressive bone destruction"}
+    distractors:
+      - {type: HISTORY, entity: doxycycline, content: "doxycycline 100 mg twice daily prescribed by urgent care 5 days before admission for toe redness"}
+      - {type: HISTORY, entity: insulin, content: "type 2 diabetes for 15 years on insulin glargine 28 units nightly and mealtime lispro"}
+      - {type: HISTORY, entity: podiatry, content: "podiatry visits every 3 months for callus and nail care"}
+      - {type: RULED_OUT, entity: foot x-ray, content: "admission radiographs without soft-tissue gas"}
+      - {type: RULED_OUT, entity: mri foot, content: "right foot MRI: third metatarsal and cuneiforms spared, no plantar abscess"}
+      - {type: RULED_OUT, entity: blood cultures, content: "two sets of admission blood cultures with no growth at 5 days"}
+      - {type: DONE_INPATIENT, entity: podiatry, content: "partial second-ray amputation by podiatry, with the proximal bone margin sent for culture and pathology"}
+      - {type: DONE_INPATIENT, entity: piperacillin-tazobactam, content: "empiric IV vancomycin and piperacillin-tazobactam, then narrowed to IV ampicillin-sulbactam 3 g every 6 hours"}
+      - {type: DONE_INPATIENT, entity: foot x-ray, content: "three-view right foot radiographs obtained in the emergency department"}
+      - {type: INPATIENT_PLAN, entity: amoxicillin-clavulanate, requires: amoxicillin-clavulanate, content: "switch IV ampicillin-sulbactam to oral amoxicillin-clavulanate tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: offloading, content: "heel weight-bearing gait training with physical therapy before discharge"}
+      - {type: INPATIENT_PLAN, entity: wound care, content: "daily dressing changes by the podiatry team on the ward"}
+      - {type: INPATIENT_PLAN, entity: id follow-up, content: "ID will check in daily until discharge"}
+
+  - id: infectious_disease.cellulitis_slow_response
+    title: Recurrent lower-leg cellulitis with lymphedema and tinea pedis, slow response to IV cefazolin
+    consult_question: cellulitis not improving after 72 hours of IV cefazolin - treatment failure versus slow response, and prevention of recurrence
+    admission_contexts:
+      - admitted to internal medicine with fever and a red, swollen left lower leg
+      - admitted to geriatrics with left leg cellulitis and reduced mobility
+      - admitted to the hospitalist service with sepsis from left leg cellulitis
+    age_range: [35, 88]
+    key_findings:
+      - "left lower leg: warm, tender, non-purulent erythema from ankle to mid-shin, margin unchanged over 48 hours"
+      - "bilateral non-pitting leg swelling, worse on the left, with peau d'orange skin"
+      - "macerated, scaling fourth toe web space on the left; KOH preparation shows septate hyphae"
+      - "WBC 11.2 K/uL (14.6 on admission), CRP 96 mg/L (180 on admission)"
+      - "temperature 37.4 C, afebrile for 36 hours"
+    critical:
+      - {type: MED_START, entity: cephalexin, content: "cephalexin 500 mg PO four times daily to complete 10 days of total antibiotic therapy including the IV days"}
+      - {type: MED_START, entity: terbinafine, content: "terbinafine 1% cream to the left toe web spaces twice daily for 2 weeks"}
+      - {type: MED_START, entity: penicillin v, content: "penicillin V potassium 250 mg PO twice daily for 12 months to prevent recurrence, starting when the current course ends"}
+      - {type: RESTRICTION, entity: compression stockings, content: "knee-high 20-30 mmHg compression stockings every day once the acute redness has settled"}
+      - {type: RESTRICTION, entity: leg elevation, content: "left leg elevated above heart level when sitting at home for the next 2 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: lymphedema, content: "referral to a lymphedema clinic for decongestive therapy and garment fitting"}
+      - {type: FOLLOW_UP_VISIT, entity: primary care, content: "primary care visit within 5-7 days to confirm the redness is receding"}
+      - {type: MONITORING, entity: erythema border, content: "daily check of the marked skin border at home, with prompt review for spread beyond the line, fever or new pus"}
+    distractors:
+      - {type: HISTORY, entity: cellulitis, content: "three earlier left leg cellulitis episodes in the past 12 months, each treated with oral antibiotics"}
+      - {type: HISTORY, entity: lymphedema, content: "left leg lymphedema since an inguinal lymph node dissection for melanoma in 2016"}
+      - {type: HISTORY, entity: compression stockings, content: "compression stockings prescribed two years ago, rarely worn"}
+      - {type: HISTORY, entity: cephalexin, content: "cephalexin 500 mg four times daily for 7 days for the spring episode, with full recovery"}
+      - {type: RULED_OUT, entity: venous duplex, content: "left leg venous duplex without deep vein thrombosis"}
+      - {type: RULED_OUT, entity: abscess, content: "soft-tissue ultrasound with no drainable fluid collection"}
+      - {type: RULED_OUT, entity: mrsa, content: "MRSA nares PCR not detected"}
+      - {type: RULED_OUT, entity: necrotizing fasciitis, content: "no crepitus, bullae or pain out of proportion and CK 85 U/L, so no necrotizing infection"}
+      - {type: DONE_INPATIENT, entity: cefazolin, content: "cefazolin 2 g IV every 8 hours since admission"}
+      - {type: DONE_INPATIENT, entity: vancomycin, content: "IV vancomycin added for 24 hours and stopped once the MRSA nares PCR returned"}
+      - {type: DONE_INPATIENT, entity: erythema border, content: "erythema margin traced with a skin marker in the emergency department"}
+      - {type: INPATIENT_PLAN, entity: erythema border, content: "reassess the marked erythema border each morning on rounds"}
+      - {type: INPATIENT_PLAN, entity: leg elevation, content: "keep the left leg elevated on two pillows in bed on the ward"}
+      - {type: INPATIENT_PLAN, entity: cephalexin, requires: cephalexin, content: "change IV cefazolin to oral cephalexin tomorrow if the border has not advanced overnight"}
+      - {type: INPATIENT_PLAN, entity: toe web care, content: "dry the toe web spaces and place gauze separators twice daily on the ward"}
+
+  - id: infectious_disease.prosthetic_knee_infection_dair
+    title: Early postoperative MSSA prosthetic knee infection treated with debridement and implant retention (DAIR)
+    consult_question: early prosthetic joint infection of a total knee arthroplasty - antibiotic plan after DAIR
+    admission_contexts:
+      - admitted to orthopedics with fever and a draining right knee wound 3 weeks after total knee arthroplasty
+      - readmitted to orthopedic surgery with a hot, swollen right knee 25 days after total knee arthroplasty
+      - admitted to the hospitalist service with fever and a right knee effusion 4 weeks after knee replacement, co-managed by orthopedics
+    age_range: [55, 85]
+    key_findings:
+      - "right knee aspirate: synovial WBC 48,000/uL with 94% neutrophils"
+      - "intraoperative tissue cultures 5/5 methicillin-susceptible Staphylococcus aureus, susceptible to rifampin and levofloxacin"
+      - "CRP 186 mg/L and ESR 88 mm/h before surgery"
+      - "components well fixed at surgery; incision clean with staples intact"
+      - "creatinine 0.8 mg/dL; INR 2.4"
+    critical:
+      - {type: MED_CHANGE, entity: cefazolin, content: "cefazolin 2 g IV every 8 hours via PICC to complete 4 weeks from the DAIR date"}
+      - {type: MED_START, entity: rifampin, content: "rifampin 450 mg PO twice daily alongside the IV and then the oral companion antibiotic, for 6 months from surgery"}
+      - {type: MED_START, entity: levofloxacin, requires: rifampin, content: "levofloxacin 750 mg PO daily together with rifampin after the 4 IV weeks, to finish 6 months of total therapy"}
+      - {type: MONITORING, entity: warfarin, requires: rifampin, content: "INR twice weekly through the anticoagulation clinic during rifampin, expecting large warfarin dose increases, then weekly for 4 weeks after rifampin stops"}
+      - {type: MONITORING, entity: crp, content: "weekly CBC with differential, BMP, ESR and CRP by home infusion nursing, faxed to the OPAT clinic"}
+      - {type: FOLLOW_UP_VISIT, entity: id follow-up, content: "ID clinic in 2 weeks, then monthly until oral therapy ends"}
+      - {type: FOLLOW_UP_VISIT, entity: orthopedics, content: "orthopedic surgery clinic in 2 weeks for wound check and staple removal"}
+      - {type: FOLLOW_UP_TEST, entity: picc line, content: "PICC removal after the last IV cefazolin dose"}
+    distractors:
+      - {type: HISTORY, entity: warfarin, content: "atrial fibrillation on warfarin 5 mg daily, INR goal 2-3"}
+      - {type: HISTORY, entity: cefazolin, content: "cefazolin 2 g IV as surgical prophylaxis at the index knee arthroplasty"}
+      - {type: HISTORY, entity: hip prosthesis, content: "left total hip arthroplasty in 2018, painless and functioning well"}
+      - {type: RULED_OUT, entity: knee x-ray, content: "knee radiographs without periprosthetic lucency or component loosening"}
+      - {type: RULED_OUT, entity: blood cultures, content: "two sets of blood cultures with no growth"}
+      - {type: RULED_OUT, entity: crystal arthropathy, content: "no crystals on polarized microscopy of the synovial fluid"}
+      - {type: DONE_INPATIENT, entity: orthopedics, content: "orthopedics performed DAIR with polyethylene liner exchange two days ago"}
+      - {type: DONE_INPATIENT, entity: cefazolin, content: "cefazolin 2 g IV every 8 hours since the tissue cultures grew MSSA"}
+      - {type: DONE_INPATIENT, entity: picc line, content: "left arm PICC placed this morning, tip at the cavoatrial junction"}
+      - {type: DONE_INPATIENT, entity: vancomycin, content: "empiric IV vancomycin until MSSA was identified"}
+      - {type: INPATIENT_PLAN, entity: rifampin, requires: rifampin, content: "first rifampin dose tomorrow after the surgical drain is removed"}
+      - {type: INPATIENT_PLAN, entity: warfarin, content: "daily INR with pharmacy-dosed warfarin until discharge"}
+      - {type: INPATIENT_PLAN, entity: crp, content: "repeat CRP tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: id follow-up, content: "ID team will round on the patient daily until discharge"}
+
+  - id: infectious_disease.viridans_strep_endocarditis
+    title: Native mitral valve endocarditis due to viridans group streptococci
+    consult_question: streptococcal bacteremia with a mitral valve vegetation - endocarditis treatment and outpatient plan
+    admission_contexts:
+      - admitted to internal medicine with 3 weeks of fevers, night sweats and weight loss
+      - admitted to the hospitalist service with fever and fatigue after blood cultures grew streptococci
+      - admitted to cardiology for evaluation of a new murmur and fevers
+    age_range: [30, 80]
+    key_findings:
+      - "blood cultures 4/4 bottles Streptococcus mitis/oralis, penicillin MIC 0.06 mcg/mL, ceftriaxone MIC 0.12 mcg/mL"
+      - "TEE: 9 mm mobile vegetation on the anterior mitral leaflet with moderate mitral regurgitation"
+      - "new grade 3/6 apical holosystolic murmur; conjunctival petechiae"
+      - "two carious lower molars with gingival inflammation on oral examination"
+      - "ECG: sinus rhythm, PR interval 168 ms; creatinine 0.9 mg/dL; hemoglobin 10.4 g/dL"
+    critical:
+      - {type: MED_CHANGE, entity: ceftriaxone, content: "ceftriaxone 2 g IV every 24 hours via PICC to complete 4 weeks from the first negative blood culture"}
+      - {type: MONITORING, entity: opat labs, content: "weekly CBC with differential, CMP, ESR and CRP faxed to the OPAT clinic during IV therapy"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "transthoracic echocardiogram at the end of antibiotic therapy to establish a new valve baseline"}
+      - {type: FOLLOW_UP_VISIT, entity: dental, content: "dentist within 2 weeks for extraction of the carious molars while still on IV ceftriaxone"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology, content: "cardiology clinic in 4-6 weeks for follow-up of the moderate mitral regurgitation"}
+      - {type: FOLLOW_UP_VISIT, entity: id follow-up, content: "ID clinic in 2 weeks and again before therapy ends"}
+      - {type: FOLLOW_UP_TEST, entity: blood cultures, content: "two sets of blood cultures before any antibiotic for a fever at home, then a call to ID"}
+      - {type: MED_START, entity: amoxicillin, content: "lifelong dental prophylaxis with amoxicillin 2 g PO 30-60 minutes before dental procedures that manipulate the gums"}
+      - {type: FOLLOW_UP_TEST, entity: picc line, content: "PICC removal on the day of the final ceftriaxone dose"}
+      - {type: RESTRICTION, entity: picc line, content: "no blood pressure cuffs or needle sticks on the PICC arm and no swimming until the line is removed"}
+    distractors:
+      - {type: HISTORY, entity: echocardiogram, content: "mitral valve prolapse with mild regurgitation on an echocardiogram 5 years ago"}
+      - {type: HISTORY, entity: dental, content: "no dental care for about 6 years"}
+      - {type: HISTORY, entity: amoxicillin, content: "amoxicillin 500 mg three times daily for a sinus infection 2 months ago"}
+      - {type: HISTORY, entity: lisinopril, content: "hypertension on lisinopril 10 mg daily"}
+      - {type: RULED_OUT, entity: echocardiogram, content: "TEE without perivalvular abscess, fistula or leaflet perforation"}
+      - {type: RULED_OUT, entity: mri brain, content: "MRI brain without embolic infarcts or mycotic aneurysm"}
+      - {type: RULED_OUT, entity: blood cultures, content: "repeat blood cultures since starting ceftriaxone with no growth"}
+      - {type: DONE_INPATIENT, entity: ceftriaxone, content: "IV ceftriaxone 2 g daily since speciation and susceptibilities returned"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transesophageal echocardiogram performed after a nondiagnostic transthoracic study"}
+      - {type: DONE_INPATIENT, entity: cardiac surgery, content: "cardiothoracic surgery evaluated and found no current indication for valve surgery"}
+      - {type: DONE_INPATIENT, entity: dental, content: "panoramic dental radiograph completed, showing periapical lucencies at two lower molars"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "daily ECG until discharge to watch the PR interval for perivalvular extension"}
+      - {type: INPATIENT_PLAN, entity: cardiology, content: "cardiology to reassess mitral regurgitation severity before discharge"}
+      - {type: INPATIENT_PLAN, entity: id follow-up, content: "we will follow daily while the patient remains in hospital"}
+      - {type: INPATIENT_PLAN, entity: picc line, content: "PICC placement by the vascular access team tomorrow"}
+
+  - id: infectious_disease.recurrent_c_difficile
+    title: Second recurrence of Clostridioides difficile infection
+    consult_question: recurrent C. difficile infection, third episode in 4 months - treatment regimen and prevention of further recurrence
+    admission_contexts:
+      - admitted to internal medicine with watery diarrhea, dehydration and acute kidney injury
+      - admitted to orthopedics after hip fracture repair, with diarrhea starting on postoperative day 3
+      - admitted to geriatrics with falls and new watery diarrhea
+    age_range: [55, 92]
+    key_findings:
+      - "6-8 watery stools daily for 4 days; mild diffuse abdominal tenderness without distension"
+      - "WBC 13.4 K/uL, creatinine 1.3 mg/dL (baseline 0.9), albumin 3.1 g/dL"
+      - "stool C. difficile glutamate dehydrogenase antigen and toxin A/B both positive"
+      - "temperature 37.9 C, heart rate 96, blood pressure 118/70"
+      - "third C. difficile episode in 4 months"
+    critical:
+      - {type: MED_CHANGE, entity: oral vancomycin, content: "oral vancomycin taper-pulse: 125 mg four times daily to finish 14 days, then twice daily for 7 days, once daily for 7 days, then every 3 days for 4 weeks"}
+      - {type: MED_CHANGE, entity: pantoprazole, content: "pantoprazole stopped permanently, as there is no ongoing indication and it raises recurrence risk"}
+      - {type: MED_START, entity: famotidine, requires: pantoprazole, content: "famotidine 20 mg PO twice daily as needed if heartburn returns off pantoprazole, rather than restarting a PPI"}
+      - {type: FOLLOW_UP_VISIT, entity: fecal microbiota therapy, content: "gastroenterology referral for fecal microbiota-based therapy once the vancomycin taper is finished"}
+      - {type: RESTRICTION, entity: antibiotics, content: "no non-essential antibiotics for at least 3 months, and ID to be contacted before any course is started"}
+      - {type: RESTRICTION, entity: c. difficile testing, content: "no test-of-cure stool testing; retest only for 3 or more unformed stools in 24 hours"}
+      - {type: FOLLOW_UP_VISIT, entity: id follow-up, content: "ID clinic in 3-4 weeks, during the pulse phase of the taper"}
+      - {type: MONITORING, entity: basic metabolic panel, content: "BMP in 1 week at the primary care office to confirm recovery of creatinine and potassium"}
+    distractors:
+      - {type: HISTORY, entity: oral vancomycin, content: "first C. difficile episode 4 months ago treated with oral vancomycin 125 mg four times daily for 10 days"}
+      - {type: HISTORY, entity: fidaxomicin, content: "first recurrence 6 weeks ago treated with fidaxomicin 200 mg twice daily for 10 days"}
+      - {type: HISTORY, entity: pantoprazole, content: "pantoprazole 40 mg daily for about 5 years, started for dyspepsia"}
+      - {type: HISTORY, entity: antibiotics, content: "cefpodoxime course for cystitis 2 weeks before this episode"}
+      - {type: RULED_OUT, entity: ct abdomen, content: "CT abdomen with colonic wall thickening but no toxic megacolon or perforation"}
+      - {type: RULED_OUT, entity: stool pathogen panel, content: "multiplex stool PCR without Salmonella, Shigella, Campylobacter or norovirus"}
+      - {type: RULED_OUT, entity: fulminant colitis, content: "no hypotension, ileus or lactate elevation to suggest fulminant colitis"}
+      - {type: DONE_INPATIENT, entity: oral vancomycin, content: "oral vancomycin 125 mg four times daily started as soon as the stool test returned positive"}
+      - {type: DONE_INPATIENT, entity: c. difficile testing, content: "stool C. difficile two-step testing sent at the onset of diarrhea"}
+      - {type: DONE_INPATIENT, entity: pantoprazole, content: "pantoprazole held since admission"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "IV lactated Ringer's boluses for the acute kidney injury"}
+      - {type: INPATIENT_PLAN, entity: contact precautions, content: "contact precautions with soap-and-water hand hygiene for the rest of the stay"}
+      - {type: INPATIENT_PLAN, entity: basic metabolic panel, content: "BMP and magnesium each morning until discharge"}
+      - {type: INPATIENT_PLAN, entity: stool chart, content: "stool frequency and consistency recorded on the Bristol chart every shift"}
+      - {type: INPATIENT_PLAN, entity: id follow-up, content: "ID will follow along through the remainder of the hospitalization"}
+
+  - id: infectious_disease.new_hiv_with_pneumocystis
+    title: New HIV diagnosis presenting with Pneumocystis jirovecii pneumonia
+    consult_question: newly diagnosed HIV with Pneumocystis pneumonia - treatment, ART initiation and opportunistic infection prophylaxis
+    admission_contexts:
+      - admitted to internal medicine with 3 weeks of progressive dyspnea, dry cough and hypoxemia
+      - admitted to the pulmonary service with bilateral interstitial infiltrates and hypoxemia
+      - admitted to the hospitalist service with fever, weight loss and oral thrush
+    age_range: [20, 65]
+    key_findings:
+      - "HIV-1/2 antigen/antibody screen reactive, HIV-1 confirmed on the differentiation assay"
+      - "CD4 count 62 cells/uL (6%)"
+      - "induced sputum direct fluorescent antibody positive for Pneumocystis jirovecii"
+      - "room-air PaO2 62 mmHg on admission; CT chest with diffuse bilateral ground-glass opacities"
+      - "oral thrush; LDH 420 U/L; creatinine 0.8 mg/dL; potassium 4.1 mmol/L"
+    critical:
+      - {type: MED_CHANGE, entity: tmp-smx, content: "TMP-SMX DS 2 tablets PO three times daily to complete 21 days of Pneumocystis treatment"}
+      - {type: MED_CHANGE, entity: tmp-smx, content: "after day 21, TMP-SMX DS 1 tablet PO daily as secondary prophylaxis until the CD4 count stays above 200 for at least 3 months on ART"}
+      - {type: MED_CHANGE, entity: prednisone, content: "prednisone 40 mg daily through day 10, then 20 mg daily through day 21, then stop"}
+      - {type: MED_START, entity: bictegravir/emtricitabine/tenofovir alafenamide, content: "bictegravir/emtricitabine/tenofovir alafenamide 50/200/25 mg PO once daily, lifelong"}
+      - {type: RESTRICTION, entity: antacids, requires: bictegravir/emtricitabine/tenofovir alafenamide, content: "aluminum- or magnesium-containing antacids taken at least 2 hours after or 6 hours before the ART tablet"}
+      - {type: MONITORING, entity: hiv rna, requires: bictegravir/emtricitabine/tenofovir alafenamide, content: "HIV-1 RNA 4 weeks after starting ART, then every 4-8 weeks until suppressed"}
+      - {type: MONITORING, entity: cbc and bmp, requires: tmp-smx, content: "weekly CBC and BMP while on treatment-dose TMP-SMX for cytopenias, hyperkalemia and creatinine rise"}
+      - {type: MONITORING, entity: cd4 count, content: "CD4 count in 3 months to guide stopping TMP-SMX prophylaxis"}
+      - {type: FOLLOW_UP_VISIT, entity: hiv clinic, content: "HIV primary care clinic within 1-2 weeks"}
+      - {type: RESTRICTION, entity: sexual transmission, content: "condoms with all partners until HIV RNA has been undetectable for at least 6 months"}
+    distractors:
+      - {type: HISTORY, entity: hiv testing, content: "last HIV test nonreactive at a community clinic in 2019"}
+      - {type: HISTORY, entity: prednisone, content: "mild intermittent asthma with albuterol as needed, last prednisone burst 2 years ago"}
+      - {type: HISTORY, entity: antacids, content: "takes a magnesium and aluminum hydroxide antacid several times a week for heartburn"}
+      - {type: RULED_OUT, entity: cryptococcal antigen, content: "serum cryptococcal antigen not detected"}
+      - {type: RULED_OUT, entity: tuberculosis, content: "three sputum AFB smears and TB PCR without Mycobacterium tuberculosis"}
+      - {type: RULED_OUT, entity: syphilis, content: "RPR nonreactive"}
+      - {type: RULED_OUT, entity: hepatitis b, content: "HBsAg and hepatitis B core antibody nonreactive"}
+      - {type: DONE_INPATIENT, entity: tmp-smx, content: "IV TMP-SMX at 15 mg/kg/day of trimethoprim started on admission"}
+      - {type: DONE_INPATIENT, entity: prednisone, content: "prednisone 40 mg twice daily started with the first TMP-SMX dose"}
+      - {type: DONE_INPATIENT, entity: hiv rna, content: "baseline HIV-1 RNA and genotype resistance testing sent before ART"}
+      - {type: INPATIENT_PLAN, entity: bictegravir/emtricitabine/tenofovir alafenamide, requires: bictegravir/emtricitabine/tenofovir alafenamide, content: "first bictegravir/emtricitabine/TAF dose tomorrow morning on the ward"}
+      - {type: INPATIENT_PLAN, entity: hiv clinic, content: "HIV clinic nurse navigator to meet the patient at the bedside tomorrow"}
+      - {type: INPATIENT_PLAN, entity: cbc and bmp, content: "CBC and BMP each morning until discharge"}
+      - {type: INPATIENT_PLAN, entity: oxygen, content: "wean supplemental oxygen to keep SpO2 at 92% or higher"}
+
+  - id: infectious_disease.latent_tb_before_anti_tnf
+    title: Latent tuberculosis infection found on screening before planned infliximab
+    consult_question: positive interferon-gamma release assay before planned infliximab - exclude active TB and treat latent infection
+    admission_contexts:
+      - admitted to colorectal surgery for drainage of a perianal abscess, with infliximab planned for fistulizing Crohn's disease
+      - admitted to gastroenterology for nutritional optimization and evaluation of perianal fistulas, with infliximab planned
+      - admitted to internal medicine with a partial small-bowel obstruction from a Crohn's stricture managed without surgery, with infliximab planned
+    age_range: [18, 65]
+    key_findings:
+      - "QuantiFERON-TB Gold Plus positive (TB1 2.4 IU/mL, TB2 2.9 IU/mL, nil 0.05 IU/mL)"
+      - "AST 24 U/L, ALT 19 U/L, total bilirubin 0.6 mg/dL, creatinine 0.8 mg/dL"
+      - "WBC 8.1 K/uL, hemoglobin 12.2 g/dL, platelets 410 K/uL"
+      - "lungs clear to auscultation; weight 68 kg"
+      - "BCG scar on the left deltoid"
+    critical:
+      - {type: MED_START, entity: rifampin, content: "rifampin 600 mg PO once daily on an empty stomach for 4 months"}
+      - {type: MED_CHANGE, entity: infliximab, content: "infliximab to begin only after at least 4 weeks of well-tolerated latent TB treatment"}
+      - {type: MONITORING, entity: hepatic panel, requires: rifampin, content: "hepatic panel and CBC monthly while on rifampin"}
+      - {type: FOLLOW_UP_VISIT, entity: tb clinic, content: "monthly TB clinic visits for adherence and side-effect review until treatment is complete"}
+      - {type: RESTRICTION, entity: contact lenses, requires: rifampin, content: "no soft contact lenses during rifampin, which turns tears, sweat and urine orange"}
+      - {type: RESTRICTION, entity: alcohol, content: "no alcohol for the duration of latent TB treatment"}
+      - {type: FOLLOW_UP_TEST, entity: chest x-ray, content: "chest X-ray and sputum AFB testing if cough, fever, night sweats or weight loss develop while on infliximab"}
+      - {type: RESTRICTION, entity: tb screening test, content: "no repeat IGRA or tuberculin skin test for future TB screening, since it will stay positive"}
+    distractors:
+      - {type: HISTORY, entity: tb screening test, content: "tuberculin skin test of 12 mm at immigration screening 10 years ago, not treated"}
+      - {type: HISTORY, entity: alcohol, content: "drinks 1-2 glasses of wine on weekends"}
+      - {type: HISTORY, entity: azathioprine, content: "azathioprine 150 mg daily for Crohn's disease for 3 years"}
+      - {type: RULED_OUT, entity: chest x-ray, content: "chest radiograph with clear lungs and no cavitation, nodules or hilar adenopathy"}
+      - {type: RULED_OUT, entity: active tuberculosis, content: "no cough, hemoptysis, night sweats or pulmonary findings to suggest active TB"}
+      - {type: RULED_OUT, entity: hiv, content: "HIV antigen/antibody nonreactive"}
+      - {type: RULED_OUT, entity: viral hepatitis, content: "HBsAg, hepatitis B core antibody and hepatitis C antibody nonreactive"}
+      - {type: DONE_INPATIENT, entity: tb screening test, content: "QuantiFERON-TB Gold Plus sent this admission as pre-biologic screening"}
+      - {type: DONE_INPATIENT, entity: chest x-ray, content: "PA and lateral chest radiograph obtained on the day of consultation"}
+      - {type: DONE_INPATIENT, entity: hepatic panel, content: "baseline hepatic panel and CBC drawn before treatment"}
+      - {type: INPATIENT_PLAN, entity: rifampin, requires: rifampin, content: "first rifampin dose tomorrow morning on the ward"}
+      - {type: INPATIENT_PLAN, entity: rifampin interactions, requires: rifampin, content: "pharmacist review of the current medication list for rifampin interactions today"}
+      - {type: INPATIENT_PLAN, entity: airborne isolation, content: "standard precautions only on the ward, with no airborne isolation needed"}
+      - {type: INPATIENT_PLAN, entity: infliximab, content: "no infliximab dosing before discharge"}
+
+  - id: infectious_disease.esbl_klebsiella_pyelonephritis
+    title: Obstructive pyelonephritis with bacteremia due to ESBL-producing Klebsiella pneumoniae
+    consult_question: ESBL Klebsiella pyelonephritis with bacteremia - antibiotic selection, oral step-down and duration
+    admission_contexts:
+      - admitted to urology with an obstructing left ureteral stone, fever and flank pain
+      - admitted to internal medicine with sepsis from a urinary source and an obstructing left ureteral stone
+      - admitted to the hospitalist service with fever, vomiting and left flank pain
+    age_range: [30, 85]
+    key_findings:
+      - "blood and urine cultures: ESBL-producing Klebsiella pneumoniae resistant to ceftriaxone, cefepime and ciprofloxacin, susceptible to ertapenem, meropenem and TMP-SMX"
+      - "CT abdomen and pelvis: 7 mm obstructing left proximal ureteral stone with moderate hydronephrosis and perinephric stranding"
+      - "creatinine 1.4 mg/dL on admission, 0.9 mg/dL today; potassium 4.6 mmol/L"
+      - "afebrile for 48 hours; left costovertebral angle tenderness improving"
+      - "WBC 18.2 K/uL on admission, 9.1 K/uL today"
+    critical:
+      - {type: MED_START, entity: tmp-smx, content: "TMP-SMX DS 1 tablet PO twice daily to complete 7 days of effective therapy counted from the first ertapenem dose"}
+      - {type: MED_CHANGE, entity: lisinopril, requires: tmp-smx, content: "lisinopril kept on hold until the TMP-SMX course is finished and potassium has been rechecked"}
+      - {type: MONITORING, entity: basic metabolic panel, requires: tmp-smx, content: "BMP for potassium and creatinine at the primary care office within 3 days, while on TMP-SMX"}
+      - {type: FOLLOW_UP_VISIT, entity: ureteral stent, content: "urology clinic within 2 weeks to schedule definitive ureteroscopy and stent removal"}
+      - {type: FOLLOW_UP_TEST, entity: urine culture, content: "urine culture 1 week before the planned ureteroscopy to guide perioperative antibiotics"}
+      - {type: RESTRICTION, entity: ceftriaxone, content: "future empiric treatment of febrile UTI should not rely on ceftriaxone, other cephalosporins or ciprofloxacin, given this ESBL isolate"}
+      - {type: RESTRICTION, entity: asymptomatic bacteriuria, content: "no test-of-cure urine cultures and no treatment of asymptomatic bacteriuria outside urologic procedures"}
+      - {type: FOLLOW_UP_TEST, entity: renal ultrasound, content: "renal ultrasound 4-6 weeks after stent removal to confirm the hydronephrosis has resolved"}
+    distractors:
+      - {type: HISTORY, entity: lisinopril, content: "hypertension on lisinopril 20 mg daily"}
+      - {type: HISTORY, entity: tmp-smx, content: "two short TMP-SMX courses for cystitis last year"}
+      - {type: HISTORY, entity: urine culture, content: "earlier urine cultures over 2 years grew pan-susceptible E. coli"}
+      - {type: HISTORY, entity: kidney stones, content: "right kidney stone passed spontaneously in 2019"}
+      - {type: RULED_OUT, entity: renal abscess, content: "no renal or perinephric abscess on CT"}
+      - {type: RULED_OUT, entity: blood cultures, content: "repeat blood cultures after 48 hours of ertapenem without growth"}
+      - {type: RULED_OUT, entity: emphysematous pyelonephritis, content: "no gas in the renal parenchyma or collecting system"}
+      - {type: DONE_INPATIENT, entity: ceftriaxone, content: "ceftriaxone 1 g IV in the emergency department before culture results"}
+      - {type: DONE_INPATIENT, entity: ertapenem, content: "ertapenem 1 g IV every 24 hours since the ESBL organism was reported"}
+      - {type: DONE_INPATIENT, entity: ureteral stent, content: "cystoscopy with left ureteral stent placement by urology on the night of admission"}
+      - {type: DONE_INPATIENT, entity: lisinopril, content: "lisinopril held since admission for acute kidney injury"}
+      - {type: INPATIENT_PLAN, entity: tmp-smx, requires: tmp-smx, content: "change ertapenem to oral TMP-SMX tomorrow if still afebrile"}
+      - {type: INPATIENT_PLAN, entity: basic metabolic panel, content: "BMP tomorrow morning to confirm creatinine is holding at baseline"}
+      - {type: INPATIENT_PLAN, entity: foley catheter, content: "remove the Foley catheter today and check a post-void residual"}

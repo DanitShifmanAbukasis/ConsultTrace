@@ -1,0 +1,21 @@
+# ConsultTrace synthetic data v1 — generation plan (all splits fixed before generation)
+version: v1
+seed: 20261128
+train_generators: [gemma-4-26b-a4b, gpt-oss-120b]   # chosen by the generator pilot (docs/generator_pilot.md)
+heldout_generator: qwen3.6-35b-a3b                     # test-only generator family (different from both training families)
+core:
+  specialties: [cardiology, pulmonology, neurology, gastroenterology, nephrology, hematology_oncology]
+  archetype_split: {train: 12, dev: 2, test: 2}
+  notes_per_archetype: 18
+heldout_generator_test:
+  notes_per_archetype: 12          # on the core test archetypes only
+heldout_specialties:
+  specialties: [infectious_disease, psychiatry]
+  notes_per_archetype: 8
+# scenario sampling knobs (see src/consulttrace/gen/scenario.py)
+p_n_critical: [0.3, 0.4, 0.3]      # 2 / 3 / 4 critical items per note
+p_matched: 0.55                    # share of distractors that are look-alikes of a sampled critical item (>=1 guaranteed)
+p_critical_in_assessment: 0.25     # critical item written inside the impression/assessment instead of the plan list
+p_distractor_in_plan: 0.35         # HISTORY/RULED_OUT/DONE distractor placed inside the plan section (hard)
+p_explicit_discharge_cue: 0.35     # critical item explicitly says "after discharge"/"as an outpatient"
+p_explicit_inpatient_cue: 0.45     # INPATIENT_PLAN explicitly says "while inpatient"/"prior to discharge"

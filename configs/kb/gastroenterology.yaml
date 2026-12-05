@@ -1,0 +1,611 @@
+# ConsultTrace KB — Gastroenterology / hepatology (16 inpatient consult archetypes).
+# Schema and field semantics: configs/kb/_example_schema.yaml; labels: docs/annotation_guidelines.md.
+# Every critical item is a post-discharge action; every distractor is HISTORY / RULED_OUT / DONE_INPATIENT /
+# INPATIENT_PLAN by construction. Items within an archetype are mutually compatible (any-subset sampling);
+# `requires` marks items that only make sense together with a specific critical item.
+specialty: gastroenterology
+display_name: Gastroenterology
+consultant_service: gastroenterology
+note_titles: ["GASTROENTEROLOGY CONSULTATION", "GI Consult Note", "CONSULTATION - GASTROENTEROLOGY SERVICE", "GI/Hepatology Inpatient Consultation"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "PAST MEDICAL HISTORY", "PAST SURGICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "FAMILY HISTORY", "REVIEW OF SYSTEMS", "PHYSICAL EXAMINATION", "LABORATORY DATA", "IMAGING", "ENDOSCOPY", "IMPRESSION", "ASSESSMENT", "RECOMMENDATIONS", "PLAN"]
+abbreviations: ["EGD", "ERCP", "EUS", "MRCP", "UGIB", "LGIB", "GERD", "PPI", "IBD", "UC", "LFTs", "AST", "ALT", "ALP", "INR", "MELD", "SBP", "HCC", "AFP", "PEG", "NPO", "PRBC", "PO", "BID", "q8h"]
+archetypes:
+
+  - id: gastroenterology.peptic_ulcer_bleed
+    title: Upper GI bleed from an NSAID- and H. pylori-associated gastric ulcer
+    consult_question: melena with a hemoglobin drop, suspected upper GI bleed
+    admission_contexts:
+      - admitted to internal medicine with melena and lightheadedness
+      - admitted to orthopedics after a knee replacement, melena on postoperative day 2
+      - admitted to the hospitalist service after syncope with a hemoglobin of 6.8 g/dL
+    age_range: [40, 85]
+    key_findings:
+      - "hemoglobin 6.8 g/dL on arrival (baseline 13.1), BUN 48 mg/dL, Glasgow-Blatchford score 12"
+      - "EGD: 1.5 cm lesser-curvature gastric ulcer with a non-bleeding visible vessel (Forrest IIa)"
+      - "gastric biopsies positive for Helicobacter pylori"
+      - "ferritin 9 ng/mL"
+      - "hemoglobin stable at 8.4-8.6 g/dL for 48 hours"
+    critical:
+      - {type: MED_START, entity: pantoprazole, content: "pantoprazole 40 mg PO twice daily for 2 weeks, then once daily to complete 8 weeks; reassess after the repeat EGD"}
+      - {type: MED_START, entity: bismuth quadruple therapy, content: "bismuth quadruple therapy for 14 days: bismuth subsalicylate 524 mg four times daily, tetracycline 500 mg four times daily and metronidazole 500 mg three times daily, with the twice-daily PPI"}
+      - {type: FOLLOW_UP_TEST, entity: urea breath test, requires: bismuth quadruple therapy, content: "urea breath test at least 4 weeks after finishing H. pylori therapy and at least 2 weeks after the PPI course ends"}
+      - {type: FOLLOW_UP_TEST, entity: egd, content: "repeat EGD in 8-12 weeks to confirm gastric ulcer healing and re-biopsy"}
+      - {type: MED_CHANGE, entity: ibuprofen, content: "stop ibuprofen 600 mg three times daily; acetaminophen up to 3 g/day for knee pain"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid all NSAIDs, including over-the-counter naproxen and ibuprofen, indefinitely"}
+      - {type: MED_START, entity: ferrous sulfate, content: "ferrous sulfate 325 mg PO every other day for 3 months"}
+      - {type: MONITORING, entity: hemoglobin, content: "CBC within 1 week of discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 6-8 weeks"}
+    distractors:
+      - {type: HISTORY, entity: ibuprofen, content: "ibuprofen 600 mg three times daily for knee osteoarthritis for 3 months"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension on amlodipine 5 mg daily"}
+      - {type: HISTORY, entity: penicillin allergy, content: "penicillin allergy with hives"}
+      - {type: HISTORY, entity: alcohol, content: "1-2 glasses of wine on weekends"}
+      - {type: RULED_OUT, entity: varices, content: "no esophageal or gastric varices on EGD"}
+      - {type: RULED_OUT, entity: perforation, content: "CT abdomen without free air or perforation"}
+      - {type: RULED_OUT, entity: coagulopathy, content: "INR 1.0 and platelets 245 x 10^9/L"}
+      - {type: DONE_INPATIENT, entity: pantoprazole, content: "IV pantoprazole 80 mg bolus, then 8 mg/h infusion for 72 hours, completed"}
+      - {type: DONE_INPATIENT, entity: egd, content: "EGD on hospital day 1 with epinephrine injection and two hemoclips to the ulcer"}
+      - {type: DONE_INPATIENT, entity: transfusion, content: "2 units of packed red cells for hemoglobin 6.8 g/dL"}
+      - {type: INPATIENT_PLAN, entity: hemoglobin, content: "hemoglobin every 12 hours; transfuse for hemoglobin below 7 g/dL"}
+      - {type: INPATIENT_PLAN, entity: diet, content: "clear liquids today, advance to a regular diet tomorrow if stable"}
+      - {type: INPATIENT_PLAN, entity: egd, content: "urgent repeat EGD only for signs of rebleeding before discharge"}
+      - {type: INPATIENT_PLAN, entity: vte prophylaxis, content: "compression devices only for VTE prophylaxis for now"}
+
+  - id: gastroenterology.variceal_bleed_cirrhosis
+    title: Acute esophageal variceal bleed in alcohol-related cirrhosis
+    consult_question: hematemesis in a patient with cirrhosis
+    admission_contexts:
+      - admitted to the ICU with hematemesis and hypotension, now on the ward
+      - admitted to internal medicine with hematemesis and melena
+    age_range: [35, 75]
+    key_findings:
+      - "hematemesis with hemoglobin 7.2 g/dL on arrival"
+      - "MELD-Na 16, Child-Pugh class B (8 points)"
+      - "platelets 68 x 10^9/L, INR 1.6, bilirubin 2.4 mg/dL"
+      - "small-volume ascites on ultrasound"
+    critical:
+      - {type: MED_START, entity: carvedilol, content: "carvedilol 6.25 mg daily, increasing to 6.25 mg twice daily after 3 days if systolic BP stays above 90 mmHg (secondary prophylaxis)"}
+      - {type: MED_START, entity: ciprofloxacin, content: "ciprofloxacin 500 mg PO twice daily to complete 7 days of antibiotic prophylaxis"}
+      - {type: FOLLOW_UP_TEST, entity: egd, content: "repeat EGD with band ligation in 2-4 weeks, then every 2-4 weeks until the varices are eradicated"}
+      - {type: FOLLOW_UP_TEST, entity: hcc surveillance, content: "liver ultrasound with AFP every 6 months for HCC surveillance"}
+      - {type: FOLLOW_UP_VISIT, entity: hepatology clinic, content: "hepatology clinic within 2-4 weeks, including referral for liver transplant evaluation"}
+      - {type: FOLLOW_UP_VISIT, entity: addiction medicine, content: "addiction medicine referral for alcohol use disorder treatment"}
+      - {type: RESTRICTION, entity: alcohol, content: "complete and permanent alcohol abstinence"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs; acetaminophen up to 2 g/day is the preferred analgesic"}
+      - {type: MONITORING, entity: heart rate and blood pressure, requires: carvedilol, content: "home heart rate and blood pressure checks; hold carvedilol and call if systolic BP is below 90 mmHg or heart rate below 55"}
+    distractors:
+      - {type: HISTORY, entity: alcohol, content: "drinks about 8 beers daily for 15 years, last drink the day before admission"}
+      - {type: HISTORY, entity: cirrhosis, content: "alcohol-related cirrhosis diagnosed in 2023 by ultrasound and elastography"}
+      - {type: HISTORY, entity: hcc surveillance, content: "last liver ultrasound 14 months ago, no focal lesion"}
+      - {type: HISTORY, entity: egd, content: "screening EGD in 2023 with small esophageal varices"}
+      - {type: RULED_OUT, entity: spontaneous bacterial peritonitis, content: "diagnostic paracentesis with 90 neutrophils/µL, no SBP"}
+      - {type: RULED_OUT, entity: portal vein thrombosis, content: "Doppler ultrasound with patent portal and hepatic veins"}
+      - {type: RULED_OUT, entity: gastric varices, content: "no gastric varices or bleeding portal hypertensive gastropathy"}
+      - {type: DONE_INPATIENT, entity: egd, content: "EGD on hospital day 1 with band ligation of four large esophageal varices, one with red wale signs"}
+      - {type: DONE_INPATIENT, entity: octreotide, content: "octreotide 50 mcg bolus, then 50 mcg/h infusion for 3 days, stopped this morning"}
+      - {type: DONE_INPATIENT, entity: transfusion, content: "2 units of packed red cells with a restrictive hemoglobin target of 7-8 g/dL"}
+      - {type: INPATIENT_PLAN, entity: carvedilol, requires: carvedilol, content: "first carvedilol 6.25 mg dose tomorrow morning if systolic BP is above 100 mmHg"}
+      - {type: INPATIENT_PLAN, entity: ceftriaxone, content: "continue ceftriaxone 1 g IV daily until discharge"}
+      - {type: INPATIENT_PLAN, entity: hemoglobin, content: "hemoglobin every 8 hours; transfuse for hemoglobin below 7 g/dL"}
+      - {type: INPATIENT_PLAN, entity: alcohol withdrawal, content: "CIWA-guided lorazepam and IV thiamine 100 mg daily on the ward"}
+
+  - id: gastroenterology.gallstone_pancreatitis
+    title: Acute gallstone pancreatitis with a peripancreatic fluid collection
+    consult_question: acute pancreatitis, etiology and timing of cholecystectomy
+    admission_contexts:
+      - admitted to general surgery with epigastric pain radiating to the back
+      - admitted to internal medicine with acute pancreatitis and vomiting
+    age_range: [30, 85]
+    key_findings:
+      - "lipase 4,200 U/L with epigastric pain radiating to the back"
+      - "ALT 310 U/L on admission, now 95 U/L; bilirubin 1.4 mg/dL"
+      - "ultrasound: multiple gallstones, common bile duct 5 mm"
+      - "CT on hospital day 3: 5 cm acute peripancreatic fluid collection"
+      - "no organ failure; BISAP score 1"
+    critical:
+      - {type: FOLLOW_UP_VISIT, entity: general surgery clinic, content: "general surgery referral for interval cholecystectomy about 6 weeks after the attack, once the fluid collection settles"}
+      - {type: FOLLOW_UP_TEST, entity: ct abdomen, content: "contrast CT abdomen in 4-6 weeks to reassess the peripancreatic fluid collection"}
+      - {type: FOLLOW_UP_TEST, entity: mrcp, content: "outpatient MRCP if liver tests are still elevated at follow-up"}
+      - {type: MONITORING, entity: liver tests, content: "liver panel and lipase 1-2 weeks after discharge"}
+      - {type: MONITORING, entity: hba1c, content: "HbA1c 3 months after discharge to screen for post-pancreatitis diabetes"}
+      - {type: MONITORING, entity: warning symptoms, content: "return for fever, jaundice, worsening abdominal pain or vomiting"}
+      - {type: RESTRICTION, entity: diet, content: "low-fat diet until cholecystectomy"}
+      - {type: RESTRICTION, entity: alcohol, content: "avoid alcohol"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 6-8 weeks"}
+    distractors:
+      - {type: HISTORY, entity: gallstones, content: "gallstones on ultrasound in 2024 during an episode of biliary colic"}
+      - {type: HISTORY, entity: general surgery clinic, content: "surgical consultation for cholecystectomy in 2024, postponed by the patient"}
+      - {type: HISTORY, entity: alcohol, content: "drinks 1-2 glasses of wine per week"}
+      - {type: HISTORY, entity: losartan, content: "hypertension on losartan 50 mg daily"}
+      - {type: RULED_OUT, entity: mrcp, content: "MRCP without a retained common bile duct stone"}
+      - {type: RULED_OUT, entity: hypertriglyceridemia, content: "triglycerides 140 mg/dL"}
+      - {type: RULED_OUT, entity: pancreatic necrosis, content: "no pancreatic necrosis on contrast CT"}
+      - {type: RULED_OUT, entity: cholangitis, content: "no fever or rising bilirubin to suggest cholangitis"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "lactated Ringer's at 1.5 mL/kg/h for the first 24 hours"}
+      - {type: DONE_INPATIENT, entity: ct abdomen, content: "contrast CT abdomen on hospital day 3"}
+      - {type: DONE_INPATIENT, entity: diet, content: "low-fat solid diet started on day 2 and tolerated"}
+      - {type: INPATIENT_PLAN, entity: liver tests, content: "daily liver panel until discharge"}
+      - {type: INPATIENT_PLAN, entity: analgesia, content: "IV hydromorphone as needed, transitioning to oral analgesics"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "maintenance IV fluids until oral intake is adequate"}
+
+  - id: gastroenterology.c_difficile_infection
+    title: Severe Clostridioides difficile infection, first episode
+    consult_question: profuse diarrhea with leukocytosis and a positive C. difficile toxin
+    admission_contexts:
+      - admitted to internal medicine with diarrhea, dehydration and acute kidney injury
+      - admitted to the hospitalist service with fever and profuse watery diarrhea
+    age_range: [40, 90]
+    key_findings:
+      - "8-10 watery stools daily for 4 days with lower abdominal cramping"
+      - "WBC 17.2 x 10^9/L, creatinine 1.8 mg/dL (baseline 0.9)"
+      - "temperature 38.1 °C; abdomen soft and mildly tender without peritonism"
+      - "albumin 2.9 g/dL"
+    critical:
+      - {type: MED_START, entity: oral vancomycin, content: "oral vancomycin 125 mg four times daily to complete a 10-day course"}
+      - {type: MED_CHANGE, entity: omeprazole, content: "stop omeprazole 20 mg daily (no ongoing indication; raises recurrence risk)"}
+      - {type: RESTRICTION, entity: antibiotics, content: "avoid non-essential antibiotics for at least 3 months and mention the C. difficile episode to any prescriber"}
+      - {type: RESTRICTION, entity: loperamide, content: "no loperamide or other antimotility agents while diarrhea persists"}
+      - {type: RESTRICTION, entity: hand hygiene, content: "soap-and-water handwashing for the household and bleach-based bathroom cleaning"}
+      - {type: RESTRICTION, entity: c. difficile testing, content: "no repeat C. difficile testing once symptoms resolve (no test of cure)"}
+      - {type: MONITORING, entity: recurrent diarrhea, content: "call for 3 or more unformed stools in 24 hours within the next 8 weeks (possible recurrence)"}
+      - {type: MONITORING, entity: creatinine, content: "BMP within 1 week to confirm resolution of the acute kidney injury"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 2-3 weeks; fecal microbiota therapy referral if a recurrence occurs"}
+    distractors:
+      - {type: HISTORY, entity: omeprazole, content: "omeprazole 20 mg daily for 5 years, started for heartburn"}
+      - {type: HISTORY, entity: antibiotics, content: "amoxicillin-clavulanate for 10 days for sinusitis, finished a week before the diarrhea began"}
+      - {type: HISTORY, entity: loperamide, content: "took loperamide at home for 2 days before presenting"}
+      - {type: HISTORY, entity: levothyroxine, content: "hypothyroidism on levothyroxine 88 mcg daily"}
+      - {type: RULED_OUT, entity: toxic megacolon, content: "abdominal x-ray without colonic dilation"}
+      - {type: RULED_OUT, entity: enteric pathogens, content: "stool PCR panel without Salmonella, Shigella, Campylobacter or norovirus"}
+      - {type: RULED_OUT, entity: perforation, content: "CT abdomen with pancolitis but no perforation or abscess"}
+      - {type: DONE_INPATIENT, entity: oral vancomycin, content: "oral vancomycin 125 mg four times daily since hospital day 1"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "3 liters of lactated Ringer's over the first 24 hours"}
+      - {type: DONE_INPATIENT, entity: c. difficile testing, content: "stool C. difficile GDH and toxin assay sent on day 1, toxin positive"}
+      - {type: INPATIENT_PLAN, entity: contact precautions, content: "contact precautions with gown and gloves for the rest of the stay"}
+      - {type: INPATIENT_PLAN, entity: creatinine, content: "daily BMP until creatinine returns to baseline"}
+      - {type: INPATIENT_PLAN, entity: stool chart, content: "nursing to record stool frequency and consistency every shift"}
+
+  - id: gastroenterology.ulcerative_colitis_flare
+    title: Acute severe ulcerative colitis responding to IV steroids
+    consult_question: bloody diarrhea in a patient with ulcerative colitis
+    admission_contexts:
+      - admitted to internal medicine with bloody diarrhea and dehydration
+      - admitted to the hospitalist service with bloody diarrhea and tachycardia
+    age_range: [18, 65]
+    key_findings:
+      - "8 bloody stools daily, heart rate 104 and temperature 37.9 °C on admission"
+      - "CRP 64 mg/L, hemoglobin 10.1 g/dL, albumin 2.8 g/dL"
+      - "flexible sigmoidoscopy: Mayo endoscopic subscore 3 with deep ulcers"
+      - "by hospital day 3: 3 stools daily and CRP 18 mg/L"
+    critical:
+      - {type: MED_START, entity: prednisone, content: "prednisone 40 mg daily, tapering by 5 mg every week until off"}
+      - {type: MED_START, entity: vedolizumab, content: "vedolizumab 300 mg IV at weeks 0, 2 and 6, then every 8 weeks; first infusion within 2 weeks of discharge"}
+      - {type: MED_START, entity: calcium and vitamin d, requires: prednisone, content: "calcium 1200 mg and vitamin D 800 IU daily while on prednisone"}
+      - {type: FOLLOW_UP_VISIT, entity: ibd clinic, content: "IBD clinic in 2 weeks"}
+      - {type: MONITORING, entity: crp, content: "CBC, CRP and albumin 1-2 weeks after discharge"}
+      - {type: MONITORING, entity: flare symptoms, content: "call the IBD clinic for more than 6 bloody stools a day, fever or abdominal distension"}
+      - {type: FOLLOW_UP_TEST, entity: fecal calprotectin, content: "fecal calprotectin in 3 months"}
+      - {type: FOLLOW_UP_TEST, entity: flexible sigmoidoscopy, content: "repeat flexible sigmoidoscopy or colonoscopy in about 6 months to confirm mucosal healing"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs (can trigger flares)"}
+    distractors:
+      - {type: HISTORY, entity: mesalamine, content: "mesalamine 2.4 g daily, with frequently missed doses"}
+      - {type: HISTORY, entity: prednisone, content: "prednisone course for a 2024 flare, tapered off over 2 months"}
+      - {type: HISTORY, entity: ulcerative colitis, content: "ulcerative colitis diagnosed in 2019, extensive colitis on the last colonoscopy"}
+      - {type: HISTORY, entity: ibd clinic, content: "last IBD clinic visit 1 year ago"}
+      - {type: RULED_OUT, entity: c. difficile, content: "stool C. difficile PCR not detected"}
+      - {type: RULED_OUT, entity: cmv colitis, content: "colonic biopsies without CMV on immunohistochemistry"}
+      - {type: RULED_OUT, entity: toxic megacolon, content: "abdominal x-ray without colonic dilation (transverse colon 4.5 cm)"}
+      - {type: RULED_OUT, entity: latent tuberculosis, content: "interferon-gamma release assay nonreactive; hepatitis B surface antigen and core antibody not detected"}
+      - {type: DONE_INPATIENT, entity: methylprednisolone, content: "IV methylprednisolone 60 mg daily for 4 days"}
+      - {type: DONE_INPATIENT, entity: flexible sigmoidoscopy, content: "unprepared flexible sigmoidoscopy with biopsies on hospital day 1"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "IV fluids and potassium replacement on days 1-2"}
+      - {type: INPATIENT_PLAN, entity: prednisone, requires: prednisone, content: "switch to oral prednisone 40 mg tomorrow morning and observe for 24 hours before discharge"}
+      - {type: INPATIENT_PLAN, entity: enoxaparin, content: "enoxaparin 40 mg subcutaneously daily for VTE prophylaxis until discharge"}
+      - {type: INPATIENT_PLAN, entity: crp, content: "daily CRP and stool count until discharge"}
+
+  - id: gastroenterology.drug_induced_liver_injury
+    title: Hepatocellular drug-induced liver injury from herbal supplements
+    consult_question: markedly abnormal liver tests with jaundice
+    admission_contexts:
+      - admitted to internal medicine with jaundice and fatigue
+      - admitted to the hospitalist service for abnormal liver tests found at a routine visit
+    age_range: [25, 70]
+    key_findings:
+      - "ALT 1,240 U/L, AST 890 U/L, ALP 160 U/L, bilirubin 3.8 mg/dL (R ratio about 20, hepatocellular)"
+      - "INR 1.4; alert and oriented without asterixis"
+      - "jaundice and fatigue for 1 week, starting 6 weeks after beginning the supplements"
+      - "RUCAM causality score 7 (probable)"
+    critical:
+      - {type: MED_CHANGE, entity: herbal supplements, content: "permanently stop the green tea extract and ashwagandha supplements"}
+      - {type: RESTRICTION, entity: herbal supplements, content: "no re-challenge with these products and no new herbal or dietary supplements"}
+      - {type: MED_CHANGE, entity: atorvastatin, content: "hold atorvastatin 40 mg until liver tests normalize"}
+      - {type: MONITORING, entity: liver tests, content: "liver panel and INR weekly until ALT is below 3 times normal, then monthly until normal"}
+      - {type: RESTRICTION, entity: acetaminophen, content: "acetaminophen limited to 2 g per day"}
+      - {type: RESTRICTION, entity: alcohol, content: "no alcohol until liver tests normalize"}
+      - {type: FOLLOW_UP_VISIT, entity: hepatology clinic, content: "hepatology clinic in 2-4 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: liver biopsy, content: "liver biopsy if ALT has not fallen by half within 30-60 days of stopping the supplements"}
+      - {type: MED_START, entity: hepatitis vaccination, content: "hepatitis A and B vaccine series (non-immune)"}
+    distractors:
+      - {type: HISTORY, entity: herbal supplements, content: "green tea extract and ashwagandha capsules daily for 2 months for weight loss and stress"}
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 40 mg daily for 4 years"}
+      - {type: HISTORY, entity: alcohol, content: "1-2 drinks per week"}
+      - {type: HISTORY, entity: acetaminophen, content: "occasional acetaminophen 500 mg for headaches"}
+      - {type: RULED_OUT, entity: viral hepatitis, content: "hepatitis A IgM, hepatitis B surface antigen and core IgM, HCV RNA and hepatitis E IgM not detected"}
+      - {type: RULED_OUT, entity: autoimmune hepatitis, content: "ANA and smooth muscle antibody nonreactive, IgG normal"}
+      - {type: RULED_OUT, entity: biliary obstruction, content: "ultrasound with Doppler: no biliary dilation, patent hepatic and portal veins"}
+      - {type: RULED_OUT, entity: acetaminophen, content: "acetaminophen level undetectable"}
+      - {type: DONE_INPATIENT, entity: herbal supplements, content: "supplements stopped on admission; bottles reviewed with pharmacy"}
+      - {type: DONE_INPATIENT, entity: atorvastatin, content: "atorvastatin held since admission"}
+      - {type: DONE_INPATIENT, entity: vitamin k, content: "vitamin K 10 mg IV once on admission"}
+      - {type: INPATIENT_PLAN, entity: liver tests, content: "daily liver panel and INR until discharge"}
+      - {type: INPATIENT_PLAN, entity: encephalopathy, content: "mental status check every shift; call hepatology for any confusion or INR above 1.5"}
+      - {type: INPATIENT_PLAN, entity: medication review, content: "pharmacy to remove non-essential hepatotoxic drugs from the hospital orders"}
+
+  - id: gastroenterology.choledocholithiasis_post_ercp
+    title: Choledocholithiasis with cholangitis after ERCP and biliary stenting
+    consult_question: fever and jaundice with a dilated common bile duct
+    admission_contexts:
+      - admitted to internal medicine with fever and jaundice
+      - admitted to general surgery with right upper quadrant pain and jaundice
+      - admitted to cardiology for atrial fibrillation with rapid ventricular response, with rising bilirubin on day 2
+    age_range: [45, 88]
+    key_findings:
+      - "fever 38.6 °C, right upper quadrant pain and jaundice"
+      - "bilirubin 4.2 mg/dL, ALP 410 U/L, ALT 260 U/L, WBC 14.1 x 10^9/L"
+      - "ultrasound: common bile duct 11 mm, gallbladder with multiple stones"
+      - "cholangiogram: multiple 8-12 mm duct stones, two left in place"
+      - "bilirubin 1.9 mg/dL the day after ERCP"
+    critical:
+      - {type: MED_CHANGE, entity: apixaban, content: "resume apixaban 5 mg twice daily at home 48-72 hours after the sphincterotomy if there is no bleeding"}
+      - {type: MED_START, entity: amoxicillin-clavulanate, content: "amoxicillin-clavulanate 875/125 mg PO twice daily to complete 5 days of antibiotics in total"}
+      - {type: FOLLOW_UP_TEST, entity: ercp, content: "repeat ERCP in 6-8 weeks for stent removal and clearance of the remaining stones"}
+      - {type: FOLLOW_UP_VISIT, entity: general surgery clinic, content: "general surgery referral for laparoscopic cholecystectomy within 4-6 weeks"}
+      - {type: MONITORING, entity: liver tests, content: "liver panel in 1-2 weeks"}
+      - {type: MONITORING, entity: warning signs, content: "return for fever, jaundice, black stools or severe abdominal pain"}
+      - {type: RESTRICTION, entity: diet, content: "low-fat meals until cholecystectomy"}
+      - {type: RESTRICTION, entity: biliary stent, content: "plastic biliary stent must not stay in longer than 3 months; carry the stent card"}
+    distractors:
+      - {type: HISTORY, entity: apixaban, content: "apixaban 5 mg twice daily for atrial fibrillation"}
+      - {type: HISTORY, entity: general surgery clinic, content: "surgical consultation for gallstones in 2023; cholecystectomy declined at the time"}
+      - {type: HISTORY, entity: metoprolol, content: "metoprolol succinate 50 mg daily for rate control"}
+      - {type: RULED_OUT, entity: post-ercp pancreatitis, content: "lipase normal 4 hours after ERCP, no post-ERCP pancreatitis"}
+      - {type: RULED_OUT, entity: malignant stricture, content: "no biliary stricture or mass on cholangiography"}
+      - {type: RULED_OUT, entity: bacteremia, content: "blood cultures with no growth at 48 hours"}
+      - {type: DONE_INPATIENT, entity: ercp, content: "ERCP on hospital day 2 with biliary sphincterotomy, partial stone extraction and a 10 Fr plastic stent"}
+      - {type: DONE_INPATIENT, entity: apixaban, content: "apixaban held from 48 hours before ERCP"}
+      - {type: DONE_INPATIENT, entity: piperacillin-tazobactam, content: "IV piperacillin-tazobactam for 3 days"}
+      - {type: DONE_INPATIENT, entity: rectal indomethacin, content: "rectal indomethacin 100 mg at the time of ERCP for pancreatitis prophylaxis"}
+      - {type: INPATIENT_PLAN, entity: liver tests, content: "liver panel and CBC tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: diet, content: "advance from clear liquids to a low-fat diet today"}
+      - {type: INPATIENT_PLAN, entity: dvt prophylaxis, content: "subcutaneous heparin prophylaxis from 24 hours after ERCP until discharge"}
+
+  - id: gastroenterology.iron_deficiency_anemia
+    title: Iron-deficiency anemia work-up without overt bleeding
+    consult_question: iron-deficiency anemia, endoscopic evaluation
+    admission_contexts:
+      - admitted to internal medicine with symptomatic anemia and exertional dyspnea
+      - admitted to the hospitalist service after a fall, found to have a hemoglobin of 6.9 g/dL
+    age_range: [50, 72]
+    key_findings:
+      - "hemoglobin 6.9 g/dL, MCV 68 fL, ferritin 5 ng/mL, transferrin saturation 4%"
+      - "no overt bleeding; fatigue and exertional dyspnea for 2 months"
+      - "EGD: small hiatal hernia without Cameron lesions"
+      - "colonoscopy: excellent preparation, no bleeding source"
+    critical:
+      - {type: MED_START, entity: ferric carboxymaltose, content: "second ferric carboxymaltose 750 mg IV dose at the infusion center 7 days after the first"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg (primary prevention only; occult GI blood loss)"}
+      - {type: FOLLOW_UP_TEST, entity: capsule endoscopy, content: "video capsule endoscopy within 4 weeks to evaluate the small bowel"}
+      - {type: FOLLOW_UP_TEST, entity: colonoscopy, content: "surveillance colonoscopy in 7-10 years for two small tubular adenomas"}
+      - {type: MONITORING, entity: ferritin, content: "CBC, ferritin and transferrin saturation 6-8 weeks after the iron infusions"}
+      - {type: MONITORING, entity: phosphate, content: "serum phosphate 2 weeks after the ferric carboxymaltose infusion"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 6 weeks"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily for primary prevention for 6 years"}
+      - {type: HISTORY, entity: oral iron, content: "ferrous sulfate 325 mg daily for 3 months, stopped because of constipation"}
+      - {type: HISTORY, entity: colonoscopy, content: "screening colonoscopy 9 years ago without polyps"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension on amlodipine 5 mg daily"}
+      - {type: RULED_OUT, entity: celiac disease, content: "tissue transglutaminase IgA normal with normal total IgA; duodenal biopsies without villous atrophy"}
+      - {type: RULED_OUT, entity: h. pylori, content: "gastric biopsies without Helicobacter pylori"}
+      - {type: RULED_OUT, entity: hemolysis, content: "normal haptoglobin and LDH with a low reticulocyte count; no hemolysis"}
+      - {type: DONE_INPATIENT, entity: ferric carboxymaltose, content: "ferric carboxymaltose 750 mg IV on hospital day 2"}
+      - {type: DONE_INPATIENT, entity: colonoscopy, content: "EGD and colonoscopy on hospital day 3 with removal of two 5 mm adenomas"}
+      - {type: DONE_INPATIENT, entity: transfusion, content: "1 unit of packed red cells for dyspnea at hemoglobin 6.9 g/dL"}
+      - {type: INPATIENT_PLAN, entity: hemoglobin, content: "repeat hemoglobin tomorrow morning; transfuse if below 7 g/dL"}
+      - {type: INPATIENT_PLAN, entity: phosphate, content: "serum phosphate tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: diet, content: "resume a regular diet after the procedures today"}
+
+  - id: gastroenterology.eosinophilic_esophagitis_food_impaction
+    title: Esophageal food impaction with suspected eosinophilic esophagitis
+    consult_question: food bolus impaction, unable to swallow saliva
+    admission_contexts:
+      - admitted to internal medicine for observation after emergency endoscopic removal of a food bolus
+      - admitted to general surgery with chest pain after a food impaction
+    age_range: [18, 55]
+    key_findings:
+      - "unable to swallow saliva after eating steak, 6 hours before arrival"
+      - "EGD: concentric rings, linear furrows and white exudates; no stricture"
+      - "peripheral eosinophils 0.6 x 10^9/L"
+      - "years of slow eating and cutting food into small pieces"
+    critical:
+      - {type: MED_CHANGE, entity: omeprazole, content: "increase omeprazole from 20 mg once daily to 20 mg twice daily for 8-12 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: egd, requires: omeprazole, content: "repeat EGD with esophageal biopsies after 8-12 weeks on twice-daily PPI"}
+      - {type: FOLLOW_UP_TEST, entity: esophageal manometry, content: "esophageal manometry if the biopsies do not show eosinophilic esophagitis"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 2-3 weeks to review the biopsy results"}
+      - {type: FOLLOW_UP_VISIT, entity: allergy clinic, content: "allergy and immunology referral for coexisting atopic disease"}
+      - {type: RESTRICTION, entity: diet, content: "soft diet for 1 week, then cut food small, chew thoroughly and avoid dry meats and bread"}
+      - {type: RESTRICTION, entity: pill swallowing, content: "take tablets upright with a full glass of water"}
+      - {type: MONITORING, entity: food impaction, content: "go to the emergency department at once if food sticks again and saliva cannot be swallowed"}
+    distractors:
+      - {type: HISTORY, entity: omeprazole, content: "omeprazole 20 mg daily over the counter for heartburn"}
+      - {type: HISTORY, entity: food impaction, content: "two earlier episodes of food sticking that passed on their own"}
+      - {type: HISTORY, entity: allergy clinic, content: "seen in allergy clinic as a child for peanut allergy"}
+      - {type: HISTORY, entity: asthma, content: "asthma and seasonal allergic rhinitis, albuterol as needed"}
+      - {type: RULED_OUT, entity: perforation, content: "chest x-ray after extraction without mediastinal or free air"}
+      - {type: RULED_OUT, entity: malignancy, content: "no mass or malignant-appearing stricture on EGD"}
+      - {type: RULED_OUT, entity: cardiac chest pain, content: "troponin normal and ECG without ischemia"}
+      - {type: DONE_INPATIENT, entity: egd, content: "urgent EGD with the meat bolus pushed into the stomach and six esophageal biopsies"}
+      - {type: DONE_INPATIENT, entity: glucagon, content: "glucagon 1 mg IV in the emergency department without effect"}
+      - {type: DONE_INPATIENT, entity: airway protection, content: "endoscopy performed under general anesthesia with endotracheal intubation for airway protection"}
+      - {type: INPATIENT_PLAN, entity: diet, content: "clear liquids for 6 hours after the procedure, then a soft diet on the ward"}
+      - {type: INPATIENT_PLAN, entity: observation, content: "observe overnight for chest pain, fever or crepitus after the procedure"}
+      - {type: INPATIENT_PLAN, entity: gi team, content: "GI to review the patient again in the morning before discharge"}
+
+  - id: gastroenterology.diverticular_bleed
+    title: Diverticular lower GI bleed on anticoagulation
+    consult_question: painless hematochezia in a patient on apixaban
+    admission_contexts:
+      - admitted to internal medicine with painless bright red blood per rectum
+      - admitted to the ICU with hematochezia and hypotension, now on the ward
+      - admitted to orthopedics for a hip fracture, hematochezia on hospital day 2
+    age_range: [60, 90]
+    key_findings:
+      - "painless hematochezia with hemoglobin falling from 13.0 to 8.1 g/dL"
+      - "heart rate 112 on arrival, normalized after fluids and transfusion"
+      - "atrial fibrillation with CHA2DS2-VASc score 4"
+      - "colonoscopy: right colon views limited by residual blood and stool"
+    critical:
+      - {type: MED_CHANGE, entity: apixaban, content: "resume apixaban 5 mg twice daily after discharge, 3 days after bleeding has stopped, if stools remain brown"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg (primary prevention only)"}
+      - {type: MED_START, entity: ferrous sulfate, content: "ferrous sulfate 325 mg every other day for 3 months"}
+      - {type: MED_START, entity: psyllium, content: "psyllium fiber 3.4 g daily with a high-fiber diet"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs (raise the risk of diverticular rebleeding)"}
+      - {type: MONITORING, entity: hemoglobin, content: "CBC within 1 week of discharge"}
+      - {type: MONITORING, entity: rebleeding, content: "return for maroon or bright red stools, dizziness or fainting"}
+      - {type: FOLLOW_UP_TEST, entity: colonoscopy, content: "outpatient colonoscopy with a full preparation in 6-8 weeks to complete evaluation of the right colon"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 4-6 weeks"}
+    distractors:
+      - {type: HISTORY, entity: apixaban, content: "apixaban 5 mg twice daily for atrial fibrillation"}
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily for primary prevention"}
+      - {type: HISTORY, entity: diverticulosis, content: "extensive sigmoid diverticulosis on a 2021 colonoscopy"}
+      - {type: RULED_OUT, entity: upper gi source, content: "EGD without an upper GI bleeding source"}
+      - {type: RULED_OUT, entity: active extravasation, content: "CT angiography without active contrast extravasation"}
+      - {type: RULED_OUT, entity: colitis, content: "no mass or colitis in the examined colon"}
+      - {type: DONE_INPATIENT, entity: colonoscopy, content: "colonoscopy on hospital day 2 after rapid preparation, with endoclips on a sigmoid diverticulum with a visible vessel"}
+      - {type: DONE_INPATIENT, entity: transfusion, content: "3 units of packed red cells over the first 24 hours"}
+      - {type: DONE_INPATIENT, entity: apixaban, content: "apixaban held since admission; no reversal agent needed"}
+      - {type: INPATIENT_PLAN, entity: hemoglobin, content: "hemoglobin every 8 hours until stable for 24 hours; transfuse below 7 g/dL"}
+      - {type: INPATIENT_PLAN, entity: diet, content: "advance to a regular diet today"}
+      - {type: INPATIENT_PLAN, entity: vte prophylaxis, content: "intermittent pneumatic compression devices on the ward"}
+
+  - id: gastroenterology.hepatic_encephalopathy
+    title: Overt hepatic encephalopathy in MASH cirrhosis
+    consult_question: confusion and somnolence in a patient with cirrhosis
+    admission_contexts:
+      - admitted to internal medicine with confusion and somnolence
+      - admitted to the hospitalist service after being found disoriented at home
+    age_range: [45, 80]
+    key_findings:
+      - "disoriented to time with asterixis on admission (West Haven grade 2)"
+      - "constipated for 4 days before admission"
+      - "sodium 131 mmol/L, creatinine 1.1 mg/dL, MELD-Na 19"
+      - "now oriented, with 3 soft stools per day"
+    critical:
+      - {type: MED_CHANGE, entity: lactulose, content: "lactulose 30 mL two to three times daily, titrated to 2-3 soft bowel movements per day"}
+      - {type: MED_START, entity: rifaximin, content: "rifaximin 550 mg twice daily, long-term, to prevent recurrent encephalopathy"}
+      - {type: MED_CHANGE, entity: zolpidem, content: "stop zolpidem 10 mg at bedtime"}
+      - {type: RESTRICTION, entity: driving, content: "no driving after overt hepatic encephalopathy until cleared by hepatology"}
+      - {type: RESTRICTION, entity: protein intake, content: "no protein restriction: 1.2-1.5 g/kg/day of protein with a late-evening snack"}
+      - {type: MONITORING, entity: electrolytes, requires: lactulose, content: "BMP 1 week after discharge to check sodium, potassium and renal function on the titrated lactulose"}
+      - {type: MONITORING, entity: mental status, content: "caregiver to watch for confusion, day-night reversal or fewer than 2 bowel movements a day and call the clinic"}
+      - {type: FOLLOW_UP_VISIT, entity: hepatology clinic, content: "hepatology clinic in 2 weeks with liver transplant evaluation referral"}
+      - {type: FOLLOW_UP_TEST, entity: hcc surveillance, content: "liver ultrasound with AFP every 6 months"}
+    distractors:
+      - {type: HISTORY, entity: lactulose, content: "lactulose 20 g twice daily, often skipped because of diarrhea"}
+      - {type: HISTORY, entity: zolpidem, content: "zolpidem 10 mg at bedtime for insomnia for 2 years"}
+      - {type: HISTORY, entity: cirrhosis, content: "MASH cirrhosis diagnosed in 2022, with ascites in the past"}
+      - {type: HISTORY, entity: hepatology clinic, content: "followed by hepatology every 6 months, last visit 4 months ago"}
+      - {type: RULED_OUT, entity: spontaneous bacterial peritonitis, content: "diagnostic paracentesis with 40 neutrophils/µL"}
+      - {type: RULED_OUT, entity: intracranial hemorrhage, content: "CT head without hemorrhage"}
+      - {type: RULED_OUT, entity: gi bleeding, content: "no melena; hemoglobin stable at 10.8 g/dL"}
+      - {type: RULED_OUT, entity: infection, content: "urinalysis, chest x-ray and blood cultures without infection"}
+      - {type: DONE_INPATIENT, entity: lactulose, content: "lactulose 30 mL every 2 hours until stooling, then every 6 hours, plus one lactulose enema on day 1"}
+      - {type: DONE_INPATIENT, entity: rifaximin, requires: rifaximin, content: "rifaximin 550 mg twice daily added on hospital day 2"}
+      - {type: DONE_INPATIENT, entity: electrolytes, content: "IV potassium chloride 40 mEq on day 1 for potassium 3.2 mmol/L"}
+      - {type: INPATIENT_PLAN, entity: mental status, content: "West Haven grading every shift and aspiration precautions"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "daily BMP; keep potassium above 4.0"}
+      - {type: INPATIENT_PLAN, entity: stool output, content: "nursing to document stool count, goal 2-3 soft stools per day"}
+
+  - id: gastroenterology.alcohol_associated_hepatitis
+    title: Severe alcohol-associated hepatitis treated with prednisolone
+    consult_question: jaundice and coagulopathy in a heavy drinker
+    admission_contexts:
+      - admitted to internal medicine with jaundice and abdominal distension
+      - admitted to the hospitalist service with jaundice and alcohol withdrawal
+    age_range: [28, 65]
+    key_findings:
+      - "jaundice for 3 weeks; bilirubin 14.2 mg/dL, INR 1.9, AST 182 U/L, ALT 64 U/L"
+      - "Maddrey discriminant function 48, MELD 26"
+      - "Lille score after 7 days of prednisolone: 0.21 (responder)"
+      - "WBC 15.8 x 10^9/L, creatinine 0.9 mg/dL"
+    critical:
+      - {type: MED_START, entity: prednisolone, content: "prednisolone 40 mg daily to complete 28 days in total, then stop"}
+      - {type: MED_START, entity: acamprosate, content: "acamprosate 666 mg three times daily for alcohol use disorder"}
+      - {type: MED_START, entity: thiamine, content: "thiamine 100 mg and folic acid 1 mg PO daily"}
+      - {type: RESTRICTION, entity: alcohol, content: "lifelong complete alcohol abstinence"}
+      - {type: RESTRICTION, entity: nutrition, content: "high-calorie, high-protein diet (35-40 kcal/kg and 1.2-1.5 g/kg protein daily) with a late-evening snack"}
+      - {type: FOLLOW_UP_VISIT, entity: addiction medicine, content: "addiction medicine or alcohol treatment program within 1 week of discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: hepatology clinic, content: "hepatology clinic in 1 week"}
+      - {type: MONITORING, entity: liver tests, content: "weekly bilirubin, INR, creatinine and CBC for 4 weeks"}
+      - {type: MONITORING, entity: infection, requires: prednisolone, content: "seek care at once for fever, cough or abdominal pain while on prednisolone (infection risk)"}
+    distractors:
+      - {type: HISTORY, entity: alcohol, content: "drinks about a liter of vodka daily for 10 years, last drink 3 days before admission"}
+      - {type: HISTORY, entity: addiction medicine, content: "outpatient alcohol treatment program in 2023, relapsed after 2 months"}
+      - {type: HISTORY, entity: omeprazole, content: "omeprazole 20 mg daily for reflux"}
+      - {type: RULED_OUT, entity: infection, content: "blood and urine cultures and chest x-ray without infection before steroids were started"}
+      - {type: RULED_OUT, entity: biliary obstruction, content: "ultrasound without biliary dilation; patent portal vein"}
+      - {type: RULED_OUT, entity: viral hepatitis, content: "hepatitis B surface antigen, HCV antibody and hepatitis A IgM not detected"}
+      - {type: DONE_INPATIENT, entity: prednisolone, requires: prednisolone, content: "prednisolone 40 mg daily started on hospital day 3 after the infection screen"}
+      - {type: DONE_INPATIENT, entity: thiamine, content: "IV thiamine 250 mg daily for 3 days"}
+      - {type: DONE_INPATIENT, entity: alcohol withdrawal, content: "symptom-triggered lorazepam for withdrawal on days 1-3, now off"}
+      - {type: INPATIENT_PLAN, entity: nutrition, content: "dietitian review on the ward; nasogastric feeding if oral intake stays below 21 kcal/kg/day"}
+      - {type: INPATIENT_PLAN, entity: liver tests, content: "daily bilirubin, INR and creatinine until discharge"}
+      - {type: INPATIENT_PLAN, entity: glucose, requires: prednisolone, content: "fingerstick glucose before meals on prednisolone"}
+
+  - id: gastroenterology.erosive_esophagitis_barrett
+    title: Severe erosive esophagitis with suspected Barrett's esophagus
+    consult_question: retrosternal chest pain with an unrevealing cardiac work-up and an abnormal EGD
+    admission_contexts:
+      - admitted to cardiology with chest pain, cardiac work-up unrevealing
+      - admitted to internal medicine with chest pain and painful swallowing
+    age_range: [40, 75]
+    key_findings:
+      - "burning retrosternal pain after meals and at night for months"
+      - "EGD: LA grade C esophagitis and 3 cm of salmon-colored mucosa above the gastroesophageal junction"
+      - "BMI 34 kg/m2"
+      - "hemoglobin 14.1 g/dL"
+    critical:
+      - {type: MED_START, entity: pantoprazole, content: "pantoprazole 40 mg twice daily before meals for 8 weeks, then 40 mg once daily long-term"}
+      - {type: MED_CHANGE, entity: naproxen, content: "stop naproxen 500 mg twice daily; acetaminophen for back pain"}
+      - {type: MED_START, entity: nicotine patch, content: "nicotine patch 21 mg/24 h daily for 6 weeks, then step down"}
+      - {type: FOLLOW_UP_TEST, entity: egd, requires: pantoprazole, content: "repeat EGD after 8-12 weeks of PPI to confirm healing and biopsy the salmon-colored segment (Seattle protocol)"}
+      - {type: FOLLOW_UP_TEST, entity: barrett esophagus surveillance, content: "surveillance EGD in 3 years if non-dysplastic Barrett's esophagus is confirmed"}
+      - {type: RESTRICTION, entity: meal timing, content: "no meals within 3 hours of bedtime; raise the head of the bed 6-8 inches"}
+      - {type: FOLLOW_UP_VISIT, entity: weight management, content: "weight management program referral"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 8-10 weeks"}
+      - {type: MONITORING, entity: alarm symptoms, content: "report trouble swallowing, weight loss, vomiting or black stools promptly"}
+    distractors:
+      - {type: HISTORY, entity: naproxen, content: "naproxen 500 mg twice daily for low back pain for 1 year"}
+      - {type: HISTORY, entity: pantoprazole, content: "pantoprazole 40 mg daily prescribed in 2023, stopped after 2 months"}
+      - {type: HISTORY, entity: smoking, content: "smokes 1 pack per day for 25 years"}
+      - {type: RULED_OUT, entity: acute coronary syndrome, content: "serial high-sensitivity troponins normal; stress echocardiogram without ischemia"}
+      - {type: RULED_OUT, entity: esophageal cancer, content: "no mass, nodule or stricture in the esophagus"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without pulmonary embolism"}
+      - {type: DONE_INPATIENT, entity: egd, content: "EGD on hospital day 2 with biopsies of the salmon-colored segment"}
+      - {type: DONE_INPATIENT, entity: pantoprazole, content: "IV pantoprazole 40 mg twice daily since admission"}
+      - {type: DONE_INPATIENT, entity: gi cocktail, content: "viscous lidocaine with antacid in the emergency department, partial relief"}
+      - {type: INPATIENT_PLAN, entity: meal timing, content: "head of bed elevated and no late meals on the ward"}
+      - {type: INPATIENT_PLAN, entity: biopsy results, content: "GI to check the biopsy results before discharge"}
+      - {type: INPATIENT_PLAN, entity: diet, content: "advance to a regular diet after the procedure"}
+
+  - id: gastroenterology.colonic_pseudo_obstruction
+    title: Acute colonic pseudo-obstruction (Ogilvie syndrome) after surgery
+    consult_question: progressive abdominal distension with a dilated colon after surgery
+    admission_contexts:
+      - admitted to orthopedics for hip fracture fixation, distension on postoperative day 3
+      - admitted to neurosurgery after lumbar spinal fusion, distension on postoperative day 2
+      - admitted to orthopedics for an elective knee replacement, distension on postoperative day 3
+    age_range: [60, 90]
+    key_findings:
+      - "abdominal distension and obstipation for 2 days; abdomen tympanic and non-tender"
+      - "abdominal x-ray: cecal diameter 11 cm"
+      - "potassium 3.1 mmol/L, magnesium 1.5 mg/dL"
+      - "cecal diameter 7 cm the day after decompression"
+    critical:
+      - {type: MED_START, entity: polyethylene glycol, content: "polyethylene glycol 3350 17 g daily, titrated to a soft bowel movement every day"}
+      - {type: MED_CHANGE, entity: oxycodone, content: "limit oxycodone to 2.5 mg up to twice daily for breakthrough pain for 5 days, then stop; scheduled acetaminophen 1 g three times daily"}
+      - {type: MED_CHANGE, entity: amitriptyline, content: "stop amitriptyline 25 mg at bedtime (anticholinergic)"}
+      - {type: RESTRICTION, entity: anticholinergic drugs, content: "avoid anticholinergic drugs and minimize opioids"}
+      - {type: MONITORING, entity: electrolytes, content: "potassium and magnesium 1 week after discharge"}
+      - {type: MONITORING, entity: bowel function, content: "daily bowel movement log; return for abdominal distension, vomiting or no stool for 3 days"}
+      - {type: FOLLOW_UP_TEST, entity: colonoscopy, content: "outpatient colonoscopy in 6-8 weeks once recovered (last colonoscopy 12 years ago)"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 4 weeks"}
+    distractors:
+      - {type: HISTORY, entity: amitriptyline, content: "amitriptyline 25 mg at bedtime for insomnia for several years"}
+      - {type: HISTORY, entity: colonoscopy, content: "screening colonoscopy 12 years ago without polyps"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 1000 mg twice daily"}
+      - {type: HISTORY, entity: levothyroxine, content: "hypothyroidism on levothyroxine 50 mcg daily"}
+      - {type: RULED_OUT, entity: mechanical obstruction, content: "CT abdomen: diffuse colonic dilation to the rectum without a transition point or mass"}
+      - {type: RULED_OUT, entity: perforation, content: "no free air or pneumatosis"}
+      - {type: RULED_OUT, entity: c. difficile, content: "C. difficile PCR not detected"}
+      - {type: DONE_INPATIENT, entity: neostigmine, content: "neostigmine 2 mg IV over 5 minutes with cardiac monitoring, followed by passage of flatus and stool"}
+      - {type: DONE_INPATIENT, entity: oxycodone, content: "oxycodone 5 mg every 4 hours as needed since surgery, about 30 mg per day"}
+      - {type: DONE_INPATIENT, entity: nasogastric tube, content: "nasogastric and rectal tubes placed on day 3 for decompression"}
+      - {type: INPATIENT_PLAN, entity: abdominal x-ray, content: "abdominal x-ray every 12-24 hours until cecal diameter stays below 9 cm"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "keep potassium above 4.0 and magnesium above 2.0 with IV repletion"}
+      - {type: INPATIENT_PLAN, entity: mobilization, content: "out of bed and walking with PT on the ward at least three times daily"}
+
+  - id: gastroenterology.peg_tube_nutrition
+    title: PEG tube placement for persistent post-stroke dysphagia
+    consult_question: long-term enteral access for persistent dysphagia after stroke
+    admission_contexts:
+      - admitted to neurology with an acute left MCA ischemic stroke
+      - admitted to internal medicine with aspiration pneumonia after a recent stroke
+    age_range: [55, 90]
+    key_findings:
+      - "left MCA ischemic stroke 3 weeks ago with persistent severe oropharyngeal dysphagia"
+      - "videofluoroscopic swallow study: silent aspiration with all consistencies"
+      - "weight 82 kg before the stroke, 74 kg now; albumin 3.1 g/dL"
+      - "PEG external bumper at 3 cm, site clean and dry"
+    critical:
+      - {type: MED_START, entity: enteral nutrition, content: "Jevity 1.5 bolus feeds 240 mL five times daily via PEG (1,800 kcal/day), with a 100 mL free-water flush before and after each feed"}
+      - {type: MED_CHANGE, entity: metoprolol, content: "switch metoprolol succinate 50 mg daily to metoprolol tartrate 25 mg twice daily crushed via PEG (extended-release tablets cannot be crushed)"}
+      - {type: MED_CHANGE, entity: omeprazole, content: "switch omeprazole capsules to omeprazole 20 mg oral suspension daily via PEG"}
+      - {type: MONITORING, entity: weight, content: "weekly weight by the home health nurse"}
+      - {type: MONITORING, entity: electrolytes, content: "BMP, magnesium and phosphate 1 week after discharge"}
+      - {type: RESTRICTION, entity: aspiration precautions, content: "head of bed at least 30 degrees during feeds and for 1 hour afterwards"}
+      - {type: RESTRICTION, entity: oral intake, content: "nothing by mouth except therapist-supervised trials until the repeat swallow study"}
+      - {type: RESTRICTION, entity: dislodged peg, content: "if the PEG comes out in the first 4-6 weeks, cover the site and go to the emergency department; do not reinsert"}
+      - {type: FOLLOW_UP_TEST, entity: swallow study, content: "repeat videofluoroscopic swallow study in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: gi clinic, content: "GI clinic in 4-6 weeks for PEG review; sooner for leakage, redness or pain at the site"}
+    distractors:
+      - {type: HISTORY, entity: metoprolol, content: "metoprolol succinate 50 mg daily for hypertension"}
+      - {type: HISTORY, entity: omeprazole, content: "omeprazole 20 mg capsule daily for reflux"}
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily, continued unchanged"}
+      - {type: RULED_OUT, entity: refeeding syndrome, content: "phosphate, potassium and magnesium stable as feeds were advanced"}
+      - {type: RULED_OUT, entity: bleeding, content: "no bleeding at the PEG site; hemoglobin stable"}
+      - {type: RULED_OUT, entity: coagulopathy, content: "INR 1.0 and platelets 260 x 10^9/L before the procedure"}
+      - {type: DONE_INPATIENT, entity: peg placement, content: "20 Fr PEG placed on hospital day 12 under moderate sedation"}
+      - {type: DONE_INPATIENT, entity: enteral nutrition, content: "nasogastric feeds advanced to goal over 3 days before the PEG"}
+      - {type: DONE_INPATIENT, entity: cefazolin, content: "cefazolin 1 g IV before PEG placement"}
+      - {type: DONE_INPATIENT, entity: swallow study, content: "videofluoroscopic swallow study on hospital day 10"}
+      - {type: INPATIENT_PLAN, entity: enteral nutrition, content: "restart feeds via the PEG 4 hours after placement at 30 mL/h, advancing to goal by tomorrow"}
+      - {type: INPATIENT_PLAN, entity: peg site, content: "nursing check of the PEG site every shift for the first 48 hours"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "daily BMP, magnesium and phosphate until feeds are at goal"}
+
+  - id: gastroenterology.incidental_liver_lesion
+    title: Incidental indeterminate liver lesion in a non-cirrhotic steatotic liver
+    consult_question: incidental liver lesion on CT
+    admission_contexts:
+      - admitted to general surgery with suspected appendicitis
+      - admitted to the trauma service after a motor vehicle collision
+      - admitted to internal medicine with pyelonephritis
+    age_range: [25, 70]
+    key_findings:
+      - "2.4 cm indeterminate solid-appearing lesion in segment 6 on single-phase portal venous CT"
+      - "ALT 58 U/L, AST 41 U/L, normal bilirubin and ALP"
+      - "diffuse hepatic steatosis on CT; FIB-4 1.6"
+      - "no prior cancer and no liver-related symptoms"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: mri liver, content: "multiphasic contrast MRI of the liver with a hepatobiliary agent within 4 weeks to characterize the 2.4 cm lesion"}
+      - {type: FOLLOW_UP_TEST, entity: elastography, content: "outpatient vibration-controlled transient elastography (FibroScan) to stage steatotic liver disease"}
+      - {type: FOLLOW_UP_VISIT, entity: hepatology clinic, content: "hepatology clinic within 6 weeks, after the MRI"}
+      - {type: MONITORING, entity: liver tests, content: "repeat liver panel in 3 months"}
+      - {type: MONITORING, entity: metabolic labs, content: "HbA1c and lipid panel in 3 months"}
+      - {type: RESTRICTION, entity: alcohol, content: "limit alcohol, ideally abstain, given steatotic liver disease"}
+      - {type: RESTRICTION, entity: weight, content: "7-10% weight loss through diet and exercise over 6-12 months"}
+      - {type: MED_START, entity: hepatitis vaccination, content: "hepatitis A and B vaccine series (non-immune)"}
+    distractors:
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 20 mg daily for hyperlipidemia, continued"}
+      - {type: HISTORY, entity: alcohol, content: "2-3 glasses of wine on weekends"}
+      - {type: HISTORY, entity: weight, content: "BMI 33 after a 10 kg weight gain over 3 years"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 1000 mg twice daily"}
+      - {type: RULED_OUT, entity: cirrhosis, content: "smooth liver contour, normal spleen and platelets 250 x 10^9/L; no features of cirrhosis"}
+      - {type: RULED_OUT, entity: viral hepatitis, content: "hepatitis B surface antigen, core antibody and HCV antibody nonreactive"}
+      - {type: RULED_OUT, entity: metastatic disease, content: "no primary tumor on CT chest, abdomen and pelvis; CEA normal"}
+      - {type: DONE_INPATIENT, entity: ct abdomen, content: "CT abdomen and pelvis with IV contrast on admission"}
+      - {type: DONE_INPATIENT, entity: mri liver, content: "MRI liver attempted on hospital day 2, stopped early because of claustrophobia"}
+      - {type: DONE_INPATIENT, entity: liver tests, content: "liver panel and INR repeated on hospital day 2"}
+      - {type: INPATIENT_PLAN, entity: afp, content: "AFP pending, to be reviewed before discharge"}
+      - {type: INPATIENT_PLAN, entity: weight, content: "dietitian consult before discharge for nutrition counseling"}
+      - {type: INPATIENT_PLAN, entity: hepatology team, content: "hepatology will see the patient again tomorrow"}

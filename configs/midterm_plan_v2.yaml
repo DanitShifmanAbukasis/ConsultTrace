@@ -1,0 +1,119 @@
+# Completion plan, REVISION v2 (2026-12-01), shown on the v2 decks (slides/midterm/*_v2.pptx; `short` = the short deck's cells).
+# v1 (configs/midterm_plan.yaml) is kept unchanged so the v1 decks stay reproducible.
+#
+# What changed from v1:
+#   * priorities made explicit: (1) independent human annotation and reliable evaluation, (2) synthetic data v2,
+#     (3) size- and class-matched look-alike ablation, (4) controlled A1-relabelling ablation (new), (5) synthetic + limited
+#     real-dev supervision (2-fold cross-fit, test untouched), (6) Stage 2 only if Stage 1 is on schedule;
+#   * domain-adaptive pre-training is optional;
+#   * the test labels are described as they are planned: human labels on each note's gold set (≈ 1,359 of 3,336 test
+#     statements), silver elsewhere = a hybrid gold–silver benchmark; full human annotation is preferred if time allows.
+# Items marked † are new in v2 (the slide's `short` texts omit the mark). Both members confirmed their owners and
+# timing on 2026-12-04; hence `confirmed: true` (the deck shows no "to confirm" caveat, and `--final` passes).
+# The v1 rows' owners and dates were confirmed by the team on 2026-11-30 and are unchanged.
+# Dates assume semester week 1 = 2026-10-25 (midterm week 9 = Dec 20–24). The lecturer's guide lists the midterm talk in
+# week 8: check the Moodle schedule before relying on these dates.
+confirmed: true    # v2: owners and dates confirmed by both members on 2026-12-04
+week1: "2026-10-25"   # assumed semester week 1 — to be checked against Moodle (see above)
+rows:
+  - id: human_check
+    when: "Wk 9 · Dec 20–24"
+    task: "Blind check (pending): 10 real dev notes × 2 raters, label-free file (labels become their gold); both read the same 15 synthetic notes†"
+    owner: "Danit (both rate)"
+    output: "Human–human and human–silver κ (dev); synthetic-note checks"
+    risk: "589 statements each; wide CIs"
+    fallback: "≥ 5 notes with CIs; wk 10"
+    short:
+      task: "Blind human check (pending): 10 real dev notes, 2 raters; the same 15 synthetic notes"
+      output: "Human κ and vs silver; synthetic checks"
+      risk: "589 statements each → at least 5 notes"
+  - id: gold
+    when: "Wk 10 · Dec 27–31"
+    task: "Dev gold (blind) for the other 10 dev notes: gold set + system flags + decoys; adjudicate, freeze"
+    owner: "David (both label)"
+    output: "Dev gold + manifest; thresholds re-set on dev gold"
+    risk: "Boundary disputes"
+    fallback: "Named adjudicator (rules v1.2.1)"
+    short:
+      task: "Dev gold labels for the other 10 dev notes; thresholds re-set on gold"
+      output: "Dev gold set"
+      risk: "Boundary disputes → named adjudicator"
+  - id: seeds
+    when: "Wk 10 · Dec 27–31"
+    task: "BERT and LoRA: 3 seeds each; threshold stability across seeds"
+    task_if_bert_seeds_done: "LoRA: 3 seeds (BERT's 3 seeds done); threshold stability across seeds"
+    drop_if_all_seeds_done: true
+    owner: "David"
+    output: "Mean ± sd on every split"
+    risk: "GPU time (shared machine)"
+    fallback: "Overnight runs; report the range"
+    short:
+      task: "LoRA: 3 seeds; threshold stability"
+      output: "Mean ± sd per split"
+      risk: "GPU time → overnight runs"
+  - id: data_v2
+    when: "Wk 11 · Jan 3–9"
+    task: "Data v2: exemplars from real dev + unlabelled MTSamples; no timing words in prompt or look-alikes; stricter audit"
+    owner: "Danit (David reviews)"
+    output: "Accepted by Jan 9 if C2ST AUC and cue rate improve on real dev"
+    risk: "v2 drifts from v1"
+    fallback: "Rejected → v1; v2 secondary"
+    short:
+      task: "Data v2: real-note style, no timing words, stricter audit"
+      output: "Accepted only if realism and cue rate improve"
+      risk: "Drift → keep v1"
+  - id: ablations
+    when: "Wk 11 · Jan 3–7"
+    task: "Ablations (3 seeds): look-alikes, BERT + LoRA, size- and class-matched; A1 relabels vs random positives†; + real dev (2-fold)"
+    owner: "Danit"
+    output: "Ablation table, paired CIs"
+    risk: "Small real set → wide CIs"
+    fallback: "Pool seeds; paired bootstrap"
+    short:
+      task: "Ablations: look-alikes (size-/class-matched), A1 relabelling, + real dev"
+      output: "Ablation table, paired CIs"
+      risk: "Wide CIs → pool seeds"
+  - id: tuning
+    when: "Wk 10–11 · Dec 27–Jan 7"
+    task: "Rank-changing fixes: early stopping on real-dev PR-AUC, label smoothing; domain-adaptive MLM optional; 3 seeds each"
+    owner: "David"
+    output: "Tuned configs; calibrated scores (readability only)"
+    risk: "Overfitting 20 real dev notes"
+    fallback: "PR-AUC tie-break; nested bootstrap"
+    short:
+      task: "Model fixes: early stopping on real dev, label smoothing (pre-training optional)"
+      output: "Tuned configs"
+      risk: "Overfitting 20 dev notes → nested bootstrap"
+  - id: freeze_test_gold
+    when: "Wk 12 · Jan 10–16"
+    task: "Freeze systems (Jan 9) → blind human labels on the test gold set (≈ 1,359 of 3,336; full annotation preferred†) → final analysis Jan 16"
+    owner: "David (both label)"
+    output: "Hybrid gold–silver test labels; κ on 25 double notes"
+    risk: "≈ 855 statements each in 5 days"
+    fallback: "Dev gold at talk; test later"
+    short:
+      task: "Freeze all systems (Jan 9) → human labels on the test gold set (rest silver) → registered final analysis"
+      output: "Final results on hybrid gold–silver labels"
+      risk: "≈ 855 statements each → dev gold first"
+  - id: stage2
+    when: "Wk 12 · Jan 10–14"
+    task: "Stage 2 (optional, only if Stage 1 is on schedule): omission detectors"
+    owner: "Danit"
+    output: "Omission recall, false alarms"
+    risk: "Few letters; overlaps test gold"
+    fallback: "Dropped first if week 12 overflows"
+    short:
+      task: "Stage 2 (optional, only if Stage 1 is on schedule)"
+      output: "Omission recall, false alarms"
+      risk: "Few letters → dropped first"
+  - id: final
+    when: "Wk 13–15 · Jan 17–Feb 4"
+    task: "Final presentation (wk 13); repository submission (README, results, slides)"
+    owner: "David (Danit reviews)"
+    output: "Final talk; reproducible repo"
+    risk: "Late result changes"
+    fallback: "Results frozen Jan 16"
+    short:
+      task: "Final talk (week 13) and repository submission"
+      output: "Talk + reproducible repo"
+      risk: "Late changes → results frozen Jan 16"

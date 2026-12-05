@@ -1,0 +1,90 @@
+# Pre-registered primary comparisons (written 2026-11-28 ~16:35 IST, BEFORE any model result existed: the audit,
+# the trained models and the LLM baselines had not run yet). Everything not listed here is exploratory.
+split: real_test
+metric: f2            # recall-weighted (beta = 2), the same criterion that sets every operating point on dev
+family_alpha: 0.05    # two-sided, Bonferroni over the 2 primary comparisons -> 97.5% interval per comparison
+decision: "A is better than B only if the Bonferroni-adjusted interval of F2(A) - F2(B) lies entirely above 0"
+primary:
+  - pair: "qwen2.5-1.5b_lora@realdev:qwen2.5-1.5b_yesno_zero@realdev"
+    question: "Research question, matched: does training the same 1.5B model on our synthetic notes beat using it zero-shot?"
+  - pair: "bioclinicalbert@realdev:llm_llama70b_zero"
+    question: "Research question, practical: does a small model trained on synthetic notes beat an off-the-shelf 70B LLM prompted zero-shot?"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Sensitivity analyses — registered 2026-11-28 ≈ 21:50 IST (decision D25), BEFORE any evaluation had been run: no metrics
+# file existed and no test prediction had been read; the Llama-70B and BERT runs were still in progress. They answer the
+# L2 reviewer's concern that primary #2 may reflect the labelling convention (rule A1) the trained models learn rather than
+# the effect of synthetic training, and that only the trained systems get a real-dev threshold. They are reported NEXT TO
+# the primary results and never change the primary decision. Intervals: 95% note-level paired bootstrap.
+sensitivity:
+  pairs: primary            # both primary pairs above
+  subsets:
+    without_a1_decided: "drop every real-test statement whose final label was decided by adjudication rule A1"
+    both_annotators_critical: "recall (and Δrecall) on the positives that BOTH blind annotators labelled CRITICAL"
+    adjudication_decided_positives: "recall (and Δrecall) on the remaining positives (decided by adjudication)"
+    screened_yes_notes: "only the notes the screening agent marked 'yes' (not 'maybe')"
+    without_uncertain: "drop statements whose silver label is flagged uncertain"
+  threshold_variant:          # the trained systems with their SYNTHETIC-dev threshold (no real data used at all)
+    - pair: "bioclinicalbert:llm_llama70b_zero"
+    - pair: "qwen2.5-1.5b_lora:qwen2.5-1.5b_yesno_zero"
+  threshold_free:             # ranking quality of the matched pair, no operating point
+    - pair: "qwen2.5-1.5b_lora:qwen2.5-1.5b_yesno_zero"
+      metric: pr_auc
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Exploratory prompt control — registered 2026-11-29 ≈ 00:23 IST (decision D26), before any test evaluation (no metrics
+# file existed). Llama-3.3-70B zero-shot with the guideline labelling rules added to the prompt
+# (`--prompt rules`, real notes only), so the prompted baseline knows the conventions (incl. rule A1) that the trained models
+# learn from their labels. Reported next to primary #2; it never changes the primary decision.
+prompt_variant:
+  - pair: "bioclinicalbert@realdev:llm_llama70b_rules_zero"
+  - pair: "llm_llama70b_rules_zero:llm_llama70b_zero"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# FINAL ANALYSIS — registered 2026-11-29 ≈ 03:46 IST (decision D30; review finding L3-04), AFTER the midterm results.
+# Disclosed: the final is the SECOND use of the same 60 real test notes (MTSamples has no further consult-type notes of
+# this kind: all 58 "yes" + 22 "maybe" screened candidates are in real80). Fixed now, before any human gold label, any
+# data-v2 note and any tuned model exists. It changes only through a new dated, hashed block (logs/preregistration.log,
+# git commit). The midterm primaries above stay as they are; this block governs the final presentation.
+final_analysis:
+  test_set: "the same 60 real_test notes; no other use of them before this analysis (second, disclosed use)"
+  firewall:
+    - "real_test notes are opened only for blind gold labelling, and only after every system below is frozen (configs, checkpoints and thresholds hashed)"
+    - "data v2 (exemplars, prompts) and its acceptance checks (C2ST, cue rate) use only real_dev and the unlabelled MTSamples pool, never real_test"
+    - "tuning, thresholds and model selection use real_dev only; when real_dev also serves as training data, 2-fold cross-fitting (train on 10 dev notes, threshold on the other 10)"
+  labels: "human gold labels made blind (annotation_tool 'Gold (blind)' mode: no pre-labels) on the gold set of every note (plan/impression/recommendation and medication sections, every silver/A/B non-OTHER/HISTORY, A!=B or uncertain statement); a stratified 20-note sample double-labelled; disagreements adjudicated by a named team member; gold frozen with a manifest hash before any re-scoring; statements outside the gold set keep silver"
+  systems:
+    - "bioclinicalbert@realdev: v1 configuration, the mean score of seeds 13-15"
+    - "qwen2.5-1.5b_lora@realdev: v1 configuration, the mean score of seeds 13-15"
+    - "qwen2.5-1.5b_yesno_zero@realdev (matched zero-shot twin)"
+    - "llm_llama70b_zero and llm_gptoss120b_zero (prompted, unchanged)"
+    - "Llama-3.3-70B with two real_dev notes as worked examples (the same real-dev budget as the trained systems; review L3-09; added ≈ 03:49, before any final-analysis data)"
+    - "per trained model, its best data-v2 / tuned variant chosen on real_dev only (frozen with the others)"
+  metric: f2
+  threshold_protocol: "max-F2 on the 20 real_dev notes with gold labels; reported next to it: synthetic-dev thresholds and threshold-free PR-AUC"
+  primary:
+    - "LoRA vs the same Qwen zero-shot (both @realdev)"
+    - "BERT vs Llama-3.3-70B zero-shot"
+    - "look-alikes: the best trained model with vs without look-alikes in training, size- and prior-matched (same data-v2 version)"
+  multiplicity: "Bonferroni over the 3 primaries: 98.33% note-level paired bootstrap intervals; 'better' only when the interval excludes 0"
+  secondary: "beta = 1 and 3; note-level complete capture; false positives per note and per look-alike type; the D25 subsets; recall by CRITICAL subtype; human-silver agreement"
+
+# Amendment 1 (a separate dated block; the blocks above are unchanged)
+final_analysis_amendment_1:
+  registered: "2026-11-29 ≈ 05:52 IST; before any human gold label, any data-v2 note, any tuning run and any opening of a test note for gold labelling (reviews L3R-03, L3R-06, L3R-08, QA-REPRO C-13)"
+  supersedes_in_final_analysis: "the 'systems', 'labels' and 'primary' entries are made precise as below; everything else stands. The 03:49 change inside 'systems' (real-dev-shot Llama) was an in-place amendment, logged and hashed; from now on every amendment is a separate dated block like this one"
+  test_set: "first use = every midterm-stage analysis of the v1 systems against silver labels, closed at git tag midterm-v1 (ledger: docs/run_log.md, 'Reads of the real_test silver labels'); the final re-scoring on human gold labels is the second, disclosed use"
+  freeze: "every system of the final analysis is frozen by the end of week 11 (≈ 2027-01-09; semester dates to confirm): configs, checkpoints/adapters and thresholds hashed into results/final_freeze_manifest.json (python -m consulttrace.real.systems_freeze); data v2 enters only if it passed its dev-only acceptance check by then"
+  primary_systems:
+    lora: "qwen2.5-1.5b_lora@realdev, v1 configuration, seed ensemble: the per-statement mean of the scores of seeds 13, 14 and 15, with one max-F2 threshold chosen on the 20 real_dev notes with gold labels"
+    lora_twin: "qwen2.5-1.5b_yesno_zero@realdev, threshold chosen the same way"
+    bert: "bioclinicalbert@realdev, v1 configuration, seed ensemble of seeds 13-15 as for LoRA"
+    llama: "llm_llama70b_zero, unchanged prompt (no threshold)"
+    v1_are_primary: "the primaries use the v1 systems above; data-v2 and tuned variants are secondary comparisons (each vs its v1 version and vs Llama-3.3-70B zero-shot, 95% intervals, exploratory)"
+  primary:
+    - "1: LoRA seed ensemble vs the same Qwen zero-shot (both thresholds on real_dev gold)"
+    - "2: BERT seed ensemble vs Llama-3.3-70B zero-shot"
+    - "3: look-alikes: with vs without look-alikes in training, size- and prior-matched, 3 seeds each (seed ensembles), for the trained model whose with-look-alikes version has the higher real_dev gold PR-AUC (cross-fitted when real_dev is also training data; tie: LoRA); on data v2 if v2 passed its acceptance check by the freeze, else on v1"
+  multiplicity: "unchanged: Bonferroni over the 3 primaries, 98.33% note-level paired bootstrap intervals (compare.py 'ci_primary' at 1 - 0.05/3)"
+  real_dev_shot_llama: "worked examples = real_dev notes mts-3133 and mts-3859 with their gold labels, drawn with random.Random(13).sample from the real_dev notes outside the 10 blind-check notes that have >= 1 silver CRITICAL statement; excluded from that system's own real_dev evaluation"
+  labels: "human gold labels made blind on each note's gold set (finalize_labels.GOLD_SET_RULES): (a) plan/impression/recommendation/assessment-type sections (PLAN_SECTION), (b) medication sections, (c) every statement silver, A or B labelled other than OTHER/HISTORY, (d) every A != B or uncertain statement, (e) every statement any frozen final system flags CRITICAL (dev: the v1 seeds of the registered systems; test: the systems in the freeze manifest), (f) a seeded random sample of the remaining statements, per note >= 10% and >= its number of c/d-only statements (decoys; humans' CRITICAL rate there estimates silver's miss rate outside the gold set). Dev gold set version 5b2a933b3f (514 of 1,256 statements); the test gold set and its version are fixed by the freeze manifest. Rater files are label-free; test notes are absent from every rater file until the freeze manifest exists. 25 notes double-labelled: the 10 blind-check notes (their blind-check labels are their gold, source human_blind_check) and 15 stratified test notes; disagreements go to a named adjudicator"
