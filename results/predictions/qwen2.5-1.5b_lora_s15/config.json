@@ -1,0 +1,21 @@
+{
+ "model": "qwen2.5-1.5b",
+ "base": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "name": "qwen2.5-1.5b_lora_s15",
+ "epochs": 1.0,
+ "batch_size": 16,
+ "lr": 0.0001,
+ "num_layers": 16,
+ "rank": 8,
+ "scale": 20.0,
+ "dropout": 0.0,
+ "other_frac": 0.25,
+ "n_valid": 800,
+ "seed": 15,
+ "real_labels": "silver",
+ "train_filter": "",
+ "skip_train": false,
+ "no_adapter": false,
+ "threshold_synthetic_dev": 0.08517317473888397,
+ "threshold_real": 0.08517317473888397
+}

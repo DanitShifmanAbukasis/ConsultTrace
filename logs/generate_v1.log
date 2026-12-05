@@ -1,0 +1,299 @@
+queue: 432 to generate (Counter({'gemma-4-26b-a4b': 216, 'gpt-oss-120b': 216}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[11:25:18] gemma-4-26b-a4b: +32 (total 32, left 400)  batch 180s  136.4 tok/s  eta 0.6 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 9s
+[11:29:48] gpt-oss-120b: +24 (total 56, left 376)  batch 261s  99.3 tok/s  eta 0.8 h
+[11:33:26] gpt-oss-120b: +24 (total 80, left 352)  batch 218s  130.9 tok/s  eta 0.8 h
+[11:35:05] gemma-4-26b-a4b: +32 (total 112, left 320)  batch 99s  236.1 tok/s  eta 0.6 h
+[11:38:55] gpt-oss-120b: +24 (total 136, left 296)  batch 231s  120.8 tok/s  eta 0.6 h
+[11:40:37] gemma-4-26b-a4b: +32 (total 168, left 264)  batch 101s  246.5 tok/s  eta 0.5 h
+[11:43:46] gpt-oss-120b: +24 (total 192, left 240)  batch 189s  141.3 tok/s  eta 0.4 h
+[11:45:23] gemma-4-26b-a4b: +32 (total 224, left 208)  batch 98s  223.2 tok/s  eta 0.4 h
+[11:48:30] gpt-oss-120b: +24 (total 248, left 184)  batch 187s  145.7 tok/s  eta 0.3 h
+[11:51:37] gpt-oss-120b: +24 (total 272, left 160)  batch 187s  147.4 tok/s  eta 0.3 h
+[11:53:18] gemma-4-26b-a4b: +32 (total 304, left 128)  batch 101s  242.9 tok/s  eta 0.2 h
+[11:56:22] gpt-oss-120b: +24 (total 328, left 104)  batch 184s  146.2 tok/s  eta 0.2 h
+[11:58:06] gemma-4-26b-a4b: +32 (total 360, left 72)  batch 103s  235.9 tok/s  eta 0.1 h
+[12:01:14] gpt-oss-120b: +24 (total 384, left 48)  batch 189s  144.6 tok/s  eta 0.1 h
+[12:04:18] gpt-oss-120b: +24 (total 408, left 24)  batch 183s  146.8 tok/s  eta 0.0 h
+[12:05:43] gemma-4-26b-a4b: +24 (total 432, left 0)  batch 86s  217.9 tok/s  eta 0.0 h
+notes=432 {'pass': 270, 'fail': 162} fail_reasons={'aligned': 70, 'found': 78, 'parse_ok': 20, 'no_collision': 20, 'no_label_leak': 3}
+  gemma-4-26b-a4b: {'pass': 140, 'fail': 76}
+  gpt-oss-120b: {'fail': 86, 'pass': 130}
+queue: 162 to generate (Counter({'gpt-oss-120b': 86, 'gemma-4-26b-a4b': 76}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[12:07:41] gemma-4-26b-a4b: +32 (total 32, left 130)  batch 111s  233.0 tok/s  eta 0.1 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 7s
+[12:11:01] gpt-oss-120b: +24 (total 56, left 106)  batch 193s  135.6 tok/s  eta 0.2 h
+[12:14:17] gpt-oss-120b: +24 (total 80, left 82)  batch 196s  141.2 tok/s  eta 0.1 h
+[12:15:58] gemma-4-26b-a4b: +32 (total 112, left 50)  batch 101s  226.7 tok/s  eta 0.1 h
+[12:19:22] gpt-oss-120b: +24 (total 136, left 26)  batch 204s  142.1 tok/s  eta 0.0 h
+[12:21:32] gpt-oss-120b: +14 (total 150, left 12)  batch 130s  113.1 tok/s  eta 0.0 h
+[12:22:28] gemma-4-26b-a4b: +12 (total 162, left 0)  batch 55s  179.7 tok/s  eta 0.0 h
+notes=432 {'pass': 393, 'fail': 39} fail_reasons={'parse_ok': 17, 'found': 15, 'aligned': 1, 'no_label_leak': 3, 'no_collision': 3}
+  gemma-4-26b-a4b: {'pass': 192, 'fail': 24}
+  gpt-oss-120b: {'pass': 201, 'fail': 15}
+queue: 39 to generate (Counter({'gemma-4-26b-a4b': 24, 'gpt-oss-120b': 15}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[12:24:02] gemma-4-26b-a4b: +24 (total 24, left 15)  batch 88s  219.0 tok/s  eta 0.0 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 8s
+[12:26:48] gpt-oss-120b: +15 (total 39, left 0)  batch 159s  110.8 tok/s  eta 0.0 h
+notes=432 {'pass': 406, 'fail': 26} fail_reasons={'parse_ok': 18, 'found': 4, 'no_label_leak': 2, 'aligned': 2, 'no_collision': 2}
+  gemma-4-26b-a4b: {'pass': 199, 'fail': 17}
+  gpt-oss-120b: {'pass': 207, 'fail': 9}
+=== tier 1 done 12:26:49 ===
+queue: 160 to generate (Counter({'gemma-4-26b-a4b': 80, 'gpt-oss-120b': 80}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[12:28:42] gemma-4-26b-a4b: +32 (total 32, left 128)  batch 109s  237.7 tok/s  eta 0.1 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 7s
+[12:32:19] gpt-oss-120b: +24 (total 56, left 104)  batch 210s  136.5 tok/s  eta 0.2 h
+[12:35:25] gpt-oss-120b: +24 (total 80, left 80)  batch 186s  144.1 tok/s  eta 0.1 h
+[12:37:10] gemma-4-26b-a4b: +32 (total 112, left 48)  batch 105s  242.0 tok/s  eta 0.1 h
+[12:40:31] gpt-oss-120b: +24 (total 136, left 24)  batch 201s  143.2 tok/s  eta 0.0 h
+[12:41:26] gemma-4-26b-a4b: +16 (total 152, left 8)  batch 55s  203.2 tok/s  eta 0.0 h
+[12:42:52] gpt-oss-120b: +8 (total 160, left 0)  batch 86s  106.9 tok/s  eta 0.0 h
+notes=592 {'pass': 523, 'fail': 69} fail_reasons={'parse_ok': 31, 'found': 27, 'no_collision': 9, 'no_label_leak': 2, 'aligned': 2}
+  gemma-4-26b-a4b: {'pass': 253, 'fail': 43}
+  gpt-oss-120b: {'pass': 270, 'fail': 26}
+queue: 43 to generate (Counter({'gemma-4-26b-a4b': 26, 'gpt-oss-120b': 17}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[12:44:31] gemma-4-26b-a4b: +26 (total 26, left 17)  batch 93s  239.1 tok/s  eta 0.0 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 7s
+[12:47:08] gpt-oss-120b: +17 (total 43, left 0)  batch 150s  125.6 tok/s  eta 0.0 h
+notes=592 {'pass': 548, 'fail': 44} fail_reasons={'parse_ok': 27, 'found': 11, 'no_label_leak': 3, 'aligned': 2, 'no_collision': 3}
+  gemma-4-26b-a4b: {'pass': 265, 'fail': 31}
+  gpt-oss-120b: {'pass': 283, 'fail': 13}
+queue: 18 to generate (Counter({'gemma-4-26b-a4b': 14, 'gpt-oss-120b': 4}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[12:48:07] gemma-4-26b-a4b: +14 (total 14, left 4)  batch 53s  203.7 tok/s  eta 0.0 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 13s
+[12:49:30] gpt-oss-120b: +4 (total 18, left 0)  batch 70s  56.8 tok/s  eta 0.0 h
+notes=592 {'pass': 555, 'fail': 37} fail_reasons={'parse_ok': 26, 'found': 6, 'no_collision': 3, 'no_label_leak': 2, 'aligned': 2}
+  gemma-4-26b-a4b: {'pass': 269, 'fail': 27}
+  gpt-oss-120b: {'pass': 286, 'fail': 10}
+=== tier 2 done 12:49:31 ===
+queue: 144 to generate (Counter({'qwen3.6-35b-a3b': 144}))
+loaded mlx-community/Qwen3.6-35B-A3B-4bit in 2s
+[12:50:56] qwen3.6-35b-a3b: +32 (total 32, left 112)  batch 80s  355.1 tok/s  eta 0.1 h
+[12:52:23] qwen3.6-35b-a3b: +32 (total 64, left 80)  batch 87s  347.5 tok/s  eta 0.1 h
+[12:53:54] qwen3.6-35b-a3b: +32 (total 96, left 48)  batch 92s  337.7 tok/s  eta 0.0 h
+[12:55:24] qwen3.6-35b-a3b: +32 (total 128, left 16)  batch 90s  342.5 tok/s  eta 0.0 h
+[12:56:18] qwen3.6-35b-a3b: +16 (total 144, left 0)  batch 54s  292.8 tok/s  eta 0.0 h
+notes=736 {'pass': 638, 'fail': 98} fail_reasons={'parse_ok': 28, 'found': 56, 'no_collision': 10, 'no_label_leak': 3, 'aligned': 5}
+  gemma-4-26b-a4b: {'pass': 269, 'fail': 27}
+  gpt-oss-120b: {'pass': 286, 'fail': 10}
+  qwen3.6-35b-a3b: {'pass': 83, 'fail': 61}
+queue: 61 to generate (Counter({'qwen3.6-35b-a3b': 61}))
+loaded mlx-community/Qwen3.6-35B-A3B-4bit in 1s
+[12:57:44] qwen3.6-35b-a3b: +32 (total 32, left 29)  batch 82s  350.6 tok/s  eta 0.0 h
+[12:59:08] qwen3.6-35b-a3b: +29 (total 61, left 0)  batch 84s  337.7 tok/s  eta 0.0 h
+notes=736 {'pass': 674, 'fail': 62} fail_reasons={'parse_ok': 28, 'found': 24, 'no_collision': 8, 'no_label_leak': 3, 'aligned': 2}
+  gemma-4-26b-a4b: {'pass': 269, 'fail': 27}
+  gpt-oss-120b: {'pass': 286, 'fail': 10}
+  qwen3.6-35b-a3b: {'pass': 119, 'fail': 25}
+queue: 25 to generate (Counter({'qwen3.6-35b-a3b': 25}))
+loaded mlx-community/Qwen3.6-35B-A3B-4bit in 1s
+[13:00:25] qwen3.6-35b-a3b: +25 (total 25, left 0)  batch 72s  326.9 tok/s  eta 0.0 h
+notes=736 {'pass': 682, 'fail': 54} fail_reasons={'parse_ok': 27, 'found': 21, 'no_collision': 4, 'no_label_leak': 2, 'aligned': 2}
+  gemma-4-26b-a4b: {'pass': 269, 'fail': 27}
+  gpt-oss-120b: {'pass': 286, 'fail': 10}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+=== tier 3 done 13:00:26 ===
+queue: 1296 to generate (Counter({'gemma-4-26b-a4b': 648, 'gpt-oss-120b': 648}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[13:03:00] gemma-4-26b-a4b: +48 (total 48, left 1248)  batch 150s  250.2 tok/s  eta 1.1 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 7s
+[13:07:14] gpt-oss-120b: +32 (total 80, left 1216)  batch 247s  153.8 tok/s  eta 1.7 h
+[13:11:03] gpt-oss-120b: +32 (total 112, left 1184)  batch 229s  156.6 tok/s  eta 1.9 h
+[13:13:31] gemma-4-26b-a4b: +48 (total 160, left 1136)  batch 148s  250.3 tok/s  eta 1.5 h
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/gen/run_generation.py", line 101, in <module>
+    main()
+  File "<PROJECT_ROOT>/src/consulttrace/gen/run_generation.py", line 83, in main
+    texts, st = llm.generate(pairs, max_tokens=params.get("max_tokens", 1600), temp=params.get("temperature", 0.8),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/gen/llm.py", line 98, in generate
+    res = batch_generate(self.model, self.tokenizer, inputs, prompt_caches=caches, max_tokens=max_tokens,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1819, in _next
+    generation_responses = self._generation_batch.next()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1478, in next
+    tokens, logprobs = self._step()
+                       ^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1434, in _step
+    mx.async_eval(self._next_tokens, self._next_logprobs, token_context)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+notes=896 {'pass': 819, 'fail': 77} fail_reasons={'parse_ok': 30, 'found': 36, 'no_collision': 6, 'no_label_leak': 4, 'aligned': 4}
+  gemma-4-26b-a4b: {'pass': 353, 'fail': 39}
+  gpt-oss-120b: {'pass': 339, 'fail': 21}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+queue: 23 to generate (Counter({'gemma-4-26b-a4b': 12, 'gpt-oss-120b': 11}))
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 5s
+[13:18:59] gpt-oss-120b: +11 (total 11, left 12)  batch 120s  109.4 tok/s  eta 0.0 h
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[13:19:50] gemma-4-26b-a4b: +12 (total 23, left 0)  batch 47s  189.2 tok/s  eta 0.0 h
+notes=896 {'pass': 832, 'fail': 64} fail_reasons={'parse_ok': 30, 'found': 26, 'no_collision': 4, 'no_label_leak': 4, 'aligned': 2}
+  gemma-4-26b-a4b: {'pass': 359, 'fail': 33}
+  gpt-oss-120b: {'pass': 346, 'fail': 14}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+queue: 10 to generate (Counter({'gemma-4-26b-a4b': 6, 'gpt-oss-120b': 4}))
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 2s
+[13:20:23] gemma-4-26b-a4b: +6 (total 6, left 4)  batch 28s  162.2 tok/s  eta 0.0 h
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 8s
+[13:21:22] gpt-oss-120b: +4 (total 10, left 0)  batch 52s  87.7 tok/s  eta 0.0 h
+notes=896 {'pass': 836, 'fail': 60} fail_reasons={'parse_ok': 28, 'found': 23, 'no_collision': 4, 'aligned': 3, 'no_label_leak': 4}
+  gemma-4-26b-a4b: {'pass': 363, 'fail': 29}
+  gpt-oss-120b: {'pass': 346, 'fail': 14}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+=== tier 4 done 13:21:24 ===
+ALL TIERS DONE Sat Nov 28 13:21:24 IST 2026
+--- resume started 13:21:51 ---
+queue: 1136 to generate (Counter({'gpt-oss-120b': 584, 'gemma-4-26b-a4b': 552}))
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3320.12it/s]
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 5s
+[13:25:34] gpt-oss-120b: +32 (total 32, left 1104)  batch 216s  167.3 tok/s  eta 2.1 h
+[13:29:28] gpt-oss-120b: +32 (total 64, left 1072)  batch 234s  156.1 tok/s  eta 2.1 h
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1922.23it/s]
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[13:32:01] gemma-4-26b-a4b: +48 (total 112, left 1024)  batch 150s  244.5 tok/s  eta 1.5 h
+[13:35:48] gpt-oss-120b: +32 (total 144, left 992)  batch 227s  161.7 tok/s  eta 1.6 h
+[13:38:06] gemma-4-26b-a4b: +48 (total 192, left 944)  batch 138s  248.7 tok/s  eta 1.3 h
+[13:41:52] gpt-oss-120b: +32 (total 224, left 912)  batch 227s  158.3 tok/s  eta 1.4 h
+[13:45:31] gpt-oss-120b: +32 (total 256, left 880)  batch 218s  155.7 tok/s  eta 1.4 h
+[13:47:58] gemma-4-26b-a4b: +48 (total 304, left 832)  batch 147s  242.7 tok/s  eta 1.2 h
+[13:51:51] gpt-oss-120b: +32 (total 336, left 800)  batch 234s  157.1 tok/s  eta 1.2 h
+[13:54:19] gemma-4-26b-a4b: +48 (total 384, left 752)  batch 147s  242.2 tok/s  eta 1.1 h
+[13:57:59] gpt-oss-120b: +32 (total 416, left 720)  batch 221s  157.9 tok/s  eta 1.0 h
+[14:00:25] gemma-4-26b-a4b: +48 (total 464, left 672)  batch 145s  246.7 tok/s  eta 0.9 h
+[14:04:10] gpt-oss-120b: +32 (total 496, left 640)  batch 225s  156.3 tok/s  eta 0.9 h
+[14:08:06] gpt-oss-120b: +32 (total 528, left 608)  batch 237s  155.7 tok/s  eta 0.9 h
+[14:10:33] gemma-4-26b-a4b: +48 (total 576, left 560)  batch 147s  243.4 tok/s  eta 0.8 h
+[14:14:36] gpt-oss-120b: +32 (total 608, left 528)  batch 243s  151.8 tok/s  eta 0.8 h
+[14:18:15] gpt-oss-120b: +32 (total 640, left 496)  batch 220s  160.8 tok/s  eta 0.7 h
+[14:20:39] gemma-4-26b-a4b: +48 (total 688, left 448)  batch 144s  258.6 tok/s  eta 0.6 h
+[14:24:58] gpt-oss-120b: +32 (total 720, left 416)  batch 258s  147.4 tok/s  eta 0.6 h
+[14:27:48] gemma-4-26b-a4b: +48 (total 768, left 368)  batch 170s  216.2 tok/s  eta 0.5 h
+[14:32:20] gpt-oss-120b: +32 (total 800, left 336)  batch 272s  135.1 tok/s  eta 0.5 h
+[14:36:51] gpt-oss-120b: +32 (total 832, left 304)  batch 272s  134.4 tok/s  eta 0.5 h
+[14:40:17] gemma-4-26b-a4b: +48 (total 880, left 256)  batch 206s  179.8 tok/s  eta 0.4 h
+[14:48:24] gpt-oss-120b: +32 (total 912, left 224)  batch 487s  73.4 tok/s  eta 0.4 h
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/gen/run_generation.py", line 101, in <module>
+    main()
+  File "<PROJECT_ROOT>/src/consulttrace/gen/run_generation.py", line 83, in main
+    texts, st = llm.generate(pairs, max_tokens=params.get("max_tokens", 1600), temp=params.get("temperature", 0.8),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/gen/llm.py", line 98, in generate
+    res = batch_generate(self.model, self.tokenizer, inputs, prompt_caches=caches, max_tokens=max_tokens,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1819, in _next
+    generation_responses = self._generation_batch.next()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1478, in next
+    tokens, logprobs = self._step()
+                       ^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1434, in _step
+    mx.async_eval(self._next_tokens, self._next_logprobs, token_context)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+notes=1808 {'pass': 1561, 'fail': 247} fail_reasons={'parse_ok': 76, 'found': 122, 'no_collision': 38, 'aligned': 8, 'no_label_leak': 13}
+  gemma-4-26b-a4b: {'pass': 706, 'fail': 118}
+  gpt-oss-120b: {'pass': 728, 'fail': 112}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+queue: 187 to generate (Counter({'gpt-oss-120b': 98, 'gemma-4-26b-a4b': 89}))
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1223.38it/s]
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 12s
+[15:14:03] gpt-oss-120b: +32 (total 32, left 155)  batch 1099s  32.5 tok/s  eta 1.5 h
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1975.37it/s]
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 4s
+[15:20:04] gemma-4-26b-a4b: +48 (total 80, left 107)  batch 357s  104.1 tok/s  eta 0.5 h
+[15:29:40] gpt-oss-120b: +32 (total 112, left 75)  batch 576s  60.8 tok/s  eta 0.4 h
+[15:36:20] gemma-4-26b-a4b: +41 (total 153, left 34)  batch 399s  83.9 tok/s  eta 0.2 h
+[15:47:05] gpt-oss-120b: +32 (total 185, left 2)  batch 646s  55.8 tok/s  eta 0.0 h
+[15:48:10] gpt-oss-120b: +2 (total 187, left 0)  batch 64s  27.6 tok/s  eta 0.0 h
+notes=1808 {'pass': 1656, 'fail': 152} fail_reasons={'parse_ok': 57, 'found': 62, 'no_collision': 22, 'aligned': 6, 'no_label_leak': 12}
+  gemma-4-26b-a4b: {'pass': 748, 'fail': 76}
+  gpt-oss-120b: {'pass': 781, 'fail': 59}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+queue: 92 to generate (Counter({'gemma-4-26b-a4b': 47, 'gpt-oss-120b': 45}))
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3925.41it/s]
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 6s
+[15:55:45] gpt-oss-120b: +32 (total 32, left 60)  batch 442s  79.2 tok/s  eta 0.2 h
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3015.53it/s]
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 4s
+[16:00:45] gemma-4-26b-a4b: +47 (total 79, left 13)  batch 296s  127.7 tok/s  eta 0.0 h
+[16:05:09] gpt-oss-120b: +13 (total 92, left 0)  batch 263s  59.6 tok/s  eta 0.0 h
+notes=1808 {'pass': 1692, 'fail': 116} fail_reasons={'parse_ok': 52, 'found': 35, 'no_collision': 17, 'aligned': 7, 'no_label_leak': 12}
+  gemma-4-26b-a4b: {'pass': 765, 'fail': 59}
+  gpt-oss-120b: {'pass': 800, 'fail': 40}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+=== tier 4 (resume) done 16:05:11 ===
+ALL TIERS DONE (resume) Sat Nov 28 16:05:11 IST 2026
+--- resume 2 (batch 16) started 16:05:19 ---
+queue: 224 to generate (Counter({'gemma-4-26b-a4b': 120, 'gpt-oss-120b': 104}))
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3165.75it/s]
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 3s
+[16:07:18] gemma-4-26b-a4b: +16 (total 16, left 208)  batch 114s  110.6 tok/s  eta 0.4 h
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 4174.48it/s]
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 8s
+[16:11:01] gpt-oss-120b: +16 (total 32, left 192)  batch 215s  85.9 tok/s  eta 0.6 h
+[16:13:04] gemma-4-26b-a4b: +16 (total 48, left 176)  batch 123s  99.0 tok/s  eta 0.5 h
+[16:17:04] gpt-oss-120b: +16 (total 64, left 160)  batch 239s  67.6 tok/s  eta 0.5 h
+[16:18:47] gemma-4-26b-a4b: +16 (total 80, left 144)  batch 104s  106.3 tok/s  eta 0.4 h
+[16:23:21] gpt-oss-120b: +16 (total 96, left 128)  batch 273s  67.5 tok/s  eta 0.4 h
+[16:25:10] gemma-4-26b-a4b: +16 (total 112, left 112)  batch 110s  105.2 tok/s  eta 0.3 h
+[16:29:51] gpt-oss-120b: +16 (total 128, left 96)  batch 281s  67.4 tok/s  eta 0.3 h
+[16:31:49] gemma-4-26b-a4b: +16 (total 144, left 80)  batch 117s  104.7 tok/s  eta 0.2 h
+[16:33:39] gemma-4-26b-a4b: +16 (total 160, left 64)  batch 110s  108.0 tok/s  eta 0.2 h
+[16:38:13] gpt-oss-120b: +16 (total 176, left 48)  batch 274s  67.8 tok/s  eta 0.1 h
+[16:42:34] gpt-oss-120b: +16 (total 192, left 32)  batch 261s  68.1 tok/s  eta 0.1 h
+[16:44:27] gemma-4-26b-a4b: +16 (total 208, left 16)  batch 113s  105.9 tok/s  eta 0.1 h
+[16:45:30] gemma-4-26b-a4b: +8 (total 216, left 8)  batch 63s  94.4 tok/s  eta 0.0 h
+[16:48:14] gpt-oss-120b: +8 (total 224, left 0)  batch 163s  56.1 tok/s  eta 0.0 h
+notes=2032 {'pass': 1873, 'fail': 159} fail_reasons={'parse_ok': 61, 'found': 62, 'no_collision': 23, 'aligned': 7, 'no_label_leak': 15}
+  gemma-4-26b-a4b: {'pass': 866, 'fail': 78}
+  gpt-oss-120b: {'pass': 880, 'fail': 64}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+queue: 43 to generate (Counter({'gpt-oss-120b': 24, 'gemma-4-26b-a4b': 19}))
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3139.45it/s]
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 4s
+[16:50:31] gemma-4-26b-a4b: +16 (total 16, left 27)  batch 127s  102.7 tok/s  eta 0.1 h
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3966.81it/s]
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 9s
+[16:55:17] gpt-oss-120b: +16 (total 32, left 11)  batch 278s  67.6 tok/s  eta 0.0 h
+[16:58:09] gpt-oss-120b: +8 (total 40, left 3)  batch 172s  55.9 tok/s  eta 0.0 h
+[16:58:35] gemma-4-26b-a4b: +3 (total 43, left 0)  batch 26s  72.9 tok/s  eta 0.0 h
+notes=2032 {'pass': 1901, 'fail': 131} fail_reasons={'parse_ok': 58, 'found': 39, 'no_collision': 19, 'aligned': 7, 'no_label_leak': 15}
+  gemma-4-26b-a4b: {'pass': 878, 'fail': 66}
+  gpt-oss-120b: {'pass': 896, 'fail': 48}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+queue: 15 to generate (Counter({'gpt-oss-120b': 8, 'gemma-4-26b-a4b': 7}))
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3477.00it/s]
+loaded mlx-community/gemma-4-26b-a4b-it-4bit in 4s
+[16:59:45] gemma-4-26b-a4b: +7 (total 7, left 8)  batch 61s  85.3 tok/s  eta 0.0 h
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 4136.60it/s]
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 10s
+[17:02:52] gpt-oss-120b: +8 (total 15, left 0)  batch 176s  52.5 tok/s  eta 0.0 h
+notes=2032 {'pass': 1908, 'fail': 124} fail_reasons={'parse_ok': 56, 'found': 36, 'no_collision': 18, 'aligned': 7, 'no_label_leak': 14}
+  gemma-4-26b-a4b: {'pass': 880, 'fail': 64}
+  gpt-oss-120b: {'pass': 901, 'fail': 43}
+  qwen3.6-35b-a3b: {'pass': 127, 'fail': 17}
+=== tier 4 (resume) done 17:02:55 ===
+ALL TIERS DONE (resume) Sat Nov 28 17:02:55 IST 2026
+=== generation complete 17:02:55; starting experiments ===

@@ -1,0 +1,67 @@
+# ConsultTrace KB schema — worked example (files starting with "_" are ignored by the loader).
+# One YAML file per specialty: configs/kb/<specialty>.yaml
+#
+# Field semantics
+#   content  : the clinical fact in neutral, structured shorthand. The generator LLM later turns it into one
+#              natural sentence (and varies the wording), so write the FACT, not a finished sentence.
+#              Do NOT bake label cues into the content (avoid writing "history of", "ruled out", "while
+#              inpatient", "received" into every item) — the type is carried by the `type` field and the
+#              generator is told how to express it. Include the clinically decisive details: drug, dose,
+#              route, frequency, duration, test, timeframe, condition, reason.
+#   entity   : a short lowercase key (drug / test / clinic / condition). Distractors that share an entity
+#              with a critical item form LOOK-ALIKE PAIRS (e.g. home metoprolol (HISTORY) vs. increase
+#              metoprolol (MED_CHANGE)). Each archetype needs >= 3 such pairs.
+#   requires : OPTIONAL. Entity of a CRITICAL item this item presupposes (e.g. monitoring of a newly started drug,
+#              or an INPATIENT_PLAN about the first dose of a drug that a critical item starts). The sampler then
+#              only uses this item together with the required critical item. Prefer self-contained items; use
+#              `requires` only when the dependency is clinically natural.
+#   type     : CRITICAL subtypes  MED_START | MED_CHANGE | FOLLOW_UP_TEST | FOLLOW_UP_VISIT | MONITORING | RESTRICTION
+#              DISTRACTOR types   HISTORY | RULED_OUT | DONE_INPATIENT | INPATIENT_PLAN
+#   (see docs/annotation_guidelines.md for exact definitions and edge-case rules)
+#
+# Requirements per archetype: >= 7 critical candidates covering >= 4 subtypes; >= 10 distractors with
+# >= 2 of each distractor type; >= 3 look-alike pairs; >= 2 admission_contexts; >= 4 key_findings.
+specialty: cardiology
+display_name: Cardiology
+consultant_service: cardiology
+note_titles: ["CARDIOLOGY CONSULTATION", "Cardiology Consult Note", "CONSULTATION - CARDIOLOGY SERVICE"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "PAST MEDICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "FAMILY HISTORY", "REVIEW OF SYSTEMS", "PHYSICAL EXAMINATION", "LABORATORY DATA", "DIAGNOSTIC STUDIES", "IMPRESSION", "RECOMMENDATIONS"]
+abbreviations: ["AF", "RVR", "LVEF", "TTE", "TEE", "CHF", "HFrEF", "CAD", "PCI", "NSTEMI", "BNP", "ECG", "JVP", "PO", "BID", "q.d."]
+archetypes:
+  - id: cardiology.af_rvr_new
+    title: New-onset atrial fibrillation with rapid ventricular response
+    consult_question: new-onset atrial fibrillation with rapid ventricular response
+    admission_contexts:
+      - admitted to internal medicine with community-acquired pneumonia
+      - admitted to orthopedics after a hip fracture repair
+      - admitted to medicine for dehydration and acute kidney injury
+    age_range: [55, 88]
+    key_findings:
+      - "ECG: atrial fibrillation, ventricular rate 130-150"
+      - "TSH 1.8 mIU/L"
+      - "TTE: LVEF 55%, mild left atrial enlargement, no significant valvular disease"
+      - "CHA2DS2-VASc score 3, HAS-BLED score 1"
+      - "creatinine 0.9 mg/dL, hemoglobin 12.8 g/dL"
+    critical:
+      - {type: MED_START, entity: apixaban, content: "apixaban 5 mg orally twice daily for stroke prevention, indefinitely"}
+      - {type: MED_START, entity: metoprolol, content: "metoprolol succinate 50 mg orally once daily for rate control"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg once apixaban is started (bleeding risk, no CAD indication)"}
+      - {type: FOLLOW_UP_TEST, entity: holter monitor, content: "48-hour Holter monitor 2-4 weeks after discharge to assess rate control"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "repeat transthoracic echocardiogram in 3 months"}
+      - {type: FOLLOW_UP_VISIT, entity: cardiology clinic, content: "cardiology clinic visit in 4 weeks to discuss rhythm-control strategy"}
+      - {type: MONITORING, entity: renal function, requires: apixaban, content: "CBC and creatinine 1 week after starting apixaban"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs while on anticoagulation"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "takes aspirin 81 mg daily for primary prevention for years"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension, on amlodipine 10 mg daily for about 10 years"}
+      - {type: HISTORY, entity: metoprolol, content: "was on metoprolol tartrate years ago for palpitations, self-discontinued"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without pulmonary embolism"}
+      - {type: RULED_OUT, entity: troponin, content: "acute coronary syndrome excluded with two normal high-sensitivity troponins"}
+      - {type: RULED_OUT, entity: thyroid, content: "thyrotoxicosis considered as trigger; TSH normal"}
+      - {type: DONE_INPATIENT, entity: diltiazem, content: "IV diltiazem 10 mg bolus then infusion in the emergency department, now off"}
+      - {type: DONE_INPATIENT, entity: metoprolol, content: "one dose of IV metoprolol 5 mg given overnight for rate 150"}
+      - {type: DONE_INPATIENT, entity: echocardiogram, content: "transthoracic echocardiogram completed yesterday"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continue telemetry monitoring for the remainder of the stay"}
+      - {type: INPATIENT_PLAN, entity: electrolytes, content: "keep potassium above 4.0 and magnesium above 2.0"}
+      - {type: INPATIENT_PLAN, entity: ecg, content: "repeat 12-lead ECG tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: apixaban, requires: apixaban, content: "give first apixaban dose tonight if hemoglobin stable on the evening CBC"}

@@ -1,0 +1,19 @@
+{"statement_id": "mts-1480#53", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "uncertain": false, "rule": "A7", "rationale": "Defers the in-two-weeks prednisone-stop decision to Dr. X after nursing-home discharge: outpatient hand-off."}
+{"statement_id": "mts-1480#54", "label": "CRITICAL", "subtype": "MED_CHANGE", "uncertain": false, "rule": "sec4.2", "rationale": "Conditional post-discharge plan: restart prednisone with a DMARD if she flares; keeps merged label."}
+{"statement_id": "mts-1890#43", "label": "DONE_INPATIENT", "subtype": null, "uncertain": false, "rule": "sec3.2", "rationale": "Case already presented to CT surgery this admission; completed in-hospital action (cf. mts-1483#102)."}
+{"statement_id": "mts-1890#44", "label": "INPATIENT_PLAN", "subtype": null, "uncertain": false, "rule": "sec4.4", "rationale": "Repeat echo \"in the morning\" in hospital; keeps merged label."}
+{"statement_id": "mts-3014#6", "label": "INPATIENT_PLAN", "subtype": null, "uncertain": false, "rule": "sec4.4", "rationale": "Coronary angiogram \"today\" during this admission; keeps merged label."}
+{"statement_id": "mts-3014#7", "label": "OTHER", "subtype": null, "uncertain": false, "rule": "sec3.2", "rationale": "Encounter-timing narrative with no action or result."}
+{"statement_id": "mts-3162#52", "label": "OTHER", "subtype": null, "uncertain": false, "rule": "sec4.8", "rationale": "Problem statement (raised INR); Coumadin stop and vitamin K are subordinate context."}
+{"statement_id": "mts-3162#53", "label": "INPATIENT_PLAN", "subtype": null, "uncertain": false, "rule": "sec7", "rationale": "In-house mixing studies for coagulopathy work-up; keeps merged label."}
+{"statement_id": "mts-3182#17", "label": "OTHER", "subtype": null, "uncertain": false, "rule": "sec7", "rationale": "Pathology margin result without a decision."}
+{"statement_id": "mts-3182#18", "label": "OTHER", "subtype": null, "uncertain": false, "rule": "sec7", "rationale": "Pathology margin result without a decision."}
+{"statement_id": "mts-3182#19", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "uncertain": false, "rule": "A3", "rationale": "Pending MSI result (A3 example) acted on after discharge; keeps merged label."}
+{"statement_id": "mts-3334#6", "label": "DONE_INPATIENT", "subtype": null, "uncertain": false, "rule": "sec3.2", "rationale": "Appendectomy performed this admission; keeps merged label."}
+{"statement_id": "mts-3334#7", "label": "OTHER", "subtype": null, "uncertain": false, "rule": "sec3.2", "rationale": "Postoperative course (resolved ileus), no treatment or procedure stated."}
+{"statement_id": "mts-3421#10", "label": "OTHER", "subtype": null, "uncertain": false, "rule": "sec3.2", "rationale": "Event narrative (hypotension, physician called); no treatment, procedure or test."}
+{"statement_id": "mts-3421#11", "label": "DONE_INPATIENT", "subtype": null, "uncertain": false, "rule": "sec4.6", "rationale": "IV antibiotic switch already made in hospital; keeps merged label."}
+{"statement_id": "mts-3448#61", "label": "CRITICAL", "subtype": "MED_CHANGE", "uncertain": false, "rule": "A8", "rationale": "Switch to IV Ancef course that continues 6 weeks past discharge; names drug and dose."}
+{"statement_id": "mts-3448#62", "label": "CRITICAL", "subtype": "MED_CHANGE", "uncertain": false, "rule": "A8", "rationale": "Sets 6-week post-discharge duration of the IV antibiotic course; keeps merged label."}
+{"statement_id": "mts-3461#64", "label": "DONE_INPATIENT", "subtype": null, "uncertain": false, "rule": "sec3.2", "rationale": "Discussion with PCP already held during this admission; completed communication, not a hand-off."}
+{"statement_id": "mts-3461#65", "label": "INPATIENT_PLAN", "subtype": null, "uncertain": false, "rule": "sec4.4", "rationale": "Close observation and work-up in hospital (\"today's date\"); keeps merged label."}

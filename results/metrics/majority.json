@@ -1,0 +1,1296 @@
+{
+ "model": "majority",
+ "splits": {
+  "dev": {
+   "n_statements": 6224,
+   "n_critical": 608,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 608,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.09768637532133675,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 942,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.004061419432638877
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 232,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.016288310373917286
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 199,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.018938233349741606
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 255,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.014840972145260868
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 3988,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0009623275174792537
+     ]
+    }
+   },
+   "fp_planted_distractors": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 269,
+     "rate": 0.0
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 232,
+     "rate": 0.0
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 199,
+     "rate": 0.0
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 191,
+     "rate": 0.0
+    }
+   },
+   "n_notes": 190,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_group": {
+    "pulmonology": {
+     "n_critical": 104,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 29,
+     "fp_per_note": 0.0
+    },
+    "hematology_oncology": {
+     "n_critical": 109,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 33,
+     "fp_per_note": 0.0
+    },
+    "gastroenterology": {
+     "n_critical": 117,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 35,
+     "fp_per_note": 0.0
+    },
+    "neurology": {
+     "n_critical": 91,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 34,
+     "fp_per_note": 0.0
+    },
+    "nephrology": {
+     "n_critical": 88,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 28,
+     "fp_per_note": 0.0
+    },
+    "cardiology": {
+     "n_critical": 99,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 31,
+     "fp_per_note": 0.0
+    }
+   },
+   "coverage": {
+    "n_gold_statements": 6224,
+    "n_pred": 6224,
+    "n_unknown": 0,
+    "n_missing_in_predicted_notes": 0,
+    "notes_predicted": 190,
+    "notes_in_split": 190,
+    "sampled": false
+   }
+  },
+  "test_id": {
+   "n_statements": 6252,
+   "n_critical": 649,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 649,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.10380678182981445,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 935,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.004091701367633895
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 239,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.015818793458878672
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 188,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.020024132967383992
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 258,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.014670934456706867
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 3983,
+     "rate": 0.0,
+     "ci95": [
+      5.421010862427522e-20,
+      0.000963534397069782
+     ]
+    }
+   },
+   "fp_planted_distractors": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 274,
+     "rate": 0.0
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 239,
+     "rate": 0.0
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 188,
+     "rate": 0.0
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 198,
+     "rate": 0.0
+    }
+   },
+   "n_notes": 197,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_group": {
+    "neurology": {
+     "n_critical": 110,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 32,
+     "fp_per_note": 0.0
+    },
+    "gastroenterology": {
+     "n_critical": 105,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 34,
+     "fp_per_note": 0.0
+    },
+    "hematology_oncology": {
+     "n_critical": 112,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 35,
+     "fp_per_note": 0.0
+    },
+    "nephrology": {
+     "n_critical": 97,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 31,
+     "fp_per_note": 0.0
+    },
+    "pulmonology": {
+     "n_critical": 122,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 33,
+     "fp_per_note": 0.0
+    },
+    "cardiology": {
+     "n_critical": 103,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 32,
+     "fp_per_note": 0.0
+    }
+   },
+   "coverage": {
+    "n_gold_statements": 6252,
+    "n_pred": 6252,
+    "n_unknown": 0,
+    "n_missing_in_predicted_notes": 0,
+    "notes_predicted": 197,
+    "notes_in_split": 197,
+    "sampled": false
+   }
+  },
+  "test_id@llm60": {
+   "n_statements": 1905,
+   "n_critical": 193,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 193,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.10131233595800525,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 262,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.014450187331432359
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 71,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.051327952965064906
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 51,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.07004662092616488
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 80,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.04581813022522419
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 1248,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.003068646475991382
+     ]
+    }
+   },
+   "fp_planted_distractors": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 83,
+     "rate": 0.0
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 71,
+     "rate": 0.0
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 51,
+     "rate": 0.0
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 59,
+     "rate": 0.0
+    }
+   },
+   "n_notes": 60,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "test_ood_generator": {
+   "n_statements": 4698,
+   "n_critical": 393,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 393,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.08365261813537675,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 503,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.007579212027711575
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 121,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.030770698417971906
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 104,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.035621354914387775
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 230,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.016427621088551385
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 3347,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0011464161848404792
+     ]
+    }
+   },
+   "fp_planted_distractors": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 145,
+     "rate": 0.0
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 121,
+     "rate": 0.0
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 104,
+     "rate": 0.0
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 122,
+     "rate": 0.0
+    }
+   },
+   "n_notes": 114,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_group": {
+    "pulmonology": {
+     "n_critical": 64,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 19,
+     "fp_per_note": 0.0
+    },
+    "cardiology": {
+     "n_critical": 75,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 20,
+     "fp_per_note": 0.0
+    },
+    "nephrology": {
+     "n_critical": 60,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 18,
+     "fp_per_note": 0.0
+    },
+    "neurology": {
+     "n_critical": 59,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 18,
+     "fp_per_note": 0.0
+    },
+    "hematology_oncology": {
+     "n_critical": 81,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 21,
+     "fp_per_note": 0.0
+    },
+    "gastroenterology": {
+     "n_critical": 54,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 18,
+     "fp_per_note": 0.0
+    }
+   },
+   "coverage": {
+    "n_gold_statements": 4698,
+    "n_pred": 4698,
+    "n_unknown": 0,
+    "n_missing_in_predicted_notes": 0,
+    "notes_predicted": 114,
+    "notes_in_split": 114,
+    "sampled": false
+   }
+  },
+  "test_ood_generator@llm60": {
+   "n_statements": 2458,
+   "n_critical": 209,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 209,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.08502847843775427,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 265,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.014288937789882154
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 66,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.05500255783352154
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 47,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.07555760526591085
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 109,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.03404297427009551
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 1762,
+     "rate": 0.0,
+     "ci95": [
+      2.168404344971009e-19,
+      0.002175426826669739
+     ]
+    }
+   },
+   "fp_planted_distractors": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 76,
+     "rate": 0.0
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 66,
+     "rate": 0.0
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 47,
+     "rate": 0.0
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 61,
+     "rate": 0.0
+    }
+   },
+   "n_notes": 60,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "test_ood_specialty": {
+   "n_statements": 4472,
+   "n_critical": 481,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 481,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.10755813953488372,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 682,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.005601088752438443
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 159,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0235901772661976
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 144,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.025983637542296996
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 166,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.022617910294687446
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 2840,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0013507992399854614
+     ]
+    }
+   },
+   "fp_planted_distractors": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 182,
+     "rate": 0.0
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 159,
+     "rate": 0.0
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 144,
+     "rate": 0.0
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 122,
+     "rate": 0.0
+    }
+   },
+   "n_notes": 141,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_group": {
+    "psychiatry": {
+     "n_critical": 223,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 68,
+     "fp_per_note": 0.0
+    },
+    "infectious_disease": {
+     "n_critical": 258,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 73,
+     "fp_per_note": 0.0
+    }
+   },
+   "coverage": {
+    "n_gold_statements": 4472,
+    "n_pred": 4472,
+    "n_unknown": 0,
+    "n_missing_in_predicted_notes": 0,
+    "notes_predicted": 141,
+    "notes_in_split": 141,
+    "sampled": false
+   }
+  },
+  "test_ood_specialty@llm60": {
+   "n_statements": 1927,
+   "n_critical": 212,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 212,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.11001556824078879,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 286,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.01325365562305309
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 63,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.05747120044339639
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 57,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0631388357861509
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 73,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.04999200870496552
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 1236,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0030983468521548984
+     ]
+    }
+   },
+   "fp_planted_distractors": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 80,
+     "rate": 0.0
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 63,
+     "rate": 0.0
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 57,
+     "rate": 0.0
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 54,
+     "rate": 0.0
+    }
+   },
+   "n_notes": 60,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "real_dev": {
+   "n_statements": 1256,
+   "n_critical": 36,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 36,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.028662420382165606,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 247,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.015314290143376449
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 12,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2424940095530979
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 56,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.06419393766646092
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 76,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.04811358578764542
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 829,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0046124731668089535
+     ]
+    }
+   },
+   "n_notes": 20,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_group": {
+    "heldout": {
+     "n_critical": 15,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 5,
+     "fp_per_note": 0.0,
+     "ci95": {
+      "recall": [
+       0.0,
+       0.0
+      ],
+      "precision": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "f2": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "core": {
+     "n_critical": 17,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 10,
+     "fp_per_note": 0.0,
+     "ci95": {
+      "recall": [
+       0.0,
+       0.0
+      ],
+      "precision": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "f2": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "other": {
+     "n_critical": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 5,
+     "fp_per_note": 0.0,
+     "ci95": {
+      "recall": [
+       0.0,
+       0.0
+      ],
+      "precision": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "f2": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "coverage": {
+    "n_gold_statements": 1256,
+    "n_pred": 1256,
+    "n_unknown": 0,
+    "n_missing_in_predicted_notes": 0,
+    "notes_predicted": 20,
+    "notes_in_split": 20,
+    "sampled": false
+   }
+  },
+  "real_test": {
+   "n_statements": 3336,
+   "n_critical": 115,
+   "n_pred_critical": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 115,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "f2": 0.0,
+   "pr_auc": 0.03447242206235012,
+   "fp_by_type": {
+    "HISTORY": {
+     "fp": 0,
+     "n": 774,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.004938614209148541
+     ]
+    },
+    "RULED_OUT": {
+     "fp": 0,
+     "n": 38,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.09180986954097846
+     ]
+    },
+    "DONE_INPATIENT": {
+     "fp": 0,
+     "n": 162,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0231634411998606
+     ]
+    },
+    "INPATIENT_PLAN": {
+     "fp": 0,
+     "n": 170,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.022097484144556447
+     ]
+    },
+    "OTHER": {
+     "fp": 0,
+     "n": 2077,
+     "rate": 0.0,
+     "ci95": [
+      1.0842021724855044e-19,
+      0.001846108392785123
+     ]
+    }
+   },
+   "n_notes": 60,
+   "note_complete_capture": 0.0,
+   "fp_per_note": 0.0,
+   "ci95": {
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "precision": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "f2": [
+     0.0,
+     0.0
+    ]
+   },
+   "by_group": {
+    "other": {
+     "n_critical": 24,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 15,
+     "fp_per_note": 0.0,
+     "ci95": {
+      "recall": [
+       0.0,
+       0.0
+      ],
+      "precision": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "f2": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "heldout": {
+     "n_critical": 26,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 14,
+     "fp_per_note": 0.0,
+     "ci95": {
+      "recall": [
+       0.0,
+       0.0
+      ],
+      "precision": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "f2": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "core": {
+     "n_critical": 65,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f2": 0.0,
+     "n_notes": 31,
+     "fp_per_note": 0.0,
+     "ci95": {
+      "recall": [
+       0.0,
+       0.0
+      ],
+      "precision": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "f2": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "coverage": {
+    "n_gold_statements": 3336,
+    "n_pred": 3336,
+    "n_unknown": 0,
+    "n_missing_in_predicted_notes": 0,
+    "notes_predicted": 60,
+    "notes_in_split": 60,
+    "sampled": false
+   }
+  }
+ }
+}

@@ -1,0 +1,48 @@
+# Local open-weight LLMs (MLX, Apple Silicon). Keys are used everywhere as generator/validator names.
+# batch_size is the number of notes generated concurrently (the GPU is shared with other jobs).
+generators:
+  qwen3.6-35b-a3b:
+    repo: mlx-community/Qwen3.6-35B-A3B-4bit
+    family: Qwen (Alibaba), MoE 35B total / 3B active
+    temperature: 0.8
+    top_p: 0.95
+    max_tokens: 1600
+    batch_size: 32
+  gemma-4-26b-a4b:
+    repo: mlx-community/gemma-4-26b-a4b-it-4bit
+    family: Gemma (Google), MoE 26B total / 4B active
+    temperature: 0.8
+    top_p: 0.95
+    max_tokens: 1600
+    batch_size: 48
+  nemotron-3.5-30b-a3b:
+    repo: mlx-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-4bit
+    family: Nemotron (NVIDIA), MoE 30B total / 3B active
+    temperature: 0.8
+    top_p: 0.95
+    max_tokens: 1600
+    batch_size: 32
+  glm-4.7-flash:
+    repo: mlx-community/GLM-4.7-Flash-4bit
+    family: GLM (Zhipu AI), MoE
+    temperature: 0.8
+    top_p: 0.95
+    max_tokens: 1600
+    batch_size: 32
+  gpt-oss-120b:
+    repo: mlx-community/gpt-oss-120b-MXFP4-Q8
+    family: gpt-oss (OpenAI), MoE 117B total / 5.1B active, reasoning model
+    temperature: 0.8
+    top_p: 0.95
+    max_tokens: 2600
+    batch_size: 32
+    reasoning_effort: low
+  # ---- prompted-LLM baselines (never used to generate or audit data) ----
+  llama-3.3-70b:
+    repo: mlx-community/Llama-3.3-70B-Instruct-4bit
+    family: Llama (Meta), dense 70B
+    batch_size: 8
+  qwen2.5-1.5b:
+    repo: mlx-community/Qwen2.5-1.5B-Instruct-bf16
+    family: Qwen2.5 (Alibaba), dense 1.5B — base model for the planned LoRA fine-tune
+    batch_size: 16

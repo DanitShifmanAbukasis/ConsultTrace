@@ -1,0 +1,114 @@
+{
+  "n_statements_both": 4559,
+  "n_statements_total": 4559,
+  "raw_agreement_6way": 0.9809168677341522,
+  "kappa_6way": 0.9645822346196907,
+  "kappa_binary_critical": 0.9556216499872128,
+  "critical_A": 127,
+  "critical_B": 128,
+  "critical_both": 122,
+  "confusion_A_rows_B_cols": {
+    "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+    ],
+    "matrix": [
+      [
+        122,
+        1,
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        973,
+        0,
+        1,
+        0,
+        25
+      ],
+      [
+        0,
+        0,
+        46,
+        0,
+        0,
+        5
+      ],
+      [
+        0,
+        2,
+        0,
+        220,
+        0,
+        3
+      ],
+      [
+        5,
+        0,
+        0,
+        1,
+        239,
+        5
+      ],
+      [
+        1,
+        19,
+        2,
+        9,
+        4,
+        2872
+      ]
+    ]
+  },
+  "uncertain_A": 116,
+  "uncertain_B": 120,
+  "critical_positive_agreement": 0.9568627450980393,
+  "per_label": {
+    "CRITICAL": {
+      "A": 127,
+      "B": 128,
+      "both": 122,
+      "positive_agreement": 0.9568627450980393
+    },
+    "HISTORY": {
+      "A": 999,
+      "B": 995,
+      "both": 973,
+      "positive_agreement": 0.9759277833500501
+    },
+    "RULED_OUT": {
+      "A": 51,
+      "B": 48,
+      "both": 46,
+      "positive_agreement": 0.9292929292929293
+    },
+    "DONE_INPATIENT": {
+      "A": 225,
+      "B": 232,
+      "both": 220,
+      "positive_agreement": 0.962800875273523
+    },
+    "INPATIENT_PLAN": {
+      "A": 250,
+      "B": 246,
+      "both": 239,
+      "positive_agreement": 0.9637096774193549
+    },
+    "OTHER": {
+      "A": 2907,
+      "B": 2910,
+      "both": 2872,
+      "positive_agreement": 0.9874505758982294
+    }
+  },
+  "n_worklist": 214,
+  "n_label_disagreements": 87,
+  "n_binary_disagreements": 11
+}

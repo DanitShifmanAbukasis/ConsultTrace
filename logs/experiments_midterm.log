@@ -1,0 +1,864 @@
+=== [17:02:55] 1/5 completeness gate + audit + finalize (incl. KB corrections) + build datasets
+planned 2032 · with attempt 1 2032 · missing 0 · >3 attempts 0
+audit queue: 961 notes
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3638.20it/s]
+[17:05:48] audited 16/961  batch 163s  eta 2.7 h
+[17:08:21] audited 32/961  batch 153s  eta 2.6 h
+[17:10:54] audited 48/961  batch 153s  eta 2.5 h
+[17:13:22] audited 64/961  batch 148s  eta 2.4 h
+[17:16:07] audited 80/961  batch 165s  eta 2.4 h
+[17:18:40] audited 96/961  batch 153s  eta 2.3 h
+[17:21:00] audited 112/961  batch 140s  eta 2.3 h
+[17:23:46] audited 128/961  batch 166s  eta 2.2 h
+[17:26:24] audited 144/961  batch 158s  eta 2.2 h
+[17:29:03] audited 160/961  batch 159s  eta 2.2 h
+=== [17:31:42] ABORT: step 1 failed (see above); nothing else was run
+=== [17:33:15] RESTART (detached, no tee) after the 17:31 SIGTERM of the logging pipe; the audit resumes from 176 records
+=== [17:33:15] 1/5 completeness gate + audit + finalize (incl. KB corrections) + build datasets
+planned 2032 · with attempt 1 2032 · missing 0 · >3 attempts 0
+audit queue: 785 notes
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 3426.44it/s]
+[17:36:20] audited 16/785  batch 175s  eta 2.3 h
+[17:39:22] audited 32/785  batch 182s  eta 2.3 h
+[17:42:22] audited 48/785  batch 180s  eta 2.3 h
+[17:45:14] audited 64/785  batch 173s  eta 2.2 h
+[17:47:45] audited 80/785  batch 151s  eta 2.1 h
+[17:51:09] audited 96/785  batch 203s  eta 2.1 h
+[17:53:45] audited 112/785  batch 156s  eta 2.0 h
+[17:56:27] audited 128/785  batch 162s  eta 2.0 h
+[17:59:09] audited 144/785  batch 162s  eta 1.9 h
+[18:01:49] audited 160/785  batch 160s  eta 1.8 h
+[18:04:30] audited 176/785  batch 161s  eta 1.8 h
+[18:07:12] audited 192/785  batch 163s  eta 1.7 h
+[18:09:58] audited 208/785  batch 165s  eta 1.7 h
+[18:12:51] audited 224/785  batch 174s  eta 1.6 h
+[18:15:21] audited 240/785  batch 150s  eta 1.6 h
+[18:17:59] audited 256/785  batch 158s  eta 1.5 h
+[18:20:37] audited 272/785  batch 157s  eta 1.5 h
+[18:23:04] audited 288/785  batch 147s  eta 1.4 h
+[18:25:43] audited 304/785  batch 159s  eta 1.4 h
+[18:28:26] audited 320/785  batch 163s  eta 1.3 h
+[18:30:59] audited 336/785  batch 153s  eta 1.3 h
+[18:33:51] audited 352/785  batch 172s  eta 1.2 h
+[18:36:30] audited 368/785  batch 158s  eta 1.2 h
+[18:39:22] audited 384/785  batch 172s  eta 1.1 h
+[18:41:51] audited 400/785  batch 150s  eta 1.1 h
+[18:44:38] audited 416/785  batch 166s  eta 1.1 h
+[18:47:17] audited 432/785  batch 159s  eta 1.0 h
+[18:50:07] audited 448/785  batch 170s  eta 1.0 h
+[18:52:36] audited 464/785  batch 149s  eta 0.9 h
+[18:55:25] audited 480/785  batch 169s  eta 0.9 h
+[18:58:08] audited 496/785  batch 164s  eta 0.8 h
+[19:00:50] audited 512/785  batch 162s  eta 0.8 h
+[19:03:19] audited 528/785  batch 149s  eta 0.7 h
+[19:05:56] audited 544/785  batch 156s  eta 0.7 h
+[19:08:29] audited 560/785  batch 154s  eta 0.6 h
+[19:11:11] audited 576/785  batch 161s  eta 0.6 h
+[19:13:52] audited 592/785  batch 161s  eta 0.5 h
+[19:16:18] audited 608/785  batch 146s  eta 0.5 h
+[19:18:48] audited 624/785  batch 150s  eta 0.5 h
+[19:21:24] audited 640/785  batch 156s  eta 0.4 h
+[19:24:09] audited 656/785  batch 165s  eta 0.4 h
+[19:26:55] audited 672/785  batch 166s  eta 0.3 h
+[19:29:51] audited 688/785  batch 175s  eta 0.3 h
+[19:32:23] audited 704/785  batch 152s  eta 0.2 h
+[19:35:28] audited 720/785  batch 184s  eta 0.2 h
+[19:38:23] audited 736/785  batch 176s  eta 0.1 h
+[19:41:24] audited 752/785  batch 180s  eta 0.1 h
+[19:44:10] audited 768/785  batch 167s  eta 0.0 h
+[19:47:13] audited 784/785  batch 183s  eta 0.0 h
+[19:47:38] audited 785/785  batch 25s  eta 0.0 h
+audit queue: 837 notes
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3222.92it/s]
+[19:48:33] audited 24/837  batch 47s  eta 0.4 h
+[19:49:13] audited 48/837  batch 40s  eta 0.4 h
+[19:49:57] audited 72/837  batch 44s  eta 0.4 h
+[19:50:34] audited 96/837  batch 37s  eta 0.4 h
+[19:51:21] audited 120/837  batch 46s  eta 0.4 h
+[19:52:03] audited 144/837  batch 42s  eta 0.3 h
+[19:52:42] audited 168/837  batch 39s  eta 0.3 h
+[19:53:22] audited 192/837  batch 39s  eta 0.3 h
+[19:53:57] audited 216/837  batch 36s  eta 0.3 h
+[19:54:38] audited 240/837  batch 40s  eta 0.3 h
+[19:55:17] audited 264/837  batch 40s  eta 0.3 h
+[19:56:00] audited 288/837  batch 43s  eta 0.3 h
+[19:56:36] audited 312/837  batch 36s  eta 0.2 h
+[19:57:14] audited 336/837  batch 38s  eta 0.2 h
+[19:57:58] audited 360/837  batch 44s  eta 0.2 h
+[19:58:36] audited 384/837  batch 38s  eta 0.2 h
+[19:59:15] audited 408/837  batch 39s  eta 0.2 h
+[19:59:52] audited 432/837  batch 37s  eta 0.2 h
+[20:00:31] audited 456/837  batch 39s  eta 0.2 h
+[20:01:13] audited 480/837  batch 42s  eta 0.2 h
+[20:01:59] audited 504/837  batch 45s  eta 0.2 h
+[20:02:37] audited 528/837  batch 38s  eta 0.1 h
+[20:03:21] audited 552/837  batch 45s  eta 0.1 h
+[20:04:03] audited 576/837  batch 41s  eta 0.1 h
+[20:04:48] audited 600/837  batch 45s  eta 0.1 h
+[20:05:31] audited 624/837  batch 43s  eta 0.1 h
+[20:06:09] audited 648/837  batch 38s  eta 0.1 h
+[20:06:48] audited 672/837  batch 39s  eta 0.1 h
+[20:07:34] audited 696/837  batch 45s  eta 0.1 h
+[20:08:13] audited 720/837  batch 39s  eta 0.1 h
+[20:08:52] audited 744/837  batch 39s  eta 0.0 h
+[20:09:35] audited 768/837  batch 43s  eta 0.0 h
+[20:10:20] audited 792/837  batch 45s  eta 0.0 h
+[20:11:02] audited 816/837  batch 41s  eta 0.0 h
+[20:11:38] audited 837/837  batch 36s  eta 0.0 h
+{
+ "overall": {
+  "kb_relabelled_statements": 522,
+  "kb_relabelled_notes": 472,
+  "audit_planted_items_judged": 13787,
+  "audit_planted_items_judged:noncritical": 7938,
+  "audit_planted_items_judged:critical": 5849,
+  "keep": 1779,
+  "audit_binary_disagreement_items": 464,
+  "audit_binary_disagreement_items:critical": 453,
+  "flag:audit_binary_disagreement": 381,
+  "relabelled_inpatient_plan": 783,
+  "exclude": 253,
+  "excluded:validation": 124,
+  "flag:distractor_type_mismatch": 241,
+  "excluded:kb_correction:P4": 103,
+  "repaired_notes": 188,
+  "deleted_sentences": 219,
+  "audit_binary_disagreement_items:noncritical": 11,
+  "excluded:kb_correction:P8": 7,
+  "excluded:unplanted_critical": 19,
+  "audit_unparseable:gemma-4-26b-a4b": 21,
+  "flag:audit_unparseable": 21,
+  "no_audit_record": 0
+ },
+ "by_generator": {
+  "gemma-4-26b-a4b": {
+   "keep": 839,
+   "exclude": 105
+  },
+  "gpt-oss-120b": {
+   "keep": 826,
+   "exclude": 118
+  },
+  "qwen3.6-35b-a3b": {
+   "keep": 114,
+   "exclude": 30
+  }
+ }
+}
+{
+ "real_silver": {
+  "real_dev": {
+   "notes": 20,
+   "statements": 1256,
+   "critical": 36
+  },
+  "real_test": {
+   "notes": 60,
+   "statements": 3336,
+   "critical": 115
+  }
+ },
+ "synthetic": {
+  "dev": {
+   "notes": 190,
+   "statements": 6224,
+   "critical": 608
+  },
+  "test_id": {
+   "notes": 197,
+   "statements": 6252,
+   "critical": 649
+  },
+  "test_ood_generator": {
+   "notes": 114,
+   "statements": 4698,
+   "critical": 393
+  },
+  "test_ood_specialty": {
+   "notes": 141,
+   "statements": 4472,
+   "critical": 481
+  },
+  "train": {
+   "notes": 1137,
+   "statements": 37409,
+   "critical": 3746
+  }
+ }
+}
+=== [20:11:40] 2/5 lane A (classical baselines, Bio_ClinicalBERT, ablation) started in background -> logs/experiments_laneA.log
+=== [20:11:40] 3/5 lane B: prompted LLM baselines, letters, Qwen2.5-1.5B zero-shot and LoRA
+llm_llama70b_zero: 260 notes to run (llama-3.3-70b, zero-shot, 0 shots)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 3782.58it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[20:16:49] 8/260  batch 301s  eta 158 min
+[20:22:38] 16/260  batch 349s  eta 165 min
+[20:27:47] 24/260  batch 310s  eta 157 min
+[20:32:44] 32/260  batch 297s  eta 149 min
+[20:37:43] 40/260  batch 299s  eta 143 min
+[20:42:45] 48/260  batch 302s  eta 137 min
+[20:47:43] 56/260  batch 298s  eta 131 min
+[20:53:02] 64/260  batch 319s  eta 126 min
+[20:58:09] 72/260  batch 307s  eta 121 min
+[21:03:15] 80/260  batch 305s  eta 116 min
+[21:06:48] 88/260  batch 214s  eta 108 min
+[21:09:19] 96/260  batch 150s  eta 98 min
+[21:12:03] 104/260  batch 164s  eta 90 min
+[21:14:53] 112/260  batch 171s  eta 83 min
+[21:17:31] 120/260  batch 157s  eta 77 min
+[21:20:41] 128/260  batch 190s  eta 71 min
+[21:23:20] 136/260  batch 160s  eta 65 min
+[21:27:05] 144/260  batch 224s  eta 61 min
+[21:30:07] 152/260  batch 183s  eta 56 min
+[21:33:53] 160/260  batch 226s  eta 51 min
+[21:37:45] 168/260  batch 232s  eta 47 min
+[21:42:25] 176/260  batch 280s  eta 43 min
+[21:46:15] 184/260  batch 230s  eta 39 min
+[21:50:06] 192/260  batch 230s  eta 35 min
+[21:53:27] 200/260  batch 202s  eta 30 min
+[21:56:05] 208/260  batch 157s  eta 26 min
+[21:58:41] 216/260  batch 157s  eta 22 min
+[22:01:43] 224/260  batch 182s  eta 18 min
+[22:04:17] 232/260  batch 154s  eta 14 min
+[22:07:40] 240/260  batch 203s  eta 10 min
+[22:10:46] 248/260  batch 186s  eta 6 min
+[22:14:20] 256/260  batch 214s  eta 2 min
+[22:16:23] 260/260  batch 123s  eta 0 min
+llm_llama70b_few: 260 notes to run (llama-3.3-70b, few-shot, 2 shots)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1578.63it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[22:21:14] 8/260  batch 278s  eta 146 min
+[22:27:06] 16/260  batch 351s  eta 160 min
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/baselines/llm_prompt.py", line 160, in <module>
+    main()
+  File "<PROJECT_ROOT>/src/consulttrace/baselines/llm_prompt.py", line 122, in main
+    texts, st = llm.generate(pairs, max_tokens=1500 if "gpt-oss" in cfg["repo"] else 200, temp=0.0, top_p=1.0,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/gen/llm.py", line 100, in generate
+    res = batch_generate(self.model, self.tokenizer, inputs, prompt_caches=caches, max_tokens=max_tokens,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+!!! [22:31:18] failed, retrying in 120 s: .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode few --data data/processed/real_statements_silver.jsonl data/processed/synthetic_statements.jsonl --splits real_dev,real_test,test_id,test_ood_generator,test_ood_specialty --max-notes 60 --name llm_llama70b_few --batch-size 8
+llm_llama70b_few: 244 notes to run (llama-3.3-70b, few-shot, 2 shots)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 2101.84it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[22:38:27] 8/244  batch 301s  eta 148 min
+[22:43:31] 16/244  batch 304s  eta 144 min
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/baselines/llm_prompt.py", line 160, in <module>
+    main()
+  File "<PROJECT_ROOT>/src/consulttrace/baselines/llm_prompt.py", line 122, in main
+    texts, st = llm.generate(pairs, max_tokens=1500 if "gpt-oss" in cfg["repo"] else 200, temp=0.0, top_p=1.0,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/gen/llm.py", line 100, in generate
+    res = batch_generate(self.model, self.tokenizer, inputs, prompt_caches=caches, max_tokens=max_tokens,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+llm_gptoss120b_zero: 80 notes to run (gpt-oss-120b, zero-shot, 0 shots)
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 4401.39it/s]
+[22:48:58] 8/80  batch 79s  eta 12 min
+[22:50:12] 16/80  batch 74s  eta 10 min
+[22:51:29] 24/80  batch 77s  eta 9 min
+[22:52:58] 32/80  batch 89s  eta 8 min
+[22:54:11] 40/80  batch 73s  eta 7 min
+[22:55:33] 48/80  batch 81s  eta 5 min
+[22:56:49] 56/80  batch 76s  eta 4 min
+[22:58:07] 64/80  batch 78s  eta 3 min
+[22:59:13] 72/80  batch 65s  eta 1 min
+[23:00:47] 80/80  batch 95s  eta 0 min
+llm_qwen2.5-1.5b_zero: 532 notes to run (qwen2.5-1.5b, zero-shot, 0 shots)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3455.89it/s]
+[23:01:22] 16/532  batch 29s  eta 16 min
+[23:01:50] 32/532  batch 28s  eta 15 min
+[23:02:16] 48/532  batch 27s  eta 14 min
+[23:02:44] 64/532  batch 28s  eta 14 min
+[23:03:13] 80/532  batch 29s  eta 13 min
+[23:03:25] 96/532  batch 12s  eta 12 min
+[23:03:41] 112/532  batch 16s  eta 11 min
+[23:03:52] 128/532  batch 11s  eta 9 min
+[23:04:01] 144/532  batch 9s  eta 8 min
+[23:04:18] 160/532  batch 17s  eta 8 min
+[23:04:32] 176/532  batch 14s  eta 7 min
+[23:04:40] 192/532  batch 9s  eta 7 min
+[23:04:50] 208/532  batch 9s  eta 6 min
+[23:04:58] 224/532  batch 8s  eta 6 min
+[23:05:06] 240/532  batch 8s  eta 5 min
+[23:05:19] 256/532  batch 13s  eta 5 min
+[23:05:28] 272/532  batch 10s  eta 4 min
+[23:05:41] 288/532  batch 12s  eta 4 min
+[23:05:57] 304/532  batch 16s  eta 4 min
+[23:06:14] 320/532  batch 18s  eta 4 min
+[23:06:37] 336/532  batch 22s  eta 3 min
+[23:06:47] 352/532  batch 10s  eta 3 min
+[23:07:00] 368/532  batch 13s  eta 3 min
+[23:07:13] 384/532  batch 13s  eta 2 min
+[23:07:25] 400/532  batch 12s  eta 2 min
+[23:07:34] 416/532  batch 9s  eta 2 min
+[23:07:44] 432/532  batch 10s  eta 2 min
+[23:07:57] 448/532  batch 12s  eta 1 min
+[23:08:06] 464/532  batch 10s  eta 1 min
+[23:08:16] 480/532  batch 9s  eta 1 min
+[23:08:31] 496/532  batch 15s  eta 1 min
+[23:08:42] 512/532  batch 11s  eta 0 min
+[23:08:51] 528/532  batch 10s  eta 0 min
+[23:09:01] 532/532  batch 9s  eta 0 min
+llm_qwen2.5-1.5b_few: 532 notes to run (qwen2.5-1.5b, few-shot, 2 shots)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1511.40it/s]
+[23:09:21] 16/532  batch 16s  eta 9 min
+[23:09:49] 32/532  batch 28s  eta 12 min
+[23:10:11] 48/532  batch 21s  eta 11 min
+[23:10:36] 64/532  batch 25s  eta 11 min
+[23:11:04] 80/532  batch 28s  eta 11 min
+[23:11:16] 96/532  batch 11s  eta 10 min
+[23:11:29] 112/532  batch 14s  eta 9 min
+[23:11:39] 128/532  batch 10s  eta 8 min
+[23:11:48] 144/532  batch 9s  eta 7 min
+[23:11:59] 160/532  batch 10s  eta 7 min
+[23:12:17] 176/532  batch 19s  eta 6 min
+[23:12:32] 192/532  batch 15s  eta 6 min
+[23:12:49] 208/532  batch 17s  eta 6 min
+[23:12:57] 224/532  batch 8s  eta 5 min
+[23:13:05] 240/532  batch 7s  eta 5 min
+[23:13:15] 256/532  batch 10s  eta 5 min
+[23:13:24] 272/532  batch 9s  eta 4 min
+[23:13:37] 288/532  batch 13s  eta 4 min
+[23:13:53] 304/532  batch 15s  eta 4 min
+[23:14:04] 320/532  batch 11s  eta 3 min
+[23:14:29] 336/532  batch 25s  eta 3 min
+[23:14:40] 352/532  batch 11s  eta 3 min
+[23:14:52] 368/532  batch 12s  eta 3 min
+[23:15:02] 384/532  batch 10s  eta 2 min
+[23:15:14] 400/532  batch 12s  eta 2 min
+[23:15:24] 416/532  batch 10s  eta 2 min
+[23:15:34] 432/532  batch 10s  eta 2 min
+[23:15:48] 448/532  batch 14s  eta 1 min
+[23:15:59] 464/532  batch 11s  eta 1 min
+[23:16:14] 480/532  batch 15s  eta 1 min
+[23:16:25] 496/532  batch 11s  eta 1 min
+[23:16:35] 512/532  batch 9s  eta 0 min
+[23:16:45] 528/532  batch 10s  eta 0 min
+[23:16:47] 532/532  batch 3s  eta 0 min
+=== [23:16:48] lane B: Stage 2 letters pilot
+letters to write: 500
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3278.59it/s]
+[23:19:18] gemma-4-26b-a4b: 24/300 letters  batch 144s
+[23:21:34] gemma-4-26b-a4b: 48/300 letters  batch 136s
+[23:23:40] gemma-4-26b-a4b: 72/300 letters  batch 126s
+[23:25:58] gemma-4-26b-a4b: 96/300 letters  batch 138s
+[23:28:10] gemma-4-26b-a4b: 120/300 letters  batch 133s
+[23:31:24] gemma-4-26b-a4b: 144/300 letters  batch 194s
+[23:34:32] gemma-4-26b-a4b: 168/300 letters  batch 188s
+[23:36:38] gemma-4-26b-a4b: 192/300 letters  batch 126s
+[23:38:53] gemma-4-26b-a4b: 216/300 letters  batch 135s
+[23:41:18] gemma-4-26b-a4b: 240/300 letters  batch 145s
+[23:43:30] gemma-4-26b-a4b: 264/300 letters  batch 132s
+[23:45:42] gemma-4-26b-a4b: 288/300 letters  batch 132s
+[23:47:10] gemma-4-26b-a4b: 300/300 letters  batch 88s
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 2648.34it/s]
+[23:54:12] gpt-oss-120b: 24/200 letters  batch 397s
+[23:59:45] gpt-oss-120b: 48/200 letters  batch 332s
+[00:05:04] gpt-oss-120b: 72/200 letters  batch 319s
+[00:10:41] gpt-oss-120b: 96/200 letters  batch 337s
+[00:16:23] gpt-oss-120b: 120/200 letters  batch 342s
+[00:22:15] gpt-oss-120b: 144/200 letters  batch 352s
+[00:29:39] gpt-oss-120b: 168/200 letters  batch 444s
+[00:31:51] gpt-oss-120b: 192/200 letters  batch 132s
+[00:32:52] gpt-oss-120b: 200/200 letters  batch 61s
+{
+ "letters": 500,
+ "valid": 359,
+ "pairs_note_letter_rec": 1696,
+ "omitted_recs": 349,
+ "by_variant": {
+  "complete": 250,
+  "omission": 250
+ },
+ "valid_by_writer": {
+  "gemma-4-26b-a4b": "225/300",
+  "gpt-oss-120b": "134/200"
+ }
+}
+=== [00:32:53] lane B: Qwen2.5-1.5B matched zero-shot yes/no scoring (no training)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4140.02it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "n_train_examples": 16014,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 1001,
+ "mode": "zero-shot yes/no scoring (no adapter)",
+ "score_minutes": 10.895194447040558,
+ "yes_no_probability_mass": {
+  "dev": 0.9964239687148894,
+  "test_id": 0.9964747498108649,
+  "test_ood_generator": 0.9963018482621552,
+  "test_ood_specialty": 0.996324034837576,
+  "real_dev": 0.9965997551372097,
+  "real_test": 0.9965404663904965
+ },
+ "threshold": 0.4380718469619751,
+ "threshold_realdev": 0.294503390789032,
+ "dev_pr_auc": 0.5980777103443425
+}
+=== [00:43:53] lane B: Qwen2.5-1.5B + LoRA (trained on synthetic train)
++ <PROJECT_ROOT>/.venv/bin/python -m mlx_lm lora -c <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora/lora_config.yaml --model mlx-community/Qwen2.5-1.5B-Instruct-bf16 --train --data <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora/data --adapter-path <PROJECT_ROOT>/results/checkpoints/qwen2.5-1.5b_lora/adapter --iters 1001 --batch-size 16 --learning-rate 0.0001 --num-layers 16 --mask-prompt --max-seq-length 512 --seed 13 --steps-per-report 50 --steps-per-eval 200 --val-batches 25 --save-every 500
+  [1miter   train_loss     tok/s     tokens[0m
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2995.22it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "n_train_examples": 16014,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 1001,
+ "train_minutes": 29.639331165949503,
+ "score_minutes": 15.307405102252961,
+ "yes_no_probability_mass": {
+  "dev": 0.9998000125594648,
+  "test_id": 0.9998262047062146,
+  "test_ood_generator": 0.9998274117695519,
+  "test_ood_specialty": 0.9997966109453459,
+  "real_dev": 0.9998464679737,
+  "real_test": 0.9997879828480508
+ },
+ "threshold": 0.7057985067367554,
+ "threshold_realdev": 0.02931429259479046,
+ "dev_pr_auc": 0.9868355252406531
+}
+=== [01:28:55] waiting for lane A (pid 82025)
+=== [20:11:40] A1 classical baselines
+tfidf C=0.3: dev PR-AUC=0.9740
+tfidf C=1.0: dev PR-AUC=0.9796
+tfidf C=3.0: dev PR-AUC=0.9813
+tfidf C=10.0: dev PR-AUC=0.9792
+{
+ "rules_section": {
+  "threshold": 0.5,
+  "threshold_realdev": null
+ },
+ "rules_section_cues": {
+  "threshold": 0.24999999999999994,
+  "threshold_realdev": 0.45
+ },
+ "tfidf_lr": {
+  "C": 3.0,
+  "grid": {
+   "0.3": 0.9739913947169538,
+   "1.0": 0.979632324624418,
+   "3.0": 0.9813489785987538,
+   "10.0": 0.9791539009501674
+  },
+  "threshold": 0.3540201143456985,
+  "threshold_realdev": 0.11033795514783494
+ },
+ "tfidf_lr_no_distractors": {
+  "C": 3.0,
+  "threshold": 0.6310359970735299,
+  "threshold_realdev": 0.14679656895039098,
+  "n_train": 32276
+ }
+}
+=== [20:12:03] A2 Bio_ClinicalBERT (full)
+W1128 20:12:10.225000 82055 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 39991.69it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1170 loss 0.4818 (6.7 min)
+ep1 step 400/1170 loss 0.3098 (13.4 min)
+ep1 step 600/1170 loss 0.2413 (20.1 min)
+ep1 step 800/1170 loss 0.1976 (26.5 min)
+ep1 step 1000/1170 loss 0.1710 (33.6 min)
+epoch 1: train loss 0.1526  dev PR-AUC 0.9923
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.32it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.32it/s]
+ep2 step 200/1170 loss 0.0287 (48.0 min)
+ep2 step 400/1170 loss 0.0256 (54.7 min)
+ep2 step 600/1170 loss 0.0195 (61.3 min)
+ep2 step 800/1170 loss 0.0169 (67.9 min)
+ep2 step 1000/1170 loss 0.0164 (74.5 min)
+epoch 2: train loss 0.0164  dev PR-AUC 0.9949
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.28it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]
+ep3 step 200/1170 loss 0.0113 (87.8 min)
+ep3 step 400/1170 loss 0.0107 (94.2 min)
+ep3 step 600/1170 loss 0.0086 (100.9 min)
+ep3 step 800/1170 loss 0.0074 (107.1 min)
+ep3 step 1000/1170 loss 0.0061 (113.5 min)
+epoch 3: train loss 0.0056  dev PR-AUC 0.9954
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.56it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.56it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2563.52it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 138, in <module>
+    main()
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 125, in main
+    scores = {sp: predict(model, tok, rows, device, a.max_len) for sp, rows in by_split.items()}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 59, in predict
+    for b in dl:
+             ^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 57, in fetch
+    return self.collate_fn(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 47, in fn
+    enc = tok([x["a"] for x in batch], [x["b"] for x in batch], truncation="only_second", max_length=max_len,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2543, in __call__
+    encodings = self._encode_plus(
+                ^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py", line 1091, in _encode_plus
+    encodings = self._tokenizer.encode_batch(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Truncation error: Sequence to truncate too short to respect the provided max_length
+!!! [22:17:39] failed, retrying in 120 s: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bioclinicalbert --epochs 3 --seed 13
+W1128 22:19:46.901000 87253 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32937.39it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1170 loss 0.4818 (6.3 min)
+ep1 step 400/1170 loss 0.3098 (11.9 min)
+ep1 step 600/1170 loss 0.2413 (14.1 min)
+ep1 step 800/1170 loss 0.1977 (22.0 min)
+ep1 step 1000/1170 loss 0.1711 (28.5 min)
+epoch 1: train loss 0.1527  dev PR-AUC 0.9913
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.78it/s]
+ep2 step 200/1170 loss 0.0284 (35.4 min)
+ep2 step 400/1170 loss 0.0247 (38.8 min)
+ep2 step 600/1170 loss 0.0200 (41.9 min)
+ep2 step 800/1170 loss 0.0177 (45.4 min)
+ep2 step 1000/1170 loss 0.0175 (48.9 min)
+epoch 2: train loss 0.0168  dev PR-AUC 0.9935
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.86it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.85it/s]
+ep3 step 200/1170 loss 0.0085 (56.9 min)
+ep3 step 400/1170 loss 0.0105 (59.5 min)
+ep3 step 600/1170 loss 0.0085 (62.2 min)
+ep3 step 800/1170 loss 0.0074 (64.9 min)
+ep3 step 1000/1170 loss 0.0061 (67.6 min)
+epoch 3: train loss 0.0056  dev PR-AUC 0.9947
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.72it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.71it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3499.43it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 138, in <module>
+    b = {k: v.to(device) for k, v in b.items()}
+^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 125, in main
+    generator=torch.Generator().manual_seed(a.seed))
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 59, in predict
+    def predict(model, tok, rows: list[dict], device, max_len: int, bs: int = 128) -> np.ndarray:
+                 ^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 725, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/dataloader.py", line 785, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/torch/utils/data/_utils/fetch.py", line 57, in fetch
+    return self.collate_fn(data)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/src/consulttrace/models/bert_classifier.py", line 47, in fn
+    a, b = [x["a"] for x in batch], [x["b"] for x in batch]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2543, in __call__
+    encodings = self._encode_plus(
+                ^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/.venv/lib/python3.12/site-packages/transformers/tokenization_utils_tokenizers.py", line 1091, in _encode_plus
+    encodings = self._tokenizer.encode_batch(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Truncation error: Sequence to truncate too short to respect the provided max_length
+=== [23:33:17] A3 Bio_ClinicalBERT ablation: no distractors
+W1128 23:33:23.604000 89782 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 42496.13it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1009 loss 0.4267 (3.1 min)
+ep1 step 400/1009 loss 0.2464 (6.1 min)
+ep1 step 600/1009 loss 0.1766 (9.2 min)
+ep1 step 800/1009 loss 0.1421 (12.2 min)
+ep1 step 1000/1009 loss 0.1188 (15.2 min)
+epoch 1: train loss 0.1177  dev PR-AUC 0.9506
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.49it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.49it/s]
+ep2 step 200/1009 loss 0.0076 (19.5 min)
+ep2 step 400/1009 loss 0.0160 (22.9 min)
+ep2 step 600/1009 loss 0.0129 (26.4 min)
+ep2 step 800/1009 loss 0.0109 (29.9 min)
+ep2 step 1000/1009 loss 0.0116 (33.4 min)
+epoch 2: train loss 0.0115  dev PR-AUC 0.9595
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.04it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.04it/s]
+ep3 step 200/1009 loss 0.0072 (37.8 min)
+ep3 step 400/1009 loss 0.0086 (41.3 min)
+ep3 step 600/1009 loss 0.0058 (44.8 min)
+ep3 step 800/1009 loss 0.0050 (48.2 min)
+ep3 step 1000/1009 loss 0.0046 (51.4 min)
+epoch 3: train loss 0.0045  dev PR-AUC 0.9563
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8360.41it/s]
+{
+ "device": "mps",
+ "n_train": 32276,
+ "n_pos": 3746,
+ "w_pos": 7.616123865456487,
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.11772022091283886,
+   "dev_pr_auc": 0.9505822317407776,
+   "minutes": 16.20985819896062
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.0115040480125908,
+   "dev_pr_auc": 0.9595195460723391,
+   "minutes": 34.33652996619542
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.004546364725979469,
+   "dev_pr_auc": 0.9562815806709262,
+   "minutes": 52.30155885219574
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9595195460723391,
+  "epoch": 2
+ },
+ "threshold": 0.998376727104187,
+ "threshold_realdev": 0.0017430923180654645,
+ "minutes": 55.60086713631948
+}
+=== [00:29:03] lane A DONE
+=== [01:28:55] 4/5 evaluate (with prediction-coverage checks)
+majority                     dev                  R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     test_id              R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     test_id@llm60        R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     test_ood_generator   R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     test_ood_generator@llm60 R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     test_ood_specialty   R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     test_ood_specialty@llm60 R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     real_dev             R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+majority                     real_test            R=0.000 P=0.000 F1=0.000 complete=0.0 fp/note=0.0
+rules_section                dev                  R=0.873 P=0.409 F1=0.557 complete=0.6684 fp/note=4.037
+rules_section                test_id              R=0.864 P=0.402 F1=0.549 complete=0.6751 fp/note=4.239
+rules_section                test_id@llm60        R=0.886 P=0.400 F1=0.551 complete=0.7 fp/note=4.283
+rules_section                test_ood_generator   R=0.845 P=0.332 F1=0.477 complete=0.6316 fp/note=5.86
+rules_section                test_ood_generator@llm60 R=0.852 P=0.348 F1=0.494 complete=0.6333 fp/note=5.567
+rules_section                test_ood_specialty   R=0.861 P=0.440 F1=0.583 complete=0.6525 fp/note=3.73
+rules_section                test_ood_specialty@llm60 R=0.868 P=0.440 F1=0.584 complete=0.6667 fp/note=3.9
+rules_section                real_dev             R=0.861 P=0.152 F1=0.258 complete=0.6667 fp/note=8.65
+rules_section                real_test            R=0.817 P=0.209 F1=0.333 complete=0.7368 fp/note=5.933
+rules_section_cues           dev                  R=0.886 P=0.462 F1=0.607 complete=0.6684 fp/note=3.305
+rules_section_cues           test_id              R=0.889 P=0.476 F1=0.620 complete=0.6599 fp/note=3.228
+rules_section_cues           test_id@llm60        R=0.865 P=0.467 F1=0.606 complete=0.6 fp/note=3.183
+rules_section_cues           test_ood_generator   R=0.863 P=0.378 F1=0.526 complete=0.5965 fp/note=4.895
+rules_section_cues           test_ood_generator@llm60 R=0.852 P=0.389 F1=0.534 complete=0.5833 fp/note=4.667
+rules_section_cues           test_ood_specialty   R=0.784 P=0.459 F1=0.579 complete=0.4752 fp/note=3.156
+rules_section_cues           test_ood_specialty@llm60 R=0.764 P=0.450 F1=0.566 complete=0.45 fp/note=3.3
+rules_section_cues           real_dev             R=0.806 P=0.165 F1=0.274 complete=0.5 fp/note=7.35
+rules_section_cues           real_test            R=0.687 P=0.203 F1=0.313 complete=0.5263 fp/note=5.183
+rules_section_cues@realdev   real_dev             R=0.778 P=0.179 F1=0.292 complete=0.5 fp/note=6.4
+rules_section_cues@realdev   real_test            R=0.661 P=0.214 F1=0.323 complete=0.5 fp/note=4.65
+tfidf_lr                     dev                  R=0.964 P=0.882 F1=0.921 complete=0.8842 fp/note=0.411
+tfidf_lr                     test_id              R=0.949 P=0.890 F1=0.919 complete=0.8477 fp/note=0.386
+tfidf_lr                     test_id@llm60        R=0.938 P=0.900 F1=0.919 complete=0.8167 fp/note=0.333
+tfidf_lr                     test_ood_generator   R=0.947 P=0.873 F1=0.908 complete=0.8158 fp/note=0.474
+tfidf_lr                     test_ood_generator@llm60 R=0.947 P=0.892 F1=0.919 complete=0.8167 fp/note=0.4
+tfidf_lr                     test_ood_specialty   R=0.904 P=0.845 F1=0.874 complete=0.7234 fp/note=0.567
+tfidf_lr                     test_ood_specialty@llm60 R=0.915 P=0.866 F1=0.890 complete=0.7333 fp/note=0.5
+tfidf_lr                     real_dev             R=0.444 P=0.390 F1=0.416 complete=0.3333 fp/note=1.25
+tfidf_lr                     real_test            R=0.426 P=0.438 F1=0.432 complete=0.2105 fp/note=1.05
+tfidf_lr@realdev             real_dev             R=0.833 P=0.288 F1=0.429 complete=0.5833 fp/note=3.7
+tfidf_lr@realdev             real_test            R=0.609 P=0.264 F1=0.368 complete=0.3684 fp/note=3.25
+tfidf_lr_no_distractors      dev                  R=0.970 P=0.726 F1=0.830 complete=0.9105 fp/note=1.174
+tfidf_lr_no_distractors      test_id              R=0.949 P=0.738 F1=0.830 complete=0.8426 fp/note=1.112
+tfidf_lr_no_distractors      test_id@llm60        R=0.927 P=0.752 F1=0.831 complete=0.7833 fp/note=0.983
+tfidf_lr_no_distractors      test_ood_generator   R=0.944 P=0.733 F1=0.825 complete=0.8158 fp/note=1.184
+tfidf_lr_no_distractors      test_ood_generator@llm60 R=0.952 P=0.774 F1=0.854 complete=0.8333 fp/note=0.967
+tfidf_lr_no_distractors      test_ood_specialty   R=0.923 P=0.724 F1=0.812 complete=0.7801 fp/note=1.199
+tfidf_lr_no_distractors      test_ood_specialty@llm60 R=0.915 P=0.752 F1=0.826 complete=0.75 fp/note=1.067
+tfidf_lr_no_distractors      real_dev             R=0.417 P=0.326 F1=0.366 complete=0.3333 fp/note=1.55
+tfidf_lr_no_distractors      real_test            R=0.322 P=0.407 F1=0.359 complete=0.1316 fp/note=0.9
+tfidf_lr_no_distractors@realdev real_dev             R=0.806 P=0.269 F1=0.403 complete=0.5833 fp/note=3.95
+tfidf_lr_no_distractors@realdev real_test            R=0.661 P=0.258 F1=0.371 complete=0.4737 fp/note=3.65
+bioclinicalbert              dev                  R=0.990 P=0.908 F1=0.947 complete=0.9684 fp/note=0.321
+bioclinicalbert              test_id              R=0.975 P=0.900 F1=0.936 complete=0.9289 fp/note=0.355
+bioclinicalbert              test_id@llm60        R=0.974 P=0.917 F1=0.945 complete=0.9167 fp/note=0.283
+bioclinicalbert              test_ood_generator   R=0.980 P=0.887 F1=0.931 complete=0.9386 fp/note=0.43
+bioclinicalbert              test_ood_generator@llm60 R=0.986 P=0.903 F1=0.943 complete=0.95 fp/note=0.367
+bioclinicalbert              test_ood_specialty   R=0.973 P=0.799 F1=0.877 complete=0.9149 fp/note=0.837
+bioclinicalbert              test_ood_specialty@llm60 R=0.981 P=0.812 F1=0.889 complete=0.9333 fp/note=0.8
+bioclinicalbert              real_dev             R=0.611 P=0.379 F1=0.468 complete=0.4167 fp/note=1.8
+bioclinicalbert              real_test            R=0.556 P=0.337 F1=0.420 complete=0.2632 fp/note=2.1
+bioclinicalbert@realdev      real_dev             R=0.833 P=0.312 F1=0.455 complete=0.6667 fp/note=3.3
+bioclinicalbert@realdev      real_test            R=0.635 P=0.221 F1=0.327 complete=0.3947 fp/note=4.3
+bioclinicalbert_no_distractors dev                  R=0.956 P=0.860 F1=0.905 complete=0.8789 fp/note=0.5
+bioclinicalbert_no_distractors test_id              R=0.932 P=0.866 F1=0.898 complete=0.8173 fp/note=0.477
+bioclinicalbert_no_distractors test_id@llm60        R=0.907 P=0.884 F1=0.895 complete=0.7333 fp/note=0.383
+bioclinicalbert_no_distractors test_ood_generator   R=0.947 P=0.865 F1=0.904 complete=0.8246 fp/note=0.509
+bioclinicalbert_no_distractors test_ood_generator@llm60 R=0.957 P=0.877 F1=0.915 complete=0.85 fp/note=0.467
+bioclinicalbert_no_distractors test_ood_specialty   R=0.936 P=0.827 F1=0.878 complete=0.8369 fp/note=0.667
+bioclinicalbert_no_distractors test_ood_specialty@llm60 R=0.920 P=0.841 F1=0.878 complete=0.8 fp/note=0.617
+bioclinicalbert_no_distractors real_dev             R=0.333 P=0.500 F1=0.400 complete=0.25 fp/note=0.6
+bioclinicalbert_no_distractors real_test            R=0.339 P=0.494 F1=0.402 complete=0.1316 fp/note=0.667
+bioclinicalbert_no_distractors@realdev real_dev             R=0.833 P=0.316 F1=0.458 complete=0.6667 fp/note=3.25
+bioclinicalbert_no_distractors@realdev real_test            R=0.704 P=0.291 F1=0.412 complete=0.5 fp/note=3.283
+llm_llama70b_zero            test_id              R=0.881 P=0.939 F1=0.909 complete=0.6167 fp/note=0.183
+llm_llama70b_zero            test_id@llm60        R=0.881 P=0.939 F1=0.909 complete=0.6167 fp/note=0.183
+llm_llama70b_zero            test_ood_generator   R=0.866 P=0.933 F1=0.898 complete=0.55 fp/note=0.217
+llm_llama70b_zero            test_ood_generator@llm60 R=0.866 P=0.933 F1=0.898 complete=0.55 fp/note=0.217
+llm_llama70b_zero            test_ood_specialty   R=0.816 P=0.945 F1=0.876 complete=0.5 fp/note=0.167
+llm_llama70b_zero            test_ood_specialty@llm60 R=0.816 P=0.945 F1=0.876 complete=0.5 fp/note=0.167
+llm_llama70b_zero            real_dev             R=0.778 P=0.538 F1=0.636 complete=0.5 fp/note=1.2
+llm_llama70b_zero            real_test            R=0.609 P=0.620 F1=0.614 complete=0.3684 fp/note=0.717
+llm_gptoss120b_zero          real_dev             R=0.694 P=0.610 F1=0.649 complete=0.4167 fp/note=0.8
+llm_gptoss120b_zero          real_test            R=0.678 P=0.634 F1=0.655 complete=0.3947 fp/note=0.75
+llm_qwen2.5-1.5b_zero        test_id              R=0.686 P=0.415 F1=0.517 complete=0.3401 fp/note=3.188
+llm_qwen2.5-1.5b_zero        test_id@llm60        R=0.725 P=0.409 F1=0.523 complete=0.4333 fp/note=3.367
+llm_qwen2.5-1.5b_zero        test_ood_generator   R=0.718 P=0.409 F1=0.521 complete=0.4386 fp/note=3.579
+llm_qwen2.5-1.5b_zero        test_ood_generator@llm60 R=0.718 P=0.489 F1=0.581 complete=0.4 fp/note=2.617
+llm_qwen2.5-1.5b_zero        test_ood_specialty   R=0.715 P=0.476 F1=0.572 complete=0.383 fp/note=2.681
+llm_qwen2.5-1.5b_zero        test_ood_specialty@llm60 R=0.717 P=0.438 F1=0.544 complete=0.4167 fp/note=3.25
+llm_qwen2.5-1.5b_zero        real_dev             R=0.278 P=0.039 F1=0.068 complete=0.4167 fp/note=12.45
+llm_qwen2.5-1.5b_zero        real_test            R=0.530 P=0.103 F1=0.173 complete=0.4737 fp/note=8.85
+llm_qwen2.5-1.5b_few         test_id              R=0.347 P=0.473 F1=0.400 complete=0.1777 fp/note=1.274
+llm_qwen2.5-1.5b_few         test_id@llm60        R=0.352 P=0.450 F1=0.395 complete=0.1833 fp/note=1.383
+llm_qwen2.5-1.5b_few         test_ood_generator   R=0.361 P=0.418 F1=0.387 complete=0.1491 fp/note=1.737
+llm_qwen2.5-1.5b_few         test_ood_generator@llm60 R=0.373 P=0.462 F1=0.413 complete=0.1833 fp/note=1.517
+llm_qwen2.5-1.5b_few         test_ood_specialty   R=0.451 P=0.493 F1=0.471 complete=0.1702 fp/note=1.582
+llm_qwen2.5-1.5b_few         test_ood_specialty@llm60 R=0.448 P=0.426 F1=0.437 complete=0.2 fp/note=2.133
+llm_qwen2.5-1.5b_few         real_dev             R=0.111 P=0.308 F1=0.163 complete=0.1667 fp/note=0.45
+llm_qwen2.5-1.5b_few         real_test            R=0.139 P=0.099 F1=0.116 complete=0.1053 fp/note=2.433
+qwen2.5-1.5b_yesno_zero      dev                  R=0.895 P=0.438 F1=0.588 complete=0.7211 fp/note=3.668
+qwen2.5-1.5b_yesno_zero      test_id              R=0.831 P=0.486 F1=0.614 complete=0.5635 fp/note=2.888
+qwen2.5-1.5b_yesno_zero      test_id@llm60        R=0.829 P=0.510 F1=0.631 complete=0.55 fp/note=2.567
+qwen2.5-1.5b_yesno_zero      test_ood_generator   R=0.885 P=0.483 F1=0.625 complete=0.6754 fp/note=3.263
+qwen2.5-1.5b_yesno_zero      test_ood_generator@llm60 R=0.866 P=0.485 F1=0.622 complete=0.6167 fp/note=3.2
+qwen2.5-1.5b_yesno_zero      test_ood_specialty   R=0.830 P=0.483 F1=0.611 complete=0.5674 fp/note=3.028
+qwen2.5-1.5b_yesno_zero      test_ood_specialty@llm60 R=0.797 P=0.507 F1=0.620 complete=0.5167 fp/note=2.733
+qwen2.5-1.5b_yesno_zero      real_dev             R=0.472 P=0.187 F1=0.268 complete=0.25 fp/note=3.7
+qwen2.5-1.5b_yesno_zero      real_test            R=0.635 P=0.278 F1=0.386 complete=0.3947 fp/note=3.167
+qwen2.5-1.5b_yesno_zero@realdev real_dev             R=0.667 P=0.175 F1=0.278 complete=0.4167 fp/note=5.65
+qwen2.5-1.5b_yesno_zero@realdev real_test            R=0.774 P=0.218 F1=0.340 complete=0.5789 fp/note=5.333
+qwen2.5-1.5b_lora            dev                  R=0.990 P=0.915 F1=0.951 complete=0.9684 fp/note=0.295
+qwen2.5-1.5b_lora            test_id              R=0.980 P=0.938 F1=0.959 complete=0.9391 fp/note=0.213
+qwen2.5-1.5b_lora            test_id@llm60        R=0.974 P=0.969 F1=0.972 complete=0.9167 fp/note=0.1
+qwen2.5-1.5b_lora            test_ood_generator   R=0.970 P=0.936 F1=0.953 complete=0.9035 fp/note=0.228
+qwen2.5-1.5b_lora            test_ood_generator@llm60 R=0.971 P=0.953 F1=0.962 complete=0.9 fp/note=0.167
+qwen2.5-1.5b_lora            test_ood_specialty   R=0.911 P=0.903 F1=0.907 complete=0.7376 fp/note=0.333
+qwen2.5-1.5b_lora            test_ood_specialty@llm60 R=0.910 P=0.932 F1=0.921 complete=0.7 fp/note=0.233
+qwen2.5-1.5b_lora            real_dev             R=0.556 P=0.455 F1=0.500 complete=0.3333 fp/note=1.2
+qwen2.5-1.5b_lora            real_test            R=0.478 P=0.561 F1=0.516 complete=0.2368 fp/note=0.717
+qwen2.5-1.5b_lora@realdev    real_dev             R=0.889 P=0.308 F1=0.457 complete=0.6667 fp/note=3.6
+qwen2.5-1.5b_lora@realdev    real_test            R=0.852 P=0.320 F1=0.466 complete=0.6842 fp/note=3.467
+=== [01:29:01] 5/5 paired comparisons (primary ones pre-registered in configs/primary_comparisons.yaml) + dev-only error collection
+qwen2.5-1.5b_lora@realdev:qwen2.5-1.5b_yesno_zero@realdev              n_notes= 60  dRecall +0.078 [-0.026, +0.197]  dF2 +0.128 [+0.057, +0.205]  PRIMARY
+bioclinicalbert@realdev:llm_llama70b_zero                              n_notes= 60  dRecall +0.026 [-0.087, +0.133]  dF2 -0.149 [-0.243, -0.064]  PRIMARY
+skip bioclinicalbert@realdev:llm_llama70b_few: no common predictions on real_test
+bioclinicalbert@realdev:llm_gptoss120b_zero                            n_notes= 60  dRecall -0.043 [-0.144, +0.056]  dF2 -0.208 [-0.293, -0.122]
+qwen2.5-1.5b_lora@realdev:llm_llama70b_zero                            n_notes= 60  dRecall +0.243 [+0.140, +0.355]  dF2 +0.029 [-0.069, +0.122]
+bioclinicalbert@realdev:bioclinicalbert_no_distractors@realdev         n_notes= 60  dRecall -0.070 [-0.146, +0.000]  dF2 -0.087 [-0.141, -0.036]
+tfidf_lr@realdev:tfidf_lr_no_distractors@realdev                       n_notes= 60  dRecall -0.052 [-0.121, +0.008]  dF2 -0.021 [-0.070, +0.024]
+bioclinicalbert@realdev:rules_section                                  n_notes= 60  dRecall -0.183 [-0.330, -0.042]  dF2 -0.055 [-0.147, +0.040]
+bioclinicalbert@realdev:tfidf_lr@realdev                               n_notes= 60  dRecall +0.026 [-0.080, +0.128]  dF2 -0.021 [-0.094, +0.054]
+qwen2.5-1.5b_lora:qwen2.5-1.5b_yesno_zero                              n_notes=197  dRecall +0.149 [+0.120, +0.183]  dF2 +0.244 [+0.217, +0.273]
+bioclinicalbert:llm_llama70b_zero                                      n_notes= 60  dRecall +0.093 [+0.054, +0.129]  dF2 +0.070 [+0.039, +0.100]
+bioclinicalbert:bioclinicalbert_no_distractors                         n_notes=197  dRecall +0.043 [+0.027, +0.061]  dF2 +0.041 [+0.028, +0.056]
+tfidf_lr:tfidf_lr_no_distractors                                       n_notes=197  dRecall +0.000 [-0.014, +0.013]  dF2 +0.039 [+0.026, +0.051]
+bioclinicalbert:tfidf_lr                                               n_notes=197  dRecall +0.026 [+0.013, +0.040]  dF2 +0.023 [+0.011, +0.035]
+qwen2.5-1.5b_lora:qwen2.5-1.5b_yesno_zero                              n_notes=114  dRecall +0.084 [+0.052, +0.119]  dF2 +0.203 [+0.175, +0.235]
+bioclinicalbert:llm_llama70b_zero                                      n_notes= 60  dRecall +0.120 [+0.084, +0.153]  dF2 +0.089 [+0.061, +0.119]
+bioclinicalbert:bioclinicalbert_no_distractors                         n_notes=114  dRecall +0.033 [+0.016, +0.053]  dF2 +0.031 [+0.015, +0.048]
+tfidf_lr:tfidf_lr_no_distractors                                       n_notes=114  dRecall +0.003 [-0.013, +0.020]  dF2 +0.038 [+0.024, +0.053]
+bioclinicalbert:tfidf_lr                                               n_notes=114  dRecall +0.033 [+0.013, +0.053]  dF2 +0.029 [+0.011, +0.047]
+qwen2.5-1.5b_lora:qwen2.5-1.5b_yesno_zero                              n_notes=141  dRecall +0.081 [+0.040, +0.119]  dF2 +0.184 [+0.150, +0.215]
+bioclinicalbert:llm_llama70b_zero                                      n_notes= 60  dRecall +0.165 [+0.119, +0.215]  dF2 +0.103 [+0.063, +0.146]
+bioclinicalbert:bioclinicalbert_no_distractors                         n_notes=141  dRecall +0.037 [+0.013, +0.064]  dF2 +0.021 [-0.000, +0.043]
+tfidf_lr:tfidf_lr_no_distractors                                       n_notes=141  dRecall -0.019 [-0.042, +0.005]  dF2 +0.017 [-0.004, +0.037]
+bioclinicalbert:tfidf_lr                                               n_notes=141  dRecall +0.069 [+0.048, +0.091]  dF2 +0.041 [+0.022, +0.060]
+skip llm_llama70b_few: no predictions for real_dev
+590 errors written; per model: {('rules_section', 'FP'): 173, ('rules_section', 'FN'): 5, ('tfidf_lr@realdev', 'FN'): 6, ('tfidf_lr@realdev', 'FP'): 74, ('bioclinicalbert@realdev', 'FP'): 66, ('bioclinicalbert@realdev', 'FN'): 6, ('qwen2.5-1.5b_lora@realdev', 'FP'): 72, ('qwen2.5-1.5b_lora@realdev', 'FN'): 4, ('llm_llama70b_zero', 'FN'): 8, ('llm_llama70b_zero', 'FP'): 24, ('llm_gptoss120b_zero', 'FN'): 11, ('llm_gptoss120b_zero', 'FP'): 16, ('qwen2.5-1.5b_yesno_zero@realdev', 'FP'): 113, ('qwen2.5-1.5b_yesno_zero@realdev', 'FN'): 12}
+1073 errors written; per model: {('rules_section', 'FP'): 767, ('rules_section', 'FN'): 77, ('tfidf_lr', 'FP'): 78, ('tfidf_lr', 'FN'): 22, ('bioclinicalbert', 'FP'): 61, ('bioclinicalbert', 'FN'): 6, ('qwen2.5-1.5b_lora', 'FP'): 56, ('qwen2.5-1.5b_lora', 'FN'): 6}
+=== [01:29:09] DONE

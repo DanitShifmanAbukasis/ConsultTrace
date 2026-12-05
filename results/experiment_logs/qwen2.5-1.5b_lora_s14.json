@@ -1,0 +1,41 @@
+{
+ "config": {
+  "name": "qwen2.5-1.5b_lora_s14",
+  "model": "qwen2.5-1.5b",
+  "epochs": 1.0,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "num_layers": 16,
+  "rank": 8,
+  "scale": 20.0,
+  "dropout": 0.0,
+  "other_frac": 0.25,
+  "n_valid": 800,
+  "seed": 14,
+  "real_labels": "silver",
+  "train_filter": "",
+  "skip_train": false,
+  "no_adapter": false
+ },
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "n_train_examples": 15991,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 1000,
+ "train_minutes": 30.09032990137736,
+ "train_log": [
+  "\u001b[1miter   train_loss     tok/s     tokens\u001b[0m"
+ ],
+ "score_minutes": 15.821423582235973,
+ "yes_no_probability_mass": {
+  "dev": 0.99947762021024,
+  "test_id": 0.9995998419482817,
+  "test_ood_generator": 0.9994928301801678,
+  "test_ood_specialty": 0.9991853613746294,
+  "real_dev": 0.9993962285340212,
+  "real_test": 0.9990133584010229
+ },
+ "threshold": 0.562221109867096,
+ "threshold_realdev": 0.025960298255085945,
+ "dev_pr_auc": 0.9818680894787288
+}

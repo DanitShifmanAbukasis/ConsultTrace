@@ -1,0 +1,93 @@
+{
+ "policy": "dev splits only (synthetic dev, real_dev); no test split is read",
+ "systems": {
+  "bioclinicalbert": {
+   "synthetic_dev": {
+    "n": 6224,
+    "n_critical": 608,
+    "median_critical": 0.999869167804718,
+    "median_not_critical": 2.754417437245138e-05,
+    "p90_not_critical": 5.6365224736509845e-05,
+    "threshold": 0.0005508827161975205,
+    "n_false_alarms": 61,
+    "false_alarms_below_0.01": 39
+   },
+   "real_dev": {
+    "n": 1256,
+    "n_critical": 36,
+    "median_critical": 0.0151556390337646,
+    "median_not_critical": 2.8587117412826046e-05,
+    "p90_not_critical": 6.988694658502959e-05,
+    "threshold": 0.00012080804299330339,
+    "n_false_alarms": 66,
+    "false_alarms_below_0.01": 47
+   }
+  },
+  "qwen2.5-1.5b_lora": {
+   "synthetic_dev": {
+    "n": 6224,
+    "n_critical": 608,
+    "median_critical": 0.9990268647670746,
+    "median_not_critical": 6.60770274407696e-05,
+    "p90_not_critical": 0.00591641734354198,
+    "threshold": 0.7057985067367554,
+    "n_false_alarms": 56,
+    "false_alarms_below_0.01": 0
+   },
+   "real_dev": {
+    "n": 1256,
+    "n_critical": 36,
+    "median_critical": 0.7877475023269653,
+    "median_not_critical": 5.1449229431455024e-05,
+    "p90_not_critical": 0.004610218014568091,
+    "threshold": 0.02931429259479046,
+    "n_false_alarms": 72,
+    "false_alarms_below_0.01": 0
+   }
+  },
+  "qwen2.5-1.5b_yesno_zero": {
+   "synthetic_dev": {
+    "n": 6224,
+    "n_critical": 608,
+    "median_critical": 0.8177550435066223,
+    "median_not_critical": 0.026021717116236687,
+    "p90_not_critical": 0.5315461158752441,
+    "threshold": 0.4380718469619751,
+    "n_false_alarms": 697,
+    "false_alarms_below_0.01": 0
+   },
+   "real_dev": {
+    "n": 1256,
+    "n_critical": 36,
+    "median_critical": 0.3634708821773529,
+    "median_not_critical": 0.018001122400164604,
+    "p90_not_critical": 0.26932195723056795,
+    "threshold": 0.294503390789032,
+    "n_false_alarms": 113,
+    "false_alarms_below_0.01": 0
+   }
+  },
+  "tfidf_lr": {
+   "synthetic_dev": {
+    "n": 6224,
+    "n_critical": 608,
+    "median_critical": 0.98979090070468,
+    "median_not_critical": 0.0023395403776948075,
+    "p90_not_critical": 0.03212642456681797,
+    "threshold": 0.3540201143456985,
+    "n_false_alarms": 78,
+    "false_alarms_below_0.01": 0
+   },
+   "real_dev": {
+    "n": 1256,
+    "n_critical": 36,
+    "median_critical": 0.2662050070995657,
+    "median_not_critical": 0.0033860554264596317,
+    "p90_not_critical": 0.04750491169692739,
+    "threshold": 0.11033795514783494,
+    "n_false_alarms": 74,
+    "false_alarms_below_0.01": 0
+   }
+  }
+ }
+}

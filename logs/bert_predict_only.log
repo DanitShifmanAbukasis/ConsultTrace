@@ -1,0 +1,15 @@
+=== [23:33:57] predict-only for bioclinicalbert on CPU (checkpoint of the A2 retry)
+W1128 23:34:03.147000 89802 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 13591.96it/s]
+{
+ "device": "cpu",
+ "n_train": 37409,
+ "n_pos": 3746,
+ "predict_only": true,
+ "checkpoint": "results/checkpoints/bioclinicalbert",
+ "dev_pr_auc_of_checkpoint": 0.9946894551818013,
+ "threshold": 0.0005508827161975205,
+ "threshold_realdev": 0.00012080804299330339,
+ "note": "training ran in run_midterm_experiments.sh (epoch log in logs/experiments_laneA.log); its prediction step crashed on a statement longer than max_len and the saved best-epoch checkpoint was scored with --predict-only"
+}
+=== [00:20:56] exit 0

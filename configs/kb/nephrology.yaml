@@ -1,0 +1,656 @@
+# ConsultTrace clinical KB — nephrology (16 inpatient consult archetypes).
+# Labels follow docs/annotation_guidelines.md; schema follows configs/kb/_example_schema.yaml.
+specialty: nephrology
+display_name: Nephrology
+consultant_service: nephrology
+note_titles: ["NEPHROLOGY CONSULTATION", "Nephrology Consult Note", "RENAL CONSULTATION", "CONSULTATION - NEPHROLOGY SERVICE"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "PAST MEDICAL HISTORY", "PAST SURGICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "FAMILY HISTORY", "REVIEW OF SYSTEMS", "PHYSICAL EXAMINATION", "LABORATORY DATA", "URINALYSIS", "IMAGING", "IMPRESSION", "ASSESSMENT AND PLAN", "RECOMMENDATIONS"]
+abbreviations: ["AKI", "CKD", "ESRD", "eGFR", "BUN", "Cr", "BMP", "UA", "UPCR", "UACR", "FENa", "HD", "CRRT", "AVF", "RAAS", "ACEi", "ARB", "SGLT2i", "ATN", "GN", "I/O", "UF", "PTH", "NSAIDs"]
+archetypes:
+  - id: nephrology.prerenal_aki_high_output_ileostomy
+    title: Prerenal acute kidney injury from a high-output ileostomy in a patient on an ARB and a thiazide
+    consult_question: acute kidney injury with high ileostomy output
+    admission_contexts:
+      - admitted to general surgery with dehydration three weeks after a loop ileostomy
+      - readmitted to colorectal surgery 10 days after colectomy with end ileostomy
+      - admitted to internal medicine with dizziness and weakness after recent ileostomy creation
+    age_range: [30, 80]
+    key_findings:
+      - "ileostomy output 2.2-2.8 L/day over the last 48 hours"
+      - "creatinine 2.4 mg/dL (baseline 0.9 mg/dL two months ago), BUN 52 mg/dL"
+      - "urine sodium <10 mmol/L, FENa 0.2%, bland urine sediment"
+      - "BP 102/60 supine and 84/52 standing, dry mucous membranes"
+      - "potassium 3.2 mmol/L, magnesium 1.2 mg/dL, bicarbonate 18 mmol/L"
+    critical:
+      - {type: MED_CHANGE, entity: losartan, content: "hold losartan 50 mg daily until creatinine is back near baseline on the 1-week recheck"}
+      - {type: MED_CHANGE, entity: hydrochlorothiazide, content: "stop hydrochlorothiazide 25 mg daily; blood pressure to be reassessed at follow-up"}
+      - {type: MED_START, entity: oral rehydration solution, content: "oral rehydration solution with about 90 mmol/L sodium (St Mark's type), 1 L daily sipped through the day"}
+      - {type: MED_START, entity: magnesium, content: "magnesium oxide 400 mg orally at bedtime for stoma-related magnesium losses"}
+      - {type: RESTRICTION, entity: hypotonic fluids, content: "limit hypotonic drinks (water, tea, coffee, juice) to about 1 L/day while ileostomy output stays high"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs; acetaminophen for pain"}
+      - {type: MONITORING, entity: bmp, content: "BMP and magnesium 3-5 days after discharge, then weekly until stable"}
+      - {type: MONITORING, entity: ileostomy output, content: "measure ileostomy output daily at home; call if above 1.5 L/day for 2 days or dizzy on standing"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 2-3 weeks to confirm renal recovery and decide on restarting losartan"}
+    distractors:
+      - {type: HISTORY, entity: losartan, content: "losartan 50 mg daily for hypertension before admission, started in 2021"}
+      - {type: HISTORY, entity: hydrochlorothiazide, content: "hydrochlorothiazide 25 mg daily for about 6 years"}
+      - {type: HISTORY, entity: nsaids, content: "ibuprofen 400 mg a few times a week for back pain before the operation"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound with normal-sized kidneys and no hydronephrosis"}
+      - {type: RULED_OUT, entity: c. difficile, content: "stool C. difficile toxin PCR not detected"}
+      - {type: RULED_OUT, entity: bladder scan, content: "post-void residual 30 mL on bladder scan, no outlet obstruction"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 L lactated Ringer's in boluses since arrival with improvement in orthostatic symptoms"}
+      - {type: DONE_INPATIENT, entity: magnesium, content: "magnesium sulfate 2 g IV this morning"}
+      - {type: DONE_INPATIENT, entity: losartan, content: "losartan and hydrochlorothiazide held since arrival"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "IV lactated Ringer's 125 mL/h plus mL-for-mL replacement of stoma output above 1 L per day"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP and magnesium every morning until creatinine plateaus"}
+      - {type: INPATIENT_PLAN, entity: ileostomy output, content: "strict intake and output with stoma output emptied and recorded every shift"}
+      - {type: INPATIENT_PLAN, entity: oral rehydration solution, content: "trial of oral rehydration solution today while the IV fluids are weaned"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "renal team will follow daily"}
+
+  - id: nephrology.contrast_associated_aki
+    title: Contrast-associated acute kidney injury in diabetic CKD stage 3a
+    consult_question: rising creatinine after an iodinated contrast study
+    admission_contexts:
+      - admitted to cardiology with NSTEMI, treated with coronary angiography and PCI
+      - admitted to vascular surgery for critical limb ischemia, after lower-extremity angiography
+      - admitted to internal medicine with abdominal pain, after a contrast-enhanced CT of the abdomen
+    age_range: [50, 85]
+    key_findings:
+      - "creatinine 1.5 mg/dL (eGFR 44) before contrast, 2.8 mg/dL 48-72 hours after the study"
+      - "non-oliguric, urine output about 1.2 L/day"
+      - "urine microscopy with a few granular casts, no red cells or red-cell casts"
+      - "potassium 5.1 mmol/L, bicarbonate 21 mmol/L"
+      - "euvolemic on examination, lungs clear, no edema; HbA1c 8.1%"
+    critical:
+      - {type: MED_CHANGE, entity: metformin, content: "hold metformin until creatinine is back to baseline, then resume at a reduced 500 mg twice daily (baseline eGFR 44)"}
+      - {type: MED_CHANGE, entity: lisinopril, content: "hold lisinopril 20 mg daily until the 1-week creatinine check; restart if creatinine is within 0.3 mg/dL of baseline"}
+      - {type: MED_START, entity: empagliflozin, content: "empagliflozin 10 mg daily once creatinine has returned to baseline, for diabetic kidney disease"}
+      - {type: MONITORING, entity: bmp, content: "BMP 3-5 days after discharge, then weekly until creatinine returns to baseline"}
+      - {type: FOLLOW_UP_TEST, entity: uacr, content: "creatinine and urine albumin-to-creatinine ratio 3 months after the AKI to restage CKD"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 3-4 weeks"}
+      - {type: RESTRICTION, entity: iodinated contrast, content: "avoid elective iodinated contrast until kidney function has recovered; if essential, lowest dose with isotonic IV volume expansion"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+    distractors:
+      - {type: HISTORY, entity: metformin, content: "metformin 1000 mg twice daily for type 2 diabetes for 9 years"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 20 mg daily for hypertension and albuminuria before admission"}
+      - {type: HISTORY, entity: ckd, content: "CKD stage 3a from diabetic nephropathy, creatinine 1.4-1.6 mg/dL over the past 2 years"}
+      - {type: HISTORY, entity: insulin glargine, content: "insulin glargine 20 units at bedtime"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound with 10.5 cm kidneys bilaterally and no hydronephrosis"}
+      - {type: RULED_OUT, entity: atheroembolic disease, content: "no livedo reticularis, eosinophilia or low complements to suggest cholesterol emboli"}
+      - {type: RULED_OUT, entity: bladder scan, content: "post-void residual 20 mL on bladder scan"}
+      - {type: DONE_INPATIENT, entity: iodinated contrast, content: "about 150 mL of iodinated contrast with the index study"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "1 L isotonic saline after the contrast study"}
+      - {type: DONE_INPATIENT, entity: metformin, content: "metformin stopped on the day of the contrast study, correction-scale insulin since"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP every morning until creatinine peaks and starts to fall"}
+      - {type: INPATIENT_PLAN, entity: iodinated contrast, content: "no further contrast studies for the rest of this stay"}
+      - {type: INPATIENT_PLAN, entity: intake and output, content: "strict intake and output with urine output charted every 4 hours"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "renal service will continue to follow"}
+
+  - id: nephrology.ischemic_atn_after_septic_shock
+    title: Ischemic acute tubular necrosis after septic shock, recovering without dialysis
+    consult_question: acute kidney injury after septic shock
+    admission_contexts:
+      - transferred from an outside hospital ICU to internal medicine after septic shock from pneumonia
+      - transferred from an outside hospital to general surgery after sigmoid colectomy for perforated diverticulitis with septic shock
+      - transferred from an outside hospital ICU to internal medicine after urosepsis that required vasopressors
+    age_range: [40, 85]
+    key_findings:
+      - "creatinine peaked at 4.6 mg/dL and is now 4.1 mg/dL (baseline 1.0 mg/dL)"
+      - "urine microscopy with muddy brown granular casts and renal tubular epithelial cells"
+      - "urine output now 1.6 L/day after an oliguric phase"
+      - "potassium 4.6 mmol/L, bicarbonate 20 mmol/L, phosphorus 5.2 mg/dL"
+      - "off vasopressors, MAP 75-85 mmHg, afebrile"
+    critical:
+      - {type: MED_CHANGE, entity: lisinopril, content: "hold lisinopril until creatinine has stabilized on two outpatient checks; nephrology to advise on restart"}
+      - {type: MED_CHANGE, entity: furosemide, content: "stop home furosemide 20 mg daily during the polyuric recovery phase; reassess at follow-up"}
+      - {type: MED_CHANGE, entity: gabapentin, content: "reduce gabapentin from 300 mg three times daily to 100 mg twice daily (renally adjusted) until kidney function recovers"}
+      - {type: MONITORING, entity: bmp, content: "BMP and phosphorus twice weekly for 2 weeks after discharge, then weekly until creatinine plateaus"}
+      - {type: MONITORING, entity: blood pressure, requires: lisinopril, content: "home blood pressure log while lisinopril is on hold; call if readings exceed 160/100"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic within 1-2 weeks of discharge"}
+      - {type: FOLLOW_UP_TEST, entity: uacr, content: "creatinine, eGFR and urine albumin-to-creatinine ratio 3 months after the AKI to screen for new CKD"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+      - {type: RESTRICTION, entity: iodinated contrast, content: "avoid iodinated contrast and other nephrotoxins until creatinine returns to baseline"}
+    distractors:
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 10 mg daily for hypertension before this illness"}
+      - {type: HISTORY, entity: gabapentin, content: "gabapentin 300 mg three times daily for lumbar radiculopathy"}
+      - {type: HISTORY, entity: furosemide, content: "furosemide 20 mg daily for ankle edema, started last year"}
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 40 mg nightly for hyperlipidemia"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound with normal-sized kidneys and no hydronephrosis"}
+      - {type: RULED_OUT, entity: glomerulonephritis, content: "no hematuria or red-cell casts; urine protein-to-creatinine ratio 0.3 g/g"}
+      - {type: RULED_OUT, entity: rhabdomyolysis, content: "CK 210 U/L"}
+      - {type: DONE_INPATIENT, entity: norepinephrine, content: "norepinephrine infusion for about 36 hours, weaned off"}
+      - {type: DONE_INPATIENT, entity: vancomycin, content: "vancomycin stopped after the MRSA nasal PCR came back not detected"}
+      - {type: DONE_INPATIENT, entity: lisinopril, content: "lisinopril and furosemide held since the shock episode"}
+      - {type: INPATIENT_PLAN, entity: renal dosing, content: "pharmacy to renally adjust all current antibiotic and medication orders today for an estimated CrCl of 15-20 mL/min"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP and phosphorus every morning"}
+      - {type: INPATIENT_PLAN, entity: dialysis, content: "no indication for dialysis today; reassess daily"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "will continue to follow with you"}
+
+  - id: nephrology.hyperkalemia_ckd_raas_blockade
+    title: Hyperkalemia in CKD stage 3b on RAAS blockade and spironolactone
+    consult_question: hyperkalemia (potassium 6.7 mmol/L) in a patient with CKD and heart failure
+    admission_contexts:
+      - admitted to cardiology with decompensated heart failure
+      - admitted to internal medicine with community-acquired pneumonia
+      - admitted to orthopedics after a fall with a distal radius fracture
+    age_range: [55, 88]
+    key_findings:
+      - "potassium 6.7 mmol/L on admission, 5.6 mmol/L after acute treatment"
+      - "ECG on arrival with peaked T waves, QRS 96 ms"
+      - "creatinine 2.0 mg/dL (eGFR 31), bicarbonate 19 mmol/L"
+      - "glucose 168 mg/dL, HbA1c 7.6%"
+      - "BP 128/74, mild bilateral ankle edema"
+    critical:
+      - {type: MED_START, entity: sodium zirconium cyclosilicate, content: "sodium zirconium cyclosilicate 10 g orally once daily as maintenance so that lisinopril can be continued"}
+      - {type: MED_CHANGE, entity: spironolactone, content: "stop spironolactone 25 mg daily; consider re-challenge at 12.5 mg only once potassium is below 5.0"}
+      - {type: MED_CHANGE, entity: potassium chloride, content: "discontinue the potassium chloride 20 mEq daily supplement"}
+      - {type: RESTRICTION, entity: low-potassium diet, content: "low-potassium diet (about 2-3 g/day) and no potassium-based salt substitutes"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and trimethoprim-containing antibiotics (both raise potassium)"}
+      - {type: MONITORING, entity: bmp, content: "BMP 3 days after discharge, then weekly for 4 weeks"}
+      - {type: MONITORING, entity: daily weights, requires: sodium zirconium cyclosilicate, content: "daily home weights while on the binder (sodium load); report a gain of more than 2 kg in 3 days"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 2-3 weeks to review potassium and binder dose"}
+      - {type: FOLLOW_UP_VISIT, entity: heart failure clinic, content: "heart failure clinic in 1-2 weeks to decide on mineralocorticoid antagonist re-challenge"}
+    distractors:
+      - {type: HISTORY, entity: spironolactone, content: "spironolactone 25 mg daily for HFrEF (LVEF 30%) since last year"}
+      - {type: HISTORY, entity: potassium chloride, content: "potassium chloride 20 mEq daily, prescribed years ago with a higher furosemide dose"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 20 mg daily for HFrEF, continued unchanged"}
+      - {type: HISTORY, entity: nephrology follow-up, content: "diabetic nephropathy with CKD stage 3b, seen in nephrology clinic every 6 months, baseline creatinine 1.9-2.0 mg/dL"}
+      - {type: RULED_OUT, entity: pseudohyperkalemia, content: "repeat non-hemolyzed plasma potassium 6.5 mmol/L, so not pseudohyperkalemia"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound without hydronephrosis; post-void residual 40 mL"}
+      - {type: RULED_OUT, entity: rhabdomyolysis, content: "CK 140 U/L with normal LDH and haptoglobin"}
+      - {type: DONE_INPATIENT, entity: calcium gluconate, content: "calcium gluconate 1 g IV twice in the emergency department"}
+      - {type: DONE_INPATIENT, entity: insulin, content: "regular insulin 10 units IV with 25 g dextrose and nebulized albuterol 10 mg"}
+      - {type: DONE_INPATIENT, entity: sodium zirconium cyclosilicate, content: "a single 10 g dose of sodium zirconium cyclosilicate in the emergency department"}
+      - {type: DONE_INPATIENT, entity: spironolactone, content: "spironolactone and potassium chloride held since arrival"}
+      - {type: INPATIENT_PLAN, entity: sodium zirconium cyclosilicate, content: "sodium zirconium cyclosilicate 10 g three times daily for 48 hours while on telemetry"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "repeat BMP 4 hours after treatment and again tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continuous telemetry until potassium is below 5.5"}
+      - {type: INPATIENT_PLAN, entity: low-potassium diet, content: "2 g potassium renal diet on the meal trays"}
+
+  - id: nephrology.hyponatremia_siadh
+    title: Euvolemic hyponatremia from SIADH associated with an SSRI and tramadol
+    consult_question: hyponatremia (sodium 121 mmol/L) not improving with saline
+    admission_contexts:
+      - admitted to orthopedics with a hip fracture after a fall
+      - admitted to internal medicine with confusion and unsteady gait
+      - admitted to internal medicine with nausea and a fall at home
+    age_range: [60, 92]
+    key_findings:
+      - "serum sodium 121 mmol/L (134 mmol/L three months ago), serum osmolality 254 mOsm/kg"
+      - "urine osmolality 480 mOsm/kg, urine sodium 62 mmol/L"
+      - "clinically euvolemic: no orthostasis, no edema, moist mucous membranes"
+      - "glucose 104 mg/dL, creatinine 0.7 mg/dL, uric acid 2.9 mg/dL"
+      - "mild inattention without focal neurologic deficits"
+    critical:
+      - {type: MED_CHANGE, entity: sertraline, content: "stop sertraline 100 mg daily as the probable cause of SIADH; PCP or psychiatry to choose an alternative antidepressant such as mirtazapine"}
+      - {type: MED_CHANGE, entity: tramadol, content: "stop tramadol; scheduled acetaminophen up to 3 g/day for pain"}
+      - {type: MED_START, entity: urea, content: "oral urea 15 g once daily dissolved in juice"}
+      - {type: RESTRICTION, entity: fluid restriction, content: "fluid restriction of 1-1.2 L/day until sodium is normal"}
+      - {type: RESTRICTION, entity: thiazide diuretics, content: "avoid thiazide diuretics"}
+      - {type: MONITORING, entity: serum sodium, content: "serum sodium within 48-72 hours of discharge, then weekly for 4 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 2-3 weeks to review the sodium trend and SIADH treatment"}
+      - {type: FOLLOW_UP_VISIT, entity: psychiatry clinic, content: "psychiatry or primary-care visit within 2 weeks to review antidepressant therapy after the SIADH episode"}
+    distractors:
+      - {type: HISTORY, entity: sertraline, content: "sertraline 100 mg daily for depression for about 2 years"}
+      - {type: HISTORY, entity: tramadol, content: "tramadol 50 mg up to four times daily for knee osteoarthritis over the past month"}
+      - {type: HISTORY, entity: thiazide diuretics, content: "hydrochlorothiazide stopped 3 years ago after an episode of mild hyponatremia"}
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 5 mg daily for hypertension"}
+      - {type: RULED_OUT, entity: hypothyroidism, content: "TSH 2.3 mIU/L"}
+      - {type: RULED_OUT, entity: adrenal insufficiency, content: "8 AM cortisol 18 mcg/dL"}
+      - {type: RULED_OUT, entity: ct chest, content: "CT chest without a mass or mediastinal adenopathy"}
+      - {type: DONE_INPATIENT, entity: normal saline, content: "1 L normal saline in the emergency department, after which sodium fell from 123 to 121 mmol/L"}
+      - {type: DONE_INPATIENT, entity: sertraline, content: "sertraline and tramadol held since admission"}
+      - {type: DONE_INPATIENT, entity: fluid restriction, content: "fluid-restriction teaching completed with the patient and family"}
+      - {type: INPATIENT_PLAN, entity: serum sodium, content: "serum sodium every 6 hours; limit correction to 6-8 mmol/L in the first 24 hours"}
+      - {type: INPATIENT_PLAN, entity: desmopressin, content: "if sodium rises more than 8 mmol/L in 24 hours, give D5W and desmopressin 2 mcg IV"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "stop maintenance IV fluids today"}
+      - {type: INPATIENT_PLAN, entity: fluid restriction, content: "1 L/day fluid restriction on the ward with strict intake and output"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "renal team will see the patient daily"}
+
+  - id: nephrology.hypernatremia_tube_fed_elderly
+    title: Hypernatremia from free-water deficit in an elderly tube-fed patient
+    consult_question: hypernatremia (sodium 158 mmol/L)
+    admission_contexts:
+      - admitted to internal medicine from a nursing facility with aspiration pneumonia
+      - admitted to internal medicine from a nursing facility with a urinary tract infection and lethargy
+      - admitted to general surgery from a nursing facility for a dislodged PEG tube
+    age_range: [70, 95]
+    key_findings:
+      - "serum sodium 158 mmol/L (141 mmol/L one month ago); estimated free-water deficit about 4 L"
+      - "BUN 58 mg/dL, creatinine 1.3 mg/dL (baseline 0.8 mg/dL)"
+      - "heart rate 104, BP 108/64, dry mucous membranes"
+      - "facility tube-feed regimen: high-protein 1.5 kcal/mL formula at 55 mL/h"
+      - "weight 54 kg"
+    critical:
+      - {type: MED_CHANGE, entity: free-water flushes, content: "free-water flushes 250 mL via PEG every 6 hours (increased from 30 mL every 4 hours)"}
+      - {type: MED_CHANGE, entity: furosemide, content: "stop furosemide 20 mg daily (no current indication, adds to free-water loss)"}
+      - {type: MED_CHANGE, entity: lactulose, content: "stop lactulose (osmotic diarrhea adds to free-water loss)"}
+      - {type: MED_START, entity: senna, content: "senna 8.6 mg via PEG at bedtime for constipation"}
+      - {type: MONITORING, entity: serum sodium, content: "serum sodium and BMP twice weekly at the facility for 2 weeks, then weekly"}
+      - {type: MONITORING, entity: weight, content: "weekly weights and daily intake and output charting at the facility"}
+      - {type: FOLLOW_UP_VISIT, entity: dietitian, content: "facility dietitian review of the formula and protein load within 1 week"}
+      - {type: RESTRICTION, entity: free-water flushes, content: "do not stop free-water flushes when tube feeds are paused"}
+    distractors:
+      - {type: HISTORY, entity: free-water flushes, content: "PEG tube since 2023 with facility free-water flushes of 30 mL every 4 hours"}
+      - {type: HISTORY, entity: furosemide, content: "furosemide 20 mg daily started at the facility last month for ankle edema"}
+      - {type: HISTORY, entity: lactulose, content: "lactulose 20 g twice daily at the facility for constipation"}
+      - {type: HISTORY, entity: dementia, content: "advanced Alzheimer dementia, nonverbal and bedbound"}
+      - {type: RULED_OUT, entity: diabetes insipidus, content: "urine osmolality 720 mOsm/kg, arguing against diabetes insipidus"}
+      - {type: RULED_OUT, entity: hyperglycemia, content: "glucose 128 mg/dL, no osmotic diuresis"}
+      - {type: RULED_OUT, entity: hypercalcemia, content: "corrected calcium 9.3 mg/dL"}
+      - {type: DONE_INPATIENT, entity: normal saline, content: "1 L normal saline bolus in the emergency department for tachycardia and soft blood pressure"}
+      - {type: DONE_INPATIENT, entity: furosemide, content: "furosemide and lactulose held since arrival"}
+      - {type: DONE_INPATIENT, entity: d5w, content: "1 L D5W overnight"}
+      - {type: INPATIENT_PLAN, entity: d5w, content: "IV D5W at 80 mL/h, lowering sodium by no more than 10 mmol/L per 24 hours"}
+      - {type: INPATIENT_PLAN, entity: serum sodium, content: "serum sodium every 6 hours"}
+      - {type: INPATIENT_PLAN, entity: free-water flushes, content: "start 250 mL free-water flushes via PEG every 6 hours today and taper IV dextrose as enteral water is tolerated"}
+      - {type: INPATIENT_PLAN, entity: weight, content: "strict intake and output and daily bed-scale weight on the unit"}
+
+  - id: nephrology.ckd_stage4_new_diagnosis
+    title: Newly recognized CKD stage 4 from diabetic kidney disease
+    consult_question: elevated creatinine, newly identified CKD stage 4
+    admission_contexts:
+      - admitted to internal medicine with cellulitis of the left leg
+      - admitted to orthopedics with an ankle fracture after a fall
+      - admitted to internal medicine with hyperglycemia and a urinary tract infection
+    age_range: [45, 85]
+    key_findings:
+      - "creatinine 2.9 mg/dL (eGFR 22); outpatient values 2.7 and 2.8 mg/dL over the past 9 months"
+      - "urine albumin-to-creatinine ratio 1,150 mg/g"
+      - "renal ultrasound with echogenic 9.6 and 9.9 cm kidneys, no hydronephrosis"
+      - "hemoglobin 10.1 g/dL, ferritin 85 ng/mL, transferrin saturation 14%"
+      - "bicarbonate 18 mmol/L, potassium 5.0 mmol/L, phosphorus 4.9 mg/dL, PTH 168 pg/mL"
+      - "HbA1c 8.6%"
+    critical:
+      - {type: MED_START, entity: empagliflozin, content: "empagliflozin 10 mg orally once daily for kidney protection (eGFR 22 with albuminuria)"}
+      - {type: MED_CHANGE, entity: metformin, content: "stop metformin permanently (eGFR below 30)"}
+      - {type: MED_START, entity: sodium bicarbonate, content: "sodium bicarbonate 650 mg orally twice daily for metabolic acidosis (bicarbonate 18)"}
+      - {type: MED_START, entity: iron, content: "ferrous sulfate 325 mg orally every other day for iron deficiency"}
+      - {type: MONITORING, entity: bmp, content: "BMP, CBC, phosphorus and PTH in 4 weeks, before the nephrology visit"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 4 weeks for CKD stage 4 care"}
+      - {type: FOLLOW_UP_VISIT, entity: ckd education, content: "referral to kidney-failure options education (dialysis modalities, pre-emptive transplant evaluation)"}
+      - {type: FOLLOW_UP_TEST, entity: uacr, content: "repeat urine albumin-to-creatinine ratio in 3 months"}
+      - {type: RESTRICTION, entity: vein preservation, content: "preserve non-dominant arm veins: no blood draws, IV lines or PICC in that arm"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+    distractors:
+      - {type: HISTORY, entity: metformin, content: "metformin 1000 mg twice daily for type 2 diabetes for 12 years"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 40 mg daily, continued unchanged"}
+      - {type: HISTORY, entity: insulin glargine, content: "insulin glargine 24 units at bedtime"}
+      - {type: HISTORY, entity: nsaids, content: "over-the-counter naproxen most days for knee pain"}
+      - {type: RULED_OUT, entity: spep, content: "serum protein electrophoresis without a monoclonal band, free light chain ratio 1.2"}
+      - {type: RULED_OUT, entity: viral serologies, content: "hepatitis B surface antigen, hepatitis C antibody and HIV non-reactive"}
+      - {type: RULED_OUT, entity: glomerulonephritis, content: "urine sediment without red-cell casts or dysmorphic red cells"}
+      - {type: DONE_INPATIENT, entity: metformin, content: "metformin stopped on admission, correction-scale insulin since"}
+      - {type: DONE_INPATIENT, entity: iron, content: "iron sucrose 200 mg IV once this morning"}
+      - {type: DONE_INPATIENT, entity: renal ultrasound, content: "renal ultrasound completed on admission"}
+      - {type: INPATIENT_PLAN, entity: renal dosing, content: "pharmacy to renally adjust all current medication orders today for an eGFR of 22"}
+      - {type: INPATIENT_PLAN, entity: iodinated contrast, content: "no iodinated contrast or gadolinium for the rest of the stay"}
+      - {type: INPATIENT_PLAN, entity: empagliflozin, requires: empagliflozin, content: "first empagliflozin dose once eating and drinking normally, before discharge"}
+      - {type: INPATIENT_PLAN, entity: vein preservation, content: "no blood draws or IV lines in the non-dominant arm for the rest of this stay"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "will follow along"}
+
+  - id: nephrology.nephrotic_syndrome_new_onset
+    title: New-onset nephrotic syndrome with anasarca
+    consult_question: nephrotic-range proteinuria with edema and hypoalbuminemia
+    admission_contexts:
+      - admitted to internal medicine with progressive leg swelling and 9 kg weight gain
+      - admitted to cardiology for suspected heart failure, with a normal echocardiogram
+      - admitted to internal medicine with dyspnea from bilateral pleural effusions
+    age_range: [25, 75]
+    key_findings:
+      - "urine protein-to-creatinine ratio 9.8 g/g; urinalysis 4+ protein, few red cells, oval fat bodies"
+      - "serum albumin 1.9 g/dL; total cholesterol 412 mg/dL, LDL 268 mg/dL"
+      - "creatinine 1.1 mg/dL (eGFR 68)"
+      - "3+ pitting edema to the thighs with sacral edema"
+      - "BP 148/92"
+    critical:
+      - {type: MED_START, entity: losartan, content: "losartan 25 mg daily for proteinuria, titrating toward 100 mg as blood pressure and potassium allow"}
+      - {type: MED_START, entity: furosemide, content: "furosemide 40 mg orally twice daily for edema"}
+      - {type: MED_START, entity: atorvastatin, content: "atorvastatin 20 mg daily for nephrotic dyslipidemia"}
+      - {type: MED_CHANGE, entity: amlodipine, content: "stop amlodipine 10 mg daily (worsens edema); blood pressure to be managed with RAAS blockade"}
+      - {type: RESTRICTION, entity: sodium restriction, content: "dietary sodium below 2 g/day"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+      - {type: MONITORING, entity: bmp, content: "BMP 1 week after discharge to check potassium and creatinine on the new diuretic and ARB"}
+      - {type: MONITORING, entity: daily weights, content: "daily home weights; call if weight changes by more than 1 kg/day or 2 kg/week"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 1-2 weeks to review kidney biopsy and serology results and decide on immunosuppression"}
+    distractors:
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 10 mg daily for hypertension since 2022"}
+      - {type: HISTORY, entity: nsaids, content: "ibuprofen 400 mg several times a week for back pain"}
+      - {type: HISTORY, entity: levothyroxine, content: "levothyroxine 75 mcg daily for hypothyroidism"}
+      - {type: HISTORY, entity: urinalysis, content: "normal urinalysis at a work physical 2 years ago"}
+      - {type: RULED_OUT, entity: lupus, content: "ANA non-reactive with normal C3 and C4"}
+      - {type: RULED_OUT, entity: viral serologies, content: "hepatitis B, hepatitis C and HIV serologies non-reactive"}
+      - {type: RULED_OUT, entity: spep, content: "no monoclonal protein on serum immunofixation, normal free light chain ratio"}
+      - {type: RULED_OUT, entity: renal vein thrombosis, content: "renal vein Doppler with patent renal veins bilaterally"}
+      - {type: DONE_INPATIENT, entity: furosemide, content: "furosemide 80 mg IV in the emergency department with brisk diuresis"}
+      - {type: DONE_INPATIENT, entity: pla2r, content: "anti-PLA2R antibody sent, result pending"}
+      - {type: DONE_INPATIENT, entity: albumin, content: "one dose of 25% albumin followed by IV furosemide for diuretic resistance"}
+      - {type: INPATIENT_PLAN, entity: kidney biopsy, content: "ultrasound-guided kidney biopsy tomorrow morning; hold subcutaneous heparin tonight"}
+      - {type: INPATIENT_PLAN, entity: furosemide, content: "furosemide 80 mg IV twice daily targeting net negative 1-2 L/day"}
+      - {type: INPATIENT_PLAN, entity: daily weights, content: "standing weight every morning with strict intake and output"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP daily during IV diuresis"}
+
+  - id: nephrology.anca_vasculitis_rpgn
+    title: Rapidly progressive glomerulonephritis from MPO-ANCA vasculitis
+    consult_question: acute kidney injury with hematuria, proteinuria and a positive ANCA
+    admission_contexts:
+      - admitted to internal medicine with fatigue, anorexia and rising creatinine
+      - admitted to pulmonology with hemoptysis and bilateral infiltrates
+      - admitted to internal medicine with fever, arthralgias and a purpuric rash
+    age_range: [45, 85]
+    key_findings:
+      - "creatinine 3.6 mg/dL (1.0 mg/dL four months ago)"
+      - "urinalysis 3+ blood with dysmorphic red cells and red-cell casts; UPCR 1.9 g/g"
+      - "MPO-ANCA 98 U/mL, PR3-ANCA not detected"
+      - "hemoglobin 9.4 g/dL, CRP 86 mg/L"
+      - "BP 156/94, no edema, weight 72 kg"
+    critical:
+      - {type: MED_START, entity: glucocorticoids, content: "prednisone 60 mg daily after the IV pulse, then reduced-dose (PEXIVAS) taper to 5 mg daily by about week 19"}
+      - {type: MED_START, entity: trimethoprim-sulfamethoxazole, content: "trimethoprim-sulfamethoxazole single-strength 1 tablet daily for Pneumocystis prophylaxis during immunosuppression"}
+      - {type: MED_START, entity: calcium and vitamin d, requires: glucocorticoids, content: "calcium carbonate 500 mg with vitamin D3 800 IU daily for bone protection on prednisone"}
+      - {type: MED_START, entity: rituximab, content: "second rituximab 1 g IV infusion 2 weeks after the first, at the outpatient infusion center"}
+      - {type: MED_CHANGE, entity: lisinopril, content: "hold lisinopril 10 mg daily until creatinine stabilizes; restart for proteinuria at nephrology follow-up"}
+      - {type: MONITORING, entity: cbc, content: "CBC and BMP weekly for the first month after discharge"}
+      - {type: MONITORING, entity: glucose, requires: glucocorticoids, content: "fingerstick glucose once daily while the prednisone dose is 20 mg or more"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology vasculitis clinic in 1 week"}
+      - {type: RESTRICTION, entity: live vaccines, content: "no live vaccines while on rituximab and high-dose steroids"}
+    distractors:
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 10 mg daily for hypertension for about 8 years"}
+      - {type: HISTORY, entity: trimethoprim-sulfamethoxazole, content: "trimethoprim-sulfamethoxazole for a urinary infection in 2022, tolerated without reaction"}
+      - {type: HISTORY, entity: sinusitis, content: "two courses of antibiotics for sinusitis in the past year"}
+      - {type: HISTORY, entity: smoking, content: "former smoker, quit in 2015"}
+      - {type: RULED_OUT, entity: anti-gbm, content: "anti-GBM antibody not detected"}
+      - {type: RULED_OUT, entity: lupus, content: "ANA non-reactive with normal C3 and C4"}
+      - {type: RULED_OUT, entity: blood cultures, content: "two sets of blood cultures with no growth and no new murmur, endocarditis unlikely"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound with normal-sized kidneys and no hydronephrosis"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 L normal saline in the emergency department without improvement in creatinine"}
+      - {type: DONE_INPATIENT, entity: lisinopril, content: "lisinopril held since admission"}
+      - {type: DONE_INPATIENT, entity: hepatitis b serology, content: "hepatitis B surface antigen and core antibody, hepatitis C antibody and QuantiFERON drawn before immunosuppression"}
+      - {type: INPATIENT_PLAN, entity: glucocorticoids, content: "methylprednisolone 500 mg IV daily for 3 days starting today"}
+      - {type: INPATIENT_PLAN, entity: rituximab, content: "first rituximab 1 g IV once the hepatitis B serologies are back, before discharge"}
+      - {type: INPATIENT_PLAN, entity: kidney biopsy, content: "kidney biopsy tomorrow; do not delay steroids for it"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC and BMP every morning"}
+
+  - id: nephrology.obstructive_aki_ureteral_stone
+    title: Obstructive acute kidney injury from a ureteral stone in a patient with CKD stage 3a
+    consult_question: acute kidney injury with an obstructing left ureteral stone
+    admission_contexts:
+      - admitted to urology with left renal colic and vomiting
+      - admitted to internal medicine with left flank pain and acute kidney injury
+      - admitted to general surgery for suspected appendicitis, CT showing an obstructing ureteral stone
+    age_range: [30, 75]
+    key_findings:
+      - "non-contrast CT: 7 mm left ureterovesical junction stone with moderate left hydronephrosis; two small non-obstructing right renal stones"
+      - "creatinine 2.6 mg/dL (baseline 1.3 mg/dL)"
+      - "urinalysis: 50 red cells/hpf, 2-5 white cells/hpf, urine pH 6.0"
+      - "serum calcium 9.6 mg/dL, uric acid 6.1 mg/dL, bicarbonate 23 mmol/L"
+      - "afebrile, WBC 9.1 x10^9/L"
+    critical:
+      - {type: FOLLOW_UP_VISIT, entity: urology clinic, content: "urology clinic in 2-4 weeks for definitive ureteroscopy and stent removal"}
+      - {type: FOLLOW_UP_TEST, entity: 24-hour urine, content: "24-hour urine stone-risk profile on a usual diet about 6 weeks after stent removal"}
+      - {type: FOLLOW_UP_TEST, entity: stone analysis, content: "stone composition analysis of fragments retrieved at ureteroscopy"}
+      - {type: MED_START, entity: tamsulosin, content: "tamsulosin 0.4 mg daily until the stent is removed"}
+      - {type: MED_CHANGE, entity: vitamin c, content: "stop the vitamin C 1,000 mg daily supplement (oxalate precursor)"}
+      - {type: RESTRICTION, entity: fluid intake, content: "fluid intake of 2.5-3 L/day to keep urine output above 2.5 L/day"}
+      - {type: RESTRICTION, entity: stone diet, content: "dietary sodium below 2.3 g/day and moderate animal protein; do not restrict dietary calcium"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs until creatinine is back to baseline"}
+      - {type: MONITORING, entity: bmp, content: "BMP 1 week after discharge to confirm creatinine is returning to baseline"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology stone clinic once the 24-hour urine results are available"}
+    distractors:
+      - {type: HISTORY, entity: stone analysis, content: "left kidney stone passed spontaneously in 2018, never analyzed"}
+      - {type: HISTORY, entity: vitamin c, content: "vitamin C 1,000 mg daily over the counter for 2 years"}
+      - {type: HISTORY, entity: fluid intake, content: "drinks about 1 L of fluid a day while working outdoors in construction"}
+      - {type: HISTORY, entity: ckd, content: "CKD stage 3a, baseline creatinine 1.3 mg/dL"}
+      - {type: RULED_OUT, entity: urine culture, content: "urine culture with no growth"}
+      - {type: RULED_OUT, entity: uric acid stone, content: "stone density near 1,000 Hounsfield units, not consistent with uric acid"}
+      - {type: RULED_OUT, entity: pth, content: "PTH 38 pg/mL with normal calcium, no hyperparathyroidism"}
+      - {type: DONE_INPATIENT, entity: ureteral stent, content: "cystoscopy with left ureteral stent placement by urology"}
+      - {type: DONE_INPATIENT, entity: nsaids, content: "one dose of ketorolac 15 mg IV in the emergency department before the creatinine resulted"}
+      - {type: DONE_INPATIENT, entity: tamsulosin, content: "first dose of tamsulosin 0.4 mg last evening"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP tomorrow morning and daily until creatinine plateaus"}
+      - {type: INPATIENT_PLAN, entity: urine output, content: "hourly urine output for 24 hours to watch for post-obstructive diuresis; replace half of the output above 200 mL/h with 0.45% saline"}
+      - {type: INPATIENT_PLAN, entity: nsaids, content: "no ketorolac or other NSAIDs on the current analgesic orders; acetaminophen and oxycodone as needed"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "renal team will follow"}
+
+  - id: nephrology.resistant_hypertension
+    title: Resistant hypertension on three agents with hypokalemia
+    consult_question: uncontrolled hypertension despite three antihypertensive agents
+    admission_contexts:
+      - admitted to orthopedics for elective knee replacement, surgery postponed for severe hypertension
+      - admitted to internal medicine with severe headache and hypertension without end-organ damage
+      - admitted to neurology with a transient ischemic attack
+    age_range: [35, 75]
+    key_findings:
+      - "BP 198/112 on arrival and 172/100 after rest and home medications; no papilledema"
+      - "creatinine 1.1 mg/dL, potassium 3.3 mmol/L, bicarbonate 29 mmol/L"
+      - "ECG with left ventricular hypertrophy by voltage criteria"
+      - "BMI 36 kg/m2; loud snoring and witnessed apneas reported by the partner"
+      - "urine albumin-to-creatinine ratio 85 mg/g"
+    critical:
+      - {type: MED_START, entity: spironolactone, content: "spironolactone 25 mg once daily as the fourth antihypertensive agent"}
+      - {type: MED_CHANGE, entity: hydrochlorothiazide, content: "replace hydrochlorothiazide 25 mg with chlorthalidone 12.5 mg daily"}
+      - {type: MED_CHANGE, entity: amlodipine, content: "increase amlodipine from 5 mg to 10 mg daily"}
+      - {type: MONITORING, entity: blood pressure, content: "home BP readings twice daily for 2 weeks, brought to clinic; target below 130/80"}
+      - {type: MONITORING, entity: bmp, requires: spironolactone, content: "BMP (potassium and creatinine) 1-2 weeks after starting spironolactone"}
+      - {type: FOLLOW_UP_TEST, entity: sleep study, content: "outpatient polysomnography for suspected obstructive sleep apnea"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology hypertension clinic in 2-4 weeks, including review of the aldosterone and renin results"}
+      - {type: RESTRICTION, entity: sodium restriction, content: "dietary sodium below 2 g/day (DASH-style diet)"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and pseudoephedrine-containing decongestants"}
+    distractors:
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 40 mg daily, continued unchanged"}
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 5 mg daily before admission"}
+      - {type: HISTORY, entity: hydrochlorothiazide, content: "hydrochlorothiazide 25 mg daily for 5 years"}
+      - {type: HISTORY, entity: nsaids, content: "ibuprofen 600 mg most days for low back pain"}
+      - {type: RULED_OUT, entity: renal artery stenosis, content: "renal artery duplex with normal velocities bilaterally"}
+      - {type: RULED_OUT, entity: pheochromocytoma, content: "plasma free metanephrines within the reference range"}
+      - {type: RULED_OUT, entity: thyroid, content: "TSH 1.9 mIU/L"}
+      - {type: DONE_INPATIENT, entity: aldosterone-renin ratio, content: "plasma aldosterone and renin activity drawn this morning, before any mineralocorticoid antagonist"}
+      - {type: DONE_INPATIENT, entity: labetalol, content: "one dose of oral labetalol 200 mg in the emergency department"}
+      - {type: DONE_INPATIENT, entity: potassium chloride, content: "potassium chloride 40 mEq orally for potassium 3.3"}
+      - {type: INPATIENT_PLAN, entity: blood pressure, content: "BP checks every 4 hours; lower gradually to below 160/100 over 24-48 hours, no IV antihypertensives unless symptomatic"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "repeat BMP tomorrow morning after potassium repletion"}
+      - {type: INPATIENT_PLAN, entity: spironolactone, requires: spironolactone, content: "first spironolactone dose tonight, after the aldosterone and renin sample"}
+      - {type: INPATIENT_PLAN, entity: sleep study, content: "overnight pulse oximetry tonight"}
+
+  - id: nephrology.esrd_hemodialysis_missed_sessions
+    title: ESRD on hemodialysis with volume overload and hyperkalemia after missed sessions
+    consult_question: hemodialysis management for volume overload and hyperkalemia
+    admission_contexts:
+      - admitted to internal medicine with dyspnea and hypoxemia after missing two dialysis sessions
+      - admitted to cardiology with chest pressure and pulmonary edema
+      - admitted to internal medicine after a fall at home, last dialysis 5 days earlier
+    age_range: [30, 80]
+    key_findings:
+      - "last outpatient hemodialysis 5 days ago after two missed sessions"
+      - "potassium 6.4 mmol/L, bicarbonate 16 mmol/L, phosphorus 7.8 mg/dL"
+      - "weight 6 kg above the outpatient dry weight; JVP 12 cm, bibasilar crackles, 2+ leg edema"
+      - "chest X-ray with interstitial edema and small bilateral effusions"
+      - "left brachiocephalic AV fistula with a good thrill and bruit"
+      - "hemoglobin 9.2 g/dL, albumin 3.4 g/dL"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: hemodialysis, content: "extra outpatient hemodialysis session within 2 days of discharge, then the usual Monday-Wednesday-Friday schedule"}
+      - {type: MED_CHANGE, entity: hemodialysis, content: "extend outpatient hemodialysis time from 3.5 to 4 hours per session"}
+      - {type: MED_CHANGE, entity: dry weight, content: "new target dry weight 78.5 kg (1.5 kg below the previous target), to be challenged further as tolerated"}
+      - {type: MED_CHANGE, entity: sevelamer, content: "increase sevelamer carbonate from 800 mg to 1,600 mg three times daily with meals"}
+      - {type: RESTRICTION, entity: fluid restriction, content: "fluid restriction of 1-1.2 L/day, aiming for interdialytic weight gain below 2 kg"}
+      - {type: RESTRICTION, entity: low-potassium diet, content: "low-potassium diet (about 2 g/day) with no salt substitutes"}
+      - {type: MONITORING, entity: potassium, content: "potassium and phosphorus with the first outpatient dialysis labs, then monthly"}
+      - {type: FOLLOW_UP_VISIT, entity: social work, content: "dialysis unit social work referral to address the transportation problems behind the missed sessions"}
+      - {type: FOLLOW_UP_VISIT, entity: renal dietitian, content: "outpatient renal dietitian review within 2 weeks"}
+    distractors:
+      - {type: HISTORY, entity: hemodialysis, content: "ESRD from diabetic nephropathy, in-center hemodialysis Monday-Wednesday-Friday since 2019, 3.5-hour sessions"}
+      - {type: HISTORY, entity: sevelamer, content: "sevelamer carbonate 800 mg three times daily with meals"}
+      - {type: HISTORY, entity: dry weight, content: "outpatient estimated dry weight 80 kg"}
+      - {type: HISTORY, entity: cinacalcet, content: "cinacalcet 30 mg daily for secondary hyperparathyroidism"}
+      - {type: RULED_OUT, entity: acute coronary syndrome, content: "serial troponins flat at the patient's baseline, no ischemic ECG changes"}
+      - {type: RULED_OUT, entity: pneumonia, content: "no fever, procalcitonin 0.1 ng/mL, no focal consolidation"}
+      - {type: RULED_OUT, entity: av fistula, content: "fistula stenosis unlikely: strong thrill and blood flow 400 mL/min at the last outpatient run"}
+      - {type: DONE_INPATIENT, entity: hemodialysis, content: "urgent hemodialysis overnight via the fistula with 3.5 L of ultrafiltration"}
+      - {type: DONE_INPATIENT, entity: calcium gluconate, content: "calcium gluconate 1 g IV and insulin with dextrose in the emergency department"}
+      - {type: DONE_INPATIENT, entity: bipap, content: "BiPAP for 3 hours in the emergency department, now on 2 L nasal cannula"}
+      - {type: INPATIENT_PLAN, entity: hemodialysis, content: "second hemodialysis session tomorrow with an ultrafiltration goal of 2-2.5 L"}
+      - {type: INPATIENT_PLAN, entity: fluid restriction, content: "1 L/day fluid restriction and 2 g potassium renal diet on the ward"}
+      - {type: INPATIENT_PLAN, entity: potassium, content: "repeat potassium 6 hours after dialysis"}
+      - {type: INPATIENT_PLAN, entity: sevelamer, requires: sevelamer, content: "sevelamer 1,600 mg with each meal starting today"}
+
+  - id: nephrology.kidney_transplant_aki_tacrolimus
+    title: AKI in a kidney transplant recipient with diarrhea and a supratherapeutic tacrolimus level
+    consult_question: acute kidney injury in a kidney transplant recipient
+    admission_contexts:
+      - admitted to internal medicine with 4 days of diarrhea and vomiting
+      - admitted to internal medicine with fever and diarrhea
+      - admitted to general surgery with abdominal pain and diarrhea, CT without surgical pathology
+    age_range: [25, 75]
+    key_findings:
+      - "creatinine 2.5 mg/dL (baseline 1.3-1.4 mg/dL)"
+      - "tacrolimus trough 17.9 ng/mL (target 5-8 ng/mL)"
+      - "potassium 5.6 mmol/L, bicarbonate 17 mmol/L, magnesium 1.2 mg/dL"
+      - "orthostatic tachycardia and dry mucous membranes"
+      - "fine bilateral hand tremor"
+    critical:
+      - {type: MED_CHANGE, entity: tacrolimus, content: "new tacrolimus dose 2 mg twice daily (reduced from 3 mg twice daily)"}
+      - {type: MONITORING, entity: tacrolimus level, content: "12-hour tacrolimus trough with BMP and magnesium 3-5 days after discharge"}
+      - {type: MED_CHANGE, entity: mycophenolate, content: "reduce mycophenolate mofetil from 1,000 mg to 500 mg twice daily until diarrhea resolves; transplant clinic to re-escalate"}
+      - {type: MED_START, entity: magnesium, content: "magnesium oxide 400 mg twice daily once the diarrhea has settled"}
+      - {type: MED_START, entity: sodium bicarbonate, content: "sodium bicarbonate 650 mg three times daily for a bicarbonate of 17"}
+      - {type: FOLLOW_UP_VISIT, entity: transplant follow-up, content: "transplant nephrology clinic within 1 week of discharge"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+      - {type: RESTRICTION, entity: drug interactions, content: "no clarithromycin, azole antifungals, diltiazem or grapefruit without transplant pharmacy review (they raise tacrolimus levels)"}
+    distractors:
+      - {type: HISTORY, entity: tacrolimus, content: "tacrolimus 3 mg twice daily before admission, goal trough 5-8 ng/mL"}
+      - {type: HISTORY, entity: mycophenolate, content: "mycophenolate mofetil 1,000 mg twice daily"}
+      - {type: HISTORY, entity: prednisone, content: "prednisone 5 mg daily maintenance, continued unchanged"}
+      - {type: HISTORY, entity: kidney transplant, content: "deceased-donor kidney transplant in 2019 for IgA nephropathy"}
+      - {type: RULED_OUT, entity: transplant ultrasound, content: "transplant ultrasound with Doppler: no hydronephrosis, patent artery and vein, resistive index 0.68"}
+      - {type: RULED_OUT, entity: c. difficile, content: "C. difficile toxin PCR not detected"}
+      - {type: RULED_OUT, entity: bk virus, content: "plasma BK virus PCR undetectable"}
+      - {type: RULED_OUT, entity: donor-specific antibodies, content: "no donor-specific antibodies detected"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 L lactated Ringer's since arrival"}
+      - {type: DONE_INPATIENT, entity: tacrolimus, content: "tacrolimus doses held last night and this morning"}
+      - {type: DONE_INPATIENT, entity: magnesium, content: "magnesium sulfate 2 g IV"}
+      - {type: INPATIENT_PLAN, entity: tacrolimus level, content: "tacrolimus trough every morning before the dose"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "IV fluids at 100 mL/h until tolerating oral intake"}
+      - {type: INPATIENT_PLAN, entity: transplant biopsy, content: "transplant kidney biopsy if creatinine is not improving within 48-72 hours"}
+      - {type: INPATIENT_PLAN, entity: transplant follow-up, content: "transplant nephrology will follow daily"}
+
+  - id: nephrology.metformin_associated_lactic_acidosis
+    title: Severe lactic acidosis with AKI from metformin accumulation (MALA)
+    consult_question: severe anion-gap metabolic acidosis and acute kidney injury in a patient taking metformin
+    admission_contexts:
+      - admitted to the medical ICU with vomiting, hypotension and confusion
+      - admitted to the medical ICU after several days of gastroenteritis and poor oral intake
+      - admitted to the surgical ICU with abdominal pain and vomiting, CT without obstruction
+    age_range: [50, 85]
+    key_findings:
+      - "arterial pH 6.98, bicarbonate 6 mmol/L, anion gap 28, lactate 14 mmol/L"
+      - "creatinine 5.2 mg/dL (baseline 1.4 mg/dL)"
+      - "potassium 5.8 mmol/L, glucose 92 mg/dL"
+      - "4 days of vomiting and diarrhea with poor intake while still taking metformin"
+      - "BP 86/50 on arrival, improved with fluids"
+    critical:
+      - {type: MED_CHANGE, entity: metformin, content: "stop metformin permanently and record metformin-associated lactic acidosis as an adverse drug reaction"}
+      - {type: MED_START, entity: linagliptin, content: "linagliptin 5 mg orally once daily for type 2 diabetes (no renal dose adjustment needed)"}
+      - {type: MED_CHANGE, entity: lisinopril, content: "hold lisinopril until creatinine returns to baseline at follow-up"}
+      - {type: MONITORING, entity: bmp, content: "BMP 3-5 days after discharge, then weekly until creatinine plateaus"}
+      - {type: MONITORING, entity: glucose, content: "fingerstick glucose twice daily for 2 weeks on the new diabetes regimen"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 2-3 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: diabetes clinic, content: "diabetes clinic within 4 weeks to review glycemic control without metformin"}
+      - {type: RESTRICTION, entity: sick-day rules, content: "sick-day rules: pause lisinopril and diuretics and seek care early during vomiting, diarrhea or poor intake"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and iodinated contrast until kidney function recovers"}
+    distractors:
+      - {type: HISTORY, entity: metformin, content: "metformin 1000 mg twice daily for type 2 diabetes for 9 years"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 20 mg daily for hypertension before admission"}
+      - {type: HISTORY, entity: ckd, content: "CKD stage 3a with eGFR 48 at the last primary-care visit"}
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 40 mg daily"}
+      - {type: RULED_OUT, entity: toxic alcohols, content: "osmolal gap 7; ethylene glycol and methanol not detected"}
+      - {type: RULED_OUT, entity: ketoacidosis, content: "beta-hydroxybutyrate 0.4 mmol/L"}
+      - {type: RULED_OUT, entity: mesenteric ischemia, content: "CT angiography of the abdomen without bowel ischemia"}
+      - {type: DONE_INPATIENT, entity: hemodialysis, content: "emergent 6-hour hemodialysis overnight via a right femoral temporary catheter"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "3 L crystalloid in the emergency department"}
+      - {type: DONE_INPATIENT, entity: metformin, content: "metformin stopped on arrival"}
+      - {type: INPATIENT_PLAN, entity: hemodialysis, content: "repeat hemodialysis today if lactate stays above 5 mmol/L or pH below 7.25"}
+      - {type: INPATIENT_PLAN, entity: lactate, content: "lactate and venous blood gas every 4 hours"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP every 12 hours"}
+      - {type: INPATIENT_PLAN, entity: glucose, content: "fingerstick glucose before meals and at bedtime with correction insulin"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "renal team will follow daily"}
+
+  - id: nephrology.hypercalcemia_calcium_alkali_syndrome
+    title: Hypercalcemia with AKI and metabolic alkalosis from calcium-alkali (milk-alkali) syndrome
+    consult_question: hypercalcemia with acute kidney injury
+    admission_contexts:
+      - admitted to internal medicine with confusion, nausea and constipation
+      - admitted to orthopedics after a fall with a wrist fracture
+      - admitted to internal medicine with polyuria and dehydration
+    age_range: [55, 90]
+    key_findings:
+      - "calcium 13.6 mg/dL (albumin 3.9 g/dL), ionized calcium 1.78 mmol/L"
+      - "PTH 9 pg/mL (suppressed)"
+      - "bicarbonate 34 mmol/L, metabolic alkalosis"
+      - "creatinine 2.3 mg/dL (baseline 0.9 mg/dL)"
+      - "phosphorus 3.1 mg/dL, 25-hydroxyvitamin D 52 ng/mL"
+    critical:
+      - {type: MED_CHANGE, entity: calcium carbonate, content: "stop the calcium carbonate antacid tablets and the calcium supplement"}
+      - {type: MED_CHANGE, entity: vitamin d, content: "stop cholecalciferol 2,000 IU daily until calcium has normalized"}
+      - {type: MED_CHANGE, entity: hydrochlorothiazide, content: "stop hydrochlorothiazide (reduces urinary calcium excretion); amlodipine 5 mg daily in its place"}
+      - {type: MED_START, entity: famotidine, content: "famotidine 10 mg orally once daily (renal dose) for heartburn instead of calcium antacids"}
+      - {type: MONITORING, entity: calcium, content: "calcium, albumin and creatinine within 1 week of discharge and again at 4 weeks"}
+      - {type: RESTRICTION, entity: calcium intake, content: "calcium from food only (about 1,000 mg/day); no calcium-containing antacids or supplements"}
+      - {type: RESTRICTION, entity: fluid intake, content: "oral fluid intake of at least 2 L/day for the next 2 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 3-4 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: dexa, content: "outpatient DEXA scan to plan osteoporosis treatment without calcium overload"}
+    distractors:
+      - {type: HISTORY, entity: calcium carbonate, content: "8-10 calcium carbonate antacid tablets a day for heartburn over the past 2 months, plus calcium 600 mg twice daily"}
+      - {type: HISTORY, entity: vitamin d, content: "cholecalciferol 2,000 IU daily for 3 years"}
+      - {type: HISTORY, entity: hydrochlorothiazide, content: "hydrochlorothiazide 25 mg daily for hypertension"}
+      - {type: HISTORY, entity: dexa, content: "DEXA in 2019 showing osteopenia, T-score -2.1 at the hip"}
+      - {type: RULED_OUT, entity: malignancy, content: "PTHrP undetectable and CT chest and abdomen without a mass"}
+      - {type: RULED_OUT, entity: myeloma, content: "no monoclonal protein on serum immunofixation, normal free light chain ratio"}
+      - {type: RULED_OUT, entity: granulomatous disease, content: "1,25-dihydroxyvitamin D 22 pg/mL and ACE level within normal limits"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 L isotonic saline in the emergency department"}
+      - {type: DONE_INPATIENT, entity: calcium carbonate, content: "calcium carbonate, vitamin D and hydrochlorothiazide held since arrival"}
+      - {type: DONE_INPATIENT, entity: calcitonin, content: "two doses of calcitonin 4 units/kg subcutaneously 12 hours apart"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "isotonic saline at 150 mL/h titrated to urine output; no bisphosphonate given the risk of rebound hypocalcemia"}
+      - {type: INPATIENT_PLAN, entity: calcium, content: "ionized calcium and BMP every 12 hours"}
+      - {type: INPATIENT_PLAN, entity: furosemide, content: "no loop diuretic unless volume overload develops"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "will follow along"}
+
+  - id: nephrology.nsaid_acei_diuretic_aki
+    title: Hemodynamic AKI from an NSAID combined with an ACE inhibitor and a loop diuretic
+    consult_question: acute kidney injury after NSAID use in a patient on lisinopril and furosemide
+    admission_contexts:
+      - admitted to internal medicine with dizziness and a fall at home
+      - admitted to orthopedics with low back pain after a fall
+      - admitted to internal medicine with a gout flare and reduced urine output
+    age_range: [60, 90]
+    key_findings:
+      - "creatinine 2.8 mg/dL (baseline 1.2 mg/dL three months ago)"
+      - "potassium 5.7 mmol/L, bicarbonate 20 mmol/L"
+      - "urine sodium 12 mmol/L with a bland sediment"
+      - "BP 102/58 with orthostatic dizziness"
+      - "weight 3 kg below the usual weight"
+    critical:
+      - {type: MED_CHANGE, entity: nsaids, content: "stop naproxen permanently"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid all oral NSAIDs, including over-the-counter ibuprofen and naproxen"}
+      - {type: MED_START, entity: acetaminophen, content: "acetaminophen 650 mg every 6 hours as needed, maximum 3 g/day, as the analgesic of choice"}
+      - {type: MED_CHANGE, entity: lisinopril, content: "hold lisinopril 20 mg until creatinine is back near baseline, then restart at 10 mg daily if potassium is below 5.0"}
+      - {type: MED_CHANGE, entity: furosemide, content: "reduce furosemide from 40 mg to 20 mg daily"}
+      - {type: MONITORING, entity: bmp, content: "BMP within 1 week of discharge"}
+      - {type: MONITORING, entity: daily weights, content: "daily home weights; call if weight rises by more than 2 kg in 3 days or leg swelling returns"}
+      - {type: FOLLOW_UP_VISIT, entity: nephrology follow-up, content: "nephrology clinic in 4 weeks"}
+      - {type: RESTRICTION, entity: sick-day rules, content: "sick-day rules: hold lisinopril and furosemide during vomiting, diarrhea or poor oral intake"}
+    distractors:
+      - {type: HISTORY, entity: nsaids, content: "naproxen 500 mg twice daily over the counter for the past 10 days for joint pain"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 20 mg daily for hypertension"}
+      - {type: HISTORY, entity: furosemide, content: "furosemide 40 mg daily for leg edema"}
+      - {type: HISTORY, entity: metoprolol, content: "metoprolol succinate 50 mg daily, continued unchanged"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound without hydronephrosis, post-void residual 50 mL"}
+      - {type: RULED_OUT, entity: interstitial nephritis, content: "no rash, eosinophilia or white-cell casts to suggest interstitial nephritis"}
+      - {type: RULED_OUT, entity: rhabdomyolysis, content: "CK 160 U/L"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "1.5 L isotonic saline in the emergency department"}
+      - {type: DONE_INPATIENT, entity: lisinopril, content: "lisinopril, furosemide and naproxen held since admission"}
+      - {type: DONE_INPATIENT, entity: potassium binder, content: "one 10 g dose of sodium zirconium cyclosilicate for potassium 5.7"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "IV isotonic fluids at 75 mL/h for 24 hours, then reassess volume status"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP every morning until creatinine improves"}
+      - {type: INPATIENT_PLAN, entity: acetaminophen, content: "scheduled acetaminophen 1 g every 8 hours today and tomorrow, no ketorolac"}
+      - {type: INPATIENT_PLAN, entity: orthostatic vitals, content: "orthostatic vital signs tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: nephrology follow-up, content: "renal team will follow"}

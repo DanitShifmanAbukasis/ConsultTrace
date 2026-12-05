@@ -1,0 +1,20 @@
+{
+ "description": "Blind-check statements (10 real_dev notes, 589 statements) that the midterm decks show together with their silver label and/or a model output. Both raters have seen the decks, so these statements are not blind. Report the blind-check agreement on all statements AND without these (python -m consulttrace.real.blind_exposure).",
+ "method": "Every statement of the 10 blind-check notes (data/processed/real_statements_silver.jsonl) was matched (first 60 characters, whitespace- and case-normalised) against the text of slides/midterm/ConsultTrace_Midterm{,_short}{,_v2}.pptx (python-pptx text dump incl. notes).",
+ "created": "2026-12-01",
+ "blind_check_notes": ["mts-1786", "mts-1790", "mts-1896", "mts-2766", "mts-2944", "mts-2983", "mts-3198", "mts-3232", "mts-3425", "mts-3426"],
+ "notes_named_on_slides": ["mts-1790", "mts-3198"],
+ "notes_with_statements_in_the_error_analysis": ["mts-1786", "mts-1790", "mts-3198", "mts-3426"],
+ "statements": [
+  {"statement_id": "mts-1790#93", "where": "full deck: real examples (success card); baselines slide input context"},
+  {"statement_id": "mts-1790#94", "where": "both decks: baselines slide, one real statement input -> output"},
+  {"statement_id": "mts-3198#70", "where": "both decks: real note before/after preprocessing (label shown)"},
+  {"statement_id": "mts-3198#71", "where": "both decks: real note before/after preprocessing (label shown)"},
+  {"statement_id": "mts-3198#72", "where": "full deck: real note before/after preprocessing (label shown)"},
+  {"statement_id": "mts-3198#73", "where": "full deck: real note before/after preprocessing (label shown)"},
+  {"statement_id": "mts-3198#74", "where": "both decks: real note before/after preprocessing (label shown)"},
+  {"statement_id": "mts-3426#80", "where": "both decks: real examples (false-alarm card)"},
+  {"statement_id": "mts-3426#85", "where": "both decks: real examples (success card)"}
+ ],
+ "note": "The error-analysis files (results/error_analysis/) list further real_dev errors with their silver labels, including statements of mts-1786, mts-1790, mts-3198 and mts-3426; raters who read those files before labelling are exposed to more statements than the nine listed here. The raters should state whether they read them."
+}

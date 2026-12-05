@@ -1,0 +1,629 @@
+# ConsultTrace KB — Neurology (16 inpatient consult archetypes).
+# Schema and field semantics: configs/kb/_example_schema.yaml; labels: docs/annotation_guidelines.md.
+# Every critical item is a post-discharge action; every distractor is HISTORY / RULED_OUT / DONE_INPATIENT /
+# INPATIENT_PLAN by construction. Items within an archetype are mutually compatible (any-subset sampling);
+# `requires` marks items that only make sense together with a specific critical item.
+specialty: neurology
+display_name: Neurology
+consultant_service: neurology
+note_titles: ["NEUROLOGY CONSULTATION", "Neurology Consult Note", "CONSULTATION - NEUROLOGY SERVICE", "Inpatient Neurology Consultation"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "PAST MEDICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "FAMILY HISTORY", "REVIEW OF SYSTEMS", "GENERAL EXAMINATION", "NEUROLOGICAL EXAMINATION", "LABORATORY DATA", "NEUROIMAGING", "IMPRESSION", "ASSESSMENT AND PLAN", "RECOMMENDATIONS"]
+abbreviations: ["CVA", "TIA", "NIHSS", "MRI", "CTA", "DWI", "EEG", "EMG", "NCS", "LP", "CSF", "ASM", "AED", "GTC", "GCS", "DTRs", "MS", "GBS", "MG", "IVIG", "PLEX", "DAPT", "PO", "BID", "q.h.s."]
+archetypes:
+
+  - id: neurology.minor_ischemic_stroke
+    title: Minor ischemic stroke — secondary prevention
+    consult_question: acute minor ischemic stroke, secondary prevention and discharge plan
+    admission_contexts:
+      - admitted to internal medicine with sudden right hand clumsiness and slurred speech
+      - admitted to the hospitalist service for hypertensive urgency, with MRI showing a small acute infarct
+      - admitted to general medicine after a fall, found to have new dysarthria and right facial weakness
+    age_range: [50, 85]
+    key_findings:
+      - "NIHSS 2 on arrival (right facial droop, mild dysarthria), 1 at the time of consultation"
+      - "MRI brain: 12 mm acute DWI-positive cortical infarct in the left precentral gyrus"
+      - "LDL 118 mg/dL on atorvastatin 20 mg; HbA1c 6.9%"
+      - "ECG: sinus rhythm 72/min"
+      - "blood pressure 168/94 mmHg on arrival"
+    critical:
+      - {type: MED_START, entity: aspirin, content: "aspirin 81 mg PO daily, long-term"}
+      - {type: MED_START, entity: clopidogrel, content: "clopidogrel 75 mg PO daily for 21 days from stroke onset, then stop and continue aspirin alone"}
+      - {type: MED_CHANGE, entity: atorvastatin, content: "increase atorvastatin from 20 mg to 80 mg nightly; LDL goal below 70 mg/dL"}
+      - {type: FOLLOW_UP_TEST, entity: cardiac rhythm monitoring, content: "30-day ambulatory cardiac event monitor after discharge to look for paroxysmal atrial fibrillation"}
+      - {type: FOLLOW_UP_VISIT, entity: stroke clinic, content: "vascular neurology (stroke) clinic in 6-8 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: speech and occupational therapy, content: "outpatient speech and occupational therapy for dysarthria and right hand dexterity"}
+      - {type: MONITORING, entity: lipid panel, content: "fasting lipid panel and ALT in 6 weeks to confirm LDL below 70 mg/dL"}
+      - {type: MONITORING, entity: blood pressure, content: "home blood pressure log with a long-term target below 130/80 mmHg; PCP to titrate antihypertensives"}
+      - {type: RESTRICTION, entity: driving, content: "no driving for 1 month after the stroke and until reviewed in stroke clinic"}
+    distractors:
+      - {type: HISTORY, entity: atorvastatin, content: "atorvastatin 20 mg nightly for hyperlipidemia for 6 years"}
+      - {type: HISTORY, entity: lisinopril, content: "hypertension for 12 years on lisinopril 20 mg daily"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 1000 mg twice daily"}
+      - {type: RULED_OUT, entity: carotid stenosis, content: "CTA head and neck without large-vessel occlusion or significant carotid stenosis"}
+      - {type: RULED_OUT, entity: cardiac rhythm monitoring, content: "72 hours of telemetry without atrial fibrillation"}
+      - {type: RULED_OUT, entity: echocardiogram, content: "TTE with bubble study: normal LV function, no intracardiac thrombus or shunt"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin 325 mg loading dose in the emergency department"}
+      - {type: DONE_INPATIENT, entity: clopidogrel, content: "clopidogrel 300 mg loading dose within 24 hours of symptom onset"}
+      - {type: DONE_INPATIENT, entity: mri brain, content: "MRI brain with diffusion-weighted imaging completed on hospital day 1"}
+      - {type: DONE_INPATIENT, entity: swallow screen, content: "bedside swallow screen passed on admission"}
+      - {type: INPATIENT_PLAN, entity: cardiac rhythm monitoring, content: "continue telemetry until discharge"}
+      - {type: INPATIENT_PLAN, entity: blood pressure, content: "permissive hypertension up to 220/120 mmHg for the first 48 hours, then gradual lowering"}
+      - {type: INPATIENT_PLAN, entity: speech and occupational therapy, content: "PT, OT and speech-language pathology evaluations before discharge"}
+      - {type: INPATIENT_PLAN, entity: neuro checks, content: "neuro checks every 4 hours and fall precautions on the ward"}
+
+  - id: neurology.first_unprovoked_seizure
+    title: First unprovoked generalized seizure
+    consult_question: first-time generalized tonic-clonic seizure, need for antiseizure medication
+    admission_contexts:
+      - admitted to internal medicine for observation after a first witnessed seizure at work
+      - admitted to orthopedics with a posterior shoulder dislocation sustained during a first convulsive seizure
+      - admitted to the trauma service with a scalp laceration after a seizure-related fall
+    age_range: [18, 60]
+    key_findings:
+      - "witnessed generalized tonic-clonic seizure lasting about 2 minutes with a lateral tongue bite"
+      - "postictal confusion for about 20 minutes, now at baseline with a non-focal neurological exam"
+      - "routine EEG: intermittent left temporal sharp waves during drowsiness"
+      - "CK 640 U/L and lactate 4.1 mmol/L on arrival, lactate normal on repeat"
+    critical:
+      - {type: MED_START, entity: levetiracetam, content: "levetiracetam 500 mg PO twice daily, ongoing (epileptiform EEG, high recurrence risk)"}
+      - {type: RESTRICTION, entity: driving, content: "no driving for 6 months from the date of the seizure, per state regulations"}
+      - {type: RESTRICTION, entity: seizure precautions, content: "no swimming or tub bathing alone, no working at heights and no operating heavy machinery until cleared by neurology"}
+      - {type: RESTRICTION, entity: alcohol, content: "avoid sleep deprivation and alcohol binges (seizure triggers)"}
+      - {type: FOLLOW_UP_TEST, entity: mri brain, content: "3T MRI brain with epilepsy protocol within 6-8 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: epilepsy clinic, content: "epilepsy clinic visit 4-6 weeks after discharge"}
+      - {type: MONITORING, entity: mood, requires: levetiracetam, content: "family to watch for irritability, low mood or suicidal thoughts on levetiracetam and report promptly"}
+      - {type: MONITORING, entity: seizure diary, content: "seizure diary including any brief staring spells or auras, to bring to clinic"}
+    distractors:
+      - {type: HISTORY, entity: febrile seizures, content: "simple febrile seizure at age 2, none since"}
+      - {type: HISTORY, entity: alcohol, content: "drinks 2-3 beers on weekends, no prior withdrawal"}
+      - {type: HISTORY, entity: sumatriptan, content: "migraine without aura, sumatriptan 50 mg as needed"}
+      - {type: HISTORY, entity: driving, content: "works as a forklift operator and drives to work daily"}
+      - {type: RULED_OUT, entity: mri brain, content: "1.5T MRI brain without tumor, infarct, hemorrhage or other structural lesion"}
+      - {type: RULED_OUT, entity: electrolytes, content: "glucose, sodium, calcium and magnesium normal on arrival"}
+      - {type: RULED_OUT, entity: toxicology, content: "urine drug screen and serum alcohol level unremarkable"}
+      - {type: DONE_INPATIENT, entity: levetiracetam, content: "levetiracetam 1000 mg IV once in the emergency department"}
+      - {type: DONE_INPATIENT, entity: ct head, content: "non-contrast CT head in the emergency department"}
+      - {type: DONE_INPATIENT, entity: eeg, content: "routine 30-minute EEG recorded on hospital day 2"}
+      - {type: INPATIENT_PLAN, entity: seizure precautions, content: "seizure precautions with padded side rails until discharge"}
+      - {type: INPATIENT_PLAN, entity: levetiracetam, requires: levetiracetam, content: "next levetiracetam 500 mg PO dose tonight"}
+      - {type: INPATIENT_PLAN, entity: lorazepam, content: "lorazepam 2 mg IV as needed for any seizure lasting longer than 5 minutes until discharge"}
+      - {type: INPATIENT_PLAN, entity: neurology team, content: "neurology will continue to follow; page with any further events"}
+
+  - id: neurology.breakthrough_seizures
+    title: Breakthrough seizures in established focal epilepsy
+    consult_question: breakthrough seizures in a patient with epilepsy on levetiracetam
+    admission_contexts:
+      - admitted to general medicine for observation after a cluster of two seizures at home
+      - admitted to the trauma service with a facial laceration after a seizure-related fall
+      - admitted to the hospitalist service after a generalized seizure in the emergency department
+    age_range: [18, 75]
+    key_findings:
+      - "two generalized tonic-clonic seizures 3 hours apart, back to baseline between events"
+      - "non-focal neurological examination at the time of consultation"
+      - "ECG: sinus rhythm 64/min, PR interval 168 ms"
+      - "routine EEG: left temporal slowing with sharp waves, no electrographic seizures"
+      - "adherence confirmed by pharmacy refill records"
+    critical:
+      - {type: MED_START, entity: lacosamide, content: "lacosamide 100 mg PO twice daily as add-on therapy"}
+      - {type: MED_START, entity: midazolam nasal spray, content: "intranasal midazolam 5 mg for a seizure lasting over 5 minutes or a seizure cluster; may repeat once after 10 minutes"}
+      - {type: MED_CHANGE, entity: tramadol, content: "stop tramadol (lowers the seizure threshold); acetaminophen for back pain instead"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until seizure-free for 6 months"}
+      - {type: RESTRICTION, entity: sleep, content: "regular sleep schedule and no alcohol binges (seizure triggers)"}
+      - {type: FOLLOW_UP_VISIT, entity: epilepsy clinic, content: "epilepsy clinic in 2-4 weeks to review seizure control"}
+      - {type: FOLLOW_UP_TEST, entity: ecg, requires: lacosamide, content: "12-lead ECG to check the PR interval about 2 weeks after starting lacosamide (also on metoprolol)"}
+      - {type: MONITORING, entity: seizure diary, content: "caregiver-kept seizure diary to bring to the clinic visit"}
+    distractors:
+      - {type: HISTORY, entity: levetiracetam, content: "levetiracetam 1000 mg twice daily, continued at the same dose"}
+      - {type: HISTORY, entity: tramadol, content: "tramadol 50 mg every 6 hours as needed for lumbar back pain, started 2 months ago"}
+      - {type: HISTORY, entity: epilepsy, content: "left temporal lobe epilepsy since age 19, previously seizure-free for 14 months"}
+      - {type: HISTORY, entity: metoprolol, content: "metoprolol succinate 50 mg daily for hypertension"}
+      - {type: HISTORY, entity: sleep, content: "works rotating night shifts, sleeping about 5 hours a day"}
+      - {type: HISTORY, entity: driving, content: "drives a delivery van for work"}
+      - {type: RULED_OUT, entity: ct head, content: "CT head without new lesion or hemorrhage"}
+      - {type: RULED_OUT, entity: electrolytes, content: "sodium, glucose, calcium and magnesium within normal limits"}
+      - {type: RULED_OUT, entity: infection, content: "afebrile, with clear urinalysis and chest x-ray; no infectious trigger"}
+      - {type: DONE_INPATIENT, entity: lacosamide, requires: lacosamide, content: "lacosamide 200 mg IV loading dose on admission"}
+      - {type: DONE_INPATIENT, entity: lorazepam, content: "lorazepam 2 mg IV in the emergency department for the second seizure"}
+      - {type: DONE_INPATIENT, entity: ecg, content: "12-lead ECG on arrival"}
+      - {type: INPATIENT_PLAN, entity: lorazepam, content: "lorazepam 2 mg IV as needed for any seizure over 5 minutes until discharge"}
+      - {type: INPATIENT_PLAN, entity: seizure precautions, content: "seizure and fall precautions on the ward"}
+      - {type: INPATIENT_PLAN, entity: neurology team, content: "neurology will see the patient daily until discharge"}
+
+  - id: neurology.status_epilepticus_resolved
+    title: Convulsive status epilepticus after a lapse in lamotrigine, resolved
+    consult_question: convulsive status epilepticus, now resolved; antiseizure regimen for discharge
+    admission_contexts:
+      - admitted to the medical ICU after convulsive status epilepticus, transferred to the ward on day 3
+      - admitted via the emergency department to the ICU after prolonged seizures, now under internal medicine on the ward
+    age_range: [20, 70]
+    key_findings:
+      - "generalized convulsive seizure activity for about 25 minutes before EMS arrival"
+      - "lamotrigine level below 1 mcg/mL on admission"
+      - "CK 2,900 U/L on day 1, creatinine 1.0 mg/dL"
+      - "now awake and oriented; mild left hemiparesis unchanged from baseline"
+    critical:
+      - {type: MED_START, entity: levetiracetam, content: "levetiracetam 1000 mg PO twice daily as bridging therapy, to be tapered later by the epilepsy clinic"}
+      - {type: MED_CHANGE, entity: lamotrigine, content: "restart lamotrigine with full re-titration: 25 mg daily for 2 weeks, 50 mg daily for 2 weeks, then increase by 50 mg/day every 1-2 weeks to the previous 150 mg twice daily"}
+      - {type: MED_START, entity: diazepam nasal spray, content: "diazepam nasal spray 15 mg for a seizure lasting over 5 minutes; a second dose no sooner than 4 hours later if needed"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until seizure-free for 6 months"}
+      - {type: RESTRICTION, entity: adherence, content: "never stop antiseizure medication abruptly; weekly pill organizer and pharmacy auto-refill"}
+      - {type: FOLLOW_UP_VISIT, entity: epilepsy clinic, content: "epilepsy clinic within 2 weeks of discharge"}
+      - {type: MONITORING, entity: rash, requires: lamotrigine, content: "stop lamotrigine and seek urgent care for any rash, blistering, mouth sores or fever during the re-titration"}
+      - {type: MONITORING, entity: lamotrigine level, requires: lamotrigine, content: "trough lamotrigine level 2 weeks after reaching 150 mg twice daily"}
+    distractors:
+      - {type: HISTORY, entity: lamotrigine, content: "lamotrigine 150 mg twice daily for 4 years, ran out 10 days before admission"}
+      - {type: HISTORY, entity: epilepsy, content: "post-traumatic focal epilepsy since a 2015 head injury, seizure-free for 3 years"}
+      - {type: HISTORY, entity: epilepsy clinic, content: "last epilepsy clinic visit 18 months ago"}
+      - {type: HISTORY, entity: rash, content: "tolerated the original lamotrigine titration in 2022 without rash"}
+      - {type: RULED_OUT, entity: meningoencephalitis, content: "CSF with 1 white cell, normal protein and glucose; HSV PCR not detected"}
+      - {type: RULED_OUT, entity: mri brain, content: "MRI brain without new lesion; stable right frontal encephalomalacia"}
+      - {type: RULED_OUT, entity: toxicology, content: "urine toxicology without cocaine or amphetamines"}
+      - {type: DONE_INPATIENT, entity: levetiracetam, content: "levetiracetam 60 mg/kg IV loading dose (4,000 mg) in the emergency department"}
+      - {type: DONE_INPATIENT, entity: lorazepam, content: "lorazepam 4 mg IV twice in the emergency department"}
+      - {type: DONE_INPATIENT, entity: intubation, content: "intubated for airway protection, extubated on hospital day 2"}
+      - {type: DONE_INPATIENT, entity: continuous eeg, content: "24 hours of continuous EEG monitoring in the ICU"}
+      - {type: INPATIENT_PLAN, entity: levetiracetam, content: "levetiracetam 1000 mg IV every 12 hours until the swallow evaluation is passed"}
+      - {type: INPATIENT_PLAN, entity: swallow evaluation, content: "speech-language pathology swallow evaluation before advancing the diet"}
+      - {type: INPATIENT_PLAN, entity: ck, content: "repeat CK and creatinine tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: seizure precautions, content: "seizure and aspiration precautions on the ward"}
+
+  - id: neurology.delirium_encephalopathy
+    title: Delirium (toxic-metabolic encephalopathy) in an older adult
+    consult_question: acute confusion, evaluate for stroke or seizure
+    admission_contexts:
+      - admitted to orthopedics for hip fracture fixation, acutely confused on postoperative day 2
+      - admitted to internal medicine with an E. coli urinary tract infection
+      - admitted to general surgery after an elective colectomy, confused on postoperative day 3
+    age_range: [70, 92]
+    key_findings:
+      - "fluctuating attention and disorganized thinking; CAM positive"
+      - "non-focal neurological exam, no asterixis or meningismus"
+      - "urine culture growing E. coli; sodium 131 mmol/L"
+      - "vitamin B12 186 pg/mL with elevated methylmalonic acid"
+      - "family reports about a year of mild forgetfulness while still independent in daily activities"
+    critical:
+      - {type: MED_CHANGE, entity: diphenhydramine, content: "stop nightly diphenhydramine 50 mg (over-the-counter sleep aid)"}
+      - {type: MED_CHANGE, entity: oxybutynin, content: "stop oxybutynin 5 mg three times daily (anticholinergic burden)"}
+      - {type: MED_START, entity: vitamin b12, content: "oral cyanocobalamin 1000 mcg daily, long-term"}
+      - {type: MONITORING, entity: b12 level, content: "repeat vitamin B12 and methylmalonic acid in 3 months"}
+      - {type: FOLLOW_UP_TEST, entity: cognitive testing, content: "formal cognitive testing (MoCA or neuropsychological battery) about 3 months after discharge, once delirium has cleared"}
+      - {type: FOLLOW_UP_VISIT, entity: memory clinic, content: "memory clinic referral for possible underlying mild cognitive impairment"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until cognition is reassessed in memory clinic"}
+      - {type: RESTRICTION, entity: benzodiazepines, content: "avoid benzodiazepines and other sedative-hypnotics, including zolpidem"}
+      - {type: RESTRICTION, entity: medication supervision, content: "family to supervise medications and finances until the cognitive reassessment"}
+    distractors:
+      - {type: HISTORY, entity: diphenhydramine, content: "diphenhydramine 50 mg at bedtime for sleep for several years, over the counter"}
+      - {type: HISTORY, entity: oxybutynin, content: "oxybutynin 5 mg three times daily for urge incontinence since 2021"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension on amlodipine 5 mg daily"}
+      - {type: RULED_OUT, entity: stroke, content: "MRI brain without acute infarct; moderate small-vessel white-matter changes"}
+      - {type: RULED_OUT, entity: nonconvulsive status, content: "routine EEG with diffuse slowing, no epileptiform discharges or electrographic seizures"}
+      - {type: RULED_OUT, entity: reversible causes, content: "ammonia, TSH and RPR within normal limits"}
+      - {type: DONE_INPATIENT, entity: vitamin b12, content: "cyanocobalamin 1000 mcg IM on hospital day 3"}
+      - {type: DONE_INPATIENT, entity: benzodiazepines, content: "one dose of lorazepam 1 mg IV overnight from cross-cover for agitation, followed by worse confusion"}
+      - {type: DONE_INPATIENT, entity: ceftriaxone, content: "ceftriaxone 1 g IV daily for 3 days for the E. coli urinary infection, course completed"}
+      - {type: DONE_INPATIENT, entity: cognitive testing, content: "bedside MoCA attempted on day 2, limited by inattention"}
+      - {type: INPATIENT_PLAN, entity: delirium precautions, content: "reorientation, glasses and hearing aids on, lights on by day, no overnight vital signs"}
+      - {type: INPATIENT_PLAN, entity: melatonin, content: "melatonin 3 mg at bedtime until discharge"}
+      - {type: INPATIENT_PLAN, entity: quetiapine, content: "quetiapine 12.5 mg at bedtime as needed for severe agitation only, to be stopped before discharge"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "daily PT/OT mobilization and fall precautions"}
+
+  - id: neurology.convulsive_syncope
+    title: Convulsive syncope from orthostatic hypotension (seizure mimic)
+    consult_question: transient loss of consciousness with jerking, seizure versus syncope
+    admission_contexts:
+      - admitted to internal medicine after a witnessed collapse at a family dinner
+      - admitted to orthopedics with a wrist fracture after a fall with brief loss of consciousness
+      - admitted to the hospitalist service with dehydration and acute kidney injury after a syncopal episode
+    age_range: [60, 88]
+    key_findings:
+      - "witnessed loss of consciousness for about 20 seconds after standing up, with 5-10 seconds of irregular multifocal jerks"
+      - "immediately reoriented, without postictal confusion"
+      - "orthostatic vitals: supine 138/78 HR 74, standing at 3 minutes 98/60 HR 92 with lightheadedness"
+      - "ECG: sinus rhythm, normal PR and QTc, no conduction block"
+      - "BUN 32 mg/dL, creatinine 1.3 mg/dL (baseline 0.9)"
+    critical:
+      - {type: MED_CHANGE, entity: doxazosin, content: "stop doxazosin 4 mg at bedtime (orthostatic hypotension)"}
+      - {type: MED_CHANGE, entity: hydrochlorothiazide, content: "hold hydrochlorothiazide 25 mg daily until PCP review in 1-2 weeks"}
+      - {type: MONITORING, entity: blood pressure, content: "home lying and standing blood pressure log twice daily for 2 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: primary care, content: "PCP visit in 1-2 weeks to review the blood pressure log and antihypertensive regimen"}
+      - {type: FOLLOW_UP_TEST, entity: cardiac rhythm monitoring, content: "14-day ambulatory ECG patch monitor after discharge to look for arrhythmia"}
+      - {type: FOLLOW_UP_TEST, entity: tilt-table test, content: "outpatient tilt-table test if syncope recurs"}
+      - {type: RESTRICTION, entity: orthostatic precautions, content: "rise slowly in stages, sit or lie down at the first lightheadedness, use leg-crossing counter-pressure maneuvers"}
+      - {type: RESTRICTION, entity: hydration, content: "oral fluid intake of at least 2 liters daily"}
+    distractors:
+      - {type: HISTORY, entity: doxazosin, content: "doxazosin 4 mg at bedtime, added 3 months ago for blood pressure"}
+      - {type: HISTORY, entity: hydrochlorothiazide, content: "hydrochlorothiazide 25 mg daily for hypertension for 8 years"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 500 mg twice daily"}
+      - {type: RULED_OUT, entity: eeg, content: "routine EEG normal, without epileptiform discharges"}
+      - {type: RULED_OUT, entity: seizure, content: "epileptic seizure unlikely: brief jerks with immediate reorientation and no tongue bite"}
+      - {type: RULED_OUT, entity: cardiac rhythm monitoring, content: "48 hours of telemetry without arrhythmia or pauses"}
+      - {type: RULED_OUT, entity: echocardiogram, content: "TTE: normal LV function, no aortic stenosis or outflow obstruction"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "1 liter normal saline bolus in the emergency department"}
+      - {type: DONE_INPATIENT, entity: doxazosin, content: "doxazosin and hydrochlorothiazide held since admission"}
+      - {type: DONE_INPATIENT, entity: ct head, content: "non-contrast CT head in the emergency department"}
+      - {type: INPATIENT_PLAN, entity: cardiac rhythm monitoring, content: "continue telemetry until discharge"}
+      - {type: INPATIENT_PLAN, entity: blood pressure, content: "orthostatic vital signs every morning until discharge"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "PT gait and safety evaluation before discharge"}
+
+  - id: neurology.parkinson_disease_inpatient
+    title: Parkinson disease with medication disruption and wearing-off during admission
+    consult_question: worsening rigidity and immobility in a patient with Parkinson disease
+    admission_contexts:
+      - admitted to orthopedics after hip fracture fixation
+      - admitted to internal medicine with aspiration pneumonia
+      - admitted to general surgery for small bowel obstruction, kept NPO for 2 days
+    age_range: [60, 88]
+    key_findings:
+      - "marked bradykinesia and bilateral rigidity, needs two-person assist to stand"
+      - "end-of-dose wearing-off about 3 hours after each levodopa dose, per family"
+      - "intermittent evening confusion; MoCA 21/30"
+      - "hypophonic speech and shuffling gait at baseline, per family"
+    critical:
+      - {type: MED_CHANGE, entity: carbidopa-levodopa, content: "increase carbidopa-levodopa 25/100 from 1 tablet three times daily to 1 tablet four times daily (7am, 11am, 3pm, 7pm) for wearing-off"}
+      - {type: MED_CHANGE, entity: trihexyphenidyl, content: "taper trihexyphenidyl off: 1 mg twice daily for 1 week, then 1 mg daily for 1 week, then stop"}
+      - {type: RESTRICTION, entity: dopamine antagonists, content: "avoid haloperidol, metoclopramide, prochlorperazine and promethazine (worsen parkinsonism); ondansetron for nausea"}
+      - {type: RESTRICTION, entity: levodopa timing, content: "take carbidopa-levodopa 30-60 minutes before meals and away from high-protein meals"}
+      - {type: FOLLOW_UP_VISIT, entity: movement disorders clinic, content: "movement disorders clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: physical therapy, content: "outpatient physical, occupational and speech therapy (LSVT BIG and LOUD) referral"}
+      - {type: FOLLOW_UP_TEST, entity: dexa scan, content: "DEXA scan within 3 months (falls and fracture risk)"}
+      - {type: MONITORING, entity: orthostatic blood pressure, content: "home sitting and standing blood pressure checks for 2 weeks; report systolic below 90 or dizziness"}
+      - {type: MONITORING, entity: dyskinesia, requires: carbidopa-levodopa, content: "family to watch for dyskinesia or hallucinations after the levodopa dose change and call the clinic"}
+    distractors:
+      - {type: HISTORY, entity: carbidopa-levodopa, content: "carbidopa-levodopa 25/100 one tablet three times daily at home"}
+      - {type: HISTORY, entity: trihexyphenidyl, content: "trihexyphenidyl 2 mg twice daily for tremor for 6 years"}
+      - {type: HISTORY, entity: rasagiline, content: "rasagiline 1 mg daily, continued at the same dose"}
+      - {type: HISTORY, entity: parkinson disease, content: "Parkinson disease diagnosed 9 years ago, Hoehn and Yahr stage 3"}
+      - {type: RULED_OUT, entity: ct head, content: "CT head without acute intracranial abnormality"}
+      - {type: RULED_OUT, entity: neuroleptic malignant syndrome, content: "neuroleptic malignant syndrome and parkinsonism-hyperpyrexia unlikely: afebrile with CK 210 U/L"}
+      - {type: RULED_OUT, entity: urinary retention, content: "post-void residual 40 mL, no urinary retention"}
+      - {type: DONE_INPATIENT, entity: dopamine antagonists, content: "haloperidol 2 mg IV once on night 1 for agitation"}
+      - {type: DONE_INPATIENT, entity: carbidopa-levodopa, content: "carbidopa-levodopa restarted on the home schedule yesterday after two missed doses"}
+      - {type: DONE_INPATIENT, entity: rotigotine, content: "rotigotine patch 4 mg/24 h applied while NPO, removed on day 2"}
+      - {type: INPATIENT_PLAN, entity: carbidopa-levodopa, content: "on the ward, give each carbidopa-levodopa dose within 15 minutes of the scheduled time; patient may self-administer from own supply"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "daily PT and OT on the ward"}
+      - {type: INPATIENT_PLAN, entity: swallow evaluation, content: "speech-language pathology bedside swallow evaluation before diet advancement"}
+      - {type: INPATIENT_PLAN, entity: orthostatic blood pressure, content: "orthostatic vital signs daily until discharge"}
+
+  - id: neurology.myasthenia_exacerbation
+    title: Myasthenia gravis exacerbation
+    consult_question: worsening ptosis, diplopia and dysphagia in a patient with myasthenia gravis
+    admission_contexts:
+      - admitted to internal medicine with acute bronchitis and worsening dysphagia
+      - admitted to the hospitalist service with generalized weakness and difficulty swallowing
+      - admitted to the step-down unit for respiratory monitoring
+    age_range: [25, 65]
+    key_findings:
+      - "bilateral fatigable ptosis, diplopia, nasal dysarthria and neck flexion 3/5"
+      - "FVC 1.9 L (28 mL/kg) and NIF -38 cmH2O on admission, improving"
+      - "AChR binding antibody 12.4 nmol/L"
+      - "TPMT activity normal"
+    critical:
+      - {type: MED_START, entity: prednisone, content: "prednisone 60 mg PO daily; no taper until reviewed in neuromuscular clinic"}
+      - {type: MED_START, entity: azathioprine, content: "azathioprine 50 mg daily for 2 weeks, then 100 mg daily as a steroid-sparing agent"}
+      - {type: MED_CHANGE, entity: pyridostigmine, content: "increase pyridostigmine from 60 mg to 90 mg four times daily"}
+      - {type: MED_START, entity: calcium and vitamin d, requires: prednisone, content: "calcium carbonate 1200 mg and vitamin D3 1000 IU daily for bone protection on prednisone"}
+      - {type: MONITORING, entity: cbc and liver enzymes, requires: azathioprine, content: "CBC and liver enzymes every 2 weeks for 2 months, then monthly, on azathioprine"}
+      - {type: MONITORING, entity: glucose, requires: prednisone, content: "home fasting glucose checks three times weekly while on prednisone 60 mg (prediabetes)"}
+      - {type: MONITORING, entity: crisis symptoms, content: "seek emergency care for worsening swallowing, breathlessness or a weak cough"}
+      - {type: RESTRICTION, entity: fluoroquinolones, content: "avoid fluoroquinolones, aminoglycosides, macrolides and IV magnesium (can worsen myasthenia)"}
+      - {type: FOLLOW_UP_VISIT, entity: neuromuscular clinic, content: "neuromuscular clinic in 2 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: thoracic surgery, content: "thoracic surgery referral to discuss thymectomy for AChR-positive generalized myasthenia"}
+    distractors:
+      - {type: HISTORY, entity: pyridostigmine, content: "pyridostigmine 60 mg four times daily since diagnosis"}
+      - {type: HISTORY, entity: prednisone, content: "prednisone course for a 2023 exacerbation, tapered off over 6 months"}
+      - {type: HISTORY, entity: neuromuscular clinic, content: "followed in neuromuscular clinic every 6 months"}
+      - {type: HISTORY, entity: levothyroxine, content: "hypothyroidism on levothyroxine 75 mcg daily"}
+      - {type: HISTORY, entity: glucose, content: "prediabetes with HbA1c 6.1%, diet-controlled"}
+      - {type: RULED_OUT, entity: thymoma, content: "CT chest with contrast without thymoma"}
+      - {type: RULED_OUT, entity: cholinergic crisis, content: "cholinergic crisis unlikely: no fasciculations, excess secretions, miosis or diarrhea"}
+      - {type: RULED_OUT, entity: brainstem stroke, content: "MRI brain without brainstem lesion"}
+      - {type: DONE_INPATIENT, entity: fluoroquinolones, content: "two doses of levofloxacin in the emergency department for presumed bronchitis, then stopped"}
+      - {type: DONE_INPATIENT, entity: ivig, content: "IVIG 2 g/kg total over 5 days (hospital days 1-5)"}
+      - {type: DONE_INPATIENT, entity: prednisone, requires: prednisone, content: "first prednisone 60 mg dose on hospital day 4, after IVIG was under way"}
+      - {type: INPATIENT_PLAN, entity: respiratory monitoring, content: "FVC and NIF twice daily until discharge; ICU review if FVC below 20 mL/kg or NIF weaker than -30 cmH2O"}
+      - {type: INPATIENT_PLAN, entity: swallow evaluation, content: "speech-language pathology swallow evaluation before resuming a regular diet"}
+      - {type: INPATIENT_PLAN, entity: glucose, requires: prednisone, content: "fingerstick glucose before meals and at bedtime on the ward"}
+
+  - id: neurology.guillain_barre_syndrome
+    title: Guillain-Barré syndrome (AIDP) after IVIG
+    consult_question: ascending weakness and areflexia
+    admission_contexts:
+      - admitted to internal medicine with progressive leg weakness and falls
+      - admitted to the step-down unit for respiratory monitoring
+      - admitted to the hospitalist service after a diarrheal illness, now unable to walk
+    age_range: [20, 80]
+    key_findings:
+      - "symmetric ascending weakness over 6 days: hip flexors 3/5, ankle dorsiflexion 2/5, areflexia"
+      - "CSF protein 182 mg/dL with 2 white cells/µL"
+      - "nerve conduction studies: prolonged distal latencies, conduction block and absent F-waves (AIDP)"
+      - "FVC 2.8 L and NIF -50 cmH2O, stable"
+      - "Campylobacter enteritis about 3 weeks before onset"
+    critical:
+      - {type: MED_START, entity: gabapentin, content: "gabapentin 300 mg at bedtime, increasing to 300 mg three times daily over 1 week for neuropathic pain"}
+      - {type: FOLLOW_UP_VISIT, entity: neuromuscular clinic, content: "neuromuscular clinic 4-6 weeks after discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: physical therapy, content: "outpatient PT and OT three times weekly for strength and gait training"}
+      - {type: FOLLOW_UP_TEST, entity: nerve conduction studies, content: "repeat nerve conduction studies and EMG in 3 months"}
+      - {type: MONITORING, entity: weakness, content: "urgent re-evaluation for any new weakness, swallowing or breathing difficulty over the next 8 weeks (treatment-related fluctuation)"}
+      - {type: MONITORING, entity: blood pressure, content: "orthostatic blood pressure and heart rate at the first clinic visit (autonomic involvement)"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until leg strength and reaction time are cleared by neurology or PT"}
+      - {type: RESTRICTION, entity: walker, content: "walker for all ambulation and supervision on stairs (fall risk)"}
+    distractors:
+      - {type: HISTORY, entity: driving, content: "works as a city bus driver"}
+      - {type: HISTORY, entity: walker, content: "walked without any aid before this illness"}
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 500 mg twice daily"}
+      - {type: RULED_OUT, entity: spinal cord lesion, content: "MRI cervical and thoracic spine without cord compression or myelitis"}
+      - {type: RULED_OUT, entity: myopathy, content: "CK, potassium, phosphate and magnesium all normal"}
+      - {type: RULED_OUT, entity: infectious mimics, content: "HIV, Lyme and West Nile serologies nonreactive"}
+      - {type: DONE_INPATIENT, entity: ivig, content: "IVIG 0.4 g/kg daily for 5 days, completed"}
+      - {type: DONE_INPATIENT, entity: lumbar puncture, content: "lumbar puncture on hospital day 1"}
+      - {type: DONE_INPATIENT, entity: nerve conduction studies, content: "nerve conduction studies performed on hospital day 3"}
+      - {type: INPATIENT_PLAN, entity: respiratory monitoring, content: "FVC and NIF every 6 hours; ICU transfer if FVC falls below 20 mL/kg"}
+      - {type: INPATIENT_PLAN, entity: enoxaparin, content: "enoxaparin 40 mg subcutaneously daily for DVT prophylaxis until discharge"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "daily PT/OT and an acute rehabilitation consult before discharge"}
+      - {type: INPATIENT_PLAN, entity: blood pressure, content: "telemetry and orthostatic vitals for autonomic instability"}
+
+  - id: neurology.ms_relapse
+    title: Multiple sclerosis relapse (cervical myelitis) on dimethyl fumarate
+    consult_question: new leg weakness and sensory level in a patient with relapsing-remitting MS
+    admission_contexts:
+      - admitted to internal medicine with new leg weakness and urinary urgency
+      - admitted to the hospitalist service for IV corticosteroids after an outpatient MRI showed an enhancing cord lesion
+    age_range: [20, 55]
+    key_findings:
+      - "right leg weakness 4-/5 with hyperreflexia, sensory level at T4 and urinary urgency for 5 days"
+      - "MRI cervical spine: new enhancing lesion at C4-C5"
+      - "25-OH vitamin D 16 ng/mL"
+      - "absolute lymphocyte count 0.7 x 10^9/L"
+    critical:
+      - {type: MED_CHANGE, entity: dimethyl fumarate, content: "stop dimethyl fumarate 240 mg twice daily (breakthrough disease, lymphopenia)"}
+      - {type: MED_START, entity: ocrelizumab, content: "ocrelizumab 300 mg IV on day 1 and day 15, then 600 mg IV every 6 months; first infusion at the MS infusion center in 4-6 weeks"}
+      - {type: MED_START, entity: baclofen, content: "baclofen 5 mg three times daily, increasing by 5 mg per dose every 3 days to 10 mg three times daily for leg spasticity"}
+      - {type: MED_CHANGE, entity: vitamin d, content: "increase vitamin D3 from 1000 IU to 4000 IU daily"}
+      - {type: FOLLOW_UP_VISIT, entity: ms clinic, content: "MS clinic within 2-3 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: physical therapy, content: "outpatient physical therapy for gait and spasticity"}
+      - {type: FOLLOW_UP_TEST, entity: mri brain, content: "MRI brain and cervical spine with and without gadolinium in 3-6 months as a new baseline"}
+      - {type: RESTRICTION, entity: live vaccines, requires: ocrelizumab, content: "no live vaccines once on ocrelizumab; complete non-live vaccines at least 2 weeks before the first infusion"}
+      - {type: MONITORING, entity: relapse symptoms, content: "call the MS clinic for any new neurological symptom lasting over 24 hours"}
+    distractors:
+      - {type: HISTORY, entity: dimethyl fumarate, content: "dimethyl fumarate 240 mg twice daily for 3 years"}
+      - {type: HISTORY, entity: vitamin d, content: "vitamin D3 1000 IU daily, self-started"}
+      - {type: HISTORY, entity: multiple sclerosis, content: "relapsing-remitting MS diagnosed in 2017, last relapse optic neuritis in 2022"}
+      - {type: HISTORY, entity: ms clinic, content: "followed at the university MS clinic every 6 months"}
+      - {type: RULED_OUT, entity: pseudorelapse, content: "no infection-triggered pseudorelapse: afebrile, urinalysis and chest x-ray clear"}
+      - {type: RULED_OUT, entity: mri brain, content: "MRI brain without new or enhancing lesions compared with 2024"}
+      - {type: RULED_OUT, entity: nmosd, content: "aquaporin-4 and MOG antibodies not detected"}
+      - {type: RULED_OUT, entity: metabolic myelopathy, content: "B12 and copper levels normal"}
+      - {type: DONE_INPATIENT, entity: methylprednisolone, content: "IV methylprednisolone 1 g daily, 3 of 5 doses given so far"}
+      - {type: DONE_INPATIENT, entity: mri spine, content: "MRI cervical and thoracic spine with contrast on hospital day 1"}
+      - {type: DONE_INPATIENT, entity: pantoprazole, content: "pantoprazole 40 mg daily alongside the steroid pulses"}
+      - {type: INPATIENT_PLAN, entity: methylprednisolone, content: "complete the 5-day IV methylprednisolone course (2 more doses)"}
+      - {type: INPATIENT_PLAN, entity: bladder management, content: "post-void residual scans every 6 hours; straight catheterization if over 300 mL"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "PT/OT evaluation for a gait aid before discharge"}
+      - {type: INPATIENT_PLAN, entity: ocrelizumab, requires: ocrelizumab, content: "draw hepatitis B serologies, VZV IgG and quantitative immunoglobulins before discharge for ocrelizumab planning"}
+
+  - id: neurology.status_migrainosus
+    title: Status migrainosus with medication-overuse headache
+    consult_question: intractable migraine headache for 4 days
+    admission_contexts:
+      - admitted to internal medicine for intractable headache with vomiting and dehydration
+      - admitted to the observation unit after failing emergency department headache treatment
+    age_range: [18, 55]
+    key_findings:
+      - "throbbing bifrontal headache for 4 days with photophobia and vomiting, typical of prior migraines"
+      - "normal neurological examination"
+      - "acute headache medication use on about 18 days per month for 6 months"
+      - "loud snoring and witnessed apneas reported by partner; BMI 33"
+    critical:
+      - {type: MED_START, entity: amitriptyline, content: "amitriptyline 10 mg at bedtime, increasing by 10 mg every 2 weeks to 30 mg as tolerated, for migraine prevention"}
+      - {type: MED_CHANGE, entity: butalbital, content: "taper butalbital-acetaminophen-caffeine off over 2 weeks (medication overuse)"}
+      - {type: RESTRICTION, entity: sumatriptan, content: "limit sumatriptan and other acute headache medicines to no more than 2 days per week"}
+      - {type: RESTRICTION, entity: caffeine, content: "reduce caffeine gradually to under 200 mg daily; regular sleep and meals"}
+      - {type: RESTRICTION, entity: opioids, content: "no opioid or barbiturate-containing medicines for headache in the future"}
+      - {type: MONITORING, entity: headache diary, content: "headache diary of attack days, severity and acute medication use, to bring to clinic"}
+      - {type: FOLLOW_UP_VISIT, entity: headache clinic, content: "headache clinic in 6-8 weeks to assess the preventive"}
+      - {type: FOLLOW_UP_TEST, entity: polysomnography, content: "outpatient polysomnography for snoring and morning headaches"}
+    distractors:
+      - {type: HISTORY, entity: sumatriptan, content: "sumatriptan 100 mg as needed, used on about 15 days per month"}
+      - {type: HISTORY, entity: butalbital, content: "butalbital-acetaminophen-caffeine two tablets several times a week for 2 years"}
+      - {type: HISTORY, entity: caffeine, content: "drinks about 6 cups of coffee a day"}
+      - {type: HISTORY, entity: migraine, content: "migraine without aura since adolescence, previously 2-3 attacks per month"}
+      - {type: HISTORY, entity: propranolol, content: "propranolol tried in 2023, stopped because of fatigue"}
+      - {type: RULED_OUT, entity: intracranial lesion, content: "CT head without hemorrhage or mass"}
+      - {type: RULED_OUT, entity: venous sinus thrombosis, content: "MR venogram without venous sinus thrombosis"}
+      - {type: RULED_OUT, entity: idiopathic intracranial hypertension, content: "no papilledema on dilated fundoscopy"}
+      - {type: DONE_INPATIENT, entity: headache cocktail, content: "IV prochlorperazine 10 mg, diphenhydramine 25 mg and 1 L normal saline in the emergency department"}
+      - {type: DONE_INPATIENT, entity: dihydroergotamine, content: "DHE 1 mg IV every 8 hours, 3 doses so far, with antiemetic premedication"}
+      - {type: DONE_INPATIENT, entity: dexamethasone, content: "dexamethasone 10 mg IV once to reduce early recurrence"}
+      - {type: INPATIENT_PLAN, entity: dihydroergotamine, content: "continue IV DHE 1 mg every 8 hours until headache-free for 24 hours, maximum 5 days"}
+      - {type: INPATIENT_PLAN, entity: metoclopramide, content: "metoclopramide 10 mg IV 30 minutes before each DHE dose"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "IV fluids at 100 mL/h until tolerating oral intake"}
+      - {type: INPATIENT_PLAN, entity: amitriptyline, requires: amitriptyline, content: "first amitriptyline 10 mg dose tonight"}
+
+  - id: neurology.diabetic_polyneuropathy
+    title: Painful diabetic polyneuropathy with falls
+    consult_question: numbness, burning feet and recurrent falls
+    admission_contexts:
+      - admitted to orthopedics with an ankle fracture after a fall
+      - admitted to internal medicine after recurrent falls at home
+      - admitted to the trauma service after a fall down the stairs
+    age_range: [55, 85]
+    key_findings:
+      - "stocking distribution loss of pinprick and vibration to the mid-shin, absent ankle reflexes"
+      - "positive Romberg sign; distal strength normal"
+      - "HbA1c 8.9%; creatinine 1.0 mg/dL"
+      - "daytime drowsiness reported on current gabapentin dose"
+    critical:
+      - {type: MED_START, entity: duloxetine, content: "duloxetine 30 mg daily for 1 week, then 60 mg daily for neuropathic pain"}
+      - {type: MED_CHANGE, entity: gabapentin, content: "taper gabapentin from 600 mg three times daily by 300 mg/day each week until stopped (sedation, falls)"}
+      - {type: MONITORING, entity: sodium, requires: duloxetine, content: "serum sodium 2-4 weeks after starting duloxetine (SNRI-related hyponatremia in older adults)"}
+      - {type: MONITORING, entity: foot inspection, content: "daily foot self-inspection for blisters or ulcers, with help from family"}
+      - {type: FOLLOW_UP_TEST, entity: nerve conduction studies, content: "outpatient nerve conduction studies and EMG in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: podiatry, content: "podiatry referral for diabetic foot care and protective footwear"}
+      - {type: FOLLOW_UP_VISIT, entity: neuromuscular clinic, content: "neuromuscular clinic in 6-8 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: physical therapy, content: "outpatient physical therapy for balance training"}
+      - {type: RESTRICTION, entity: cane, content: "cane outdoors and night lights at home (fall risk from sensory ataxia)"}
+    distractors:
+      - {type: HISTORY, entity: gabapentin, content: "gabapentin 600 mg three times daily for burning foot pain for 2 years"}
+      - {type: HISTORY, entity: insulin glargine, content: "type 2 diabetes for 15 years on metformin 1000 mg twice daily and insulin glargine 20 units nightly"}
+      - {type: HISTORY, entity: cane, content: "walked without an assistive device until this admission"}
+      - {type: HISTORY, entity: retinopathy, content: "diabetic retinopathy treated with laser in 2022"}
+      - {type: RULED_OUT, entity: vitamin b12 deficiency, content: "vitamin B12 520 pg/mL with normal methylmalonic acid"}
+      - {type: RULED_OUT, entity: paraproteinemia, content: "serum protein electrophoresis and immunofixation without a monoclonal protein"}
+      - {type: RULED_OUT, entity: spinal stenosis, content: "MRI lumbar spine without severe canal stenosis or nerve root compression"}
+      - {type: DONE_INPATIENT, entity: duloxetine, requires: duloxetine, content: "first duloxetine 30 mg dose given this morning"}
+      - {type: DONE_INPATIENT, entity: physical therapy, content: "PT evaluation on day 2 scored high fall risk"}
+      - {type: DONE_INPATIENT, entity: ct head, content: "non-contrast CT head after the fall"}
+      - {type: INPATIENT_PLAN, entity: fall precautions, content: "bed alarm and fall precautions on the ward"}
+      - {type: INPATIENT_PLAN, entity: glucose, content: "fingerstick glucose before meals and at bedtime with correctional insulin"}
+      - {type: INPATIENT_PLAN, entity: foot inspection, content: "daily nursing foot checks and heel offloading"}
+
+  - id: neurology.bells_palsy
+    title: Bell's palsy (idiopathic peripheral facial palsy)
+    consult_question: acute right facial droop, stroke versus peripheral facial palsy
+    admission_contexts:
+      - admitted to internal medicine for leg cellulitis, new facial droop on hospital day 2
+      - admitted to cardiology for chest pain observation, facial weakness noticed overnight
+      - admitted to general surgery after an appendectomy, facial droop on postoperative day 1
+    age_range: [18, 75]
+    key_findings:
+      - "complete right lower motor neuron facial weakness including the forehead (House-Brackmann IV), onset 36 hours ago"
+      - "incomplete right eye closure with a 2 mm gap"
+      - "no other cranial neuropathies, limb weakness or ataxia"
+      - "hearing intact bilaterally"
+    critical:
+      - {type: MED_START, entity: prednisone, content: "prednisone 60 mg daily for 5 days, then taper by 10 mg daily over 5 days"}
+      - {type: MED_START, entity: valacyclovir, content: "valacyclovir 1 g three times daily for 7 days"}
+      - {type: MED_START, entity: eye lubrication, content: "preservative-free artificial tears every 1-2 hours while awake and lubricating ointment at night, right eye"}
+      - {type: RESTRICTION, entity: eye protection, content: "tape the right eye closed at night and wear wraparound glasses outdoors"}
+      - {type: FOLLOW_UP_VISIT, entity: neurology clinic, content: "neurology clinic in 3-4 weeks to assess recovery"}
+      - {type: FOLLOW_UP_VISIT, entity: ophthalmology, content: "ophthalmology clinic within 1 week to check for exposure keratopathy"}
+      - {type: FOLLOW_UP_TEST, entity: mri brain, content: "gadolinium MRI of the brain and internal auditory canals if there is no recovery by 3 months"}
+      - {type: MONITORING, entity: glucose, requires: prednisone, content: "fingerstick glucose daily during the prednisone course (type 2 diabetes)"}
+    distractors:
+      - {type: HISTORY, entity: metformin, content: "type 2 diabetes on metformin 1000 mg twice daily"}
+      - {type: HISTORY, entity: valacyclovir, content: "valacyclovir used for cold sores, last course in 2023"}
+      - {type: HISTORY, entity: prednisone, content: "prednisone burst for an asthma exacerbation in 2024"}
+      - {type: HISTORY, entity: lisinopril, content: "hypertension on lisinopril 10 mg daily"}
+      - {type: RULED_OUT, entity: mri brain, content: "MRI brain without infarct or mass"}
+      - {type: RULED_OUT, entity: ramsay hunt syndrome, content: "no vesicles in the ear canal or on the palate to suggest herpes zoster oticus"}
+      - {type: RULED_OUT, entity: lyme disease, content: "Lyme serology nonreactive"}
+      - {type: DONE_INPATIENT, entity: prednisone, requires: prednisone, content: "first prednisone 60 mg dose given this morning"}
+      - {type: DONE_INPATIENT, entity: ct head, content: "non-contrast CT head during the stroke alert"}
+      - {type: DONE_INPATIENT, entity: eye protection, content: "eye patch and lubricating ointment applied by nursing last night"}
+      - {type: INPATIENT_PLAN, entity: eye lubrication, content: "artificial tears every 2 hours by nursing until discharge"}
+      - {type: INPATIENT_PLAN, entity: glucose, requires: prednisone, content: "fingerstick glucose before meals on the ward while on prednisone"}
+      - {type: INPATIENT_PLAN, entity: neurology team, content: "neurology will re-examine the patient tomorrow"}
+
+  - id: neurology.subdural_hematoma_anticoagulated
+    title: Subdural hematoma on apixaban, managed without surgery
+    consult_question: small subdural hematoma after a fall in a patient on apixaban
+    admission_contexts:
+      - admitted to internal medicine after a fall at home
+      - admitted to orthopedics with a distal radius fracture after a fall
+      - admitted to the trauma service with a scalp hematoma after a ground-level fall
+    age_range: [65, 92]
+    key_findings:
+      - "CT head: 8 mm left frontoparietal mixed-density subdural hematoma with 2 mm midline shift"
+      - "GCS 15, mild word-finding pauses, no focal motor deficit"
+      - "atrial fibrillation with CHA2DS2-VASc score 4"
+      - "neurosurgery: no surgical indication at present"
+    critical:
+      - {type: MED_CHANGE, entity: apixaban, content: "hold apixaban; earliest restart 4 weeks after the bleed if the repeat CT is stable, decision at clinic follow-up"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg (no coronary indication; bleeding risk)"}
+      - {type: FOLLOW_UP_TEST, entity: ct head, content: "repeat non-contrast CT head in 3-4 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: neurosurgery clinic, content: "neurosurgery clinic in 3-4 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: home safety evaluation, content: "home physical therapy and home safety evaluation for fall prevention"}
+      - {type: MONITORING, entity: neurological warning signs, content: "return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness"}
+      - {type: MONITORING, entity: blood pressure, content: "home blood pressure checks with a systolic target below 140 mmHg"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs; acetaminophen for pain"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until cleared at follow-up"}
+    distractors:
+      - {type: HISTORY, entity: apixaban, content: "apixaban 5 mg twice daily for atrial fibrillation since 2021"}
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily, added by another provider years ago"}
+      - {type: HISTORY, entity: falls, content: "two falls at home in the past 6 months"}
+      - {type: HISTORY, entity: amlodipine, content: "hypertension on amlodipine 10 mg daily"}
+      - {type: RULED_OUT, entity: skull fracture, content: "no skull fracture on CT"}
+      - {type: RULED_OUT, entity: cervical spine injury, content: "CT cervical spine without fracture"}
+      - {type: RULED_OUT, entity: coagulopathy, content: "INR 1.1 and platelets 210 x 10^9/L"}
+      - {type: DONE_INPATIENT, entity: apixaban, content: "apixaban reversed with 4-factor prothrombin complex concentrate 50 units/kg in the emergency department"}
+      - {type: DONE_INPATIENT, entity: ct head, content: "repeat CT head at 6 hours, stable"}
+      - {type: DONE_INPATIENT, entity: blood pressure, content: "IV labetalol 10 mg once in the emergency department for systolic 186 mmHg"}
+      - {type: INPATIENT_PLAN, entity: blood pressure, content: "systolic blood pressure below 160 mmHg on the ward"}
+      - {type: INPATIENT_PLAN, entity: neuro checks, content: "neuro checks every 2 hours for 24 hours, then every 4 hours"}
+      - {type: INPATIENT_PLAN, entity: dvt prophylaxis, content: "compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "PT/OT evaluation before discharge"}
+
+  - id: neurology.dementia_behavioral_symptoms
+    title: Newly recognized Alzheimer-type dementia with behavioral symptoms
+    consult_question: progressive memory loss with nighttime agitation and wandering
+    admission_contexts:
+      - admitted to internal medicine after being found wandering outside at night, dehydrated
+      - admitted to the hospitalist service after a fall at home with agitation
+      - admitted to orthopedics after hip fracture repair, with memory decline reported by family
+    age_range: [68, 92]
+    key_findings:
+      - "2-3 years of progressive short-term memory loss and getting lost while driving, per daughter"
+      - "MoCA 16/30 with impaired delayed recall and orientation; attention preserved"
+      - "MRI brain: bilateral hippocampal atrophy and mild small-vessel changes"
+      - "ECG: sinus rhythm 68/min, QTc 440 ms"
+    critical:
+      - {type: MED_START, entity: donepezil, content: "donepezil 5 mg at bedtime, increase to 10 mg after 4-6 weeks if tolerated"}
+      - {type: MONITORING, entity: heart rate, requires: donepezil, content: "pulse and dizziness check 4 weeks after starting donepezil (bradycardia risk)"}
+      - {type: MED_CHANGE, entity: lorazepam, content: "taper lorazepam 0.5 mg at bedtime off over 2-4 weeks (falls, confusion)"}
+      - {type: RESTRICTION, entity: driving, content: "stop driving permanently (dementia, getting lost while driving)"}
+      - {type: RESTRICTION, entity: home supervision, content: "24-hour supervision, door alarms and a locked medication box at home (wandering)"}
+      - {type: RESTRICTION, entity: anticholinergic drugs, content: "avoid anticholinergic drugs such as diphenhydramine and oxybutynin"}
+      - {type: FOLLOW_UP_VISIT, entity: memory clinic, content: "memory clinic in 2-3 months"}
+      - {type: FOLLOW_UP_TEST, entity: cognitive testing, content: "formal neuropsychological testing as an outpatient"}
+      - {type: FOLLOW_UP_VISIT, entity: home safety evaluation, content: "occupational therapy home safety evaluation and caregiver support referral"}
+    distractors:
+      - {type: HISTORY, entity: lorazepam, content: "lorazepam 0.5 mg at bedtime for insomnia for about 5 years"}
+      - {type: HISTORY, entity: driving, content: "still driving short distances to the grocery store"}
+      - {type: HISTORY, entity: losartan, content: "hypertension on losartan 50 mg daily"}
+      - {type: HISTORY, entity: hearing loss, content: "bilateral hearing loss, uses hearing aids"}
+      - {type: RULED_OUT, entity: delirium, content: "no fluctuation of attention; delirium unlikely"}
+      - {type: RULED_OUT, entity: reversible causes, content: "vitamin B12, TSH and RPR normal"}
+      - {type: RULED_OUT, entity: normal pressure hydrocephalus, content: "no ventriculomegaly to suggest normal pressure hydrocephalus"}
+      - {type: DONE_INPATIENT, entity: antipsychotic, content: "haloperidol 0.5 mg IV once overnight for agitation"}
+      - {type: DONE_INPATIENT, entity: mri brain, content: "MRI brain without contrast on hospital day 2"}
+      - {type: DONE_INPATIENT, entity: cognitive testing, content: "bedside MoCA performed on hospital day 3"}
+      - {type: INPATIENT_PLAN, entity: donepezil, requires: donepezil, content: "first donepezil 5 mg dose tonight"}
+      - {type: INPATIENT_PLAN, entity: sleep, content: "non-drug sleep measures: daytime activity, lights out at 10 pm, no overnight vitals"}
+      - {type: INPATIENT_PLAN, entity: sitter, content: "1:1 sitter overnight for wandering"}
+      - {type: INPATIENT_PLAN, entity: home safety evaluation, content: "OT functional assessment before discharge"}
+
+  - id: neurology.vestibular_neuritis
+    title: Acute vestibular syndrome due to vestibular neuritis
+    consult_question: acute continuous vertigo, posterior circulation stroke versus peripheral cause
+    admission_contexts:
+      - admitted to internal medicine with intractable vertigo and vomiting
+      - admitted to the observation unit after a fall due to dizziness
+    age_range: [30, 75]
+    key_findings:
+      - "continuous vertigo for 30 hours with nausea and gait unsteadiness"
+      - "HINTS: abnormal head impulse to the left, unidirectional right-beating horizontal nystagmus, no skew deviation"
+      - "walks unaided with veering; no limb ataxia or other brainstem signs"
+      - "hearing preserved bilaterally"
+    critical:
+      - {type: MED_CHANGE, entity: meclizine, content: "meclizine 25 mg up to three times daily as needed for at most 3 more days, then stop (delays vestibular compensation)"}
+      - {type: MED_START, entity: ondansetron, content: "ondansetron 4 mg every 8 hours as needed for nausea, up to 3 days"}
+      - {type: FOLLOW_UP_VISIT, entity: vestibular rehabilitation, content: "outpatient vestibular rehabilitation physical therapy starting within 1-2 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: vestibular testing, content: "videonystagmography with caloric testing if dizziness persists beyond 6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: neurology clinic, content: "neurology or neuro-otology clinic in 6 weeks"}
+      - {type: RESTRICTION, entity: driving, content: "no driving until vertigo has resolved and head movements no longer provoke symptoms"}
+      - {type: RESTRICTION, entity: fall precautions, content: "walk with supervision, use night lights and avoid ladders or heights until balance recovers"}
+      - {type: MONITORING, entity: stroke warning signs, content: "return immediately for new double vision, slurred speech, limb weakness, numbness or inability to walk"}
+    distractors:
+      - {type: HISTORY, entity: meclizine, content: "meclizine 12.5 mg occasionally for motion sickness, none in the past year"}
+      - {type: HISTORY, entity: losartan, content: "hypertension on losartan 50 mg daily"}
+      - {type: HISTORY, entity: migraine, content: "migraine with aura in young adulthood, none for 10 years"}
+      - {type: HISTORY, entity: driving, content: "commutes 45 minutes by car each way"}
+      - {type: RULED_OUT, entity: posterior circulation stroke, content: "MRI brain with DWI at 48 hours without brainstem or cerebellar infarct"}
+      - {type: RULED_OUT, entity: bppv, content: "Dix-Hallpike maneuver without positional nystagmus on either side"}
+      - {type: RULED_OUT, entity: vertebral artery dissection, content: "CTA head and neck without vertebral artery dissection or occlusion"}
+      - {type: DONE_INPATIENT, entity: meclizine, content: "meclizine 25 mg PO every 8 hours since admission"}
+      - {type: DONE_INPATIENT, entity: ondansetron, content: "ondansetron 4 mg IV twice in the emergency department"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 liters normal saline for dehydration from vomiting"}
+      - {type: INPATIENT_PLAN, entity: vestibular rehabilitation, content: "PT for gaze-stabilization exercises and gait training before discharge"}
+      - {type: INPATIENT_PLAN, entity: fall precautions, content: "fall precautions with assistance to the bathroom"}
+      - {type: INPATIENT_PLAN, entity: neuro checks, content: "neuro checks every 4 hours"}

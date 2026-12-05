@@ -1,0 +1,14 @@
+# Exact Hugging Face snapshots used for the midterm runs (from the local cache refs/main, 2026-11-28).
+# Download a pinned snapshot with:  hf download <repo> --revision <sha>
+mlx-community/gemma-4-26b-a4b-it-4bit: 0d77464eeb233a2da68ebf9d7dc4edaac7db956d
+mlx-community/gpt-oss-120b-MXFP4-Q8: 81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b
+mlx-community/Qwen3.6-35B-A3B-4bit: 38740b847e4cb78f352aba30aa41c76e08e6eb46
+mlx-community/Llama-3.3-70B-Instruct-4bit: de2dfaf56839b7d0e834157d2401dee02726874d
+mlx-community/Qwen2.5-1.5B-Instruct-bf16: 4ae77cb209f06199b8df1c94e21ff341332a3a89
+emilyalsentzer/Bio_ClinicalBERT: d5892b39a4adaed74b92212a44081509db72f87b
+sentence-transformers/all-mpnet-base-v2: e8c3b32edf5434bc2275fc9bab85f82640a19130
+# generator pilot only (rejected, see docs/generator_pilot.md):
+mlx-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-4bit: 55ac8c89261109b36c04371cd3f479a4594208c8
+mlx-community/GLM-4.7-Flash-4bit: 1454cffb1a21737e162f508e5bc70be9def89276
+# downloaded but not used in any reported run:
+mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit: 2a1d5eabfc504747bdc24178394821a1efc0edde

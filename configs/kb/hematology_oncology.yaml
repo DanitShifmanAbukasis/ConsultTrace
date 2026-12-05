@@ -1,0 +1,648 @@
+# ConsultTrace clinical KB — hematology/oncology (16 inpatient consult archetypes).
+# Labels follow docs/annotation_guidelines.md; schema follows configs/kb/_example_schema.yaml.
+specialty: hematology_oncology
+display_name: Hematology/Oncology
+consultant_service: hematology/oncology
+note_titles: ["HEMATOLOGY/ONCOLOGY CONSULTATION", "Hematology Consult Note", "ONCOLOGY CONSULTATION", "CONSULTATION - HEMATOLOGY AND ONCOLOGY SERVICE"]
+typical_sections: ["REASON FOR CONSULTATION", "HISTORY OF PRESENT ILLNESS", "ONCOLOGIC HISTORY", "PAST MEDICAL HISTORY", "MEDICATIONS", "ALLERGIES", "SOCIAL HISTORY", "FAMILY HISTORY", "REVIEW OF SYSTEMS", "PHYSICAL EXAMINATION", "LABORATORY DATA", "PERIPHERAL SMEAR", "IMAGING", "PATHOLOGY", "IMPRESSION", "ASSESSMENT AND PLAN", "RECOMMENDATIONS"]
+abbreviations: ["CBC", "ANC", "Hgb", "MCV", "INR", "PTT", "LMWH", "DOAC", "VTE", "DVT", "PE", "PRBC", "FFP", "HIT", "ITP", "TLS", "LDH", "SPEP", "FLC", "PET-CT", "ECOG", "G-CSF", "BMBx", "MDS", "irAE"]
+archetypes:
+  - id: hematology_oncology.acute_pe_unprovoked
+    title: Acute unprovoked pulmonary embolism with DVT - choice and duration of anticoagulation
+    consult_question: new pulmonary embolism, anticoagulation recommendations
+    admission_contexts:
+      - admitted to internal medicine with pleuritic chest pain and dyspnea
+      - admitted to internal medicine after a syncopal episode at home
+      - admitted to cardiology with chest pain, CT angiography showing pulmonary emboli
+    age_range: [45, 75]
+    key_findings:
+      - "CT pulmonary angiography: bilateral segmental and subsegmental emboli, RV/LV ratio 0.9"
+      - "lower-extremity duplex: occlusive thrombus in the left popliteal and posterior tibial veins"
+      - "sPESI 0; BNP 45 pg/mL and troponin within normal limits"
+      - "creatinine 0.8 mg/dL, hemoglobin 13.9 g/dL, platelets 245,000, weight 82 kg"
+      - "no surgery, immobilization, long travel or estrogen exposure in the past 3 months"
+    critical:
+      - {type: MED_START, entity: apixaban, content: "apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"}
+      - {type: MED_CHANGE, entity: anticoagulation duration, requires: apixaban, content: "treat for at least 3-6 months; because the event was unprovoked, plan indefinite extended therapy (apixaban 2.5 mg twice daily after 6 months) if bleeding risk stays low"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg (primary prevention only) while on anticoagulation"}
+      - {type: MONITORING, entity: cbc, content: "CBC and creatinine at 3 months, then yearly while anticoagulated"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "thrombosis clinic in 3 months to confirm the extended-phase plan"}
+      - {type: FOLLOW_UP_TEST, entity: cancer screening, content: "age- and sex-appropriate cancer screening if not up to date (e.g., colonoscopy)"}
+      - {type: FOLLOW_UP_TEST, entity: v/q scan, content: "V/Q scan and echocardiogram at 3 months if dyspnea or exercise limitation persists (screen for chronic thromboembolic disease)"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and aspirin-containing over-the-counter products"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily for primary prevention, self-started 5 years ago"}
+      - {type: HISTORY, entity: family vte, content: "father had a DVT at age 62"}
+      - {type: HISTORY, entity: cancer screening, content: "screening colonoscopy in 2014 without polyps"}
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 5 mg daily for hypertension"}
+      - {type: RULED_OUT, entity: echocardiogram, content: "echocardiogram with normal RV size and function"}
+      - {type: RULED_OUT, entity: pneumonia, content: "no consolidation or effusion on the CT"}
+      - {type: RULED_OUT, entity: right leg duplex, content: "right-leg venous duplex without thrombus"}
+      - {type: DONE_INPATIENT, entity: enoxaparin, content: "one dose of enoxaparin 80 mg subcutaneously in the emergency department"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin held since admission"}
+      - {type: DONE_INPATIENT, entity: apixaban, requires: apixaban, content: "apixaban teaching on dosing and bleeding signs completed with the pharmacist"}
+      - {type: INPATIENT_PLAN, entity: apixaban, requires: apixaban, content: "first apixaban 10 mg dose this evening, 12 hours after the enoxaparin dose"}
+      - {type: INPATIENT_PLAN, entity: ambulation, content: "out of bed and walking on the ward as tolerated; no bed rest needed"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "repeat CBC tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "we will continue to follow"}
+
+  - id: hematology_oncology.iron_deficiency_anemia
+    title: Severe iron-deficiency anemia with suspected occult gastrointestinal blood loss
+    consult_question: microcytic anemia, hemoglobin 6.9 g/dL
+    admission_contexts:
+      - admitted to internal medicine with exertional dyspnea and fatigue
+      - admitted to cardiology with exertional chest pain in the setting of severe anemia
+      - admitted to orthopedics with a hip fracture, found to be severely anemic
+    age_range: [50, 85]
+    key_findings:
+      - "hemoglobin 6.9 g/dL, MCV 68 fL, RDW 19%, platelets 455,000"
+      - "ferritin 6 ng/mL, transferrin saturation 4%"
+      - "reticulocyte index 0.6"
+      - "fecal immunochemical test positive, no overt bleeding"
+      - "heart rate 96, BP 128/70, hemodynamically stable"
+    critical:
+      - {type: MED_START, entity: iron, content: "ferrous sulfate 325 mg (65 mg elemental iron) orally every other day"}
+      - {type: RESTRICTION, entity: iron administration, requires: iron, content: "take the iron on an empty stomach with water or vitamin C, 2 hours apart from calcium, antacids, tea or coffee"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg (primary prevention) given the occult GI blood loss"}
+      - {type: FOLLOW_UP_TEST, entity: endoscopy, content: "outpatient bidirectional endoscopy (EGD and colonoscopy) within 4 weeks; GI referral placed"}
+      - {type: MONITORING, entity: cbc, content: "CBC and reticulocyte count 2-4 weeks after discharge"}
+      - {type: MONITORING, entity: ferritin, content: "ferritin and iron studies in 3 months"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "hematology clinic in 6-8 weeks; IV iron if oral iron is not tolerated or hemoglobin rises by less than 1 g/dL in 4 weeks"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily for primary prevention for 10 years"}
+      - {type: HISTORY, entity: endoscopy, content: "colonoscopy in 2013 with two small tubular adenomas, surveillance overdue"}
+      - {type: HISTORY, entity: nsaids, content: "naproxen 220 mg most days for osteoarthritis"}
+      - {type: HISTORY, entity: iron, content: "ferrous sulfate tried in 2022, stopped after 2 weeks because of constipation"}
+      - {type: RULED_OUT, entity: celiac disease, content: "tissue transglutaminase IgA within the normal range with normal total IgA"}
+      - {type: RULED_OUT, entity: hemolysis, content: "LDH, haptoglobin and bilirubin normal"}
+      - {type: RULED_OUT, entity: b12, content: "vitamin B12 512 pg/mL and folate normal"}
+      - {type: DONE_INPATIENT, entity: transfusion, content: "2 units of packed red cells overnight"}
+      - {type: DONE_INPATIENT, entity: iron, content: "iron sucrose 200 mg IV today"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin and naproxen held since admission"}
+      - {type: INPATIENT_PLAN, entity: iron, content: "second iron sucrose 200 mg IV dose tomorrow"}
+      - {type: INPATIENT_PLAN, entity: transfusion, content: "transfuse 1 unit only for hemoglobin below 7 g/dL, or below 8 g/dL with chest pain"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "hematology will see the patient again tomorrow"}
+
+  - id: hematology_oncology.b12_deficiency_pernicious_anemia
+    title: Macrocytic anemia and neuropathy from vitamin B12 deficiency due to pernicious anemia
+    consult_question: macrocytic anemia with pancytopenia and low vitamin B12
+    admission_contexts:
+      - admitted to neurology with progressive gait instability and paresthesias
+      - admitted to internal medicine with fatigue, dyspnea and pancytopenia
+      - admitted to orthopedics after a fall with a wrist fracture
+    age_range: [45, 90]
+    key_findings:
+      - "hemoglobin 7.8 g/dL, MCV 118 fL, WBC 3.1, platelets 112,000"
+      - "vitamin B12 98 pg/mL, methylmalonic acid 2.4 umol/L, homocysteine 48 umol/L"
+      - "anti-intrinsic factor antibodies positive"
+      - "peripheral smear with macro-ovalocytes and hypersegmented neutrophils"
+      - "LDH 1,450 U/L, indirect bilirubin 1.8 mg/dL"
+      - "reduced vibration and position sense in both feet, positive Romberg sign"
+    critical:
+      - {type: MED_START, entity: cyanocobalamin, content: "cyanocobalamin 1,000 mcg IM: complete 1 week of daily injections, then weekly for 4 weeks, then monthly for life"}
+      - {type: MONITORING, entity: cbc, content: "CBC, reticulocyte count and potassium about 1 week after discharge"}
+      - {type: MONITORING, entity: ferritin, content: "iron studies at 6-8 weeks, as iron deficiency can emerge during recovery"}
+      - {type: MONITORING, entity: thyroid, content: "TSH yearly (autoimmune thyroid disease association)"}
+      - {type: FOLLOW_UP_TEST, entity: upper endoscopy, content: "upper endoscopy within 6 months to screen for gastric neoplasia (pernicious anemia)"}
+      - {type: FOLLOW_UP_VISIT, entity: neurology clinic, content: "neurology clinic in 3 months to reassess the neuropathy"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "hematology clinic in 6-8 weeks to confirm count recovery"}
+      - {type: RESTRICTION, entity: nitrous oxide, content: "avoid nitrous oxide (anesthesia or recreational): it inactivates B12 and can worsen the neuropathy"}
+    distractors:
+      - {type: HISTORY, entity: omeprazole, content: "omeprazole 20 mg daily for reflux for 8 years"}
+      - {type: HISTORY, entity: thyroid, content: "hypothyroidism on levothyroxine 88 mcg daily since 2015"}
+      - {type: HISTORY, entity: upper endoscopy, content: "upper endoscopy in 2016 for reflux showing mild esophagitis"}
+      - {type: HISTORY, entity: cyanocobalamin, content: "oral vitamin B12 taken irregularly last year, then stopped"}
+      - {type: RULED_OUT, entity: folate, content: "serum folate 14 ng/mL"}
+      - {type: RULED_OUT, entity: dat, content: "direct antiglobulin test non-reactive"}
+      - {type: RULED_OUT, entity: mri spine, content: "MRI cervical spine without cord compression"}
+      - {type: DONE_INPATIENT, entity: cyanocobalamin, content: "first cyanocobalamin 1,000 mcg IM injection this morning"}
+      - {type: DONE_INPATIENT, entity: potassium, content: "potassium chloride 20 mEq orally for potassium 3.4"}
+      - {type: DONE_INPATIENT, entity: physical therapy, content: "physical therapy evaluation completed, walker recommended"}
+      - {type: INPATIENT_PLAN, entity: cyanocobalamin, content: "cyanocobalamin 1,000 mcg IM daily for the remaining hospital days"}
+      - {type: INPATIENT_PLAN, entity: potassium, content: "potassium and phosphorus each morning while in hospital, as erythropoiesis recovers"}
+      - {type: INPATIENT_PLAN, entity: transfusion, content: "no transfusion unless hemoglobin falls below 7 g/dL or symptoms develop"}
+      - {type: INPATIENT_PLAN, entity: physical therapy, content: "fall precautions and daily physical therapy on the ward"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "we will follow daily"}
+
+  - id: hematology_oncology.heparin_induced_thrombocytopenia
+    title: Heparin-induced thrombocytopenia with DVT after joint replacement
+    consult_question: thrombocytopenia on heparin prophylaxis, concern for HIT
+    admission_contexts:
+      - readmitted to orthopedics 9 days after total knee arthroplasty with calf swelling
+      - admitted to internal medicine 8 days after total hip arthroplasty with leg swelling
+      - readmitted to orthopedics 10 days after revision hip arthroplasty with leg pain
+    age_range: [45, 85]
+    key_findings:
+      - "platelets 248,000 before surgery and 61,000 now (more than 50% fall)"
+      - "4Ts score 7 (high probability)"
+      - "PF4/heparin antibody ELISA optical density 2.1"
+      - "lower-extremity duplex: new occlusive thrombus in the femoral and popliteal veins of the operated leg"
+      - "creatinine 0.9 mg/dL, weight 80 kg"
+    critical:
+      - {type: MED_START, entity: apixaban, content: "apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"}
+      - {type: MED_CHANGE, entity: anticoagulation duration, requires: apixaban, content: "anticoagulate for 3 months in total (HIT with DVT), then stop at hematology review"}
+      - {type: RESTRICTION, entity: heparin, content: "avoid all heparin products, including LMWH and heparin flushes; list heparin as an allergy"}
+      - {type: MONITORING, entity: cbc, content: "CBC 1 week after discharge to confirm platelet recovery"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "hematology clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_TEST, entity: lower-extremity duplex, content: "repeat lower-extremity duplex at 3 months, before anticoagulation is stopped, as a new baseline"}
+      - {type: FOLLOW_UP_TEST, entity: pf4 antibody, content: "repeat PF4 antibody testing before any future planned heparin exposure such as cardiac surgery"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs while anticoagulated; acetaminophen for postoperative pain"}
+    distractors:
+      - {type: HISTORY, entity: heparin, content: "enoxaparin 40 mg daily prophylaxis since the joint replacement"}
+      - {type: HISTORY, entity: losartan, content: "losartan 50 mg daily for hypertension"}
+      - {type: HISTORY, entity: nsaids, content: "celecoxib 200 mg daily prescribed for postoperative pain"}
+      - {type: RULED_OUT, entity: dic, content: "fibrinogen 410 mg/dL, INR 1.1 and no schistocytes"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without emboli"}
+      - {type: RULED_OUT, entity: pseudothrombocytopenia, content: "no platelet clumping on the peripheral smear"}
+      - {type: DONE_INPATIENT, entity: heparin, content: "all heparin products stopped on arrival, including enoxaparin and line flushes"}
+      - {type: DONE_INPATIENT, entity: serotonin release assay, content: "serotonin release assay sent, result pending"}
+      - {type: DONE_INPATIENT, entity: argatroban, content: "argatroban infusion started on arrival"}
+      - {type: INPATIENT_PLAN, entity: argatroban, content: "argatroban titrated to an aPTT 1.5-3 times baseline until the switch to oral anticoagulation"}
+      - {type: INPATIENT_PLAN, entity: platelet transfusion, content: "no platelet transfusion unless there is active bleeding"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "daily CBC until platelets exceed 150,000"}
+      - {type: INPATIENT_PLAN, entity: apixaban, requires: apixaban, content: "first apixaban dose when the argatroban infusion is stopped, with no overlap"}
+      - {type: INPATIENT_PLAN, entity: heparin, content: "heparin allergy band today and heparin removed from all order sets"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "will follow along"}
+
+  - id: hematology_oncology.suspected_lymphoma
+    title: Generalized lymphadenopathy with B symptoms and a bulky abdominal mass - suspected lymphoma
+    consult_question: lymphadenopathy, splenomegaly and B symptoms, suspected lymphoma
+    admission_contexts:
+      - admitted to internal medicine with fevers, night sweats and weight loss
+      - admitted to general surgery for a planned excisional lymph node biopsy after outpatient CT showed adenopathy
+      - admitted to internal medicine with abdominal pain, CT showing retroperitoneal adenopathy
+    age_range: [25, 80]
+    key_findings:
+      - "CT: 8.5 cm retroperitoneal nodal mass, bilateral cervical and axillary nodes up to 3 cm, spleen 16 cm"
+      - "LDH 690 U/L (upper limit 250); uric acid 6.8 mg/dL; creatinine 0.9 mg/dL; calcium 9.4 mg/dL"
+      - "WBC 7.2, hemoglobin 10.9 g/dL, platelets 188,000; no abnormal circulating cells on the smear"
+      - "fevers to 38.6 C, drenching night sweats and 9 kg weight loss over 3 months"
+      - "ECOG performance status 1"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: pet-ct, content: "PET-CT for staging within 1-2 weeks of discharge"}
+      - {type: FOLLOW_UP_TEST, entity: echocardiogram, content: "transthoracic echocardiogram before anthracycline-based chemotherapy"}
+      - {type: FOLLOW_UP_TEST, entity: bone marrow biopsy, content: "bone marrow biopsy only if the PET-CT or the lymphoma subtype requires it"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology follow-up, content: "hematology-oncology clinic within 7 days to review the final pathology and plan treatment"}
+      - {type: FOLLOW_UP_VISIT, entity: fertility preservation, content: "fertility-preservation counseling before chemotherapy if the patient wishes"}
+      - {type: RESTRICTION, entity: corticosteroids, content: "no corticosteroids until the pathology is final (they can obscure the diagnosis)"}
+      - {type: MONITORING, entity: uric acid, content: "CBC, CMP, LDH and uric acid at the oncology visit"}
+      - {type: MED_START, entity: allopurinol, content: "allopurinol 300 mg orally daily ahead of chemotherapy given bulky disease and a high LDH"}
+    distractors:
+      - {type: HISTORY, entity: echocardiogram, content: "echocardiogram in 2021 for a murmur: LVEF 60%, mild mitral regurgitation"}
+      - {type: HISTORY, entity: corticosteroids, content: "prednisone burst 2 months ago from urgent care for a presumed allergic reaction"}
+      - {type: HISTORY, entity: levothyroxine, content: "levothyroxine 50 mcg daily for hypothyroidism"}
+      - {type: HISTORY, entity: smoking, content: "former smoker, 20 pack-years"}
+      - {type: RULED_OUT, entity: hiv, content: "HIV antigen/antibody non-reactive"}
+      - {type: RULED_OUT, entity: ebv, content: "heterophile antibody and EBV serologies without acute infection"}
+      - {type: RULED_OUT, entity: tuberculosis, content: "QuantiFERON-TB nonreactive"}
+      - {type: DONE_INPATIENT, entity: ct, content: "staging CT of the neck, chest, abdomen and pelvis with contrast"}
+      - {type: DONE_INPATIENT, entity: ceftriaxone, content: "a single dose of ceftriaxone in the emergency department for fever"}
+      - {type: DONE_INPATIENT, entity: hepatitis b serology, content: "hepatitis B surface antigen and core antibody and hepatitis C antibody drawn"}
+      - {type: INPATIENT_PLAN, entity: lymph node biopsy, content: "excisional biopsy of the most accessible enlarged node (core biopsy if not feasible), fresh tissue for flow cytometry"}
+      - {type: INPATIENT_PLAN, entity: uric acid, content: "uric acid, LDH, potassium, phosphorus and creatinine daily"}
+      - {type: INPATIENT_PLAN, entity: corticosteroids, content: "hold all steroids, including dexamethasone as an antiemetic, until biopsy tissue is obtained"}
+      - {type: INPATIENT_PLAN, entity: allopurinol, requires: allopurinol, content: "first allopurinol dose today after the morning labs"}
+      - {type: INPATIENT_PLAN, entity: oncology follow-up, content: "oncology will see the patient again after the biopsy"}
+
+  - id: hematology_oncology.febrile_neutropenia
+    title: Febrile neutropenia after adjuvant docetaxel-cyclophosphamide for breast cancer
+    consult_question: fever with an absolute neutrophil count of 180 on chemotherapy
+    sex: female
+    admission_contexts:
+      - admitted to internal medicine with fever and rigors 9 days after chemotherapy
+      - admitted to internal medicine from the emergency department with fever and hypotension that responded to fluids
+      - admitted to the hospitalist service with fever and sore throat after chemotherapy
+    age_range: [30, 75]
+    key_findings:
+      - "temperature 38.7 C on arrival; ANC 180/uL, WBC 0.6, hemoglobin 10.2 g/dL, platelets 96,000"
+      - "cycle 2 of adjuvant docetaxel/cyclophosphamide 9 days ago"
+      - "MASCC score 19"
+      - "port site clean, no mucositis, no localizing source on examination"
+      - "creatinine 0.8 mg/dL, lactate 1.4 mmol/L"
+    critical:
+      - {type: MED_START, entity: pegfilgrastim, content: "pegfilgrastim 6 mg subcutaneously 24-72 hours after each remaining chemotherapy cycle (secondary prophylaxis)"}
+      - {type: MED_START, entity: oral antibiotics, content: "ciprofloxacin 500 mg twice daily plus amoxicillin-clavulanate 875/125 mg twice daily until ANC exceeds 500 on outpatient CBC"}
+      - {type: MED_CHANGE, entity: chemotherapy, content: "give cycle 3 only when ANC is at least 1,500 and platelets at least 100,000; delay by 1 week otherwise"}
+      - {type: MONITORING, entity: cbc, content: "CBC with differential 2-3 days after discharge"}
+      - {type: MONITORING, entity: temperature, content: "temperature twice daily at home; call the oncology line immediately for 38.0 C or higher"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology follow-up, content: "oncology clinic within 1 week, before cycle 3"}
+      - {type: RESTRICTION, entity: neutropenic precautions, content: "avoid sick contacts and crowds, strict hand hygiene and food safety until counts recover"}
+      - {type: RESTRICTION, entity: rectal procedures, content: "no rectal thermometers, suppositories or enemas while neutropenic"}
+    distractors:
+      - {type: HISTORY, entity: breast cancer, content: "stage IIA ER-positive breast cancer, lumpectomy 2 months ago, on adjuvant docetaxel/cyclophosphamide"}
+      - {type: HISTORY, entity: pegfilgrastim, content: "no growth-factor support with cycles 1 and 2"}
+      - {type: HISTORY, entity: port, content: "port placed 6 weeks ago"}
+      - {type: HISTORY, entity: oral antibiotics, content: "childhood penicillin rash on the allergy list; tolerated amoxicillin in 2020"}
+      - {type: RULED_OUT, entity: blood cultures, content: "peripheral and port blood cultures with no growth to date"}
+      - {type: RULED_OUT, entity: chest x-ray, content: "chest radiograph without infiltrate"}
+      - {type: RULED_OUT, entity: respiratory viral panel, content: "SARS-CoV-2 and influenza PCR not detected"}
+      - {type: DONE_INPATIENT, entity: cefepime, content: "cefepime 2 g IV within 1 hour of arrival"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 L lactated Ringer's in the emergency department for BP 92/56"}
+      - {type: DONE_INPATIENT, entity: vancomycin, content: "a single dose of vancomycin in the emergency department, not continued (clean port site, no MRSA history)"}
+      - {type: INPATIENT_PLAN, entity: cefepime, content: "cefepime 2 g IV every 8 hours until afebrile and the ANC is recovering"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "daily CBC with differential"}
+      - {type: INPATIENT_PLAN, entity: oral antibiotics, requires: oral antibiotics, content: "switch to oral ciprofloxacin plus amoxicillin-clavulanate once afebrile for 24-48 hours, before discharge"}
+      - {type: INPATIENT_PLAN, entity: neutropenic precautions, content: "neutropenic precautions on the ward, no fresh flowers or plants in the room"}
+      - {type: INPATIENT_PLAN, entity: oncology follow-up, content: "oncology will follow daily until discharge"}
+
+  - id: hematology_oncology.hypercalcemia_of_malignancy
+    title: PTHrP-mediated hypercalcemia of malignancy with bone metastases from lung cancer
+    consult_question: calcium 14.2 mg/dL in a patient with metastatic lung cancer
+    admission_contexts:
+      - admitted to internal medicine with confusion, polyuria and constipation
+      - admitted to orthopedics with back pain from a vertebral metastasis
+      - admitted to internal medicine with nausea, vomiting and acute kidney injury
+    age_range: [50, 85]
+    key_findings:
+      - "calcium 14.2 mg/dL (albumin 3.4 g/dL), ionized calcium 1.92 mmol/L"
+      - "PTH 7 pg/mL (suppressed); PTHrP 9.8 pmol/L (elevated)"
+      - "creatinine 1.8 mg/dL (baseline 0.9 mg/dL)"
+      - "CT with lytic lesions in T10, L2 and the right iliac bone"
+      - "ECOG performance status 1"
+    critical:
+      - {type: MED_START, entity: zoledronic acid, content: "zoledronic acid IV every 4 weeks for bone metastases, dose adjusted to creatinine clearance; next dose in 4 weeks at the infusion center"}
+      - {type: MED_CHANGE, entity: hydrochlorothiazide, content: "stop hydrochlorothiazide permanently (raises calcium)"}
+      - {type: MED_CHANGE, entity: calcium supplements, content: "stop the calcium carbonate and vitamin D supplements"}
+      - {type: MONITORING, entity: calcium, content: "calcium, albumin and creatinine 3-5 days after discharge, then weekly for 1 month"}
+      - {type: FOLLOW_UP_VISIT, entity: dental evaluation, content: "dental evaluation before the next bisphosphonate dose (osteonecrosis of the jaw risk)"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology follow-up, content: "oncology clinic within 1 week to continue systemic therapy"}
+      - {type: FOLLOW_UP_VISIT, entity: radiation oncology, content: "radiation oncology referral for palliative radiotherapy to symptomatic spinal metastases"}
+      - {type: RESTRICTION, entity: oral hydration, content: "oral fluids of at least 2 L/day unless told otherwise"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs while creatinine is elevated"}
+    distractors:
+      - {type: HISTORY, entity: lung cancer, content: "stage IV squamous cell lung cancer diagnosed 2 months ago, on carboplatin, paclitaxel and pembrolizumab"}
+      - {type: HISTORY, entity: hydrochlorothiazide, content: "hydrochlorothiazide 25 mg daily for hypertension"}
+      - {type: HISTORY, entity: calcium supplements, content: "calcium carbonate 600 mg with vitamin D 400 IU twice daily for osteopenia"}
+      - {type: HISTORY, entity: smoking, content: "40 pack-years, quit at diagnosis"}
+      - {type: RULED_OUT, entity: myeloma, content: "no monoclonal protein on SPEP and normal free light chains"}
+      - {type: RULED_OUT, entity: cord compression, content: "MRI of the thoracic and lumbar spine without epidural extension"}
+      - {type: RULED_OUT, entity: mri brain, content: "MRI brain without metastases"}
+      - {type: DONE_INPATIENT, entity: zoledronic acid, content: "zoledronic acid 4 mg IV infused over 15 minutes"}
+      - {type: DONE_INPATIENT, entity: calcitonin, content: "calcitonin 4 units/kg subcutaneously on arrival"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 L normal saline in the emergency department"}
+      - {type: DONE_INPATIENT, entity: hydrochlorothiazide, content: "hydrochlorothiazide and calcium supplements held since arrival"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "normal saline 150-200 mL/h adjusted to keep urine output above 100 mL/h"}
+      - {type: INPATIENT_PLAN, entity: calcium, content: "calcium and BMP every 12 hours"}
+      - {type: INPATIENT_PLAN, entity: furosemide, content: "furosemide only if volume overloaded after rehydration"}
+      - {type: INPATIENT_PLAN, entity: oncology follow-up, content: "will continue to follow with you"}
+
+  - id: hematology_oncology.sickle_cell_vaso_occlusive_crisis
+    title: Vaso-occlusive crisis in sickle cell disease (HbSS) with frequent admissions
+    consult_question: sickle cell pain crisis, recommendations for disease-modifying therapy
+    admission_contexts:
+      - admitted to internal medicine with severe back and leg pain
+      - admitted to internal medicine with chest and back pain after a viral illness
+      - admitted to the hospitalist service after three emergency visits for pain this month
+    age_range: [18, 45]
+    key_findings:
+      - "hemoglobin 7.4 g/dL (baseline 8.0 g/dL), reticulocytes 11%"
+      - "LDH 520 U/L, total bilirubin 3.1 mg/dL"
+      - "SpO2 97% on room air, temperature 37.4 C"
+      - "creatinine 0.6 mg/dL, urine albumin-to-creatinine ratio 45 mg/g, weight 70 kg"
+      - "four hospitalizations for pain in the past 12 months"
+    critical:
+      - {type: MED_START, entity: hydroxyurea, content: "hydroxyurea 1,000 mg daily (about 15 mg/kg/day), increased by 5 mg/kg/day every 8 weeks toward the maximum tolerated dose"}
+      - {type: MONITORING, entity: cbc, requires: hydroxyurea, content: "CBC with differential and reticulocyte count every 4 weeks during hydroxyurea dose escalation"}
+      - {type: RESTRICTION, entity: contraception, requires: hydroxyurea, content: "effective contraception while taking hydroxyurea; discuss family planning before any pregnancy"}
+      - {type: MED_START, entity: oxycodone, content: "oxycodone 5 mg every 6 hours as needed for pain, 5-day supply, per the individualized pain plan"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "sickle cell clinic within 1 week of discharge"}
+      - {type: FOLLOW_UP_TEST, entity: retinal exam, content: "dilated retinal examination by ophthalmology to screen for sickle retinopathy"}
+      - {type: MONITORING, entity: uacr, content: "repeat urine albumin-to-creatinine ratio in 3 months"}
+      - {type: RESTRICTION, entity: triggers, content: "drink 2-3 L/day and avoid dehydration, cold exposure and high altitude"}
+    distractors:
+      - {type: HISTORY, entity: hydroxyurea, content: "hydroxyurea prescribed in 2021, stopped after 2 months because of nausea and missed visits"}
+      - {type: HISTORY, entity: folic acid, content: "folic acid 1 mg daily, continued unchanged"}
+      - {type: HISTORY, entity: acute chest syndrome, content: "acute chest syndrome in 2019 treated with exchange transfusion"}
+      - {type: HISTORY, entity: retinal exam, content: "dilated eye examination in 2020 without retinopathy"}
+      - {type: RULED_OUT, entity: acute chest syndrome, content: "chest radiograph without a new infiltrate, SpO2 97% on room air"}
+      - {type: RULED_OUT, entity: aplastic crisis, content: "reticulocytes 11% and parvovirus B19 IgM not detected"}
+      - {type: RULED_OUT, entity: blood cultures, content: "blood cultures with no growth and a bland urinalysis"}
+      - {type: DONE_INPATIENT, entity: hydromorphone, content: "hydromorphone 1 mg IV three times in the emergency department, then a PCA"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "1 L normal saline in the emergency department"}
+      - {type: DONE_INPATIENT, entity: hydroxyurea, requires: hydroxyurea, content: "hydroxyurea counseling with written information provided to the patient"}
+      - {type: INPATIENT_PLAN, entity: hydromorphone, content: "hydromorphone PCA with pain reassessment every 4 hours"}
+      - {type: INPATIENT_PLAN, entity: incentive spirometry, content: "incentive spirometry 10 breaths every hour while awake during the PCA period"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "daily CBC and reticulocyte count"}
+      - {type: INPATIENT_PLAN, entity: oxycodone, content: "switch to oral oxycodone as PCA demand falls"}
+      - {type: INPATIENT_PLAN, entity: transfusion, content: "transfuse only if hemoglobin falls below 6 g/dL or acute chest syndrome develops"}
+
+  - id: hematology_oncology.pancreatic_mass_staging
+    title: Newly found pancreatic head mass with obstructive jaundice - staging and next steps
+    consult_question: new pancreatic head mass, oncology input on staging and plan
+    admission_contexts:
+      - admitted to gastroenterology with painless jaundice and pruritus
+      - admitted to internal medicine with jaundice and weight loss
+      - admitted to general surgery with right upper quadrant pain and jaundice
+    age_range: [50, 85]
+    key_findings:
+      - "pancreas-protocol CT: 3.1 cm hypodense pancreatic head mass abutting the superior mesenteric vein (<180 degrees), arteries clear, no liver lesions"
+      - "total bilirubin 11.2 mg/dL, alkaline phosphatase 640 U/L"
+      - "CA 19-9 1,840 U/mL"
+      - "8 kg weight loss over 2 months, ECOG performance status 1"
+      - "HbA1c 7.4%"
+    critical:
+      - {type: FOLLOW_UP_VISIT, entity: surgical oncology clinic, content: "surgical oncology (pancreas) clinic within 1-2 weeks to assess resectability"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology follow-up, content: "medical oncology clinic within 1 week to review the EUS biopsy result and discuss neoadjuvant therapy"}
+      - {type: FOLLOW_UP_TEST, entity: ct chest, content: "CT chest with contrast to complete staging"}
+      - {type: MONITORING, entity: ca 19-9, content: "repeat CA 19-9 once bilirubin has normalized"}
+      - {type: MONITORING, entity: liver function tests, content: "liver function tests 1 week after discharge to confirm stent drainage"}
+      - {type: MED_START, entity: pancrelipase, content: "pancrelipase 50,000 lipase units with meals and 25,000 units with snacks"}
+      - {type: FOLLOW_UP_VISIT, entity: genetic counseling, content: "germline genetic testing and counseling once adenocarcinoma is confirmed"}
+      - {type: RESTRICTION, entity: biliary stent, content: "return immediately for fever, rigors or recurrent jaundice (possible stent occlusion or cholangitis)"}
+      - {type: MONITORING, entity: glucose, content: "home glucose monitoring for new pancreatogenic diabetes"}
+    distractors:
+      - {type: HISTORY, entity: glucose, content: "diabetes diagnosed 10 months ago, metformin 500 mg twice daily"}
+      - {type: HISTORY, entity: cholecystectomy, content: "cholecystectomy in 2008"}
+      - {type: HISTORY, entity: ct chest, content: "CT chest in 2022 for cough, without nodules"}
+      - {type: HISTORY, entity: genetic counseling, content: "father had pancreatic cancer at 68"}
+      - {type: RULED_OUT, entity: igg4, content: "IgG4 within the normal range"}
+      - {type: RULED_OUT, entity: choledocholithiasis, content: "no common bile duct stones at ERCP"}
+      - {type: RULED_OUT, entity: peritoneal metastases, content: "no ascites or peritoneal nodularity on CT"}
+      - {type: DONE_INPATIENT, entity: biliary stent, content: "ERCP with a fully covered metal biliary stent"}
+      - {type: DONE_INPATIENT, entity: eus biopsy, content: "EUS-guided fine-needle biopsy of the pancreatic head mass, pathology pending"}
+      - {type: DONE_INPATIENT, entity: ca 19-9, content: "CA 19-9 drawn on admission while bilirubin was 11 mg/dL"}
+      - {type: INPATIENT_PLAN, entity: liver function tests, content: "liver function tests daily until bilirubin is clearly falling"}
+      - {type: INPATIENT_PLAN, entity: pancrelipase, requires: pancrelipase, content: "pancrelipase with meals starting today, with dietitian review"}
+      - {type: INPATIENT_PLAN, entity: glucose, content: "correction-scale insulin with meals"}
+      - {type: INPATIENT_PLAN, entity: oncology follow-up, content: "oncology will follow along while staging is completed"}
+
+  - id: hematology_oncology.immune_checkpoint_inhibitor_colitis
+    title: Grade 3 immune checkpoint inhibitor colitis on pembrolizumab for melanoma
+    consult_question: severe diarrhea on immunotherapy, suspected immune-mediated colitis
+    admission_contexts:
+      - admitted to internal medicine with 8-10 watery stools a day and abdominal cramps
+      - admitted to gastroenterology with bloody diarrhea
+      - admitted to internal medicine with dehydration and acute kidney injury from diarrhea
+    age_range: [35, 85]
+    key_findings:
+      - "7-9 stools a day above baseline for 5 days with cramping (grade 3)"
+      - "CT abdomen with diffuse colonic wall thickening and mucosal hyperenhancement"
+      - "CRP 64 mg/L, fecal calprotectin 820 ug/g"
+      - "potassium 3.1 mmol/L, creatinine 1.4 mg/dL (baseline 0.8 mg/dL)"
+      - "weight 70 kg"
+    critical:
+      - {type: MED_START, entity: corticosteroids, content: "prednisone 70 mg daily (1 mg/kg) once improved on IV steroids, tapered over 4-6 weeks"}
+      - {type: MED_START, entity: trimethoprim-sulfamethoxazole, requires: corticosteroids, content: "trimethoprim-sulfamethoxazole DS three times weekly for Pneumocystis prophylaxis while prednisone is 20 mg or more"}
+      - {type: MED_START, entity: pantoprazole, requires: corticosteroids, content: "pantoprazole 40 mg daily for gastric protection during high-dose prednisone"}
+      - {type: MED_CHANGE, entity: pembrolizumab, content: "hold pembrolizumab; any rechallenge only after colitis is grade 1 or less and prednisone is 10 mg or below, per oncology"}
+      - {type: MONITORING, entity: glucose, requires: corticosteroids, content: "fingerstick glucose daily while prednisone is 20 mg or more"}
+      - {type: MONITORING, entity: stool diary, content: "daily stool diary during the taper; call oncology if stools rise by 4 or more a day above baseline or blood appears"}
+      - {type: MONITORING, entity: bmp, content: "BMP and magnesium 3-5 days after discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology follow-up, content: "oncology clinic within 1 week of discharge"}
+      - {type: FOLLOW_UP_TEST, entity: flexible sigmoidoscopy, content: "repeat flexible sigmoidoscopy if diarrhea recurs during the steroid taper"}
+      - {type: RESTRICTION, entity: loperamide, content: "no loperamide or opioid antidiarrheals unless cleared by oncology"}
+    distractors:
+      - {type: HISTORY, entity: pembrolizumab, content: "pembrolizumab 200 mg every 3 weeks for 6 months for metastatic melanoma, last dose 3 weeks ago"}
+      - {type: HISTORY, entity: loperamide, content: "loperamide at home for 5 days without effect"}
+      - {type: HISTORY, entity: levothyroxine, content: "levothyroxine 75 mcg daily for pembrolizumab-related hypothyroidism"}
+      - {type: RULED_OUT, entity: c. difficile, content: "C. difficile toxin PCR not detected"}
+      - {type: RULED_OUT, entity: stool pathogen panel, content: "stool GI pathogen PCR panel without pathogens"}
+      - {type: RULED_OUT, entity: perforation, content: "no free air or colonic dilatation on CT"}
+      - {type: RULED_OUT, entity: adrenal insufficiency, content: "morning cortisol 15 mcg/dL"}
+      - {type: DONE_INPATIENT, entity: corticosteroids, content: "first dose of methylprednisolone 70 mg IV on arrival"}
+      - {type: DONE_INPATIENT, entity: flexible sigmoidoscopy, content: "flexible sigmoidoscopy with biopsies, pathology pending"}
+      - {type: DONE_INPATIENT, entity: potassium, content: "IV fluids with potassium chloride 40 mEq twice"}
+      - {type: INPATIENT_PLAN, entity: corticosteroids, content: "methylprednisolone 1 mg/kg IV daily until stools improve to grade 1"}
+      - {type: INPATIENT_PLAN, entity: infliximab, content: "infliximab 5 mg/kg IV if no response after 72 hours of IV steroids; QuantiFERON and hepatitis B serologies sent today"}
+      - {type: INPATIENT_PLAN, entity: stool diary, content: "stool count charted every shift"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP and magnesium daily"}
+      - {type: INPATIENT_PLAN, entity: oncology follow-up, content: "oncology team will see the patient daily"}
+
+  - id: hematology_oncology.polycythemia_vera_new
+    title: JAK2-positive polycythemia vera found on admission laboratory tests
+    consult_question: erythrocytosis (hemoglobin 19.6 g/dL)
+    admission_contexts:
+      - admitted to general surgery with acute cholecystitis
+      - admitted to internal medicine with cellulitis
+      - admitted to internal medicine with headache, dizziness and blurred vision
+    age_range: [60, 85]
+    key_findings:
+      - "hemoglobin 19.6 g/dL, hematocrit 59%, WBC 13.1, platelets 612,000"
+      - "JAK2 V617F mutation detected (allele burden 38%)"
+      - "serum erythropoietin 1.8 mU/mL (low)"
+      - "palpable spleen tip; ferritin 18 ng/mL"
+      - "BP 146/88, plethoric facies"
+    critical:
+      - {type: MED_START, entity: aspirin, content: "aspirin 81 mg orally daily"}
+      - {type: MED_START, entity: hydroxyurea, content: "hydroxyurea 500 mg orally twice daily (high-risk PV by age)"}
+      - {type: MONITORING, entity: cbc, requires: hydroxyurea, content: "CBC every 2 weeks while the hydroxyurea dose is being adjusted"}
+      - {type: FOLLOW_UP_TEST, entity: phlebotomy, content: "therapeutic phlebotomy of 500 mL weekly at the outpatient infusion center until hematocrit is below 45%"}
+      - {type: FOLLOW_UP_TEST, entity: bone marrow biopsy, content: "outpatient bone marrow biopsy to confirm PV and grade fibrosis"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "hematology clinic in 2 weeks"}
+      - {type: MED_CHANGE, entity: iron, content: "stop the over-the-counter ferrous sulfate"}
+      - {type: RESTRICTION, entity: iron, content: "no iron supplements or iron-containing multivitamins (iron restriction helps keep the hematocrit down)"}
+    distractors:
+      - {type: HISTORY, entity: iron, content: "ferrous sulfate 325 mg daily over the counter for tiredness for 6 months"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 10 mg daily for hypertension"}
+      - {type: HISTORY, entity: allopurinol, content: "allopurinol 100 mg daily for gout"}
+      - {type: HISTORY, entity: testosterone, content: "nonsmoker, no testosterone or erythropoietin use"}
+      - {type: RULED_OUT, entity: secondary erythrocytosis, content: "SpO2 97% on room air and carboxyhemoglobin 1.1%"}
+      - {type: RULED_OUT, entity: epo-secreting tumor, content: "abdominal ultrasound without a renal or hepatic mass"}
+      - {type: RULED_OUT, entity: bcr-abl1, content: "BCR-ABL1 not detected"}
+      - {type: DONE_INPATIENT, entity: phlebotomy, content: "phlebotomy of 500 mL with saline replacement today"}
+      - {type: DONE_INPATIENT, entity: aspirin, requires: aspirin, content: "first aspirin 81 mg dose this morning"}
+      - {type: DONE_INPATIENT, entity: iron, content: "ferrous sulfate held since admission"}
+      - {type: INPATIENT_PLAN, entity: phlebotomy, content: "repeat 500 mL phlebotomy tomorrow if hematocrit remains above 55%"}
+      - {type: INPATIENT_PLAN, entity: vte prophylaxis, content: "subcutaneous enoxaparin prophylaxis and early ambulation on the ward"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "hematology will reassess tomorrow"}
+
+  - id: hematology_oncology.supratherapeutic_inr_warfarin
+    title: Supratherapeutic INR on warfarin after amiodarone was added, in a patient with a mechanical mitral valve
+    consult_question: INR 8.9 on warfarin with hematuria
+    admission_contexts:
+      - admitted to internal medicine with gross hematuria
+      - admitted to urology with gross hematuria and clot retention
+      - admitted to internal medicine with epistaxis and hematuria
+    age_range: [50, 85]
+    key_findings:
+      - "INR 8.9 (previously 2.8-3.2 on a stable dose for 2 years)"
+      - "hemoglobin 12.1 g/dL (baseline 12.6 g/dL), platelets 210,000"
+      - "creatinine 1.0 mg/dL, albumin 3.9 g/dL, liver enzymes normal"
+      - "BP 134/78, heart rate 72; hematuria clearing, no active bleeding at the time of consultation"
+    critical:
+      - {type: MED_CHANGE, entity: warfarin, content: "new warfarin dose 5 mg daily (reduced from 7.5 mg daily) because of the amiodarone interaction"}
+      - {type: MONITORING, entity: inr, content: "INR within 3 days of discharge, then twice weekly until two consecutive values are within 2.5-3.5"}
+      - {type: MONITORING, entity: cbc, content: "CBC 1 week after discharge"}
+      - {type: FOLLOW_UP_VISIT, entity: anticoagulation clinic, content: "anticoagulation clinic visit within 3-5 days of discharge"}
+      - {type: FOLLOW_UP_TEST, entity: hematuria evaluation, content: "outpatient urology evaluation of the hematuria (cystoscopy and CT urography) once INR is therapeutic"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and aspirin-containing over-the-counter products"}
+      - {type: RESTRICTION, entity: vitamin k, content: "keep dietary vitamin K intake consistent; no new supplements or antibiotics without an INR check"}
+      - {type: RESTRICTION, entity: doac, content: "DOACs are contraindicated with the mechanical mitral valve; warfarin remains the only oral option"}
+    distractors:
+      - {type: HISTORY, entity: warfarin, content: "warfarin 7.5 mg daily for a bileaflet mechanical mitral valve (2016), INR goal 2.5-3.5"}
+      - {type: HISTORY, entity: amiodarone, content: "amiodarone started 3 weeks ago by cardiology for atrial fibrillation, now 200 mg daily"}
+      - {type: HISTORY, entity: anticoagulation clinic, content: "INR managed monthly at the anticoagulation clinic"}
+      - {type: HISTORY, entity: tamsulosin, content: "tamsulosin 0.4 mg daily for prostatic symptoms"}
+      - {type: RULED_OUT, entity: retroperitoneal hematoma, content: "CT abdomen and pelvis without retroperitoneal hematoma or renal mass"}
+      - {type: RULED_OUT, entity: gi bleeding, content: "no melena and a normal stool occult blood test"}
+      - {type: RULED_OUT, entity: echocardiogram, content: "TTE with normal mechanical mitral valve gradients and no thrombus"}
+      - {type: RULED_OUT, entity: urine culture, content: "urine culture with no growth"}
+      - {type: DONE_INPATIENT, entity: vitamin k, content: "oral vitamin K 1 mg once"}
+      - {type: DONE_INPATIENT, entity: warfarin, content: "warfarin held for 2 doses"}
+      - {type: DONE_INPATIENT, entity: warfarin education, content: "warfarin-amiodarone interaction teaching completed by pharmacy"}
+      - {type: INPATIENT_PLAN, entity: warfarin, content: "hold warfarin tonight; INR tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: reversal, content: "no prothrombin complex concentrate or plasma unless major bleeding develops"}
+      - {type: INPATIENT_PLAN, entity: inr, content: "daily INR and CBC until discharge"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "will see the patient again tomorrow with the INR result"}
+
+  - id: hematology_oncology.cancer_associated_dvt
+    title: Cancer-associated DVT in a patient with metastatic lung adenocarcinoma on chemotherapy
+    consult_question: new DVT in a patient with active cancer, choice and duration of anticoagulation
+    admission_contexts:
+      - admitted to internal medicine with left leg swelling and pain
+      - admitted to internal medicine with pneumonia, new left leg swelling noted after admission
+      - admitted to internal medicine with dyspnea from a malignant pleural effusion
+    age_range: [40, 85]
+    key_findings:
+      - "left lower-extremity duplex: occlusive thrombus in the common femoral and popliteal veins"
+      - "platelets 162,000, hemoglobin 10.8 g/dL, creatinine 0.9 mg/dL, weight 68 kg"
+      - "no hemoptysis, no gastrointestinal or urinary bleeding"
+      - "albumin 3.2 g/dL, liver enzymes normal"
+      - "ECOG performance status 1"
+    critical:
+      - {type: MED_START, entity: apixaban, content: "apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"}
+      - {type: MED_CHANGE, entity: anticoagulation duration, requires: apixaban, content: "anticoagulation for at least 6 months and for as long as the cancer is active or under treatment"}
+      - {type: MONITORING, entity: cbc, requires: apixaban, content: "CBC before each chemotherapy cycle; contact hematology to reduce or hold apixaban if platelets fall below 50,000"}
+      - {type: MED_CHANGE, entity: apixaban interruption, requires: apixaban, content: "hold apixaban for 48 hours before high-bleeding-risk procedures such as pleural catheter placement"}
+      - {type: MED_CHANGE, entity: aspirin, content: "stop aspirin 81 mg (primary prevention) while anticoagulated"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "thrombosis clinic in 4-6 weeks"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology follow-up, content: "oncology clinic within 1 week to coordinate chemotherapy with anticoagulation"}
+    distractors:
+      - {type: HISTORY, entity: aspirin, content: "aspirin 81 mg daily for primary prevention"}
+      - {type: HISTORY, entity: lung cancer, content: "stage IV lung adenocarcinoma diagnosed 4 months ago, on carboplatin, pemetrexed and pembrolizumab"}
+      - {type: HISTORY, entity: port, content: "right chest port placed 4 months ago"}
+      - {type: HISTORY, entity: smoking, content: "former smoker, 35 pack-years"}
+      - {type: RULED_OUT, entity: pulmonary embolism, content: "CT pulmonary angiography without emboli"}
+      - {type: RULED_OUT, entity: brain metastases, content: "MRI brain one month ago without metastases"}
+      - {type: RULED_OUT, entity: upper-extremity duplex, content: "duplex of the port-side arm without thrombus"}
+      - {type: DONE_INPATIENT, entity: enoxaparin, content: "enoxaparin 70 mg subcutaneously once"}
+      - {type: DONE_INPATIENT, entity: aspirin, content: "aspirin held since the DVT was found"}
+      - {type: DONE_INPATIENT, entity: apixaban, requires: apixaban, content: "apixaban teaching completed with pharmacy"}
+      - {type: INPATIENT_PLAN, entity: apixaban, requires: apixaban, content: "first apixaban 10 mg dose 12 hours after the enoxaparin dose"}
+      - {type: INPATIENT_PLAN, entity: cbc, content: "CBC tomorrow morning"}
+      - {type: INPATIENT_PLAN, entity: ambulation, content: "out of bed and walking on the ward as tolerated, leg elevated when sitting"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "thrombosis team will follow while the patient is in hospital"}
+
+  - id: hematology_oncology.suspected_multiple_myeloma
+    title: Suspected multiple myeloma with anemia, AKI, hypercalcemia and lytic lesions
+    consult_question: monoclonal protein with anemia, renal insufficiency and lytic bone lesions
+    admission_contexts:
+      - admitted to internal medicine with back pain and acute kidney injury
+      - admitted to orthopedics with a low-trauma L2 compression fracture
+      - admitted to internal medicine with fatigue and anemia
+    age_range: [50, 90]
+    key_findings:
+      - "SPEP: IgG kappa monoclonal protein 3.4 g/dL; free kappa 620 mg/L, free lambda 9 mg/L (ratio 69)"
+      - "hemoglobin 8.9 g/dL with rouleaux on the smear"
+      - "creatinine 2.1 mg/dL (1.0 mg/dL a year ago); calcium 11.1 mg/dL (albumin 3.1 g/dL)"
+      - "skeletal survey with lytic lesions in the skull and L2, mild L2 compression"
+      - "total protein 9.6 g/dL, beta-2 microglobulin 5.8 mg/L"
+    critical:
+      - {type: FOLLOW_UP_TEST, entity: bone marrow biopsy, content: "bone marrow aspirate and biopsy with flow cytometry and FISH within 1 week"}
+      - {type: FOLLOW_UP_TEST, entity: pet-ct, content: "PET-CT or whole-body low-dose CT to complete skeletal staging"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "hematology clinic within 1 week to review the marrow results and start treatment"}
+      - {type: MED_CHANGE, entity: ibuprofen, content: "stop ibuprofen"}
+      - {type: RESTRICTION, entity: nephrotoxins, content: "avoid NSAIDs and iodinated contrast (risk of light-chain kidney injury)"}
+      - {type: RESTRICTION, entity: oral hydration, content: "oral fluids of 2-3 L/day"}
+      - {type: RESTRICTION, entity: spine precautions, content: "no lifting over 5 kg and no high-impact activity until the spine is reassessed"}
+      - {type: MONITORING, entity: bmp, content: "BMP and calcium 3-5 days after discharge"}
+      - {type: MED_START, entity: oxycodone, content: "oxycodone 5 mg every 6 hours as needed for back pain, with senna, 7-day supply"}
+    distractors:
+      - {type: HISTORY, entity: ibuprofen, content: "ibuprofen 600 mg three times daily for 6 weeks for back pain"}
+      - {type: HISTORY, entity: amlodipine, content: "amlodipine 5 mg daily for hypertension"}
+      - {type: HISTORY, entity: infections, content: "two pneumonias in the past year"}
+      - {type: RULED_OUT, entity: cord compression, content: "MRI spine without epidural disease or cord compression"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound without hydronephrosis"}
+      - {type: RULED_OUT, entity: pth, content: "PTH 12 pg/mL (suppressed)"}
+      - {type: RULED_OUT, entity: b12, content: "vitamin B12 and folate within normal limits"}
+      - {type: DONE_INPATIENT, entity: iv fluids, content: "2 L normal saline since admission"}
+      - {type: DONE_INPATIENT, entity: ibuprofen, content: "ibuprofen stopped on admission"}
+      - {type: DONE_INPATIENT, entity: skeletal survey, content: "skeletal survey completed"}
+      - {type: INPATIENT_PLAN, entity: upep, content: "24-hour urine protein electrophoresis and immunofixation starting today"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "IV normal saline 125 mL/h targeting urine output of at least 2 L/day"}
+      - {type: INPATIENT_PLAN, entity: bmp, content: "BMP and calcium daily"}
+      - {type: INPATIENT_PLAN, entity: nephrotoxins, content: "no iodinated contrast or NSAIDs for the rest of the stay"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "hematology will follow daily"}
+
+  - id: hematology_oncology.transfusion_dependent_mds
+    title: Symptomatic anemia and iron overload in transfusion-dependent lower-risk MDS
+    consult_question: symptomatic anemia (hemoglobin 6.6 g/dL) in a patient with myelodysplastic syndrome
+    admission_contexts:
+      - admitted to internal medicine with dyspnea on exertion and presyncope
+      - admitted to cardiology with demand ischemia from anemia
+      - admitted to internal medicine after a fall with fatigue
+    age_range: [65, 90]
+    key_findings:
+      - "hemoglobin 6.6 g/dL, MCV 104 fL, WBC 3.4, platelets 98,000"
+      - "ferritin 2,850 ng/mL after about 30 red-cell units over 18 months"
+      - "serum erythropoietin 85 mU/mL"
+      - "creatinine 1.0 mg/dL, liver enzymes normal"
+      - "low reticulocyte count, no bleeding"
+    critical:
+      - {type: MED_START, entity: luspatercept, content: "luspatercept 1 mg/kg subcutaneously every 3 weeks at the infusion center"}
+      - {type: MED_START, entity: deferasirox, content: "deferasirox film-coated tablets 14 mg/kg orally once daily for transfusional iron overload"}
+      - {type: MONITORING, entity: renal and liver function, requires: deferasirox, content: "creatinine weekly for the first month then monthly, and liver enzymes every 2 weeks for the first month then monthly, while on deferasirox"}
+      - {type: FOLLOW_UP_TEST, entity: audiology and eye exam, requires: deferasirox, content: "baseline and then yearly hearing and eye examinations while on deferasirox"}
+      - {type: MONITORING, entity: transfusion, content: "weekly CBC with type and screen; transfuse 2 units at the infusion center for hemoglobin below 8 g/dL or symptoms"}
+      - {type: FOLLOW_UP_VISIT, entity: hematology follow-up, content: "hematology clinic in 1-2 weeks"}
+      - {type: MED_CHANGE, entity: iron, content: "stop the over-the-counter iron supplement"}
+      - {type: RESTRICTION, entity: iron, content: "no iron-containing multivitamins or vitamin C supplements (iron overload)"}
+    distractors:
+      - {type: HISTORY, entity: iron, content: "ferrous sulfate 325 mg daily over the counter, self-started 6 months ago"}
+      - {type: HISTORY, entity: mds, content: "MDS with ring sideroblasts (SF3B1-mutated), IPSS-R low, diagnosed 2 years ago"}
+      - {type: HISTORY, entity: transfusion, content: "red-cell transfusions every 3-4 weeks for 18 months"}
+      - {type: HISTORY, entity: epoetin, content: "epoetin alfa 40,000 units weekly for 4 months last year without response"}
+      - {type: RULED_OUT, entity: hemolysis, content: "LDH and haptoglobin normal, direct antiglobulin test non-reactive"}
+      - {type: RULED_OUT, entity: gi bleeding, content: "no melena and a normal fecal immunochemical test"}
+      - {type: RULED_OUT, entity: b12, content: "vitamin B12 and folate within normal limits"}
+      - {type: RULED_OUT, entity: blasts, content: "no circulating blasts on the peripheral smear"}
+      - {type: DONE_INPATIENT, entity: transfusion, content: "2 units of leukoreduced red cells with furosemide 20 mg IV between units"}
+      - {type: DONE_INPATIENT, entity: iron, content: "iron supplement held since admission"}
+      - {type: DONE_INPATIENT, entity: ecg, content: "ECG and serial troponins on arrival"}
+      - {type: INPATIENT_PLAN, entity: transfusion, content: "repeat hemoglobin tomorrow morning; a third unit if still below 8 g/dL"}
+      - {type: INPATIENT_PLAN, entity: furosemide, content: "furosemide 20 mg IV with each further unit"}
+      - {type: INPATIENT_PLAN, entity: hematology follow-up, content: "we will follow along"}
+
+  - id: hematology_oncology.tumor_lysis_after_chemotherapy
+    title: Laboratory and clinical tumor lysis syndrome after the first chemotherapy cycle for bulky lymphoma
+    consult_question: hyperkalemia, hyperuricemia and acute kidney injury after the first cycle of chemotherapy
+    admission_contexts:
+      - admitted to internal medicine with weakness and low urine output 3 days after outpatient R-CHOP
+      - admitted to internal medicine with nausea and vomiting after the first chemotherapy cycle
+      - admitted to the hospitalist service from the infusion center with abnormal laboratory results after chemotherapy
+    age_range: [30, 80]
+    key_findings:
+      - "uric acid 13.2 mg/dL, potassium 6.0 mmol/L, phosphorus 7.9 mg/dL, calcium 7.6 mg/dL"
+      - "creatinine 2.4 mg/dL (baseline 0.9 mg/dL)"
+      - "LDH 1,850 U/L"
+      - "urine output about 0.4 mL/kg/h on arrival"
+      - "weight 75 kg"
+    critical:
+      - {type: MED_CHANGE, entity: allopurinol, content: "allopurinol reduced to 100 mg daily while creatinine is above 2 mg/dL, continued until 7 days after cycle 2"}
+      - {type: MED_START, entity: sevelamer, content: "sevelamer carbonate 800 mg three times daily with meals until phosphorus is below 4.5 mg/dL on follow-up labs"}
+      - {type: MED_CHANGE, entity: lisinopril, content: "hold lisinopril until renal function recovers"}
+      - {type: MONITORING, entity: tls labs, content: "BMP, phosphorus, calcium, uric acid and LDH 48 hours after discharge, then twice weekly until cycle 2"}
+      - {type: RESTRICTION, entity: oral hydration, content: "oral fluids of 2.5-3 L/day unless told otherwise"}
+      - {type: RESTRICTION, entity: potassium and phosphate, content: "no potassium supplements, salt substitutes or phosphate-containing laxatives or enemas"}
+      - {type: RESTRICTION, entity: nsaids, content: "avoid NSAIDs and iodinated contrast until creatinine recovers"}
+      - {type: FOLLOW_UP_VISIT, entity: oncology follow-up, content: "oncology clinic within 1 week to plan cycle 2 with admission for IV hydration and TLS monitoring"}
+    distractors:
+      - {type: HISTORY, entity: allopurinol, content: "allopurinol 300 mg daily started 2 days before chemotherapy"}
+      - {type: HISTORY, entity: lisinopril, content: "lisinopril 10 mg daily for hypertension"}
+      - {type: HISTORY, entity: lymphoma, content: "stage IV diffuse large B-cell lymphoma with an 11 cm abdominal mass, R-CHOP cycle 1 three days ago"}
+      - {type: RULED_OUT, entity: g6pd, content: "G6PD activity normal"}
+      - {type: RULED_OUT, entity: renal ultrasound, content: "renal ultrasound without hydronephrosis despite the abdominal mass"}
+      - {type: RULED_OUT, entity: ecg, content: "ECG without peaked T waves or QRS widening"}
+      - {type: DONE_INPATIENT, entity: rasburicase, content: "rasburicase 0.2 mg/kg IV once, uric acid now 2.1 mg/dL"}
+      - {type: DONE_INPATIENT, entity: insulin, content: "regular insulin 10 units IV with dextrose for potassium 6.0"}
+      - {type: DONE_INPATIENT, entity: allopurinol, content: "allopurinol paused on the day of rasburicase"}
+      - {type: DONE_INPATIENT, entity: sevelamer, requires: sevelamer, content: "first sevelamer dose with lunch today"}
+      - {type: INPATIENT_PLAN, entity: iv fluids, content: "IV normal saline 200 mL/h targeting urine output above 100 mL/h; no bicarbonate in the fluids"}
+      - {type: INPATIENT_PLAN, entity: tls labs, content: "TLS labs every 6-8 hours"}
+      - {type: INPATIENT_PLAN, entity: telemetry, content: "continuous telemetry until potassium normalizes"}
+      - {type: INPATIENT_PLAN, entity: rasburicase, content: "repeat rasburicase if uric acid rises above 8 mg/dL"}
+      - {type: INPATIENT_PLAN, entity: oncology follow-up, content: "oncology will review the TLS labs daily"}

@@ -1,0 +1,38 @@
+{
+ "config": {
+  "name": "qwen2.5-1.5b_yesno_zero",
+  "model": "qwen2.5-1.5b",
+  "epochs": 1.0,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "num_layers": 16,
+  "rank": 8,
+  "scale": 20.0,
+  "dropout": 0.0,
+  "other_frac": 0.25,
+  "n_valid": 800,
+  "seed": 13,
+  "real_labels": "silver",
+  "train_filter": "",
+  "skip_train": false,
+  "no_adapter": true
+ },
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "n_train_examples": 16014,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 1001,
+ "mode": "zero-shot yes/no scoring (no adapter)",
+ "score_minutes": 10.895194447040558,
+ "yes_no_probability_mass": {
+  "dev": 0.9964239687148894,
+  "test_id": 0.9964747498108649,
+  "test_ood_generator": 0.9963018482621552,
+  "test_ood_specialty": 0.996324034837576,
+  "real_dev": 0.9965997551372097,
+  "real_test": 0.9965404663904965
+ },
+ "threshold": 0.4380718469619751,
+ "threshold_realdev": 0.294503390789032,
+ "dev_pr_auc": 0.5980777103443425
+}

@@ -1,0 +1,168 @@
+{
+ "n_notes": 60,
+ "n_statements": 1948,
+ "n_statements_blind": 1948,
+ "missing_blind_labels": 0,
+ "extra_blind_labels": 0,
+ "binary_agreement": 0.9845995893223819,
+ "binary_kappa": 0.9185736738265355,
+ "type_agreement": 0.9142710472279261,
+ "type_kappa": 0.8478243887196313,
+ "disagreements_binary": 30,
+ "disagreements_type": 167,
+ "disagreements_not_adjudicated": 0,
+ "verdicts": {
+  "dataset_error": 101,
+  "reviewer_error": 19,
+  "ambiguous": 47
+ },
+ "dataset_label_errors": 11,
+ "label_error_rate": 0.005646817248459959,
+ "label_error_rate_ci95": [
+  0.0031560253119667257,
+  0.010083502296032294
+ ],
+ "type_label_errors": 101,
+ "type_error_rate": 0.05184804928131417,
+ "type_error_rate_ci95": [
+  0.04285431749194301,
+  0.0626058150125047
+ ],
+ "notes_with_label_error": 9,
+ "notes_with_label_error_rate": 0.15,
+ "notes_with_label_error_ci95": [
+  0.08097440540959933,
+  0.2611458917143597
+ ],
+ "planted_items": 462,
+ "planted_item_errors": 0,
+ "planted_item_error_rate": 0.0,
+ "planted_item_error_rate_ci95": [
+  0.0,
+  0.008246279518618086
+ ],
+ "critical_labels": 206,
+ "critical_label_errors": 0,
+ "critical_precision": 1.0,
+ "critical_recall": 0.9493087557603687,
+ "unplanted_critical_found": 11,
+ "audit_flagged_statements": 15,
+ "audit_flagged_dataset_errors": 0,
+ "errors_by_cause": {
+  "unplanted_content": 8,
+  "audit_relabel": 3
+ },
+ "errors_by_generator": {
+  "gemma-4-26b-a4b": {
+   "errors": 2,
+   "n": 697,
+   "rate": 0.0028694404591104736
+  },
+  "gpt-oss-120b": {
+   "errors": 7,
+   "n": 824,
+   "rate": 0.00849514563106796
+  },
+  "qwen3.6-35b-a3b": {
+   "errors": 2,
+   "n": 427,
+   "rate": 0.00468384074941452
+  }
+ },
+ "errors_by_split": {
+  "dev": {
+   "errors": 3,
+   "n": 242,
+   "rate": 0.012396694214876033
+  },
+  "test_id": {
+   "errors": 1,
+   "n": 164,
+   "rate": 0.006097560975609756
+  },
+  "test_ood_generator": {
+   "errors": 2,
+   "n": 427,
+   "rate": 0.00468384074941452
+  },
+  "test_ood_specialty": {
+   "errors": 0,
+   "n": 322,
+   "rate": 0.0
+  },
+  "train": {
+   "errors": 5,
+   "n": 793,
+   "rate": 0.006305170239596469
+  }
+ },
+ "errors_by_source": {
+  "audit": {
+   "errors": 3,
+   "n": 22,
+   "rate": 0.13636363636363635
+  },
+  "default": {
+   "errors": 8,
+   "n": 1285,
+   "rate": 0.0062256809338521405
+  },
+  "kb_correction_v1": {
+   "errors": 0,
+   "n": 16,
+   "rate": 0.0
+  },
+  "planted": {
+   "errors": 0,
+   "n": 446,
+   "rate": 0.0
+  },
+  "section_rule": {
+   "errors": 0,
+   "n": 179,
+   "rate": 0.0
+  }
+ },
+ "errors_by_dataset_type": {
+  "CRITICAL": {
+   "errors": 0,
+   "n": 206,
+   "rate": 0.0
+  },
+  "DONE_INPATIENT": {
+   "errors": 0,
+   "n": 61,
+   "rate": 0.0
+  },
+  "HISTORY": {
+   "errors": 0,
+   "n": 260,
+   "rate": 0.0
+  },
+  "INPATIENT_PLAN": {
+   "errors": 3,
+   "n": 68,
+   "rate": 0.04411764705882353
+  },
+  "OTHER": {
+   "errors": 8,
+   "n": 1285,
+   "rate": 0.0062256809338521405
+  },
+  "RULED_OUT": {
+   "errors": 0,
+   "n": 68,
+   "rate": 0.0
+  }
+ },
+ "realism_mean": 2.95,
+ "realism_by_generator": {
+  "gemma-4-26b-a4b": 2.8333333333333335,
+  "gpt-oss-120b": 2.9583333333333335,
+  "qwen3.6-35b-a3b": 3.1666666666666665
+ },
+ "contradiction_notes": 15,
+ "clinical_error_notes": 34,
+ "segmentation_problem_notes": 19,
+ "reviewer": "two blind LLM-agent reviewers (claude-opus-5.5), 30 notes each; adjudication by the same agents after the key"
+}

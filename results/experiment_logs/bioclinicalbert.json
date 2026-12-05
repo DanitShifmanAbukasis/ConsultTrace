@@ -1,0 +1,24 @@
+{
+ "config": {
+  "name": "bioclinicalbert",
+  "base": "emilyalsentzer/Bio_ClinicalBERT",
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "max_len": 160,
+  "seed": 13,
+  "real_labels": "silver",
+  "train_filter": "",
+  "device": "cpu",
+  "predict_only": true
+ },
+ "device": "cpu",
+ "n_train": 37409,
+ "n_pos": 3746,
+ "predict_only": true,
+ "checkpoint": "results/checkpoints/bioclinicalbert",
+ "dev_pr_auc_of_checkpoint": 0.9946894551818013,
+ "threshold": 0.0005508827161975205,
+ "threshold_realdev": 0.00012080804299330339,
+ "note": "training ran in run_midterm_experiments.sh (epoch log in logs/experiments_laneA.log); its prediction step crashed on a statement longer than max_len and the saved best-epoch checkpoint was scored with --predict-only"
+}

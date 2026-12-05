@@ -1,0 +1,66 @@
+pair,split,statement_id,note_id,text,norm_text
+train->dev,dev,syn-cardiology-00055#31,syn-cardiology-00055,Avoid NSAIDs.,avoid nsaids
+train->dev,dev,syn-cardiology-00064#27,syn-cardiology-00064,Avoid NSAIDs after discharge.,avoid nsaids after discharge
+train->dev,dev,syn-cardiology-00065#50,syn-cardiology-00065,We will avoid NSAIDs after discharge.,we will avoid nsaids after discharge
+train->dev,dev,syn-cardiology-00068#42,syn-cardiology-00068,Lipid panel and ALT 4-8 weeks after discharge (LDL goal below 55-70 mg/dL).,lipid panel and alt 4-8 weeks after discharge (ldl goal below 55-70 mg/dl)
+train->dev,dev,syn-cardiology-00069#40,syn-cardiology-00069,Avoid NSAIDs after discharge.,avoid nsaids after discharge
+train->dev,dev,syn-cardiology-00069#41,syn-cardiology-00069,We recommend metoprolol succinate 25 mg orally once daily.,we recommend metoprolol succinate 25 mg orally once daily
+train->dev,dev,syn-cardiology-00070#40,syn-cardiology-00070,Avoid NSAIDs.,avoid nsaids
+train->dev,dev,syn-nephrology-00139#38,syn-nephrology-00139,The patient should avoid NSAIDs after discharge.,the patient should avoid nsaids after discharge
+train->dev,dev,syn-nephrology-00143#32,syn-nephrology-00143,Avoid NSAIDs.,avoid nsaids
+train->dev,dev,syn-nephrology-00144#50,syn-nephrology-00144,Avoid NSAIDs after discharge,avoid nsaids after discharge
+train->dev,dev,syn-neurology-00059#45,syn-neurology-00059,No driving until seizure-free for 6 months.,no driving until seizure-free for 6 months
+train->dev,dev,syn-neurology-00063#32,syn-neurology-00063,no driving until seizure-free for 6 months.,no driving until seizure-free for 6 months
+train->dev,dev,syn-neurology-00071#47,syn-neurology-00071,no driving until seizure-free for 6 months,no driving until seizure-free for 6 months
+train->dev,dev,syn-pulmonology-00073#39,syn-pulmonology-00073,Stop aspirin 81 mg while on apixaban.,stop aspirin 81 mg while on apixaban
+train->dev,dev,syn-pulmonology-00083#32,syn-pulmonology-00083,stop aspirin 81 mg while on apixaban,stop aspirin 81 mg while on apixaban
+train->dev,dev,syn-pulmonology-00089#47,syn-pulmonology-00089,Stop aspirin 81 mg while on apixaban.,stop aspirin 81 mg while on apixaban
+train->dev,dev,syn-pulmonology-00194#29,syn-pulmonology-00194,We recommend a pulmonary rehabilitation referral.,we recommend a pulmonary rehabilitation referral
+train->dev,dev,syn-pulmonology-00198#35,syn-pulmonology-00198,We recommend a pulmonary rehabilitation referral.,we recommend a pulmonary rehabilitation referral
+train->dev,dev,syn-pulmonology-00207#39,syn-pulmonology-00207,Pulmonary rehabilitation referral.,pulmonary rehabilitation referral
+train->test_id,test_id,syn-gastroenterology-00005#39,syn-gastroenterology-00005,CBC within 1 week of discharge.,cbc within 1 week of discharge
+train->test_id,test_id,syn-gastroenterology-00009#27,syn-gastroenterology-00009,CBC within 1 week of discharge.,cbc within 1 week of discharge
+train->test_id,test_id,syn-gastroenterology-00014#34,syn-gastroenterology-00014,CBC within 1 week of discharge.,cbc within 1 week of discharge
+train->test_id,test_id,syn-gastroenterology-00017#46,syn-gastroenterology-00017,GI clinic in 6-8 weeks.,gi clinic in 6-8 weeks
+train->test_id,test_id,syn-hematology_oncology-00000#34,syn-hematology_oncology-00000,Avoid NSAIDs and aspirin-containing over-the-counter products.,avoid nsaids and aspirin-containing over-the-counter products
+train->test_id,test_id,syn-hematology_oncology-00000#38,syn-hematology_oncology-00000,"Start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_id,test_id,syn-hematology_oncology-00001#58,syn-hematology_oncology-00001,"Start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_id,test_id,syn-hematology_oncology-00003#42,syn-hematology_oncology-00003,"We recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","we recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_id,test_id,syn-hematology_oncology-00004#26,syn-hematology_oncology-00004,Avoid NSAIDs and aspirin-containing over-the-counter products.,avoid nsaids and aspirin-containing over-the-counter products
+train->test_id,test_id,syn-hematology_oncology-00015#33,syn-hematology_oncology-00015,"Start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_id,test_id,syn-hematology_oncology-00016#47,syn-hematology_oncology-00016,"We recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily after discharge.","we recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily after discharge"
+train->test_id,test_id,syn-hematology_oncology-00017#44,syn-hematology_oncology-00017,"We recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","we recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_id,test_id,syn-pulmonology-00134#43,syn-pulmonology-00134,Complete smoking cessation.,complete smoking cessation
+train->test_id,test_id,syn-pulmonology-00136#41,syn-pulmonology-00136,Complete smoking cessation.,complete smoking cessation
+train->test_id,test_id,syn-pulmonology-00143#45,syn-pulmonology-00143,complete smoking cessation.,complete smoking cessation
+train->test_id,test_id,syn-pulmonology-00230#15,syn-pulmonology-00230,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_id,test_id,syn-pulmonology-00230#16,syn-pulmonology-00230,"Varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_id,test_id,syn-pulmonology-00231#55,syn-pulmonology-00231,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_id,test_id,syn-pulmonology-00233#33,syn-pulmonology-00233,"varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks","varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_id,test_id,syn-pulmonology-00235#37,syn-pulmonology-00235,"Start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_id,test_id,syn-pulmonology-00235#43,syn-pulmonology-00235,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_id,test_id,syn-pulmonology-00236#29,syn-pulmonology-00236,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_id,test_id,syn-pulmonology-00236#31,syn-pulmonology-00236,"Start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_id,test_id,syn-pulmonology-00237#28,syn-pulmonology-00237,"Start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_id,test_id,syn-pulmonology-00237#29,syn-pulmonology-00237,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_id,test_id,syn-pulmonology-00241#37,syn-pulmonology-00241,"varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_id,test_id,syn-pulmonology-00245#42,syn-pulmonology-00245,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_ood_generator,test_ood_generator,syn-gastroenterology-00018#53,syn-gastroenterology-00018,GI clinic in 6-8 weeks.,gi clinic in 6-8 weeks
+train->test_ood_generator,test_ood_generator,syn-gastroenterology-00022#46,syn-gastroenterology-00022,CBC within 1 week of discharge,cbc within 1 week of discharge
+train->test_ood_generator,test_ood_generator,syn-hematology_oncology-00021#42,syn-hematology_oncology-00021,"We recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","we recommend apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_ood_generator,test_ood_generator,syn-hematology_oncology-00023#31,syn-hematology_oncology-00023,"Start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_ood_generator,test_ood_generator,syn-hematology_oncology-00025#31,syn-hematology_oncology-00025,Avoid NSAIDs and aspirin-containing over-the-counter products after discharge.,avoid nsaids and aspirin-containing over-the-counter products after discharge
+train->test_ood_generator,test_ood_generator,syn-hematology_oncology-00026#38,syn-hematology_oncology-00026,avoid NSAIDs and aspirin-containing over-the-counter products after discharge.,avoid nsaids and aspirin-containing over-the-counter products after discharge
+train->test_ood_generator,test_ood_generator,syn-hematology_oncology-00028#45,syn-hematology_oncology-00028,"Start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_ood_generator,test_ood_generator,syn-hematology_oncology-00028#52,syn-hematology_oncology-00028,"Start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily.","start apixaban 10 mg twice daily for 7 days, then 5 mg twice daily"
+train->test_ood_generator,test_ood_generator,syn-hematology_oncology-00029#31,syn-hematology_oncology-00029,Avoid NSAIDs and aspirin-containing over-the-counter products.,avoid nsaids and aspirin-containing over-the-counter products
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00144#27,syn-pulmonology-00144,Complete smoking cessation.,complete smoking cessation
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00146#58,syn-pulmonology-00146,Complete smoking cessation.,complete smoking cessation
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00153#36,syn-pulmonology-00153,We recommend complete smoking cessation.,we recommend complete smoking cessation
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00246#47,syn-pulmonology-00246,"varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00246#48,syn-pulmonology-00246,first varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00249#51,syn-pulmonology-00249,"We recommend varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","we recommend varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00254#53,syn-pulmonology-00254,"Start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00255#66,syn-pulmonology-00255,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00256#36,syn-pulmonology-00256,First varenicline 0.5 mg dose tomorrow morning with food.,first varenicline 0.5 mg dose tomorrow morning with food
+train->test_ood_generator,test_ood_generator,syn-pulmonology-00256#37,syn-pulmonology-00256,"Start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.","start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks"
