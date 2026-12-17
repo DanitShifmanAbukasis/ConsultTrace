@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 PROMPT_VERSION = "note_v3"  # default for scenarios without a `prompt_version` (data v1)
-PROMPT_VERSIONS = ("note_v3", "note_v4")
+PROMPT_VERSIONS = ("note_v3", "note_v4", "note_v5")
 
 SYSTEM = """You are an experienced hospital physician who writes realistic, fully de-identified inpatient consultation notes for a medical NLP research dataset. You follow content and formatting instructions exactly.
 
@@ -94,6 +94,8 @@ def render(scen: dict) -> tuple[str, str]:
     v = version_of(scen)
     if v == "note_v4":
         return render_v4(scen)
+    if v == "note_v5":
+        return render_v5(scen)
     if v != "note_v3":
         raise ValueError(f"unknown prompt version {v!r} (known: {PROMPT_VERSIONS})")
     from consulttrace.gen.scenario import ABBREV, CRITICAL_PHRASINGS
@@ -289,6 +291,74 @@ def render_v4(scen: dict) -> tuple[str, str]:
         item_lines="\n".join(_item_line_v4(it) for it in scen["items"]),
     )
     return SYSTEM_V4, user
+
+
+# ---- note_v5 (data v2, revision 1 after the first pilot; amendment 6) ------------------------------------------------
+# The first v2 pilot failed acceptance criterion C5 (plan-section C2ST AUC 0.947 vs v1 0.945). Its most real-like
+# features were the dictated voice of real plans (I, we, she, he, his, her, this, would, have, discussed, encouraged; 38%
+# of real plan statements start with I/we/she/he, about 1% of v2's start with I), its most synthetic-like ones terse
+# orders (daily, until, bmp, mg, hours, fall precautions, pt/ot); real plan statements are longer (median 13 vs 9 words)
+# and almost always full sentences (99% end with a period vs 86%). note_v4 itself asked for "terse dictated phrasing" and
+# allowed items as "list lines". note_v5 = note_v4 with exactly these changes: items are complete sentences in the
+# consultant's dictated voice; the style examples are imitated for that voice; a few non-actionable dictated sentences
+# (discussion with the patient or family, reasoning, thanks) may stand in the plan; the telegraphic phrasings become short
+# dictated sentences. Items, labels, cue flags, timing rules and hard rules are unchanged.
+_V5_EDITS = [
+    ("- Each item is given as structured content (a clinical fact, not a finished sentence). First write each item as ONE "
+     "natural clinical sentence (or one list line) in your own words.",
+     "- Each item is given as structured content (a clinical fact, not a finished sentence). First write each item as ONE "
+     "complete sentence in the consultant's dictated voice (see VOICE below), ending with a period, in your own words."),
+    ("- Then write the note. Every item sentence must appear in the note copied EXACTLY, character for character, exactly "
+     "once, as its own sentence or list line - never merge two items into one sentence and never split an item.",
+     "- Then write the note. Every item sentence must appear in the note copied EXACTLY, character for character, exactly "
+     "once, as its own sentence (a numbered plan may put it after its number) - never merge two items into one sentence "
+     "and never split an item."),
+    ("STYLE EXAMPLES\n- They are excerpts of real consultation notes about OTHER patients (an assessment or plan portion). "
+     "Imitate only their style: sentence length, terse dictated phrasing, how the impression and the plan are laid out and "
+     "numbered, abbreviations.",
+     "VOICE OF THE IMPRESSION AND PLAN (real consultation notes are dictated)\n"
+     "- Write the impression and the plan as a consultant dictates them: complete sentences, mostly in the first person "
+     "(\"I\", \"we\") and about the patient by pronoun (\"she\", \"he\", \"the patient\"), as in the style examples - for "
+     "example \"I would start her on ...\", \"She will need ...\", \"We would recommend ...\", \"He should ...\". Short "
+     "dictated orders are fine, but every item is a complete sentence that ends with a period - never a list fragment or a "
+     "heading-like phrase.\n"
+     "- The plan may also contain a few non-actionable dictated sentences, as real plans do: what was discussed with the "
+     "patient or the family and their understanding (past tense), your reasoning about the impression, thanks for the "
+     "consultation. They must not recommend, order, plan, schedule or instruct anything, and the TIMING WORDS rules apply "
+     "to them too.\n\n"
+     "STYLE EXAMPLES\n- They are excerpts of real consultation notes about OTHER patients (an assessment or plan portion). "
+     "Imitate only their style: the dictated voice (first person, pronouns, complete sentences), sentence length, how the "
+     "impression and the plan are laid out and numbered, abbreviations."),
+]
+SYSTEM_V5 = SYSTEM_V4
+for _old, _new in _V5_EDITS:
+    if _old not in SYSTEM_V5:
+        raise RuntimeError("note_v5: a note_v4 passage to edit was not found")
+    SYSTEM_V5 = SYSTEM_V5.replace(_old, _new, 1)
+CRITICAL_PHRASINGS_V5 = {**CRITICAL_PHRASINGS_V4,
+                         "telegraphic": "a short dictated sentence with few words (abbreviations allowed), still a complete "
+                                        "sentence ending with a period"}
+_DISTRACTOR_PHRASING_V5 = {"terse telegraphic order": "short dictated order sentence (abbreviations allowed)"}
+
+
+def _item_line_v5(it: dict) -> str:
+    it = {**it, "phrasing": _DISTRACTOR_PHRASING_V5.get(it["phrasing"], it["phrasing"])} if it["label"] != "CRITICAL" else it
+    line = _item_line({**it, "content": cue_free_content(it)}, CRITICAL_PHRASINGS_V5)
+    drop = timing_phrases_to_drop(it)
+    if not drop:
+        return line
+    head, content = line.rsplit(" | ", 1)
+    return f"{head} - write it without " + " and ".join(f'"{p}"' for p in drop) + f" | {content}"
+
+
+def render_v5(scen: dict) -> tuple[str, str]:
+    """note_v4's user prompt with the note_v5 item lines, and the note_v5 system prompt."""
+    if not scen.get("style_exemplars"):
+        raise ValueError(f"{scen.get('scenario_id')}: note_v5 needs style_exemplars")
+    _, user_v4 = render_v4(scen)
+    head, _ = user_v4.split("ITEMS (id | kind | section | phrasing | content)\n", 1)
+    user = head + "ITEMS (id | kind | section | phrasing | content)\n" + "\n".join(_item_line_v5(it) for it in scen["items"])
+    return SYSTEM_V5, user
 
 
 # ---- real-note firewall and the style-exemplar pool ----------------------------------------------------------------

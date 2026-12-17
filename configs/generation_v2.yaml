@@ -26,7 +26,7 @@ p_distractor_in_plan: 0.35
 
 # ---- v2 changes ----------------------------------------------------------------------------------------------------
 id_prefix: syn2                      # scenario ids syn2-<specialty>-NNNNN (no collision with v1 ids)
-prompt_version: note_v4              # gen/prompts.py
+prompt_version: note_v5                # revision 1 after the first pilot (amendment 6): note_v4 + dictated voice; items, labels and rules unchanged (was note_v4)
 p_explicit_discharge_cue: 0.10       # v1 0.35 (EDA: post-discharge cue on 23% of synthetic CRITICAL vs 11% real dev)
 p_explicit_inpatient_cue: 0.10       # v1 0.45 (EDA: in-hospital cue on 34% of synthetic INPATIENT_PLAN vs 11% real dev)
 kb_corrections_at_sampling: true     # never plant an item that configs/kb/corrections_v1.jsonl would relabel or exclude;

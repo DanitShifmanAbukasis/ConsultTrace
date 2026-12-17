@@ -59,7 +59,7 @@ def test_v2_plan_keeps_v1_archetype_splits_and_plans_only_core_train_dev():
     assert len(scens) == 1512 and collections.Counter(s["split"] for s in scens) == {"train": 1296, "dev": 216}
     assert {s["archetype_id"] for s in scens} == {a for a, s in core.items() if s in ("train", "dev")}
     assert collections.Counter(s["generator"] for s in scens) == {"gemma-4-26b-a4b": 756, "gpt-oss-120b": 756}
-    assert all(s["scenario_id"].startswith("syn2-") and s["prompt_version"] == "note_v4" for s in scens)
+    assert all(s["scenario_id"].startswith("syn2-") and s["prompt_version"] == "note_v5" for s in scens)  # amendment 6
     v1_ids = {json.loads(l)["scenario_id"] for l in open(ROOT / "data/synthetic/v1/scenarios.jsonl")}
     assert not v1_ids & {s["scenario_id"] for s in scens}
     v2 = summary["v2"]
@@ -323,3 +323,44 @@ def test_c2st_balanced_separates_only_different_text():
     a_same, a_other = va.c2st_balanced(real, same, repeats=2), va.c2st_balanced(real, other, repeats=2)
     assert a_same["n_per_class"] == 150 and abs(a_same["auc"] - 0.5) < 0.12 and a_other["auc"] > 0.95
     assert va.c2st_balanced(real, same, repeats=2) == a_same                   # seeded
+
+
+def test_public_v2_strips_exemplar_text():
+    import pytest
+    from consulttrace.gen.public_v2 import ngrams, strip_prompt, strip_scenario
+    ex = [{"exemplar_id": "mts-1:x1", "source_id": "mts-1", "section": "plan", "n_words": 6, "sha1": "abc",
+           "text": "Alpha beta gamma delta epsilon zeta eta."},
+          {"exemplar_id": "mts-2:x1", "source_id": "mts-2", "section": "plan", "n_words": 5, "sha1": "def",
+           "text": "One two three four five six seven."}]
+    user = ("CASE\n[Example 1]\nAlpha beta gamma delta epsilon zeta eta.\n[End of example 1]\n\n"
+            "[Example 2]\nOne two three four five six seven.\n[End of example 2]\nWrite the note.")
+    out, n = strip_prompt(user, ex)
+    assert n == 2 and "Alpha" not in out and "One two" not in out
+    assert "[Example 1: mts-1:x1, sha1 abc; MTSamples excerpt withheld]" in out and out.endswith("Write the note.")
+    pub = strip_scenario({"scenario_id": "s", "style_exemplars": ex})
+    assert all("text" not in e and e["text_withheld"] for e in pub["style_exemplars"]) and "text" in ex[0]
+    with pytest.raises(ValueError):  # a prompt whose block differs from the plan's exemplar is refused
+        strip_prompt(user.replace("Alpha", "Omega"), ex)
+    assert ngrams("a b c d e f g") == {("a", "b", "c", "d", "e", "f"), ("b", "c", "d", "e", "f", "g")}
+
+
+def test_note_v5_changes_only_the_voice_of_note_v4(tmp_path):
+    """Amendment 6 (revision 1): note_v5 = note_v4 + dictated voice; same CASE, exemplars and items, telegraphic phrasings
+    reworded; every timing and hard rule kept."""
+    import difflib
+    pool = [{"exemplar_id": f"mts-{k}:x1", "source_id": f"mts-{k}", "section": "PLAN", "n_words": 30, "sha1": str(k),
+             "text": f"PLAN:\nExample plan line number {k}."} for k in range(5)]
+    cfg = _v2_toy_cfg(tmp_path, style_exemplars={"p_n": [0.0, 1.0]})
+    s = scenario.sample_scenario(KB, _arch(), 1, np.random.default_rng(1), cfg, exemplar_pool=pool)
+    s4, u4 = prompts.render({**s, "prompt_version": "note_v4"})
+    s5, u5 = prompts.render({**s, "prompt_version": "note_v5"})
+    assert s5 == prompts.SYSTEM_V5 and "VOICE OF THE IMPRESSION AND PLAN" in s5 and "terse dictated phrasing" not in s5
+    for kept in ("TIMING WORDS", "ITEM KINDS", "HARD RULES", "1. The ONLY recommendations", "copied EXACTLY"):
+        assert kept in s5
+    removed = [l for l in difflib.ndiff(s4.splitlines(), s5.splitlines()) if l.startswith("- ")]
+    assert len(removed) == 3   # the two item-writing bullets and the style-examples bullet
+    changed = [(a, b) for a, b in zip(u4.splitlines(), u5.splitlines()) if a != b]
+    assert len(u4.splitlines()) == len(u5.splitlines())
+    for a, b in changed:  # only item lines, and only their phrasing field
+        pa, pb = a.split(" | "), b.split(" | ")
+        assert pa[0] == pb[0] and pa[-1] == pb[-1] and ("telegraphic" in pa[3] or "telegraphic" in pa[2])
