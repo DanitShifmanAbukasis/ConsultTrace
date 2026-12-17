@@ -161,6 +161,25 @@ systems:
     label: "LoRA R2 (without random positives)"
     members: [lora_R2_s13@realdev, lora_R2_s14@realdev, lora_R2_s15@realdev]
 
+  # D — LLM distillation (amendment 5, exploratory): synthetic v1 train + the unlabelled in-scope MTSamples consults labelled
+  # by Llama-3.3-70B zero-shot (the teacher, registered prompt); 3 seeds. LoRA-D only if compute allows before the freeze
+  # (otherwise its folders do not exist and it is reported as unavailable).
+  bert_D:
+    label: "BERT + Llama-labelled unlabelled real consults (D), seed ensemble"
+    members: [bert_D_s13@realdev, bert_D_s14@realdev, bert_D_s15@realdev]
+  lora_D:
+    label: "LoRA + Llama-labelled unlabelled real consults (D), seed ensemble"
+    members: [lora_D_s13@realdev, lora_D_s14@realdev, lora_D_s15@realdev]
+
+  # Single seeds of the v1 ensembles (exploratory; only the seed-variation figure uses them, no comparison does).
+  bert_s13: {label: "BERT v1, seed 13", scored: bioclinicalbert@realdev}
+  bert_s14: {label: "BERT v1, seed 14", scored: bioclinicalbert_s14@realdev}
+  bert_s15: {label: "BERT v1, seed 15", scored: bioclinicalbert_s15@realdev}
+  lora_s13: {label: "LoRA v1, seed 13 (float32 scores)", scored: qwen2.5-1.5b_lora_fp32_s13@realdev}
+  lora_s14: {label: "LoRA v1, seed 14 (float32 scores)", scored: qwen2.5-1.5b_lora_fp32_s14@realdev}
+  lora_s15: {label: "LoRA v1, seed 15 (float32 scores)", scored: qwen2.5-1.5b_lora_fp32_s15@realdev}
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # The 3 registered primaries (amendment 1). A − B; decided on F2 with the 98.33% note-level paired bootstrap interval.
 primary:
@@ -202,6 +221,11 @@ secondary:
     - [bert_R1, bert_R0]
     - [lora_R1, lora_R2]
     - [lora_R1, lora_R0]
+    - [bert_D, bert]                      # amendment 5: does LLM-labelled real data help?
+    - [bert_D, llama]                     # student vs its teacher
+    - [bert_D, bert_S]                    # many LLM labels vs a few panel labels
+    - [lora_D, lora]
+    - [lora_D, llama]
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Sensitivity analyses of the 3 primaries (reported next to them; they never change the primary decision).
