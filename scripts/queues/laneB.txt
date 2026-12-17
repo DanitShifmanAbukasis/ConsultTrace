@@ -26,9 +26,6 @@ stage2_llm | .venv/bin/python -u -m consulttrace.stage2.run --llm full
 lora_Lwith_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s13 --seed 13 --train-filter L_with
 lora_Lwith_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s14 --seed 14 --train-filter L_with
 lora_Lwith_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s15 --seed 15 --train-filter L_with
-lora_Lwithout_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s13 --seed 13 --train-filter L_without
-lora_Lwithout_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s14 --seed 14 --train-filter L_without
-lora_Lwithout_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s15 --seed 15 --train-filter L_without
 # Tuning grid (amendment 2), LoRA, data v1
 lora_T2os_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s13 --seed 13 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
 lora_T2os_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s14 --seed 14 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
@@ -43,6 +40,10 @@ lora_S_f1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora
 lora_S_f2_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
 lora_S_f1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
 lora_S_f2_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s15 --seed 15 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+# L without-arms (LoRA): required only if LoRA's with-arm wins the primary-3 choice (real_dev PR-AUC; tie: LoRA)
+lora_Lwithout_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s13 --seed 13 --train-filter L_without
+lora_Lwithout_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s14 --seed 14 --train-filter L_without
+lora_Lwithout_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s15 --seed 15 --train-filter L_without
 # LoRA-D (amendment 5): only if compute allows before the freeze
 lora_D_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s13 --seed 13 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
 lora_D_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s14 --seed 14 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
