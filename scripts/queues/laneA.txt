@@ -6,3 +6,17 @@ bert_T1ls_v1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --
 bert_T2hn_v1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s14 --seed 14 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
 bert_T1ls_v1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s15 --seed 15 --label-smoothing 0.1
 bert_T2hn_v1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s15 --seed 15 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
+# L look-alike ablation on data v1 (protocol v2.1 §8.1): primary 3 if v2 is rejected, registered secondary otherwise
+bert_Lwith_v1_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s13 --seed 13 --train-filter L_with
+bert_Lwith_v1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s14 --seed 14 --train-filter L_with
+bert_Lwith_v1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s15 --seed 15 --train-filter L_with
+bert_Lwithout_v1_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwithout_v1_s13 --seed 13 --train-filter L_without
+bert_Lwithout_v1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwithout_v1_s14 --seed 14 --train-filter L_without
+bert_Lwithout_v1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwithout_v1_s15 --seed 15 --train-filter L_without
+# S cross-fit (amendment 2), BERT: _f<k> = trained ON real_dev fold k (frozen panel labels), threshold on the other fold
+bert_S_f1_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s13 --seed 13 --add-real-fold 1 --real-train-labels panel_dev
+bert_S_f2_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s13 --seed 13 --add-real-fold 2 --real-train-labels panel_dev
+bert_S_f1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s14 --seed 14 --add-real-fold 1 --real-train-labels panel_dev
+bert_S_f2_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev
+bert_S_f1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev
+bert_S_f2_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s15 --seed 15 --add-real-fold 2 --real-train-labels panel_dev

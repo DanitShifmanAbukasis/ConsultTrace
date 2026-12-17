@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "phase": "dev",
+ "note_id": "mts-4182",
+ "statement_id": "mts-4182#79",
+ "section": "ASSESSMENT AND PLAN",
+ "excerpt": "Continue physical therapy and occupational therapy.",
+ "context": "Internal-medicine consult, day 1 after a knee replacement in an 84-year-old; the previous statement reads 'Debility.'",
+ "rounds": [
+  {
+   "round": 0,
+   "votes": {
+    "hospitalist": "CRITICAL/FOLLOW_UP_VISIT",
+    "pcp": "CRITICAL/FOLLOW_UP_VISIT",
+    "consultant": "INPATIENT_PLAN",
+    "pharmacist": "INPATIENT_PLAN",
+    "toc_nurse": "INPATIENT_PLAN"
+   },
+   "arguments": {
+    "hospitalist": "Post-knee-replacement PT/OT continues beyond discharge; timing unstated (§6, rule 11).",
+    "pcp": "PT/OT for debility after knee replacement likely continues after discharge (§6, rule 11).",
+    "consultant": "Continuation of therapy on the postoperative day: inpatient intent; timing not explicit (§6).",
+    "pharmacist": "Ongoing inpatient therapy; post-discharge timing not stated (§6).",
+    "toc_nurse": "Continue PT/OT with no post-discharge scope: the hard boundary (§6)."
+   }
+  },
+  {
+   "round": 1,
+   "votes": {
+    "hospitalist": "CRITICAL/FOLLOW_UP_VISIT",
+    "pcp": "INPATIENT_PLAN",
+    "consultant": "INPATIENT_PLAN",
+    "pharmacist": "INPATIENT_PLAN",
+    "toc_nurse": "CRITICAL/FOLLOW_UP_VISIT"
+   },
+   "arguments": {
+    "hospitalist": "The in-house default (§7) covers labs; rehab for debility at 84 outlasts the stay and nothing confines it to hospital.",
+    "pcp": "Changed: on postoperative day 1 'continue' means the ongoing inpatient PT/OT; no outpatient service or referral is named (A7).",
+    "consultant": "On day 1 'continue' endorses ongoing inpatient therapy; no discharge scope is stated.",
+    "pharmacist": "'Continue' means the in-house therapy; no referral, setting or post-discharge scope is named.",
+    "toc_nurse": "Changed: the §7 in-house default is for labs; no inpatient-only scope; post-knee-replacement rehab continues after discharge."
+   }
+  },
+  {
+   "round": 2,
+   "votes": {
+    "hospitalist": "CRITICAL/FOLLOW_UP_VISIT",
+    "pcp": "CRITICAL/FOLLOW_UP_VISIT",
+    "consultant": "INPATIENT_PLAN",
+    "pharmacist": "INPATIENT_PLAN",
+    "toc_nurse": "CRITICAL/FOLLOW_UP_VISIT"
+   },
+   "arguments": {
+    "hospitalist": "Not moved: the default covers labs; like a newly started drug that is continued, rehab runs past discharge.",
+    "pcp": "Changed back: the default covers labs, no inpatient-only scope is stated, and rehab at 84 outlasts the stay.",
+    "consultant": "Not moved: no outpatient service, referral or discharge scope is named (A7).",
+    "pharmacist": "Not moved: no home or outpatient service or discharge timing is named; the in-hospital course stays an inpatient plan.",
+    "toc_nurse": "Not moved: ongoing therapy without an inpatient-only scope presumably continues; rehab outlasts the stay."
+   }
+  },
+  {
+   "round": 3,
+   "votes": {
+    "hospitalist": "CRITICAL/FOLLOW_UP_VISIT",
+    "pcp": "CRITICAL/FOLLOW_UP_VISIT",
+    "consultant": "CRITICAL/FOLLOW_UP_VISIT",
+    "pharmacist": "CRITICAL/FOLLOW_UP_VISIT",
+    "toc_nurse": "CRITICAL/FOLLOW_UP_VISIT"
+   },
+   "arguments": {
+    "hospitalist": "Nothing confines the therapy to the stay (§3.2); rehab for debility at 84 outlasts discharge.",
+    "pcp": "No inpatient-only scope confines PT/OT; post-knee-replacement rehab outlasts the stay.",
+    "consultant": "Changed: an in-hospital plan needs execution confined to the stay (§3.2); none is stated, and rehab outlasts it.",
+    "pharmacist": "Changed: PT/OT is not an inpatient-only treatment; with the timing open, label what the GP needs (rule 11).",
+    "toc_nurse": "Unlike telemetry, PT/OT is not hospital-bound; rehab for debility outlasts the stay."
+   }
+  }
+ ],
+ "outcome": {
+  "label": "CRITICAL",
+  "subtype": "FOLLOW_UP_VISIT",
+  "source": "panel:consensus_r3",
+  "rounds": 3
+ },
+ "round0_majority": "INPATIENT_PLAN",
+ "silver_label": "INPATIENT_PLAN",
+ "why_interesting": "The 2-of-5 minority won by argument over three rounds; the final label overturns both the first-round majority and the midterm silver label.",
+ "key_arguments": [
+  {
+   "round": 1,
+   "judge": "toc_nurse"
+  },
+  {
+   "round": 3,
+   "judge": "consultant"
+  }
+ ],
+ "full_transcript": "data/real/panel/dev/transcripts/mts-4182.md (withheld from the public repository: MTSamples text)",
+ "arguments_note": "Arguments are condensed by the authors to at most 25 words each; the full answers are in the round files."
+}

@@ -37,5 +37,19 @@
    "statements": 37409,
    "critical": 3746
   }
+ },
+ "real_panel_dev": {
+  "real_dev": {
+   "notes": 20,
+   "statements": 1256,
+   "critical": 39
+  }
+ },
+ "real_panel_dev_r0maj": {
+  "real_dev": {
+   "notes": 20,
+   "statements": 1256,
+   "critical": 37
+  }
  }
 }
