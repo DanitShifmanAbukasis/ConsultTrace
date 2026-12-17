@@ -554,6 +554,55 @@ def run(v1_dir: Path, v2_dir: Path, splits: set[str], repeats: int = 5, label: s
     }
 
 
+def record_pilot_rejection(pilots: list[Path], out_dir: Path, rule: str, notes: str = "") -> dict:
+    """Final acceptance record of a v2 rejected on its pilot (amendment 3 pilot rule): the LAST pilot's post-audit
+    acceptance with overall "FAIL" and the decision, plus the history of every pilot. The previous acceptance.json (v1 at
+    full size, written before any v2 note) is kept as acceptance_v1_baseline.json/.md."""
+    runs = [json.loads(Path(p).read_text()) for p in pilots]
+    last = runs[-1]
+    failed = [c["id"] for c in last["criteria"] if not c.get("pass")]
+    if not failed:
+        raise SystemExit(f"{pilots[-1]}: every criterion passed - the pilot rule does not reject v2")
+    if any(c.get("pass") is None for c in last["criteria"]):
+        raise SystemExit(f"{pilots[-1]}: a criterion is still pending (audit not finished?)")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for ext in ("json", "md"):
+        cur, keep = out_dir / f"acceptance.{ext}", out_dir / f"acceptance_v1_baseline.{ext}"
+        if cur.exists() and not keep.exists():
+            cur.rename(keep)
+    hist = [{"pilot": k, "file": str(Path(p)), "label": r.get("label"), "generated_at": r.get("generated_at"),
+             "criteria": {c["id"]: {"v1": c.get("v1"), "v2": c.get("v2"), "pass": c.get("pass")} for c in r["criteria"]}}
+            for k, (p, r) in enumerate(zip(pilots, runs), 1)]
+    rec = {**last, "overall": "FAIL", "v2_status": f"rejected on its pilot {len(pilots)} (criteria failed: {', '.join(failed)})",
+           "decision": {"result": "REJECTED", "failed": failed, "met": sum(bool(c.get("pass")) for c in last["criteria"]),
+                        "of": len(last["criteria"]), "decided_on": str(Path(pilots[-1])), "rule": rule, "notes": notes,
+                        "consequence": "generation stopped; v1 enters the systems freeze; v2 is reported as a tested, "
+                                       "rejected improvement cycle"},
+           "pilot_history": hist}
+    (out_dir / "acceptance.json").write_text(json.dumps(rec, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    md = [f"# Data v2 acceptance — final decision: REJECTED on its pilot {len(pilots)}", "",
+          f"**{rec['decision']['met']} of {rec['decision']['of']} registered criteria met; failed: {', '.join(failed)}.** "
+          f"Rule: {rule}", "", f"Consequence: {rec['decision']['consequence']}.", ""]
+    if notes:
+        md += [notes, ""]
+    md += ["## Pilot history", "", "| Criterion | v1 | " + " | ".join(f"pilot {h['pilot']}" for h in hist) + " |",
+           "|---|---|" + "---|" * len(hist)]
+    for c in last["criteria"]:
+        cells = []
+        for h in hist:
+            x = h["criteria"].get(c["id"], {})
+            v = x.get("v2")
+            cells.append(("—" if v is None else (f"{v:.1%}" if c["id"] in ("C1", "C2", "C6") else f"{v:.3f}" if c["id"] in ("C3", "C5")
+                                                 else f"{v:.0f}")) + (" ✓" if x.get("pass") else " ✗"))
+        v1 = c.get("v1")
+        v1s = "—" if v1 is None else (f"{v1:.1%}" if c["id"] in ("C1", "C2", "C6") else f"{v1:.3f}" if c["id"] in ("C3", "C5") else f"{v1:.0f}")
+        md.append(f"| {c['id']} {c['criterion']} | {v1s} | " + " | ".join(cells) + " |")
+    md += ["", "C5 compares v1 and v2 at the pilot's size (the v1 value is recomputed for each pilot). The last pilot's full "
+           "acceptance table follows.", "", to_markdown(last)]
+    (out_dir / "acceptance.md").write_text("\n".join(md) + "\n")
+    return rec
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--v1", default=str(SYN / "v1"))
@@ -563,7 +612,19 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--label", default="", help="e.g. 'pilot': writes acceptance_<label>.json/.md")
     ap.add_argument("--no-c2st", action="store_true", help="skip the C2ST (quick look; C5 then pending)")
+    ap.add_argument("--record-pilot-rejection", nargs="+", metavar="PILOT_JSON",
+                    help="write the final record of a v2 rejected on its pilot from the pilots' acceptance files (last = "
+                         "deciding pilot); needs --rule")
+    ap.add_argument("--rule", default="", help="the registered rule that decided (with --record-pilot-rejection)")
+    ap.add_argument("--notes", default="", help="free-text notes for the record (with --record-pilot-rejection)")
     a = ap.parse_args(argv)
+    if a.record_pilot_rejection:
+        if not a.rule:
+            raise SystemExit("--record-pilot-rejection needs --rule")
+        rec = record_pilot_rejection([Path(p) for p in a.record_pilot_rejection], Path(a.out_dir), a.rule, a.notes)
+        print((Path(a.out_dir) / "acceptance.md").read_text()[:1500])
+        print(f"-> {Path(a.out_dir) / 'acceptance.json'}: {rec['overall']}, {rec['v2_status']}")
+        return
     res = run(Path(a.v1), Path(a.v2), set(a.splits.split(",")), a.repeats, a.label, not a.no_c2st)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)

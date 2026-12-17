@@ -81,18 +81,18 @@ systems:
   # the "@realdev" folder or the one without it: same scores, every threshold is recomputed here).
   lora_lookalikes_with:
     label: "LoRA, with look-alikes (matched arm), seed ensemble"
-    members: []   # TODO: v1 [lora_Lwith_v1_s13@realdev, lora_Lwith_v1_s14@realdev, lora_Lwith_v1_s15@realdev] or the _v2 runs
+    members: [lora_Lwith_v1_s13@realdev, lora_Lwith_v1_s14@realdev, lora_Lwith_v1_s15@realdev]   # v1: data v2 rejected (D43)
   lora_lookalikes_without:
     label: "LoRA, without look-alikes (matched arm), seed ensemble"
-    members: []   # TODO: v1 [lora_Lwithout_v1_s13@realdev, lora_Lwithout_v1_s14@realdev, lora_Lwithout_v1_s15@realdev] or _v2
+    members: [lora_Lwithout_v1_s13@realdev, lora_Lwithout_v1_s14@realdev, lora_Lwithout_v1_s15@realdev]
   bert_lookalikes_with:
     label: "BERT, with look-alikes (matched arm), seed ensemble"
-    members: []   # TODO: v1 [bert_Lwith_v1_s13@realdev, bert_Lwith_v1_s14@realdev, bert_Lwith_v1_s15@realdev] or the _v2 runs
+    members: [bert_Lwith_v1_s13@realdev, bert_Lwith_v1_s14@realdev, bert_Lwith_v1_s15@realdev]   # v1: data v2 rejected (D43)
   bert_lookalikes_without:
     label: "BERT, without look-alikes (matched arm), seed ensemble"
-    members: []   # TODO: v1 [bert_Lwithout_v1_s13@realdev, bert_Lwithout_v1_s14@realdev, bert_Lwithout_v1_s15@realdev] or _v2
+    members: [bert_Lwithout_v1_s13@realdev, bert_Lwithout_v1_s14@realdev, bert_Lwithout_v1_s15@realdev]
 
-  # Amendment 2 'tuning' (secondary): the final variant per trained model among {v1, T1, T2, v2 if accepted}, by the
+  # Amendment 2 'tuning' (secondary): the final variant per trained model among {v1, T1, T2} (v2 rejected, D43), by the
   # real_dev PR-AUC of the seed ensemble (ties: v1, then simpler) — `best_of` below, recorded with --choose-variants.
   bert_T1:
     label: "BERT-T1 (label smoothing 0.1), seed ensemble"
@@ -100,26 +100,18 @@ systems:
   bert_T2:
     label: "BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble"
     members: [bert_T2hn_v1_s13@realdev, bert_T2hn_v1_s14@realdev, bert_T2hn_v1_s15@realdev]
-  bert_v2:
-    label: "BERT on data v2 (v1 configuration), seed ensemble"
-    members: [bert_v2_s13@realdev, bert_v2_s14@realdev, bert_v2_s15@realdev]
-    synthetic: data/processed/synthetic_statements_v2.jsonl
   lora_T1:
     label: "LoRA-T1 (2 epochs), seed ensemble"
     members: [lora_T1ep2_v1_s13@realdev, lora_T1ep2_v1_s14@realdev, lora_T1ep2_v1_s15@realdev]
   lora_T2:
     label: "LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble"
     members: [lora_T2os_v1_s13@realdev, lora_T2os_v1_s14@realdev, lora_T2os_v1_s15@realdev]
-  lora_v2:
-    label: "LoRA on data v2 (v1 configuration), seed ensemble"
-    members: [lora_v2_s13@realdev, lora_v2_s14@realdev, lora_v2_s15@realdev]
-    synthetic: data/processed/synthetic_statements_v2.jsonl
   bert_best:
     label: "BERT, final variant"
-    best_of: [bert, bert_T1, bert_T2, bert_v2]   # TODO at the freeze: drop bert_v2 unless data v2 was accepted
+    best_of: [bert, bert_T1, bert_T2]   # bert_v2 dropped: data v2 rejected on its second pilot (D43)
   lora_best:
     label: "LoRA, final variant"
-    best_of: [lora, lora_T1, lora_T2, lora_v2]   # TODO at the freeze: drop lora_v2 unless data v2 was accepted
+    best_of: [lora, lora_T1, lora_T2]   # lora_v2 dropped: data v2 rejected on its second pilot (D43)
 
   # S — synthetic + the real_dev notes of one fold (2-fold cross-fitting). <model>_S_f<k>_s<seed> was trained ON fold k of
   # configs/real_dev_folds.json (--add-real-fold k, panel_dev labels): it scores and thresholds the other fold; its real_dev

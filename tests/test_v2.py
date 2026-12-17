@@ -364,3 +364,21 @@ def test_note_v5_changes_only_the_voice_of_note_v4(tmp_path):
     for a, b in changed:  # only item lines, and only their phrasing field
         pa, pb = a.split(" | "), b.split(" | ")
         assert pa[0] == pb[0] and pa[-1] == pb[-1] and ("telegraphic" in pa[3] or "telegraphic" in pa[2])
+
+
+def test_record_pilot_rejection(tmp_path):
+    real = ROOT / "data/synthetic/v2_pilot1/acceptance_pilot.json"     # pilot 1 (failed C5), committed
+    acc = json.loads(real.read_text())
+    p1, p2 = tmp_path / "p1.json", tmp_path / "p2.json"
+    p1.write_text(json.dumps(acc)); p2.write_text(json.dumps(acc))
+    out = tmp_path / "v2"; out.mkdir()
+    (out / "acceptance.json").write_text('{"overall": "PENDING (no v2 notes yet)"}'); (out / "acceptance.md").write_text("v1")
+    import consulttrace.gen.v2_acceptance as va
+    rec = va.record_pilot_rejection([p1, p2], out, "amendment 3 pilot rule")
+    assert rec["overall"] == "FAIL" and rec["decision"]["failed"] == ["C5"] and rec["decision"]["met"] == 5
+    assert len(rec["pilot_history"]) == 2 and (out / "acceptance_v1_baseline.json").exists()
+    assert "REJECTED" in (out / "acceptance.md").read_text()
+    passing = {**acc, "criteria": [{**c, "pass": True} for c in acc["criteria"]]}
+    p2.write_text(json.dumps(passing))
+    with pytest.raises(SystemExit):   # a passing pilot is never recorded as a rejection
+        va.record_pilot_rejection([p1, p2], out, "rule")

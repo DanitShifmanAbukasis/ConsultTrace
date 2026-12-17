@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T11:49:09",
- "label": "",
+ "generated_at": "2026-12-17T17:04:10",
+ "label": "pilot",
  "splits": [
   "dev",
   "train"
@@ -20,9 +20,9 @@
    "criterion": "explicit post-discharge cue rate on CRITICAL <= 15%",
    "threshold": 0.15,
    "v1": 0.24827744602664217,
-   "v2": null,
+   "v2": 0.07920792079207921,
    "v1_minus_v2": null,
-   "pass": null,
+   "pass": true,
    "v1_would_pass": false
   },
   {
@@ -30,9 +30,9 @@
    "criterion": "in-hospital cue rate on INPATIENT_PLAN <= 20%",
    "threshold": 0.2,
    "v1": 0.3297355639503508,
-   "v2": null,
+   "v2": 0.05555555555555555,
    "v1_minus_v2": null,
-   "pass": null,
+   "pass": true,
    "v1_would_pass": false
   },
   {
@@ -40,9 +40,9 @@
    "criterion": "planted INPATIENT_PLAN per CRITICAL >= 1.2",
    "threshold": 1.2,
    "v1": 0.3015617822691778,
-   "v2": null,
+   "v2": 1.4653465346534653,
    "v1_minus_v2": null,
-   "pass": null,
+   "pass": true,
    "v1_would_pass": false
   },
   {
@@ -50,19 +50,19 @@
    "criterion": "median note length >= 450 words",
    "threshold": 450,
    "v1": 359.0,
-   "v2": null,
+   "v2": 589.0,
    "v1_minus_v2": null,
-   "pass": null,
+   "pass": true,
    "v1_would_pass": false
   },
   {
    "id": "C5",
    "criterion": "plan-section C2ST AUC lower for v2 than for v1 by >= 0.02",
    "threshold": 0.02,
-   "v1": 0.9602018308111031,
-   "v2": null,
-   "v1_minus_v2": null,
-   "pass": null,
+   "v1": 0.9506952586487941,
+   "v2": 0.9391622019154138,
+   "v1_minus_v2": 0.011533056733380342,
+   "pass": false,
    "v1_would_pass": null
   },
   {
@@ -70,14 +70,14 @@
    "criterion": "cross-family audit disagreement on planted CRITICAL <= 7.7%",
    "threshold": 0.077,
    "v1": 0.07375722543352602,
-   "v2": null,
+   "v2": 0.02491103202846975,
    "v1_minus_v2": null,
-   "pass": null,
+   "pass": true,
    "v1_would_pass": true
   }
  ],
- "overall": "PENDING (no v2 notes yet)",
- "v2_status": null,
+ "overall": "FAIL",
+ "v2_status": "rejected on its pilot 2 (criteria failed: C5)",
  "values": {
   "v1": {
    "n_notes": 1327,
@@ -180,17 +180,17 @@
     }
    },
    "c2st_plan_statements": {
-    "auc": 0.9602018308111031,
-    "auc_sd": 0.0019172256807544715,
+    "auc": 0.9506952586487941,
+    "auc_sd": 0.00571621578974939,
     "aucs": [
-     0.95946,
-     0.95864,
-     0.95909,
-     0.95987,
-     0.96395
+     0.96012,
+     0.94252,
+     0.95244,
+     0.94949,
+     0.94889
     ],
-    "n_per_class": 1183,
-    "notes_per_version": 1327,
+    "n_per_class": 638,
+    "notes_per_version": 94,
     "n_real_available": 1183,
     "n_syn_available": 9476,
     "repeats": 5
@@ -205,14 +205,158 @@
      1.0,
      1.0
     ],
-    "n_per_class": 262,
-    "notes_per_version": 1327,
+    "n_per_class": 94,
+    "notes_per_version": 94,
     "n_real_available": 262,
     "n_syn_available": 1327,
     "repeats": 5
    }
   },
-  "v2": null,
+  "v2": {
+   "n_notes": 94,
+   "source": "notes_final.jsonl",
+   "notes_by_split": {
+    "dev": 17,
+    "train": 77
+   },
+   "notes_by_generator": {
+    "gemma-4-26b-a4b": 47,
+    "gpt-oss-120b": 47
+   },
+   "labels": {
+    "post_discharge_cue_on_critical": {
+     "rate": 0.07920792079207921,
+     "k": 24,
+     "n": 303
+    },
+    "inpatient_cue_on_inpatient_plan": {
+     "rate": 0.05555555555555555,
+     "k": 26,
+     "n": 468
+    },
+    "planted_inpatient_plan_per_critical": {
+     "value": 1.4653465346534653,
+     "planted_inpatient_plan": 444,
+     "critical": 303
+    },
+    "inpatient_plan_per_critical_all": {
+     "value": 1.5445544554455446,
+     "inpatient_plan": 468,
+     "critical": 303
+    },
+    "inpatient_cue_on_planted_inpatient_plan": {
+     "rate": 0.05630630630630631,
+     "k": 25,
+     "n": 444
+    },
+    "post_discharge_cue_on_planted_critical": {
+     "rate": 0.07920792079207921,
+     "k": 24,
+     "n": 303
+    },
+    "n_statements": 4668,
+    "critical_share": 0.06491002570694088
+   },
+   "length": {
+    "median": 589.0,
+    "q1": 514.0,
+    "q3": 641.0,
+    "n": 94
+   },
+   "audit": {
+    "critical": {
+     "rate": 0.02491103202846975,
+     "k": 7,
+     "n": 281
+    },
+    "noncritical": {
+     "rate": 0.0,
+     "k": 0,
+     "n": 776
+    },
+    "critical_kept_notes": {
+     "rate": 0.02491103202846975,
+     "k": 7,
+     "n": 281
+    },
+    "critical_original": {
+     "rate": 0.02491103202846975,
+     "k": 7,
+     "n": 281
+    },
+    "critical_kb_corrected": {
+     "rate": null,
+     "k": 0,
+     "n": 0
+    },
+    "critical_original_explicit_cue": {
+     "rate": 0.0,
+     "k": 0,
+     "n": 32
+    },
+    "critical_original_no_explicit_cue": {
+     "rate": 0.028112449799196786,
+     "k": 7,
+     "n": 249
+    },
+    "critical_by_generator": {
+     "gemma-4-26b-a4b": {
+      "rate": 0.043478260869565216,
+      "k": 7,
+      "n": 161
+     },
+     "gpt-oss-120b": {
+      "rate": 0.0,
+      "k": 0,
+      "n": 120
+     }
+    }
+   },
+   "exemplar_copy": {
+    ">=8_words": {
+     "rate": 0.031914893617021274,
+     "k": 3,
+     "n": 94
+    },
+    ">=12_words": {
+     "rate": 0.031914893617021274,
+     "k": 3,
+     "n": 94
+    }
+   },
+   "c2st_plan_statements": {
+    "auc": 0.9391622019154138,
+    "auc_sd": 0.003950833580613711,
+    "aucs": [
+     0.94363,
+     0.9386,
+     0.94251,
+     0.93872,
+     0.93235
+    ],
+    "n_per_class": 638,
+    "notes_per_version": 94,
+    "n_real_available": 1183,
+    "n_syn_available": 1179,
+    "repeats": 5
+   },
+   "c2st_notes": {
+    "auc": 1.0,
+    "auc_sd": 0.0,
+    "aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "n_per_class": 94,
+    "notes_per_version": 94,
+    "n_real_available": 262,
+    "n_syn_available": 94,
+    "repeats": 5
+   }
+  },
   "real": {
    "real_dev_silver_labels": {
     "post_discharge_cue_on_critical": {
@@ -334,7 +478,15 @@
     "notes_final.jsonl": "ac50d6d1dbb00d48"
    }
   },
-  "v2": null,
+  "v2": {
+   "dir": "data/synthetic/v2",
+   "source": "notes_final.jsonl",
+   "sha256_16": {
+    "scenarios.jsonl": "4f86b71f8e3d96d9",
+    "notes_validated.jsonl": "5b40b9b8915daa31",
+    "notes_final.jsonl": "40a6cff513ef65a4"
+   }
+  },
   "real": {
    "real_dev_notes": 20,
    "pool_notes": 242,
@@ -351,5 +503,95 @@
   "C5: statements in a plan section (eda.textfeat.is_plan_section); real = real_dev + unlabelled-pool plan statements; per repetition (seeds 0-4) both versions use the same number of notes (the smaller version's) and the same number of statements per class n = min(real, v1, v2); TF-IDF (1-2 grams) + logistic regression (eda.realism._tfidf_lr); 5-fold StratifiedGroupKFold by note; pooled out-of-fold AUC; mean of the 5 repetitions. At full size n = all real plan statements, so a pilot (fewer v2 notes) compares v1 and v2 at the pilot's size.",
   "C6: planted statements labelled CRITICAL (KB-corrected included) that the cross-family auditor judged non-critical, over those it judged, in notes that passed validation and were not excluded by a KB rule (EDA recount = gen/finalize.py rule; audit indices of repaired notes re-mapped by text). Threshold 7.7% = v1, all splits.",
   "Real reference: real_dev notes (ids from data/processed/real80_notes_meta.jsonl; other lines skipped by id before parsing) and the unlabelled pool (consult-like MTSamples notes outside the 80 annotated ones); never real_test."
+ ],
+ "decision": {
+  "result": "REJECTED",
+  "failed": [
+   "C5"
+  ],
+  "met": 5,
+  "of": 6,
+  "decided_on": "data/synthetic/v2/acceptance_pilot.json",
+  "rule": "the registered pilot rule (configs/primary_comparisons.yaml: final_analysis_amendment_3 pilot_rule and final_analysis_amendment_6 second_pilot): if the second pilot fails any criterion, generation stops, v2 is rejected on its pilot and v1 enters the systems freeze",
+  "notes": "Pilot 1 (prompt note_v4) and pilot 2 (note_v5, the one registered revision, amendment 6) met C1-C4 and C6 by wide margins. C5, the plan-section real-vs-synthetic classifier, did not improve enough: the AUC drop relative to v1 went from -0.002 (pilot 1) to +0.012 (pilot 2), short of the pre-set +0.02. In pilot 2, 3 of 96 notes copied a style exemplar's stock courtesy closing (19-24 words), which the prompt's hard rules forbid; no v2 note trains any model.",
+  "consequence": "generation stopped; v1 enters the systems freeze; v2 is reported as a tested, rejected improvement cycle"
+ },
+ "pilot_history": [
+  {
+   "pilot": 1,
+   "file": "data/synthetic/v2_pilot1/acceptance_pilot.json",
+   "label": "pilot",
+   "generated_at": "2026-12-17T15:36:06",
+   "criteria": {
+    "C1": {
+     "v1": 0.24827744602664217,
+     "v2": 0.07885304659498207,
+     "pass": true
+    },
+    "C2": {
+     "v1": 0.3297355639503508,
+     "v2": 0.05980861244019139,
+     "pass": true
+    },
+    "C3": {
+     "v1": 0.3015617822691778,
+     "v2": 1.4623655913978495,
+     "pass": true
+    },
+    "C4": {
+     "v1": 359.0,
+     "v2": 512.0,
+     "pass": true
+    },
+    "C5": {
+     "v1": 0.9464517900764484,
+     "v2": 0.9487143460444838,
+     "pass": false
+    },
+    "C6": {
+     "v1": 0.07375722543352602,
+     "v2": 0.026022304832713755,
+     "pass": true
+    }
+   }
+  },
+  {
+   "pilot": 2,
+   "file": "data/synthetic/v2/acceptance_pilot.json",
+   "label": "pilot",
+   "generated_at": "2026-12-17T17:04:10",
+   "criteria": {
+    "C1": {
+     "v1": 0.24827744602664217,
+     "v2": 0.07920792079207921,
+     "pass": true
+    },
+    "C2": {
+     "v1": 0.3297355639503508,
+     "v2": 0.05555555555555555,
+     "pass": true
+    },
+    "C3": {
+     "v1": 0.3015617822691778,
+     "v2": 1.4653465346534653,
+     "pass": true
+    },
+    "C4": {
+     "v1": 359.0,
+     "v2": 589.0,
+     "pass": true
+    },
+    "C5": {
+     "v1": 0.9506952586487941,
+     "v2": 0.9391622019154138,
+     "pass": false
+    },
+    "C6": {
+     "v1": 0.07375722543352602,
+     "v2": 0.02491103202846975,
+     "pass": true
+    }
+   }
+  }
  ]
 }
