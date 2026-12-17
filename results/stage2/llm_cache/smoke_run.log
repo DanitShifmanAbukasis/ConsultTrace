@@ -1,0 +1,14 @@
+dataset: 359 of 500 letters pass the check (216 notes, 1186 pairs, 214 OMITTED)
+LLM judge: 8 prompts, 1 batches of <= 8, 1 to run -> ~/ConsultTrace_final/results/stage2/llm_cache/judge_smoke.jsonl
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] The tokenizer you are loading from '~/.cache/huggingface/hub/models--mlx-community--Mistral-Small-3.2-24B-Instruct-2506-4bit/snapshots/2a1d5eabfc504747bdc24178394821a1efc0edde' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+loaded mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit (2a1d5eabfc504747bdc24178394821a1efc0edde) in 2s
+[11:29:00] batch 1/1 (8 prompts) 17.8s, ETA 0.0 min
+detector (a): similarities computed in 34s
+wrote ~/ConsultTrace_final/results/stage2/stage2_results.json, stage2_summary.md, unit_decisions.jsonl (3229 rows), figures/stage2_recall_false_alarms.png (69s)
+  lexical   oracle                   test: recall 0.881 [0.825, 0.935] precision 0.937  F2 0.892  FA/letter 0.034
+  lexical   e2e:bioclinicalbert      test: recall 0.881 [0.825, 0.935] precision 0.612  F2 0.810  FA/letter 0.324
+  lexical   e2e:qwen2.5-1.5b_lora    test: recall 0.831 [0.759, 0.899] precision 0.742  F2 0.811  FA/letter 0.167
+  embedding oracle                   test: recall 0.788 [0.711, 0.858] precision 0.762  F2 0.783  FA/letter 0.142
+  embedding e2e:bioclinicalbert      test: recall 0.780 [0.699, 0.85] precision 0.517  F2 0.708  FA/letter 0.422
+  embedding e2e:qwen2.5-1.5b_lora    test: recall 0.737 [0.652, 0.816] precision 0.613  F2 0.708  FA/letter 0.270

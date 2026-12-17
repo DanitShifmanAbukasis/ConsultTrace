@@ -1,0 +1,92 @@
+# ConsultTrace synthetic data v2 — the EDA-driven improvement cycle (research protocol v2.1 §8.4, amendment 2).
+# Only core train + dev are generated (12 + 2 archetypes x 6 specialties x 18 notes = 1,512 notes); the synthetic test
+# splits stay v1. Everything not listed under "v2 changes" is identical to configs/generation_v1.yaml.
+# Design notes, expected numbers and the acceptance check: reviews/agent_reports/code-v2.md.
+version: v2
+seed: 20261217                       # new seed for the v2 scenarios
+split_seed: 20261128                 # = v1 seed: exactly v1's train/dev/test archetypes (tests/test_v2.py)
+train_generators: [gemma-4-26b-a4b, gpt-oss-120b]   # same training generators as v1 (alternating per archetype)
+heldout_generator: qwen3.6-35b-a3b                     # kept for the split definition only; nothing is generated with it
+core:
+  specialties: [cardiology, pulmonology, neurology, gastroenterology, nephrology, hematology_oncology]
+  archetype_split: {train: 12, dev: 2, test: 2}
+  notes_per_archetype: 18
+heldout_generator_test:
+  notes_per_archetype: 12
+heldout_specialties:
+  specialties: [infectious_disease, psychiatry]
+  notes_per_archetype: 8
+generate_splits: [train, dev]        # v2 plans only these splits
+
+# ---- unchanged v1 sampling knobs ---------------------------------------------------------------------------------
+p_n_critical: [0.3, 0.4, 0.3]        # 2 / 3 / 4 critical items per note (unchanged: same positives per note as v1)
+p_matched: 0.55
+p_critical_in_assessment: 0.25
+p_distractor_in_plan: 0.35
+
+# ---- v2 changes ----------------------------------------------------------------------------------------------------
+id_prefix: syn2                      # scenario ids syn2-<specialty>-NNNNN (no collision with v1 ids)
+prompt_version: note_v4              # gen/prompts.py
+p_explicit_discharge_cue: 0.10       # v1 0.35 (EDA: post-discharge cue on 23% of synthetic CRITICAL vs 11% real dev)
+p_explicit_inpatient_cue: 0.10       # v1 0.45 (EDA: in-hospital cue on 34% of synthetic INPATIENT_PLAN vs 11% real dev)
+kb_corrections_at_sampling: true     # never plant an item that configs/kb/corrections_v1.jsonl would relabel or exclude;
+                                     # no "continue home <drug> unchanged" phrasing for P4 drugs (D18)
+distractor_phrasings:                # v1 said "... for the current stay", which invites timing words
+  INPATIENT_PLAN: ["direct imperative ward order", "recommend-style sentence", "terse telegraphic order"]
+# More planted in-hospital plans (EDA: 0.43 INPATIENT_PLAN per CRITICAL in v1 vs 2.11 in real dev). The KB offers
+# 3-6 INPATIENT_PLAN items per archetype, so even all of them give only ~1.16 per CRITICAL with 2-4 critical items;
+# hence (a) the note's own archetype tops its in-hospital plans up to 3/4/5 and (b) 0-2 consult-service lines are
+# added. Planned ratio ~1.56 (plan_summary.json -> v2.planned_inpatient_plan_per_critical).
+inpatient_plan_total: {values: [3, 4, 5], p: [0.2, 0.4, 0.4]}
+generic_inpatient_plan:
+  p_n: [0.1, 0.4, 0.5]               # 0 / 1 / 2 lines per note (at most one per entity)
+  # In-hospital lines every inpatient consult can carry; labels per guidelines §4 rule 9 and §7 ("Will follow", "Will see
+  # again") and A7 (hand-off to the inpatient team). Short, dictated wording with variants (the guidelines' own examples
+  # and the KB's follow-along / therapy / precaution items as models; not taken from any real note). No timing words.
+  items:
+    - {entity: consult team, content: "will continue to follow along", phrasing: "short dictated line", skip_if_entity: "follow-up$|team$"}
+    - {entity: consult team, content: "we will follow with you", phrasing: "short dictated line", skip_if_entity: "follow-up$|team$"}
+    - {entity: consult team, content: "will see the patient again and follow daily", phrasing: "short dictated line", skip_if_entity: "follow-up$|team$"}
+    - {entity: primary team, content: "further care per primary team", phrasing: "short dictated line", skip_if_entity: "follow-up$|team$"}
+    - {entity: primary team, content: "remaining medical issues per primary team", phrasing: "short dictated line", skip_if_entity: "follow-up$|team$"}
+    - {entity: primary team, content: "other management as per the primary service", phrasing: "short dictated line", skip_if_entity: "follow-up$|team$"}
+    - {entity: physical therapy, content: "PT/OT evaluation", phrasing: "terse telegraphic order", skip_if_entity: "physical therap|occupational|mobiliz|rehabilitation"}
+    - {entity: physical therapy, content: "physical therapy consult for mobility", phrasing: "terse telegraphic order", skip_if_entity: "physical therap|occupational|mobiliz|rehabilitation"}
+    - {entity: physical therapy, content: "PT and OT to evaluate and treat", phrasing: "terse telegraphic order", skip_if_entity: "physical therap|occupational|mobiliz|rehabilitation"}
+    - {entity: fall precautions, content: "fall precautions", phrasing: "terse telegraphic order", min_age: 65, skip_if_entity: "precaution"}
+    - {entity: fall precautions, content: "fall precautions; assist with ambulation", phrasing: "terse telegraphic order", min_age: 65, skip_if_entity: "precaution"}
+# Longer notes (EDA median: synthetic v1 361 words, unlabelled pool 491, real dev 634). Aim: ~500-750 words written.
+# The prompt asks for more because v1 generators wrote ~0.8x the requested minimum for long targets
+# (v1 train+dev, target 600-850: median 484 gemma / 472 gpt-oss words).
+lengths: {v2_long: [600, 800], v2_extra_long: [700, 950]}
+p_length: [0.5, 0.5]
+style_exemplars:                     # gen/prompts.py build_exemplar_pool (unlabelled MTSamples consult pool only)
+  p_n: [0.5, 0.5]                    # 1 or 2 exemplars per note
+  max_words: 120
+  min_words: 25
+  sections: ["plan / recommendations", "impression / assessment"]   # eda.textfeat.section_category
+  max_per_note: 3                    # chunks of one note's assessment/plan run (<= 120 words each)
+  exclude_timing_cues: true          # an exemplar must not prime timing words (eda.textfeat.cue_flags)
+  exclude_outpatient: true           # office-visit notes (mtsamples outpatient_cue regex)
+  exclude_screened_settings: [outpatient]   # candidates the screening agents called office consults (their plans are
+                                            # post-visit instructions, which would prime unplanted post-discharge advice)
+  dev_near_duplicate: 0.5            # drop pool notes whose 5-gram Jaccard with any real_dev note is >= 0.5
+  exclude_categories:                # held-out test specialty (psychiatry) and non-consult / non-hospital note types
+    - "Psychiatry / Psychology"
+    - "Diets and Nutritions"
+    - "Chiropractic"
+    - "IME-QME-Work Comp etc."
+    - "Cosmetic / Plastic Surgery"
+    - "Bariatrics"
+    - "Pediatrics - Neonatal"
+    - "Office Notes"
+    - "Letters"
+    - "Speech - Language"
+    - "Discharge Summary"
+
+# ---- generation parameters (override configs/models.yaml for this run only; run_generation --gen-config) ----------
+# Longer notes + more items need more output tokens (v1: 1600 / 2600); a larger cap only matters for outputs that would
+# otherwise be truncated.
+generator_params:
+  gemma-4-26b-a4b: {max_tokens: 2600}
+  gpt-oss-120b: {max_tokens: 3800}

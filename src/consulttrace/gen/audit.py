@@ -12,8 +12,13 @@ This audit knows the intended labels; it is a quality filter, not a model of the
 statistic (how often an independent prompted model agrees with the labels) is computed separately by the
 LLM baseline on the dev/test splits and is never used to filter data.
 
+Data v2 uses the same prompt (audit_v1), the same greedy decoding and the same decision rules; its notes are longer,
+so the scripts pass --max-tokens (default: v1's 1200 for gpt-oss, 400 otherwise). With greedy decoding a larger cap
+only changes replies that the smaller cap would have cut off (v1: 21 unparseable Gemma replies, some of them truncated).
+
 Usage:
-    PYTHONPATH=src .venv/bin/python -m consulttrace.gen.audit --notes N.jsonl --auditor <models.yaml key> --out A.jsonl
+    PYTHONPATH=src .venv/bin/python -m consulttrace.gen.audit --notes N.jsonl --auditor <models.yaml key> --out A.jsonl \
+        [--scenarios S.jsonl] [--max-tokens N]
 """
 from __future__ import annotations
 
@@ -80,6 +85,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--generators", default="", help="only audit notes from these generators (comma-separated)")
     ap.add_argument("--scenarios", default=str(ROOT / "data" / "synthetic" / "v1" / "scenarios.jsonl"))
+    ap.add_argument("--max-tokens", type=int, default=0, help="reply cap (default: 1200 for gpt-oss, 400 otherwise)")
     a = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "configs" / "models.yaml"))["generators"][a.auditor]
     notes = [json.loads(l) for l in open(a.notes)]
@@ -104,8 +110,8 @@ def main() -> None:
     for b in range(0, len(todo), a.batch_size):
         batch = todo[b:b + a.batch_size]
         pairs = [(SYSTEM, render_user(n)) for n in batch]
-        texts, st = llm.generate(pairs, max_tokens=1200 if "gpt-oss" in cfg["repo"] else 400, temp=0.0, top_p=1.0,
-                                 seed=0, batch_size=len(batch))
+        texts, st = llm.generate(pairs, max_tokens=a.max_tokens or (1200 if "gpt-oss" in cfg["repo"] else 400), temp=0.0,
+                                 top_p=1.0, seed=0, batch_size=len(batch))
         with open(out, "a", encoding="utf-8") as fh:
             for n, t in zip(batch, texts):
                 fh.write(json.dumps({"note_id": n["note_id"], "auditor": a.auditor, "audit_version": AUDIT_VERSION,

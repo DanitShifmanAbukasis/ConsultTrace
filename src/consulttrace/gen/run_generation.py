@@ -3,10 +3,14 @@
 Every sample is logged with scenario id, generator, model repo, prompt version, the full prompt, sampling
 parameters, seed, raw output and timing (synthetic-data guide step 7: "save everything about each example").
 
+The prompt template is chosen per scenario (`prompt_version`, absent = note_v3) and logged with every sample.
+--gen-config <generation config> applies its `generator_params` (e.g. a larger max_tokens for data v2) on top of
+configs/models.yaml; the parameters actually used are logged in `params`.
+
 Usage:
     PYTHONPATH=src .venv/bin/python -m consulttrace.gen.run_generation \
         --scenarios data/synthetic/v1/scenarios.jsonl --out-dir data/synthetic/v1/raw [--generators a,b] \
-        [--override-generator g] [--limit N] [--batch-size 32]
+        [--override-generator g] [--limit N] [--batch-size 32] [--gen-config configs/generation_v2.yaml]
 """
 from __future__ import annotations
 
@@ -40,8 +44,12 @@ def main() -> None:
     ap.add_argument("--ids-file", default="", help="only (re)generate these scenario ids")
     ap.add_argument("--attempt", type=int, default=1, help="attempt number (new seed per attempt)")
     ap.add_argument("--priority", type=int, default=0, help="only scenarios of this priority tier")
+    ap.add_argument("--gen-config", default="", help="generation config whose generator_params override models.yaml")
     a = ap.parse_args()
     gcfg = load_models_cfg()["generators"]
+    if a.gen_config:
+        for g, over in (yaml.safe_load(open(a.gen_config)).get("generator_params") or {}).items():
+            gcfg[g] = {**gcfg[g], **over}
     scens = [json.loads(l) for l in open(a.scenarios)]
     if a.override_generator:
         for s in scens:
@@ -86,7 +94,7 @@ def main() -> None:
             for s, (sys_p, user_p), txt, n_in, n_out in zip(batch, pairs, texts, st["n_prompt_tokens"], st["n_output_tokens"]):
                 fh.write(json.dumps({
                     "scenario_id": s["scenario_id"], "generator": g, "model_repo": cfg["repo"],
-                    "prompt_version": prompts.PROMPT_VERSION, "system": sys_p, "user": user_p, "params": params,
+                    "prompt_version": prompts.version_of(s), "system": sys_p, "user": user_p, "params": params,
                     "seed": seed, "attempt": a.attempt, "output": txt, "n_prompt_tokens": n_in, "n_cached_prefix": st["n_cached_prefix"],
                     "n_output_tokens": n_out, "batch_seconds": st["seconds"], "batch_size": len(batch),
                     "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),

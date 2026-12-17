@@ -1,0 +1,61 @@
+# Stage 2 (exploratory): omission detection on the synthetic discharge-letters pilot.
+# Read by `python -m consulttrace.stage2.run`. Paths are relative to the repository root.
+# Synthetic data only: no real (MTSamples) note, label or prediction file is ever read.
+
+dataset:
+  letters: data/synthetic/v1/letters/letters_raw.jsonl
+  statements: data/processed/synthetic_statements.jsonl
+  # a letter is kept only if every (letter, recommendation) pair passes the deterministic number/entity check
+  # of src/consulttrace/gen/letters.py (field `valid`); the field is re-derived from the per-item `check_pass`
+  filter: valid
+
+splits:
+  test: [test_id, test_ood_generator, test_ood_specialty]   # never trained on by Stage 1
+  dev_train: [dev, train]
+  threshold: [dev]                                           # detector (a) thresholds are chosen here only
+
+matcher:
+  embedding_model: sentence-transformers/all-mpnet-base-v2
+  embedding_device: cpu
+  embedding_threads: 4
+  # letter sentences with fewer word tokens than this are skipped (salutations, signatures, headers, one-word diagnosis
+  # list items such as "Cirrhosis"): rapidfuzz's token-set ratio is 100 whenever every token of a short fragment occurs
+  # in the recommendation. Fixed after reading the short segments of the dev letters, before any detector score existed.
+  min_sentence_tokens: 4
+  # post hoc sensitivity (added after the error analysis showed a short letter sentence, "Avoid thiazide diuretics.",
+  # being skipped); thresholds are re-chosen on dev for each value; the primary analysis keeps the value above
+  min_sentence_tokens_sensitivity: [1, 2, 3, 4]
+  objective: f2          # threshold = max F2 for OMITTED on the dev-split letters (oracle recommendations)
+
+end_to_end:
+  # Stage-1 systems whose stored synthetic predictions (`pred`) supply the recommendation list
+  primary: [bioclinicalbert, qwen2.5-1.5b_lora]          # seed 13 (registered runs)
+  seed_sensitivity: [bioclinicalbert_s14, bioclinicalbert_s15, qwen2.5-1.5b_lora_s14, qwen2.5-1.5b_lora_s15]  # matcher only
+  prediction_splits: [dev, test_id, test_ood_generator, test_ood_specialty]  # synthetic only; train has none
+
+llm_judge:
+  model_key: mistral-small-3.2-24b     # not in configs/models.yaml (not edited); the repo id is given here
+  repo: mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit
+  revision: 2a1d5eabfc504747bdc24178394821a1efc0edde  # as pinned in configs/model_revisions.yaml
+  temperature: 0.0       # greedy = deterministic decoding
+  top_p: 1.0
+  max_tokens: 400
+  batch_size: 8          # fixed batch composition (chunks of the full, deterministic job list), so a resumed run
+                         # recomputes exactly the same batches
+  prefix_cache: false    # every prompt is prefilled in full (no batch-dependent shared-prefix split)
+  settings: [oracle, e2e:bioclinicalbert, e2e:qwen2.5-1.5b_lora]
+  cache: results/stage2/llm_cache/judge_full.jsonl
+  smoke_cache: results/stage2/llm_cache/judge_smoke.jsonl          # current prompt (omission_judge_v2)
+  smoke_v1_cache: results/stage2/llm_cache/judge_smoke_v1.jsonl    # superseded prompt v1 (kept for the record)
+  smoke_letters: 5
+  smoke_splits: [dev]    # smoke letters come from dev notes only (the v1 smoke sample, drawn before this rule, had 4 test letters)
+  smoke_seed: 0
+
+bootstrap:
+  n: 2000
+  seed: 0
+  unit: note             # resample notes (both letters of a note move together)
+
+error_analysis:
+  n_examples: 5
+  seed: 0
