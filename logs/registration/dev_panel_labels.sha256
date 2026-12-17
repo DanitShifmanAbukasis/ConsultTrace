@@ -1,0 +1,6 @@
+# ConsultTrace real_dev AI-panel labels frozen — 2026-12-17 13:12:35 IST
+4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6  data/real/labels/real80_panel_dev.jsonl
+dd9c9aa6cf8bc80be20b4b1e5402a66a454fa70ece192d92768b6eb96d4e5825  data/real/labels/real80_panel_dev_r0maj.jsonl
+d902cb4df78cb5cc6337b7ff957e1ecdd638c3dbdfffcbc0794fa3de9eae3e25  data/real/panel/dev/final/manifest.json
+4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6  data/real/panel/dev/final/labels.jsonl
+464cbd7ba7bea3d930fd6b0fd2a08b1ae810c20d6a17ce448560c45f92eac1be  data/real/panel/dev/final/votes.jsonl
