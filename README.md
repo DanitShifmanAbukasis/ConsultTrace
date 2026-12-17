@@ -340,7 +340,7 @@ archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 | Asset | Licence / terms |
 |---|---|
 | Code in this repository | **MIT** ([`LICENSE`](LICENSE); decided by both members, D40) |
-| Synthetic notes, letters and their labels (`data/synthetic/`, `data/processed/synthetic_statements.jsonl`) | **no data licence chosen yet** (D40 covers the code only). Written by the open-weight models below from a knowledge base drafted by Claude Opus 5.5; Anthropic's terms assign outputs to the user, but its Usage Policy restricts using outputs to train AI models without prior authorization — whether that covers this indirect use is an open question for the team |
+| Synthetic notes, letters and their labels (`data/synthetic/`, `data/processed/synthetic_statements.jsonl`) | **CC BY-NC 4.0** ([`data/synthetic/LICENSE`](data/synthetic/LICENSE); D44): reuse with attribution, non-commercial. Written by the open-weight models below from a knowledge base drafted by Claude Opus 5.5; Anthropic's terms assign outputs to the user, but its Usage Policy restricts using outputs to train AI models without prior authorization — whether that covers this indirect use is an open question for the team |
 | MTSamples (`data/raw/mtsamples/`, `data/real/`) | public sample transcriptions: the site lets users "print, share, or link to these sample reports for educational purposes", with credit and a link to https://www.mtsamples.com (Internet Archive capture of 2026-10-30, checked 2026-12-01). Republishing them, or using them as a dataset, is not addressed, so the note text is **not committed**; text-free ids, labels, hashes and rebuild scripts are. Hugging Face mirror tagged apache-2.0 by its uploader (an uploader's label, not the site's) |
 | AI-panel labels, votes and statistics (`data/real/labels/real80_panel_dev*.jsonl`, `data/real/panel/*/final/`, `data/synthetic/panel_validation/`) | outputs of GitHub Copilot sub-agents running an Anthropic Claude model (amendment 4); the terms of GitHub Copilot and of the underlying model apply; published as ids, labels, votes and statistics only (no MTSamples text) |
 | Gemma-4-26B-A4B (generator, auditor) | apache-2.0 on the model card, which links the Gemma 4 licence |
@@ -348,11 +348,9 @@ archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 | Qwen3.6-35B-A3B (held-out generator), Qwen2.5-1.5B-Instruct (prompted baseline, LoRA base) | apache-2.0 |
 | Llama-3.3-70B-Instruct (prompted baseline; teacher in experiment D) | Llama 3.3 Community License (acceptable-use policy applies). In the exploratory distillation experiment D its zero-shot answers label the unlabelled pool and train the BERT-D (and, if run, LoRA-D) students; the licence requires "Llama" at the start of the name of a distributed model trained on Llama outputs — the student weights are **not distributed** (`results/checkpoints/` is git-ignored) |
 | Bio_ClinicalBERT | MIT (keep the copyright notice if weights are ever redistributed; none are) |
-| all-mpnet-base-v2 (EDA embeddings, Stage-2 matcher) · Mistral-Small-3.2-24B (Stage-2 LLM judge, smoke test) | apache-2.0 |
+| all-mpnet-base-v2 (EDA embeddings, Stage-2 matcher) · Mistral-Small-3.2-24B (Stage-2 LLM judge) | apache-2.0 |
 | Claude Opus 5.5 (knowledge base, QA, silver labels, error categories) | Anthropic terms: outputs are assigned to the user; the Usage Policy needs prior authorization to "use outputs to train an AI model" — see the synthetic-data row |
 | Pilot only: Nemotron-3.5 (other / OpenMDW-1.1), GLM-4.7-Flash (MIT) | — |
-
-<!-- TODO(team): choose a data licence for data/synthetic/ (or state "not licensed for reuse"); D40 covers the code only. -->
 
 **What the public repository withholds** ([`docs/publication_notes.md`](docs/publication_notes.md), decisions D35/D36): every
 file that holds MTSamples text (the 80 notes, their statements, the panel packets, rounds and transcripts of the real
@@ -1239,7 +1237,6 @@ with AI agents under the team's direction; later corrections to the decks and do
 assistant (Claude Code). The team owns every decision and claim and is responsible for checking them
 (see `docs/decisions_log.md`).
 
-<!-- TODO(team): confirm the final-milestone paragraph below (who did what is not split here on purpose). -->
 **Final milestone.** The team carried out the final-milestone work described in this README: the AI judge panel (protocol,
 synthetic validation, the real_dev labels) that replaced the human labelling tasks above (D37; approved by the instructor,
 D41); the registered amendments 2–6; the float32 scoring fix; the tuning grid, the look-alike, relabelling, cross-fit and
