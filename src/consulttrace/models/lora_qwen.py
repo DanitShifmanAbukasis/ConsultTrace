@@ -117,6 +117,10 @@ def score(model, tok, rows: list[dict], bs: int = 16, mass: list | None = None) 
     penalised for answering "Yes" instead of "yes". If `mass` is a list, the probability mass on all variants is appended
     (a check that the model really answers yes/no at that position)."""
     import mlx.core as mx
+    # Length-sorted batches create a new array shape almost every batch; MLX keeps freed buffers in its cache (default
+    # limit = the memory limit), so a float32 scoring of ~60k statements grew to ~100 GB. Capping the cache and clearing
+    # it periodically bounds memory without changing any computed value.
+    mx.set_cache_limit(int(float(os.environ.get("CT_MLX_CACHE_GB", "4")) * 1024 ** 3))
     yes, no = mx.array(_first_ids(tok, YES)), mx.array(_first_ids(tok, NO))
     enc = [tok.apply_chat_template([{"role": "user", "content": prompt(r)}], add_generation_prompt=True, return_dict=False)
            for r in rows]
@@ -124,6 +128,8 @@ def score(model, tok, rows: list[dict], bs: int = 16, mass: list | None = None) 
     order = np.argsort([len(e) for e in enc])
     out = np.zeros(len(enc), dtype=np.float64)
     for b in range(0, len(order), bs):
+        if b and b % (50 * bs) == 0:
+            mx.clear_cache()
         idx = order[b:b + bs]
         lens = [len(enc[i]) for i in idx]
         arr = np.full((len(idx), max(lens)), pad, dtype=np.int32)
