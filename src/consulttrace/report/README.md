@@ -1,0 +1,39 @@
+# `consulttrace.report` — decks, figures, README blocks and notebook helpers
+
+Every module here *reads* result files and writes a presentation artifact (slides, figures, README blocks); none computes a
+metric of its own: numbers come from the pipeline's outputs (`results/`, `data/`, `reports/eda/eda_stats.json`), and a
+missing input is shown as missing ("—", an amber PENDING box, or a "pending" line), never filled by hand. Run any module
+from the repository root as `PYTHONPATH=src .venv/bin/python -m consulttrace.report.<module>`. Nothing in this folder was
+moved or renamed for the final milestone: the midterm builders stay where they are, so the midterm deck stays reproducible.
+
+## Final milestone
+
+| Module | Builds | Inputs | Notes |
+|---|---|---|---|
+| `final_deck.py` | the final talk `slides/final/ConsultTrace_Final.pptx` (+ `.pdf` with `--render`): the course's seven parts plus hidden backup slides | `final_figures.Inputs` (below) | `--final` refuses to build while any PENDING box, mock input or dev dry run remains; `--with-notes` writes a presenter copy to `build/`; design document: `docs/final_deck_outline.md` |
+| `final_figures.py` | the figures of the final talk and the README → `visuals/result_figures/fig_*.png` | `results/final/final_analysis.json`, `results/final/latency.json`, the AI-panel statistics, `data/synthetic/v2/acceptance.json`, `results/stage2/stage2_results.json`, midterm metrics and logs (`Inputs`, paths in `REL`) | a figure whose inputs are missing is skipped and its stale PNG deleted; `--write-mock DIR` writes a fake, watermarked input tree for layout tests (never into `results/`) |
+| `final_readme.py` | the generated result blocks of `README.md` (between `<!-- results:<block>:start -->` and `<!-- results:<block>:end -->`) | the same result files, read only (never a real_test label or prediction file) | `--analysis` chooses the final-analysis JSON (the dev dry run is labelled DEV DRY RUN in every block); `--check` exits 1 when a block is stale; `--print <block>` prints one block |
+| `nb_helpers.py` | loaders and metric glue of `notebooks/01_data_exploration.ipynb` and `notebooks/02_baseline.ipynb` | committed, text-free files only | reuses `consulttrace.eval.final_analysis` (as its `--dev-dry-run`) and `consulttrace.eval.evaluate`; refuses real_test |
+| `deck_lib.py` | the shared slide design (geometry, typography, colours of the approved proposal; label and split names) | — | used by every deck builder, the final deck included, and by the EDA's naming table |
+
+## Midterm (kept unchanged; the midterm deck stays reproducible)
+
+The submitted midterm talk is `slides/midterm/ConsultTrace_Midterm_short_v4.pptx` (+ PDF), built by
+**`build_short_deck_v4`**. Each version builds on the previous one, which stays unchanged:
+
+| Module | Builds | Builds on |
+|---|---|---|
+| `build_short_deck_v4.py` | **the submitted midterm talk** (v4): v3 plus a source line on the three slides that quote real MTSamples notes (D35) | `build_short_deck_v3` |
+| `build_short_deck_v3.py` | v3: the v2 talk without speaker notes (`--with-notes` writes a presenter copy to `build/`), closing slide pointing to the README (D33) | `build_short_deck_v2` |
+| `build_short_deck_v2.py` | v2: the short talk with the midterm revision's corrections (D31) | slides and helpers of `build_midterm_deck_v2`, `deck_results_v2`, `talk_notes_v2` |
+| `build_midterm_deck_v2.py`, `deck_results_v2.py`, `talk_notes_v2.py` | the revised full midterm deck (v2), its data/EDA/results slides and its talk script | `deck_lib` |
+| `results_figures_v2.py` | the v2 forest plots of the paired comparisons (`reports/results/figures/*_v2.png`) | `results/metrics/` |
+| `visual_abstract_v2.py` | the midterm visual abstract (`build/visual_abstract_v2.pptx`; exported to `visuals/visual_abstract_v2.png`) | `deck_lib` |
+| `build_midterm_deck.py`, `build_short_deck.py`, `deck_results.py`, `talk_notes.py`, `visual_abstract.py` | the first (v1) midterm decks and visual abstract (their decks are git-ignored, not part of the submission) | `deck_lib` |
+| `results_figures.py` | the midterm result figures (`reports/results/figures/`, `reports/results/results_tables.md`) | `results/metrics/` |
+| `readme_tables.py` | the generated blocks of the *midterm* README (markers `GLANCE`, `DATASET_TABLE`, `RESULTS_TABLE`, `FINDINGS`); the final README has none of these markers, so it changes nothing there | `results/metrics/`, the v2 deck helpers |
+| `export_visuals.py` | the midterm README figures in `visuals/` (pipeline, example slides, the v1 visual abstract) rendered from the v1 decks | `scripts/render_slides.sh` |
+
+The v1 builders are still imported by `scripts/post_experiments.sh` (which runs `results_figures`, `readme_tables`,
+`build_midterm_deck`, `build_short_deck` and `export_visuals`), by `export_visuals`, by the EDA's naming table
+(`consulttrace.eda.style`) and by `tests/test_core.py`; that is why they stay (decision D34).

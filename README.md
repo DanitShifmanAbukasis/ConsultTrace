@@ -1,512 +1,1219 @@
-# ConsultTrace — keeping specialist recommendations in hospital discharge letters
+# ConsultTrace — finding the post-discharge action items in specialist consultation notes
 
-**ConsultTrace** trains and evaluates models that find the **post-discharge action items** in a hospital specialist's
-consultation note — the recommendations the discharge letter must pass on to the primary-care physician (PCP) — and
-tell them apart from **look-alike statements** that are not post-discharge action items (recurring history, ruled-out
-diagnoses, treatments already given, in-hospital-only plans). Look-alikes are excluded from the action-item list only;
-they may still be medically relevant and belong elsewhere in a discharge letter. Training data is synthetic and
-controlled (labels planted before the text exists); evaluation includes 80 real MTSamples consultation notes.
-
-> **CRITICAL** denotes an actionable post-discharge recommendation under our annotation protocol
-> ([`docs/annotation_guidelines.md`](docs/annotation_guidelines.md)), rather than a clinically validated severity
-> assessment. The trained models solve a **binary** task (CRITICAL vs not); the six-category taxonomy is used to generate
-> the data and to analyse errors — no six-class model has been trained.
+> **ConsultTrace** classifies every statement of a hospital specialist's consultation note: is it a **post-discharge
+> action item** the family doctor must act on (`CRITICAL`), or one of five **look-alikes** that only resemble one? Small
+> models are trained on controlled synthetic notes and compared with prompted LLMs on real MTSamples notes.
 
 *Course: LLM & Its Applications, Bar-Ilan University (lecturer: A. Apartsin). Team: Danit Shifman Abukasis, David Levin.
-Status: **midterm** — datasets built, EDA done, baselines and two fine-tuned models evaluated on
-real notes against **silver (LLM) labels**; independent human annotation is pending and is the main remaining priority.
-All real-note results are exploratory (see [§5.3](#53-test-set-independence-and-label-provenance)).*
+Repository: [github.com/DanitShifmanAbukasis/ConsultTrace](https://github.com/DanitShifmanAbukasis/ConsultTrace). Code
+licence: MIT ([`LICENSE`](LICENSE)).*
 
-## Main results at a glance
+**What.** During an admission, specialists (cardiology, nephrology, …) write consultation notes whose recommendations reach
+the primary-care physician (PCP) only through the discharge letter. ConsultTrace reads a consultation note statement by
+statement (a statement is a sentence or a list item) and returns the **post-discharge action items** — a new or changed
+drug, a follow-up test or visit, monitoring, a restriction — that the letter must pass on. It must leave out the
+**look-alikes**: recurring history, ruled-out diagnoses, treatment already given, in-hospital-only plans and other text.
+Look-alikes are excluded from the action-item list only; they may still belong elsewhere in the letter.
 
-<!-- GLANCE_START -->
-*Exploratory: real labels are silver (LLM annotators, independent human annotation pending), the real test set has 60 notes and was already scored during development. Generated from the result files by `consulttrace.report.readme_tables`.*
+**Why.** Discharge summaries often lack pending results and follow-up plans, and LLM-drafted summaries omit content
+([§1](#1-motivation)). No dataset exists for consultation notes, and real consultation notes are full of in-hospital orders
+that read like recommendations.
 
-- **Data:** 1,779 synthetic consultation notes (59,055 statements; labels planted before the text was written) for training and controlled tests; 80 real MTSamples notes (4,592 statements): 20 dev, 60 test.
-- **Real test F2** (primary metric, 60 notes): gpt-oss-120B zero-shot 0.67 · Qwen-1.5B + LoRA 0.64 · Llama-70B zero-shot 0.61 · R1: plan-section rule 0.52 · Qwen-1.5B zero-shot yes/no 0.51 · TF-IDF + logistic regr. 0.48 · Bio_ClinicalBERT (110M) 0.46.
-- **Registered comparison — Same Qwen2.5-1.5B, trained on our synthetic notes vs untrained:** F2 0.51 → 0.64 (untrained → trained), ΔF2 +0.13 [+0.05, +0.22] (97.5% CI) → higher F2 for the trained model at the real-dev threshold; seed- and threshold-dependent: other seeds +0.07 / +0.04, synthetic-dev thresholds -0.01.
-- **Registered comparison — Trained Bio_ClinicalBERT vs prompted Llama-3.3-70B:** F2 0.46 vs 0.61 (BERT vs Llama), ΔF2 -0.15 [-0.25, -0.05] (97.5% CI) → prompted Llama-70B better; other seeds -0.12 / -0.07.
-- **Answer so far:** fine-tuning improves the small Qwen's ranking (PR-AUC, all 3 seeds) and its F2 at real-dev-calibrated thresholds; the size of the F2 gain depends on the seed and the threshold source; no trained model beats the large prompted LLMs — no significant difference was detected between the fine-tuned Qwen and gpt-oss-120B or Llama-70B (exploratory; not evidence of equivalence); look-alikes in training: the hypothesis is not supported at the real-dev operating point (BERT ΔF2 -0.09), but the result is threshold-dependent and the ablation is not size- or class-matched (exploratory).
-- **Synthetic → real gap:** F2 on synthetic test notes vs real test notes — Bio_ClinicalBERT (110M) 0.96 → 0.46; Qwen-1.5B + LoRA 0.97 → 0.64.
-- **Main error** (20 real dev notes, the four registered systems): in-hospital plans flagged as critical — 131 of 275 false alarms. Part of the reason: synthetic look-alikes carry timing words that real notes lack (EDA); data v2 writes real-style in-hospital look-alikes without them.
-<!-- GLANCE_END -->
+**How.** The labels of every synthetic training note are fixed by a scenario sampler *before* an LLM writes the text, so
+the training data contain entity-matched look-alikes by construction. Bio_ClinicalBERT and Qwen2.5-1.5B + LoRA trained on
+these notes are compared with the same Qwen untrained and with prompted Llama-3.3-70B and gpt-oss-120b on 80 real
+MTSamples consultation notes: 20 **real_dev** notes set every threshold and choice, and 60 **real_test** notes are scored
+once, in an analysis registered in advance. The reference labels of the real notes come from a validated five-judge
+**AI panel** (LLM judges with clinical roles; [§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).
 
-Tables, intervals and caveats: [§6](#6-results-midterm-exploratory-silver-labels) · the talk: [`slides/midterm/`](slides/midterm/).
+<!-- TODO(final): update this status note when the registered final analysis exists (results/final/final_analysis.json). -->
+> **Status (17 December 2026): final milestone in progress.** The data, the models, the registered analysis plan
+> (amendments 1–6) and the AI-panel labels of the 20 real_dev notes are done; tuning, ablation, cross-fit, distillation
+> and data-v2 jobs are still running. The 60 real_test notes receive their AI-panel labels only after every system is
+> frozen; the registered final analysis then scores them once. Until then the result blocks of this README show the
+> **DEV DRY RUN** of that analysis (in-sample on real_dev, labelled as such in every block) or a "pending" line that names
+> the command producing the missing result.
 
-## Where to find what
+### Headline results
+
+<!-- results:at_a_glance:start -->
+*DEV DRY RUN — in-sample on the real_dev notes, not the final result; generated from [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) by `consulttrace.report.final_readme`.*
+
+- **DEV DRY RUN (in-sample, real_dev):** ★ Highest F2 on 20 real_dev notes: **Llama-70B** (the baseline: a prompted, off-the-shelf LLM) F2 0.721 [0.514, 0.842] (recall 0.769, precision 0.577, 1.10 false alarms per note). Best model trained on our synthetic notes: BERT F2 0.640 [0.474, 0.754].
+- **DEV DRY RUN (in-sample, real_dev):** P1 — Does training on our synthetic notes help the same small model? LoRA-Qwen vs untrained Qwen: F2 0.628 vs 0.442, ΔF2 +0.185 [+0.017, +0.345] (98.33% CI) → **LoRA-Qwen better**.
+- **DEV DRY RUN (in-sample, real_dev):** P2 — Does a small trained model beat an off-the-shelf 70B LLM? BERT vs Llama-70B: F2 0.640 vs 0.721, ΔF2 -0.081 [-0.231, +0.065] (98.33% CI) → **no significant difference detected (not equivalence)**.
+- **DEV DRY RUN (in-sample, real_dev):** P3 — Do look-alikes in the training data help (size- and prior-matched arms)? Not available yet (no with-look-alikes arm is available: the primary-3 model cannot be chosen).
+- **DEV DRY RUN (in-sample, real_dev):** Most false alarms are **in-hospital plans** (INPATIENT_PLAN; 79 of the 1,256 statements): LoRA-Qwen 40 of 60, BERT 31 of 55, Llama-70B 16 of 22 false alarms.
+<!-- results:at_a_glance:end -->
+
+![Visual abstract: a consultation note's statements → classifier trained on synthetic notes → the post-discharge action-item list](visuals/visual_abstract.png)
+
+*Visual abstract: input (a consultation note, statement by statement), the classifier and how it was trained and tested,
+and the output (the action-item list for the discharge letter). Reading guide: [§3](#3-visual-abstract).*
+
+### Quick links
 
 | To … | open |
 |---|---|
-| see the project proposal | [`slides/proposal/ConsultTrace_Project_Proposal.pptx`](slides/proposal/ConsultTrace_Project_Proposal.pptx) · [PDF](slides/proposal/ConsultTrace_Project_Proposal.pdf) |
-| see the midterm talk (18 slides + 5 hidden backups) | [`slides/midterm/ConsultTrace_Midterm_short_v4.pptx`](slides/midterm/ConsultTrace_Midterm_short_v4.pptx) · [PDF](slides/midterm/ConsultTrace_Midterm_short_v4.pdf) |
-| read the prospective research protocol for the final stage | [`docs/research_protocol_v2.md`](docs/research_protocol_v2.md) |
-| read the exploratory data analysis (8 objectives, interpreted) | [`reports/eda/EDA_report_public.html`](reports/eda/EDA_report_public.html) (self-contained; download to view; public version: MTSamples quotations and the ids of blind-check and test statements withheld) · [`reports/eda/README.md`](reports/eda/README.md) (the same report, rendered by GitHub) |
-| check a result number | [`results/metrics/summary.csv`](results/metrics/summary.csv) and [`results/metrics/`](results/metrics/) (one JSON per system, `comparisons_real_test.json`, `sensitivity_real_test.json`); figures in [`reports/results/figures/`](reports/results/figures/) |
-| read the error analysis (real dev notes only) | [`results/error_analysis/error_analysis_public.md`](results/error_analysis/error_analysis_public.md) (public version, as above) |
+| see the talks | final: [`slides/final/ConsultTrace_Final.pptx`](slides/final/ConsultTrace_Final.pptx) · [PDF](slides/final/ConsultTrace_Final.pdf) · midterm: [`slides/midterm/ConsultTrace_Midterm_short_v4.pptx`](slides/midterm/ConsultTrace_Midterm_short_v4.pptx) · [PDF](slides/midterm/ConsultTrace_Midterm_short_v4.pdf) · proposal: [`slides/proposal/ConsultTrace_Project_Proposal.pptx`](slides/proposal/ConsultTrace_Project_Proposal.pptx) · [PDF](slides/proposal/ConsultTrace_Project_Proposal.pdf) |
+| check a result number | [`results/final/`](results/final/) (the registered final analysis; until it exists, the dev dry run in [`results/final/dev_dry_run/`](results/final/dev_dry_run/): `final_analysis.json`, `summary.md`, `tables/*.csv`) |
+| read the registered analysis plan | [`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml) (amendments 1–6), [`logs/preregistration.log`](logs/preregistration.log), [`docs/research_protocol_v2_1.md`](docs/research_protocol_v2_1.md) |
+| see how the reference labels were made | [`docs/panel_protocol.md`](docs/panel_protocol.md), [`prompts/panel/`](prompts/panel/), [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md) (v1.2.1) |
+| run the notebooks | [`notebooks/README.md`](notebooks/README.md): `01_data_exploration`, `02_baseline` (`03_experiments` follows the final analysis) |
+| know why a decision was taken, and what failed | [`docs/decisions_log.md`](docs/decisions_log.md) (D1–D42), [`docs/run_log.md`](docs/run_log.md) |
 | see the previous work (14 papers compared) | [`docs/literature_review.md`](docs/literature_review.md), [`docs/literature_table.csv`](docs/literature_table.csv) |
-| see how the synthetic data was made (the course's 13 steps) | [`docs/synthetic_data_process.md`](docs/synthetic_data_process.md), [`docs/generator_pilot.md`](docs/generator_pilot.md) |
-| read the labelling rules | [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md) (v1.2.1) |
-| know why a decision was taken | [`docs/decisions_log.md`](docs/decisions_log.md) (D1–D30) |
-| see what failed, and every change after the first results | [`docs/run_log.md`](docs/run_log.md) |
-| run the human checks of the labels (offline HTML tools) | [`annotation_tool/`](annotation_tool/) ([quickstart](annotation_tool/human_annotation_quickstart.md), [full workflow](annotation_tool/README.md)) |
-| see the quality checks of the synthetic labels and the knowledge base | [`reviews/README.md`](reviews/README.md) |
-| read every prompt and LLM-agent instruction behind the data, labels and results | [`prompts/README.md`](prompts/README.md) |
-| see what this public repository leaves out, and why (MTSamples text, pending human labels) | [`docs/publication_notes.md`](docs/publication_notes.md) |
-| re-run or re-check the numbers | [§7](#7-reproducing-everything) |
-| find a piece of code | [§8](#8-code-and-repository-structure) |
+| find a data file, or rebuild the withheld MTSamples files | [`data/README.md`](data/README.md), [§4.8](#48-access-rebuild-and-folder-map) |
+| read every prompt behind the data, labels and results | [`prompts/README.md`](prompts/README.md) |
+| see what this public repository leaves out, and why | [`docs/publication_notes.md`](docs/publication_notes.md) |
+| reproduce the numbers | [§7](#7-reproducibility) |
+
+## Contents
+
+1. [Motivation](#1-motivation)
+2. [Problem statement](#2-problem-statement)
+3. [Visual abstract](#3-visual-abstract)
+4. [Datasets and data generation](#4-datasets-and-data-generation) —
+   [synthetic notes and how they are generated](#41-synthetic-consultation-notes-v1-and-how-they-are-generated) ·
+   [real notes](#42-real-notes-mtsamples) · [licences](#43-licences) ·
+   [AI-panel reference labels](#44-reference-labels-of-the-real-notes-the-ai-judge-panel) ·
+   [data v2](#45-synthetic-data-v2-in-progress) · [unlabelled pool](#46-unlabelled-mtsamples-pool-experiment-d) ·
+   [Stage-2 letters](#47-stage-2-discharge-letters-synthetic) · [access and rebuild](#48-access-rebuild-and-folder-map)
+5. [Models and pipeline](#5-models-and-pipeline) — [training](#51-training) ·
+   [evaluation and metrics](#52-evaluation-and-metrics) ·
+   [registration, test lock and test-set reuse](#53-registration-test-lock-and-test-set-reuse)
+6. [Results, interpretation and improvement](#6-results-interpretation-and-improvement) —
+   [every system](#61-every-system-on-the-evaluation-split) · [registered comparisons](#62-the-registered-primary-comparisons) ·
+   [secondary comparisons](#63-secondary-comparisons-final-variants-and-label-agreement) ·
+   [per-class analysis](#64-per-class-analysis-false-alarms-and-misses) · [latency and cost](#65-latency-and-cost) ·
+   [Stage 2](#66-stage-2-omission-detection-exploratory) · [result files](#67-result-files-predictions-logs-and-figures) ·
+   [midterm results](#68-midterm-results-silver-labels) ·
+   [interpretation and error analysis](#69-interpretation-and-error-analysis) ·
+   [improvement cycles](#610-improvement-cycles) · [concrete examples](#611-concrete-examples)
+7. [Reproducibility](#7-reproducibility)
+8. [Code and repository structure](#8-code-and-repository-structure)
+9. [Team and contributions](#9-team-and-contributions)
+10. [Limitations](#10-limitations)
+11. [Acknowledgements and citation](#11-acknowledgements-and-citation)
+12. [Course submission checklist](#12-course-submission-checklist)
 
 ## 1. Motivation
 
-During an admission, specialists (cardiology, nephrology, …) write consultation notes. Their recommendations reach
-the family doctor only through the discharge letter. Letters written under time pressure — or drafted by an LLM — can
-drop a critical recommendation ("start apixaban 5 mg twice daily", "repeat echo in 3 months") while copying in
-history that looks similar. Consultation notes are noisy: in our 80 real notes, in-hospital orders outnumber
-post-discharge recommendations (246 vs 151 statements), so "take the Recommendations section" is not enough.
+A consultation note answers a question from the admitting team ("why is the creatinine rising?", "can she restart
+apixaban?"). Its recommendations mix orders for the rest of the stay with actions that must continue after discharge. Only
+the discharge letter carries them to the PCP, who sees the patient next. A letter written under time pressure, or drafted
+by an LLM, can drop "start apixaban 5 mg twice daily" or "repeat echocardiogram in 3 months" while copying in history that
+looks similar.
+
+**Evidence that the gap is real** (all from [`docs/literature_review.md`](docs/literature_review.md), which quotes the
+numbers from the papers):
+
+* A systematic review of 55 observational and 18 intervention studies found discharge summaries lacking pending test
+  results (65%) and follow-up plans (2–43%); a summary was available at the first follow-up visit in only 12–34% of cases
+  (Kripalani et al., *JAMA* 2007; review ref. 17).
+* Rated by 22 attending physicians, LLM-written discharge narratives were less comprehensive than physicians' (3.72 vs 4.13)
+  and had more unique errors — inaccuracies, omissions, hallucinations — per summary (2.91 vs 1.82) (Williams et al., *JAMA
+  Intern Med* 2025; ref. 15).
+* Across 12,999 clinician-annotated sentences of LLM clinical summaries, omissions (3.45%) were more frequent than
+  hallucinations (1.47%) (Asgari et al., *npj Digit Med* 2025; ref. 16).
+
+**Who benefits.** The PCP, who must act on the letter; the hospitalist or resident who writes it; and any tool that drafts
+or checks letters — an omission checker needs the list of what must be carried over (our Stage 2, [§2](#2-problem-statement)).
+
+**Why existing solutions fall short.**
+
+* *No data for this document.* Sentence-level action-item extraction exists for ICU discharge notes (CLIP, MIMIC-III,
+  credentialed access; ref. 1) and critical-recommendation detection for radiology reports from one hospital (refs. 33,
+  34); we found no dataset of specialist consultation notes.
+* *Look-alikes are left implicit.* CLIP handles them through annotation rules only; a 2026 benchmark of prompted LLMs on
+  CLIP reports inconsistent labels at exactly this boundary, and LLMs that miss follow-ups written as in-hospital events
+  ("warfarin was initiated …" → INR monitoring) (Dalmia et al. 2026; ref. 2).
+* *Fine-tuning still wins, but needs data that cannot be shared.* On CLIP a fine-tuned BERT with context reaches binary F1
+  0.866 against 0.813 for the best prompted frontier LLM (ref. 2); clinical training text, however, needs credentialed
+  access. Whether training on synthetic notes transfers to real ones is the open question.
+* *"Take the Recommendations section" is not enough.* In the 20 real_dev notes the AI panel labels 79 statements as
+  in-hospital plans against 39 post-discharge action items ([`data/real/labels/real80_panel_dev.jsonl`](data/real/labels/real80_panel_dev.jsonl));
+  at the midterm the plan-section rule reached recall 86% at precision 15% on these notes (silver labels;
+  [`reports/eda/eda_stats.json`](reports/eda/eda_stats.json), key findings).
+
+**What is new, what is reused** (details: [`docs/literature_review.md`](docs/literature_review.md) §5):
+
+| Reused as is | Adapted | New in this project |
+|---|---|---|
+| Bio_ClinicalBERT; Qwen2.5-1.5B with LoRA (`mlx_lm`); open-weight LLMs (Llama-3.3-70B, gpt-oss-120b, Gemma-4, Qwen3.6) run locally with MLX; MTSamples; scikit-learn, PyTorch, Hugging Face | CLIP's sentence-with-context framing and TF-IDF baseline; NegEx/ConText cue ideas (rule R2); the item-level omission idea of MED-OMIT (Stage 2) | the task on specialist consultation notes; a knowledge base and scenario sampler that plant typed, entity-matched look-alikes before the text exists; labelling guidelines v1.2.1 (incl. rule A1); an 80-note real benchmark with AI-panel labels validated on known labels; a registered evaluation with a test lock; the data-v2 acceptance criteria; synthetic letters with PRESERVED/OMITTED labels |
 
 ## 2. Problem statement
 
-* **Input:** one consultation note, segmented into statements (sentences / list items).
-* **Output (what the models predict):** for every statement, `CRITICAL` or not — a **binary** decision. `CRITICAL` = an
-  actionable post-discharge recommendation under our annotation protocol (not a clinical severity rating).
-* **Annotation taxonomy (what the data carry):** `CRITICAL` (6 subtypes) or a non-critical type `HISTORY`, `RULED_OUT`,
-  `DONE_INPATIENT`, `INPATIENT_PLAN`, `OTHER`. The taxonomy drives data generation and error analysis; no six-class model
-  has been trained.
-* **Primary metric:** F2 of `CRITICAL` statements — a recall-weighted F-score (β = 2): misses are penalised more than false alarms, but flagging everything does not win. Recall (with a 95% note-level bootstrap CI) is always reported next to it, plus precision, F1 and false positives per note (every non-critical statement flagged, `OTHER` included) and by look-alike type. The two primary comparisons were pre-registered (D21).
-* **Research question:** does training on synthetic notes with look-alike distractors improve extraction from
-  **real** notes beyond prompted off-the-shelf LLMs?
-* **Stage 2 (optional extension, as in the approved proposal):** given notes + a discharge letter, label each critical
-  recommendation `PRESERVED`/`OMITTED`. Pilot only: 500 synthetic letters written, 359 pass an automatic lexical/number
-  check (143 source notes with both the complete and the omission variant passing); the check is not a semantic or
-  clinical validation (`data/synthetic/v1/letters/`). Detectors run only if Stage 1 is on schedule.
+* **Input:** one consultation note, segmented into statements (sentences and list items, `consulttrace.segment`), each
+  with its section header and its neighbouring statements.
+* **Output:** for every statement, `CRITICAL` or not (a **binary** decision; the trained models also give a score), i.e. the
+  list of post-discharge action items of the note.
+* **Annotation taxonomy (what the data carry):** `CRITICAL`, with six subtypes — new drug (`MED_START`), drug change
+  (`MED_CHANGE`), follow-up test, follow-up visit, monitoring, restriction — or one of five non-critical types: `HISTORY`,
+  `RULED_OUT`, `DONE_INPATIENT`, `INPATIENT_PLAN`, `OTHER`. The first four are the **look-alikes** (statements that share
+  drugs, tests or wording with an action item but need no action after discharge). Definitions and ordered edge-case
+  rules: [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md) (v1.2.1). The taxonomy drives data generation and
+  error analysis; the models are binary.
+* **CRITICAL is an operational definition**: an actionable post-discharge recommendation under our annotation protocol,
+  not a clinically validated severity rating.
+* **Technical task:** binary statement classification under class imbalance (about 3% of real statements are CRITICAL,
+  10% of synthetic ones; [§4](#4-datasets-and-data-generation)) and domain shift (trained on synthetic notes, tested on real ones).
+* **Target use case:** a pre-discharge checklist that lists the action items of every consultation note, so that the letter
+  writer — a person or an LLM — can verify that each one reaches the PCP. It assists a clinician; it does not write the
+  letter. A missed action item can harm the patient while a false alarm costs a glance, so recall weighs more than
+  precision.
+* **Constraints:** no real clinical training text (privacy and credentialed access), so training data are synthetic; every
+  model runs locally on one Apple-silicon machine (no API, no patient data leaves the machine); only 80 real annotated
+  notes exist for evaluation (wide intervals); real-note reference labels come from an AI panel, not from humans.
+* **Primary metric:** F2 of `CRITICAL` — a recall-weighted F-score (β = 2: recall counts four times as much as precision in
+  the weighted harmonic mean), so misses cost more than false alarms but flagging every statement still scores poorly
+  ([§5.2](#52-evaluation-and-metrics)).
+* **Research question:** does training on synthetic notes with look-alike distractors improve extraction from **real**
+  notes beyond prompted off-the-shelf LLMs? Three registered primary comparisons answer it ([§5.3](#53-registration-test-lock-and-test-set-reuse)):
+  **P1** the same Qwen2.5-1.5B trained (LoRA) vs untrained; **P2** a trained Bio_ClinicalBERT vs prompted Llama-3.3-70B;
+  **P3** training with vs without look-alikes, size- and prior-matched.
+* **Stage 2 (optional extension of the approved proposal, exploratory):** given a note's critical recommendations and a
+  discharge letter, label each recommendation `PRESERVED` or `OMITTED`; evaluated on synthetic letters only
+  ([§6.6](#66-stage-2-omission-detection-exploratory)).
 
-| Statement (constructed example) | Label (annotation taxonomy) |
-|---|---|
-| "Start apixaban 5 mg twice daily; repeat echocardiogram in 3 months." | CRITICAL |
-| "Known hypertension, treated with amlodipine for 10 years." | HISTORY |
-| "Pulmonary embolism ruled out by CT angiography." | RULED_OUT |
-| "Received IV furosemide 40 mg on admission." | DONE_INPATIENT |
-| "Repeat troponin in 6 hours; continue telemetry." | INPATIENT_PLAN |
+**Input → output** (constructed statements, for illustration; real model outputs: [§6.11](#611-concrete-examples)):
+
+| Statement of a consultation note (input) | Label | In the action-item list (output)? |
+|---|---|---|
+| "Start apixaban 5 mg twice daily; repeat echocardiogram in 3 months." | `CRITICAL` (new drug; follow-up test) | yes |
+| "Known hypertension, treated with amlodipine for 10 years." | `HISTORY` | no |
+| "Pulmonary embolism ruled out by CT angiography." | `RULED_OUT` | no |
+| "Received IV furosemide 40 mg on admission." | `DONE_INPATIENT` | no |
+| "Repeat troponin in 6 hours; continue telemetry." | `INPATIENT_PLAN` | no |
 
 ## 3. Visual abstract
 
-![Visual abstract](visuals/visual_abstract_v2.png)
+The figure at the [top of this README](#headline-results) summarises the project in one image:
 
-## 4. Datasets
+1. **Input** — a specialist consultation note, shown statement by statement with each statement's label type, including
+   look-alikes that share a drug or test with an action item.
+2. **Classifier** — trained on synthetic notes whose labels were planted before the text was written, compared with rules
+   and prompted LLMs, tested on real MTSamples notes (thresholds from 20 real_dev notes, results on 60 real_test notes).
+3. **Output and use** — the action-item list for the discharge letter (CRITICAL statements included; history, ruled-out
+   diagnoses, completed treatment and in-hospital orders excluded), with the research question and the headline result.
 
-<!-- DATASET_TABLE_START -->
-| Split | Notes | Statements | CRITICAL | Used for |
-|---|---|---|---|---|
-| Synthetic train | 1,137 | 37,409 | 3,746 (10.0%) | training (6 specialties, 72 archetypes) |
-| Synthetic dev | 190 | 6,224 | 608 (9.8%) | model selection and thresholds |
-| Synthetic test (unseen archetypes) | 197 | 6,252 | 649 (10.4%) | test: archetypes never trained on |
-| Held-out writer (Qwen3.6) | 114 | 4,698 | 393 (8.4%) | test: notes by a writer model not used for the training notes |
-| Held-out specialties | 141 | 4,472 | 481 (10.8%) | test: infectious disease + psychiatry, never trained on |
-| Real dev (MTSamples, silver labels) | 20 | 1,256 | 36 (2.9%) | thresholds, decisions, error analysis |
-| Real test (MTSamples, silver labels) | 60 | 3,336 | 115 (3.4%) | the research question (scored only) |
-<!-- DATASET_TABLE_END -->
+<!-- TODO(final): visuals/visual_abstract.png is regenerated for the final submission (path fixed); check that its result
+line matches results/final/final_analysis.json, and un-ignore it in .gitignore (it is listed there as the v1 file). -->
 
-One statement (a sentence or list item) is one example. The target is `CRITICAL` vs not; the look-alike type is kept for the
-analysis. Labels: `CRITICAL` (6 subtypes: new drug, drug change, follow-up test, follow-up visit, monitoring, restriction) ·
-`HISTORY` · `RULED_OUT` · `DONE_INPATIENT` · `INPATIENT_PLAN` · `OTHER` (definitions:
-[`docs/annotation_guidelines.md`](docs/annotation_guidelines.md)). No duplicate notes and no missing labels; 2.7% of synthetic statements (1,580) and 6 real ones lie outside any recognised
-section (EDA objective 1).
+## 4. Datasets and data generation
 
-### 4.1 Synthetic consultation notes (v1)
-* **Generation method** (synthetic-data guide steps 1–13): a clinical knowledge base (`configs/kb/`, 116 archetypes
-  over 8 specialties, 1,001 critical and 1,654 distractor facts) → controlled scenario sampler (2–4 critical items,
-  3–6 look-alike distractors with ≥1 entity-matched pair; note format, placement, phrasing, length and abbreviation
-  density sampled per note) → local LLM writes the note (prompt `note_v3`) → deterministic validation → cross-family
-  audit → statement dataset. Every prompt, seed, model and raw output is stored in `data/synthetic/v1/raw/`.
-* **Generators:** Gemma-4-26B-A4B and gpt-oss-120b (training families), Qwen3.6-35B-A3B (held-out test family).
-* **Splits (fixed before generation, archetype-disjoint):** train / dev / test_id (6 training specialties), test_ood_generator
-  (Qwen3.6 on test archetypes), test_ood_specialty (infectious disease, psychiatry). Sizes: the table above
-  (`data/processed/dataset_summary.json`).
-* **Quality checks:** item sentence found verbatim (or ≥0.88 similar) once or twice (both occurrences labelled); aligned
-  to one statement; ≤3 attempts; numbers of the structured item are *recorded* per note (`checks.facts_kept`) but not
-  enforced (an internal review found that about 6% of passing notes drop at least one number); cross-family audit for label faithfulness and unplanted
-  recommendations (contaminating sentences deleted, ≤2/note; label disagreements flagged, not removed — D23); clinical
-  audit of the KB by an LLM QA agent (Claude Opus 5.5 — the model that wrote the KB and labels the real notes; 89 KB items
-  relabelled, D18); blind review of a stratified 60-note sample by two LLM agents of the same model, 30 notes each, who then
-  adjudicated their own disagreements after seeing the key (`reviews/testing_agents/qa_synthetic_review.md`).
-* **What the QA numbers do and do not show** (60 notes, 1,948 statements; LLM-based estimates, not independently
-  established accuracy):
+Three kinds of data: **synthetic consultation notes** (training and controlled tests; labels by construction), **real
+MTSamples consultation notes** (evaluation only; never trained on, except the cross-fitted real_dev experiment S), and an
+**unlabelled pool of real MTSamples consults** (style examples for data v2; pseudo-labels for experiment D).
 
-  | Dimension | LLM-based QA estimate |
-  |---|---|
-  | Binary label consistency (CRITICAL vs not) | 11 label errors = 0.56% [0.3%, 1.0%]; 9 of 60 notes have ≥ 1; 30 blind disagreements (1.5%) before adjudication; planted labels 0/462 wrong |
-  | Fine-grained (six-category) label consistency | 101 type errors = 5.2% [4.3%, 6.3%] |
-  | Clinical realism | mean 2.95 / 5; clinical errors in 34 of 60 notes |
-  | Internal consistency | contradictions in 15 of 60 notes |
-  | Factual consistency with the planned scenario | `checks.facts_kept` is false in 93 of the 1,779 kept notes: at least one number of a planned item was dropped or garbled in the written sentence (112 of 13,271 items). This lowers fidelity to the scenario; it does not by itself make the label wrong, because the label is attached to the sentence actually written |
-  | Human verification | **pending** — a human read of the same 15 notes by both members is prepared (`annotation_tool/`) |
+<!-- results:datasets:start -->
+*Generated from [`data/processed/dataset_summary.json`](data/processed/dataset_summary.json), [`data/real/mtsamples_stats.json`](data/real/mtsamples_stats.json), [`data/processed/real80_notes_meta.jsonl`](data/processed/real80_notes_meta.jsonl) and [`data/real/distill/pool_manifest.json`](data/real/distill/pool_manifest.json). One statement (sentence or list item) is one example.*
 
-  The same model (Claude Opus 5.5) wrote the KB, audited it, labelled the real notes, reviewed the synthetic labels and
-  categorised the errors, so these checks are not independent of the data they check; two calls of one model are not two
-  independent annotators. The data are for research on recommendation extraction, not for clinical use.
-* **Example** (an actual dev note; left = what the sampler fixed, right = where each item landed):
-  ![Synthetic example](visuals/example_synthetic_note.png)
-* **Licence:** not yet decided — see §4.3 (the synthetic data derive from a Claude-written knowledge base and open-weight
-  generators; the terms that apply are summarised in §4.3).
+| Split | Notes | Statements | CRITICAL | Reference labels | Used for |
+|---|---|---|---|---|---|
+| Synthetic train | 1,137 | 37,409 | 3,746 (10.0%) | planted (by construction) | training |
+| Synthetic dev | 190 | 6,224 | 608 (9.8%) | planted (by construction) | checkpoint selection; synthetic-dev thresholds (reported next to the main ones) |
+| Synthetic test: unseen archetypes | 197 | 6,252 | 649 (10.4%) | planted (by construction) | synthetic test |
+| Synthetic test: held-out writer model (Qwen3.6) | 114 | 4,698 | 393 (8.4%) | planted (by construction) | synthetic test (generator shift) |
+| Synthetic test: held-out specialties (infectious disease, psychiatry) | 141 | 4,472 | 481 (10.8%) | planted (by construction) | synthetic test (specialty shift) |
+| Real dev (MTSamples) | 20 | 1,256 | 39 (3.1%); silver 36 | AI panel, frozen (silver kept for sensitivity) | thresholds, every model and variant choice, error analysis |
+| Real test (MTSamples) | 60 | 3,336 | pending: AI-panel labels are made only after the systems freeze | AI panel | the registered final analysis (scored once) |
+
+Synthetic total: 1,779 notes, 59,055 statements.
+
+**The 80 real notes** (text-free metadata, [`data/processed/real80_notes_meta.jsonl`](data/processed/real80_notes_meta.jsonl)): 20 real_dev / 60 real_test; screened 'yes' 58, 'maybe' 22; 69 specialist consults + 11 admission H&Ps; 72 inpatient, 6 emergency department, 2 unclear; specialty group: 41 in the six training specialties, 19 in the two held-out ones, 20 other.
+
+**Selection funnel** ([`data/real/mtsamples_stats.json`](data/real/mtsamples_stats.json)): 4,999 CSV rows → 4,966 with text → 2,357 unique texts → 322 consult-like → 200 with ≥ 2 plan statements → 198 candidates (150–2,000 words) → LLM screening → 80 selected ('yes' + 'maybe'), stratified into dev and test.
+
+**Unlabelled pool** (experiment D; [`data/real/distill/pool_manifest.json`](data/real/distill/pool_manifest.json), text-free): 242 consult-like MTSamples notes outside the annotated 80 → 233 without outpatient notes → 142 without screened outpatient settings → 113 after the category filter → 0 near-duplicates of the 80 dropped (max word 5-gram Jaccard 0.0935) → **113 notes, 5,867 statements**, no human or panel label.
+<!-- results:datasets:end -->
+
+**Fields** (one JSON object per statement; `data/processed/*.jsonl`): `statement_id` (`<note_id>#<index>`), `note_id`,
+`split`, `specialty`, `section`, `text`, `prev_text`, `next_text`, `position`, `is_list_item`, `binary` (1 = CRITICAL),
+`type`, `subtype`, and for synthetic notes also `generator`, `archetype_id`, `note_format`, `planted`, `item_id`,
+`matched_entity`, `placed_in_plan`, `label_source`. The public text-free copy of the real statements
+([`data/processed/real_statements_silver_notext.jsonl`](data/processed/real_statements_silver_notext.jsonl)) has every
+field except the text.
+
+### 4.1 Synthetic consultation notes (v1) and how they are generated
+
+**Why synthetic.** No public consultation-note dataset with post-discharge labels exists; real clinical notes need
+credentialed access and cannot be shared; and only generated data can plant a look-alike next to its action item ("stop
+aspirin 81 mg" next to "aspirin 81 mg daily for years") in a controlled way — which is what the research question tests.
+
+**Method** (the course's 13-step synthetic-data process, mapped in [`docs/synthetic_data_process.md`](docs/synthetic_data_process.md)):
+
+1. **Knowledge base** ([`configs/kb/`](configs/kb/), provenance in [`configs/kb/PROVENANCE.md`](configs/kb/PROVENANCE.md)):
+   116 clinical archetypes over 8 specialties with 1,001 critical and 1,654 look-alike facts, drafted by LLM agents and
+   audited (89 items relabelled, decision D18).
+2. **Scenario sampler** (`consulttrace.gen.scenario`) fixes the labels first: 2–4 critical items and 3–6 look-alikes per
+   note, at least one look-alike **entity-matched** to an action item, plus the note's style.
+3. **Generation** (`consulttrace.gen.run_generation`, local MLX): an LLM writes the note from the scenario with prompt
+   `note_v3` ([`src/consulttrace/gen/prompts.py`](src/consulttrace/gen/prompts.py)); it first writes each item as one
+   sentence, then the note that copies each sentence exactly. Generators: Gemma-4-26B-A4B and gpt-oss-120b (training
+   families), Qwen3.6-35B-A3B (held-out writer, test only); temperature 0.8, top-p 0.95
+   ([`configs/models.yaml`](configs/models.yaml)). Every rendered prompt and raw output is stored
+   ([`data/synthetic/v1/raw/`](data/synthetic/v1/raw/)).
+4. **Deterministic validation** (`gen.parse_validate`): each item sentence must be found verbatim (or ≥ 0.88 similar) and
+   aligned to one statement; up to 3 attempts per note; the numbers of each item are recorded (`checks.facts_kept`) but
+   not enforced.
+5. **Cross-family audit** (`gen.audit`, prompt `audit_v1`; no model audits its own notes): unplanted recommendations are
+   deleted (≤ 2 sentences per note, otherwise the note is excluded); unplanted in-hospital orders are retyped
+   `INPATIENT_PLAN`; disagreements with a planted label are flagged, not removed (D23).
+6. **Finalize and build** (`gen.finalize`, `data.build`): knowledge-base corrections, labels by construction, statement
+   dataset ([`data/processed/synthetic_statements.jsonl`](data/processed/synthetic_statements.jsonl)).
+
+**Controlled attributes** (per note, fixed by the sampler; one full scenario is shown in [§6.11](#611-concrete-examples)):
+specialty and archetype; consult question, admission context, hospital day, age, sex, key findings; per item its type,
+entity, section, phrasing (imperative, hedged, "we will", medication-list entry, status-post fragment, …) and whether it
+carries an explicit timing cue; for look-alikes, entity matching and placement inside the plan; note format (4), length
+(3), abbreviation density (3) and author role (4).
+
+**Sampling and splits.** The generation plan (`gen.plan`) fixes the splits **before** generation and keeps them
+archetype-disjoint: per training specialty 12 archetypes for train, 2 for dev and 2 for the unseen-archetype test (D10);
+the held-out writer (Qwen3.6) writes only test archetypes; infectious disease and psychiatry are test-only specialties.
+
+**Filtering, quality checks and counts** — every planned note, what was excluded and why:
+
+<!-- results:generation:start -->
+*Generated from [`data/synthetic/v1/plan_summary.json`](data/synthetic/v1/plan_summary.json) and [`data/synthetic/v1/finalize_summary.json`](data/synthetic/v1/finalize_summary.json).*
+
+| Stage | Count |
+|---|---|
+| Scenarios planned (labels fixed before any text) | 2,032: train 1,296, dev 216, test: unseen archetypes 216, test: held-out writer model (Qwen3.6) 144, test: held-out specialties (infectious disease, psychiatry) 160 |
+| … by generator | Gemma-4-26B-A4B 944, gpt-oss-120b 944, Qwen3.6-35B-A3B 144 |
+| Excluded: failed deterministic validation after ≤ 3 attempts | 124 |
+| Excluded: knowledge-base rule P4 (a home drug written 'continue unchanged' contradicts a critical change) | 103 |
+| Excluded: knowledge-base rule P8 (two contradictory critical items) | 7 |
+| Excluded: more than 2 unplanted post-discharge recommendations (audit B) | 19 |
+| Repaired: unplanted recommendation sentences deleted (≤ 2 per note) | 219 sentences in 188 notes |
+| Retyped by the audit: unplanted in-hospital orders → INPATIENT_PLAN | 783 statements |
+| Relabelled by knowledge-base corrections (rules A1–A7, decision D18) | 522 statements in 472 notes |
+| Flagged, kept: auditor disagrees with a planted label (D23) | 464 items in 381 notes |
+| **Kept** | **1,779** of 2,032 (Gemma-4-26B-A4B 839, gpt-oss-120b 826, Qwen3.6-35B-A3B 114) |
+<!-- results:generation:end -->
+
+**What the label-quality checks show** (60-note stratified sample, 1,948 statements; LLM-based estimates by the same model
+family that wrote the knowledge base, so not independent of the data —
+[`reviews/testing_agents/qa_synthetic_review.md`](reviews/testing_agents/qa_synthetic_review.md), [`reviews/README.md`](reviews/README.md)):
+
+| Dimension | Estimate |
+|---|---|
+| Binary label consistency (CRITICAL vs not) | 11 label errors = 0.56% [0.3%, 1.0%]; planted labels 0 of 462 wrong |
+| Six-way label consistency | 101 type errors = 5.2% [4.3%, 6.3%] |
+| Clinical realism | mean 2.95 / 5; clinical errors in 34 of 60 notes; contradictions in 15 of 60 |
+| Fidelity to the planned numbers | `checks.facts_kept` is false in 93 of the 1,779 kept notes (112 of 13,271 items): a number was dropped or garbled in the written sentence; the label follows the sentence actually written |
+| AI-panel check (final milestone) | five AI judges labelled 30 synthetic notes blind: CRITICAL recall 0.990, precision 0.915 against the dataset labels ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)) |
+| Human verification | not done: the planned human read was replaced by the AI panel (D37, approved by the instructor, D41) |
+
+**Limitations of the synthetic data.** They are easy to tell from real notes: a TF-IDF classifier separates synthetic from
+real notes with AUC 1.00 (plan-section statements 0.96); synthetic notes are shorter (median 361 vs 568 words), have far
+fewer in-hospital plans per action item (0.43 vs 2.11 on real dev) and carry explicit timing cues more often (23% of
+CRITICAL statements vs 11% on real dev) ([`reports/eda/eda_stats.json`](reports/eda/eda_stats.json), key findings; EDA
+report: [`reports/eda/EDA_report_public.html`](reports/eda/EDA_report_public.html)). This gap motivated data v2
+([§4.5](#45-synthetic-data-v2-in-progress)). About 7% of dev/test knowledge-base facts also occur in train (the splits are
+archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 
 ### 4.2 Real notes (MTSamples)
-* **Source:** MTSamples transcription samples via the Hugging Face mirror `harishnair04/mtsamples`
-  (`data/raw/mtsamples/mtsamples.csv`, SHA-256 `a92cb785…234612d4`, full hash in `data/raw/mtsamples/SHA256SUMS`); public sample notes, educational use.
-* **Selection:** 4,999 rows → 4,966 with text → 2,357 unique texts (cross-category duplicates removed) → 322
-  consult-like → 200 with ≥2 plan statements → 198 after a 150–2,000-word filter → 80 consult-type notes: 69 specialist
-  consults + 11 admission H&Ps; 72 inpatient, 6 emergency department, 2 unclear; screened "yes" 58, "maybe" 22 (each
-  candidate screened once by one of two LLM agents, 99 + 99; no double screening). 20 dev / 60 test, stratified. The primary
-  comparisons are also reported on the "yes" notes only (pre-registered sensitivity analysis, D25).
-* **Labels:** 4,592 statements; annotators A and B (blind, guidelines v1.1) → adjudication with rules v1.2 → "silver".
-  Cohen's κ (A vs B, 4,559 statements before a segmentation fix): 0.96 (6-way), 0.96 (binary). Both annotators are LLM
-  instances of the same model, so κ measures **LLM self-consistency**, not human agreement. Adjudication with rules
-  v1.2 changed 28 labels both annotators had agreed on (23 to CRITICAL, mostly rule A1: drugs started in hospital that
-  continue) — `data/real/annotation/agreement_vs_final.json`. **No human has checked these labels yet** (independent human
-  annotation is pending): a blind human check of 10 real dev notes is planned before the midterm talk, in a label-free
-  file; those blind labels become the 10 notes' gold. Gold labels for the rest come from the label-free **gold tool** (`annotation_tool/`): no pre-labels or
-  silver hints, only each note's gold set — plan, impression, recommendation, assessment and medication sections; every
-  statement that silver, A or B labelled other than OTHER/HISTORY, flagged uncertain, or on which A and B disagree; every
-  statement a frozen system flags CRITICAL (so a system's false alarms can be overturned); and a seeded ~10% random
-  sample of the rest (decoys, which also estimate silver's misses outside the set). Dev: 514 of 1,256 statements
-  (version `5b2a933b3f`); test ≈ 1,359 of 3,336, fixed at the systems freeze. 25 notes are double-labelled (the 10
-  blind-check notes + 15 test notes) for human–human κ. Dev first (week 10); the 60 test notes reach the raters only
-  after every system is frozen (≈ Jan 9), then the registered final analysis scores them once (D30).
-* **Label provenance terms used in this repository:** *synthetic construction labels* (planted before the text, plus
-  rule-based defaults and the KB/audit relabels); *silver* (LLM annotators + LLM adjudicator); *human-verified* (checked by a
-  team member); *gold* (fully human-annotated); *hybrid gold–silver* (human labels on part of the statements, silver on the
-  rest). Under the current protocol, statements outside a note's gold set keep their silver label
-  (`source: silver_outside_gold_set`, `src/consulttrace/real/finalize_labels.py`): about 1,359 of the 3,336 test statements
-  would be human-labelled and about 1,977 would stay silver, so the final test set would be a **partially
-  human-verified (hybrid gold–silver) benchmark**, not a fully human-annotated gold set. Full human annotation of the 60
-  test notes is the preferred option if the timeline allows (`docs/research_protocol_v2.md`).
-* **Before / after preprocessing** (a real dev note; text: MTSamples, https://www.mtsamples.com, shared for educational purposes):
-  ![Real note before/after](visuals/example_real_note_before_after.png)
-* **Limitations:** MTSamples are curated sample notes, not a random hospital sample; 60 test notes → wide CIs;
-  pulmonology is nearly absent among real inpatient consults; 39 of the 80 notes come from specialties outside the six
-  training specialties (19 held-out, 20 other) → results are reported per specialty group.
+
+* **Name and source:** MTSamples transcription samples (https://www.mtsamples.com) via the Hugging Face mirror
+  [`harishnair04/mtsamples`](https://huggingface.co/datasets/harishnair04/mtsamples) (`data/raw/mtsamples/mtsamples.csv`,
+  SHA-256 in [`data/raw/mtsamples/SHA256SUMS`](data/raw/mtsamples/SHA256SUMS)). Public sample notes; licence in [§4.3](#43-licences).
+* **Selection** (funnel and composition in the table above; steps and validation in
+  [`data/real/PROVENANCE.md`](data/real/PROVENANCE.md)): de-duplication by normalised text, consult-like notes with ≥ 2
+  plan statements and 150–2,000 words, then screening by LLM agents for inpatient specialist consultations (each candidate
+  screened once, by one of two agents; D12). The 80 selected notes are the "yes" and "maybe" candidates (one garbled note
+  excluded; `PROVENANCE.md` step 4): MTSamples has no further consultation notes of this kind, so no fresh holdout exists.
+* **Splits:** 20 real_dev / 60 real_test, stratified (`consulttrace.real.select`), fixed at the midterm.
+* **Preprocessing:** section headers recovered and the note segmented into statements with the same segmenter as the
+  synthetic notes (`consulttrace.segment`, version seg_v3; 4,592 statements).
+* **Labels:** the AI-panel reference labels ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)); the midterm's
+  silver labels (two blind LLM annotators of the same model + an LLM adjudicator; Cohen's κ A vs B 0.96 six-way and binary,
+  a measure of LLM self-consistency) are kept for sensitivity analyses.
+* **Access:** the note text is **not committed** (MTSamples terms, [§4.3](#43-licences)); every id, split, label and
+  metadata field is, in text-free files. Rebuild the text files from the CSV and check their hashes: [§4.8](#48-access-rebuild-and-folder-map).
+* **Limitations:** curated sample notes, not a random hospital sample; 60 test notes give wide intervals; pulmonology is
+  nearly absent; 39 of the 80 notes come from specialties outside the six training specialties (reported per specialty
+  group).
 
 ### 4.3 Licences
 
 | Asset | Licence / terms |
 |---|---|
-| Code in this repository | **not chosen yet** — a team decision |
-| Synthetic notes and letters (`data/synthetic/`) | **not decided yet**: written by the open-weight models below from a knowledge base written by Claude Opus 5.5. Anthropic's terms assign outputs to the user, but its Usage Policy restricts using outputs to train AI models without prior authorization — whether that covers this indirect use is an open question for the team |
-| MTSamples (`data/raw/mtsamples/`, `data/real/`) | public sample transcriptions. The site lets users "print, share, or link to these sample reports for educational purposes", with credit and a link to https://www.mtsamples.com (re-checked on 2026-12-01 in the Internet Archive capture of 2026-10-30; the live site refuses scripted access). The wording in force until late 2025 also allowed "distribute" on condition of notifying the site; the current wording neither allows nor forbids republishing the reports or using them as a dataset. **Credit:** real notes from MTSamples.com (https://www.mtsamples.com), via the Hugging Face mirror `harishnair04/mtsamples` (tagged apache-2.0 by its uploader; the Kaggle copy is tagged CC0 — uploaders' labels, not the site's). The raw CSV and the corpus built from it are not committed (`.gitignore`; rebuild commands and SHA-256 in §7). **Whether the 80 notes, their statements and labels in `data/real/` (and every file that repeats their text) may be published is unresolved:** the proposed public release leaves them out and ships rebuild scripts, note ids and hashes instead (`data/real/SHA256SUMS_excluded`); reports that quote the real notes are published as public versions with the quotations withheld (`docs/publication_notes.md`) |
+| Code in this repository | **MIT** ([`LICENSE`](LICENSE); decided by both members, D40) |
+| Synthetic notes, letters and their labels (`data/synthetic/`, `data/processed/synthetic_statements.jsonl`) | **no data licence chosen yet** (D40 covers the code only). Written by the open-weight models below from a knowledge base drafted by Claude Opus 5.5; Anthropic's terms assign outputs to the user, but its Usage Policy restricts using outputs to train AI models without prior authorization — whether that covers this indirect use is an open question for the team |
+| MTSamples (`data/raw/mtsamples/`, `data/real/`) | public sample transcriptions: the site lets users "print, share, or link to these sample reports for educational purposes", with credit and a link to https://www.mtsamples.com (Internet Archive capture of 2026-10-30, checked 2026-12-01). Republishing them, or using them as a dataset, is not addressed, so the note text is **not committed**; text-free ids, labels, hashes and rebuild scripts are. Hugging Face mirror tagged apache-2.0 by its uploader (an uploader's label, not the site's) |
+| AI-panel labels, votes and statistics (`data/real/labels/real80_panel_dev*.jsonl`, `data/real/panel/*/final/`, `data/synthetic/panel_validation/`) | outputs of GitHub Copilot sub-agents running an Anthropic Claude model (amendment 4); the terms of GitHub Copilot and of the underlying model apply; published as ids, labels, votes and statistics only (no MTSamples text) |
 | Gemma-4-26B-A4B (generator, auditor) | apache-2.0 on the model card, which links the Gemma 4 licence |
-| gpt-oss-120b (generator, auditor, baseline) | apache-2.0 |
-| Qwen3.6-35B-A3B (held-out generator), Qwen2.5-1.5B-Instruct (baseline + LoRA) | apache-2.0 |
-| Llama-3.3-70B-Instruct (baseline) | Llama 3.3 Community License (acceptable-use policy applies). Used only as a prompted baseline: its outputs trained no model (a distributed model trained on Llama outputs would need "Llama" at the start of its name) |
-| Bio_ClinicalBERT | MIT (keep the copyright notice if weights are ever redistributed; none are) · all-mpnet-base-v2 (EDA embeddings): apache-2.0 |
-| Claude Opus 5.5 (KB, QA, silver labels, error categories) | Anthropic terms: outputs are assigned to the user; the Usage Policy needs prior authorization to "use outputs to train an AI model" — see the synthetic-data row |
+| gpt-oss-120b (generator, auditor, prompted baseline) | apache-2.0 |
+| Qwen3.6-35B-A3B (held-out generator), Qwen2.5-1.5B-Instruct (prompted baseline, LoRA base) | apache-2.0 |
+| Llama-3.3-70B-Instruct (prompted baseline; teacher in experiment D) | Llama 3.3 Community License (acceptable-use policy applies). In the exploratory distillation experiment D its zero-shot answers label the unlabelled pool and train the BERT-D (and, if run, LoRA-D) students; the licence requires "Llama" at the start of the name of a distributed model trained on Llama outputs — the student weights are **not distributed** (`results/checkpoints/` is git-ignored) |
+| Bio_ClinicalBERT | MIT (keep the copyright notice if weights are ever redistributed; none are) |
+| all-mpnet-base-v2 (EDA embeddings, Stage-2 matcher) · Mistral-Small-3.2-24B (Stage-2 LLM judge, smoke test) | apache-2.0 |
+| Claude Opus 5.5 (knowledge base, QA, silver labels, error categories) | Anthropic terms: outputs are assigned to the user; the Usage Policy needs prior authorization to "use outputs to train an AI model" — see the synthetic-data row |
 | Pilot only: Nemotron-3.5 (other / OpenMDW-1.1), GLM-4.7-Flash (MIT) | — |
+
+<!-- TODO(team): choose a data licence for data/synthetic/ (or state "not licensed for reuse"); D40 covers the code only. -->
+
+**What the public repository withholds** ([`docs/publication_notes.md`](docs/publication_notes.md), decisions D35/D36): every
+file that holds MTSamples text (the 80 notes, their statements, the panel packets, rounds and transcripts of the real
+notes, the data-v2 style-exemplar excerpts and the unlabelled pool), listed with SHA-256 in
+[`data/real/SHA256SUMS_excluded`](data/real/SHA256SUMS_excluded) and [`data/real/SHA256SUMS_withheld`](data/real/SHA256SUMS_withheld).
+Reports that quote real notes are published as public versions with the quotations withheld. Real-note excerpts in this
+README are short, from real_dev notes only, and credited to MTSamples.com.
+
+### 4.4 Reference labels of the real notes: the AI judge panel
+
+**Why.** The midterm plan was human gold labels for the real notes; about 4,150 human labels were not feasible for the
+two-person team, so an **AI judge panel** labels every statement of the 80 real notes instead (D37, registered as amendment
+2 before any panel label existed; approved by the course instructor, D41). These are called **AI-panel labels**, never
+"gold". Protocol: [`docs/panel_protocol.md`](docs/panel_protocol.md) and [`docs/research_protocol_v2_1.md`](docs/research_protocol_v2_1.md) §4.
+
+* **Judges:** five LLM judges with distinct clinical roles — hospitalist, primary-care physician, consulting specialist,
+  clinical pharmacist, transitions-of-care nurse — applying the unchanged guidelines v1.2.1. Each is a fresh GitHub Copilot
+  sub-agent running an Anthropic Claude model (the platform default); none of the evaluated systems is a judge. Prompts:
+  [`prompts/panel/`](prompts/panel/) (frozen and hashed in amendment 4, `prompts/panel/SHA256SUMS`).
+* **Round 0, blind and independent:** each judge labels every statement of a note from a packet that shows only the note
+  text (no silver label, prediction, split or other judge's answer). A unanimous six-way label is final.
+* **Deliberation:** every disputed statement goes through up to 3 rounds in which each judge sees the other judges'
+  previous labels and reasons, attributed by role, and keeps or changes its label with an argument; unanimity ends it.
+* **Fallback** after round 3: a label with ≥ 3 of 5 votes, else the binary majority and a fixed guideline-derived
+  precedence.
+* **Validation before any real note:** the same procedure on 30 synthetic notes whose labels are known by construction.
+* **Order (firewall):** the 20 real_dev notes first, their labels frozen with SHA-256 and an OpenTimestamps proof
+  ([`logs/registration/dev_panel_labels.sha256.ots`](logs/registration/dev_panel_labels.sha256.ots)) before any threshold or
+  choice used them; the 60 real_test notes only after the systems freeze (`results/final_freeze_manifest.json`; the
+  packet builder refuses otherwise).
+* **Sensitivity labels:** the panel's round-0 majority labels (no deliberation), the statements with a unanimous round-0
+  vote, and the silver labels; the primaries are recomputed with each ([§6.2](#62-the-registered-primary-comparisons)).
+
+<!-- results:panel:start -->
+*Generated from [`data/synthetic/panel_validation/final/stats.json`](data/synthetic/panel_validation/final/stats.json), [`data/real/panel/dev/final/stats.json`](data/real/panel/dev/final/stats.json), [`results/final/showcase/panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json) (text-free).*
+
+| Phase | Notes / statements | Round-0 Fleiss κ (6-way / binary) | Unanimous in round 0 | Disputed → consensus in round 1 / 2 / 3 | Decided by fallback | Final label ≠ round-0 majority (binary changes) |
+|---|---|---|---|---|---|---|
+| Synthetic validation (labels known by construction) | 30 / 952 | 0.987 / 0.998 | 98.4% | 15 → 13 / 1 / 1 | 0 | 3 (0) |
+| real_dev (frozen) | 20 / 1,256 | 0.979 / 0.981 | 97.9% | 27 → 19 / 7 / 1 | 0 | 6 (2) |
+| real_test | *Pending — statistics: produced by `PYTHONPATH=src .venv/bin/python -m consulttrace.panel.stats --phase test`. Phase test runs only after the systems freeze.* | | | | | |
+
+| Phase | Reference label set | CRITICAL reference / panel | Panel recall | Panel precision | κ binary | κ 6-way |
+|---|---|---|---|---|---|---|
+| Synthetic validation (labels known by construction) | dataset labels (planted) | 98 / 106 | 0.990 | 0.915 | 0.945 | 0.849 |
+| real_dev (frozen) | silver (earlier LLM annotation, not gold) | 36 / 39 | 1.000 | 0.923 | 0.959 | 0.955 |
+
+**Deliberation example** (dev statement `mts-4182#79`, assessment and plan; MTSamples.com): round 0: 2 CRITICAL – 3 INPATIENT_PLAN; round 1: 2 CRITICAL – 3 INPATIENT_PLAN; round 2: 3 CRITICAL – 2 INPATIENT_PLAN; round 3: 5 CRITICAL → CRITICAL/FOLLOW_UP_VISIT (panel:consensus_r3). The round-0 majority was INPATIENT_PLAN and the midterm silver label INPATIENT_PLAN: the minority view won by argument. Votes and condensed arguments by role: [`results/final/showcase/panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json).
+<!-- results:panel:end -->
+
+![AI panel on the 30 synthetic validation notes: round-0 agreement, how labels were decided, and CRITICAL recall and precision of the panel and of each judge against the labels known by construction](visuals/result_figures/fig_panel.png)
+
+*AI panel validation (synthetic notes): round-0 agreement of the five judges, how the final labels were decided, and CRITICAL
+recall and precision against the labels known by construction. Figure: `python -m consulttrace.report.final_figures`.*
+<!-- TODO(final): re-run consulttrace.report.final_figures — fig_panel.png predates the frozen real_dev panel statistics and
+will then show the dev (and test) phases too. -->
+
+**Limits of AI-panel labels:** all five judges share one base model, so their errors are correlated and unanimity overstates
+certainty; there is no human ground truth for the real notes; the silver labels came from the same model family, so
+panel–silver agreement is partly an upper bound; the synthetic validation measures agreement with labels produced by our own
+pipeline ([`docs/panel_protocol.md`](docs/panel_protocol.md) §12).
+
+### 4.5 Synthetic data v2 (in progress)
+
+An EDA-driven redesign of the synthetic notes, registered before any v2 note existed (amendments 2, 3 and 6;
+[`configs/generation_v2.yaml`](configs/generation_v2.yaml)): the core train + dev splits only (1,512 notes; the synthetic
+test splits stay v1), the same generators and audit, explicit timing cues only with probability 0.10, more planted
+in-hospital plans (plus 0–2 generic consult-service in-hospital lines per note), longer notes, and 1–2 **style examples**
+per note: excerpts (≤ 120 words) of unlabelled MTSamples consults, never one of the 80 annotated notes (checked against the
+real_test notes: no near-duplicate, [`results/qa/v2_exemplar_pool_vs_real_test.json`](results/qa/v2_exemplar_pool_vs_real_test.json)).
+v2 is accepted only if it passes **six pre-registered criteria**; the first pilot failed one of them, and the second pilot
+runs with a revised prompt. Criteria, results and history: [§6.10](#610-improvement-cycles).
+
+### 4.6 Unlabelled MTSamples pool (experiment D)
+
+The MTSamples consult-like notes outside the annotated 80, filtered like the data-v2 exemplar pool and checked for
+near-duplicates of all 80 annotated notes (funnel in the table above;
+[`data/real/distill/pool_manifest.json`](data/real/distill/pool_manifest.json), built by `consulttrace.distill.pool`).
+No human or panel label exists for them. In the exploratory experiment D (amendment 5), Llama-3.3-70B with the registered
+zero-shot prompt labels their statements (pseudo-labels, `consulttrace.distill.labels`), and a BERT student trains on
+synthetic v1 + these statements. The pool text and the pseudo-labelled statements stay local (MTSamples text).
+
+### 4.7 Stage-2 discharge letters (synthetic)
+
+500 discharge letters for 250 synthetic notes, written by a model of another family than the note's generator: for each
+note a *complete* letter and an *omission* letter that leaves out 1–2 critical items by construction
+([`data/synthetic/v1/letters/`](data/synthetic/v1/letters/), prompt `letter_v1` in `consulttrace.gen.letters`). Only
+letters that pass a deterministic number/entity check are used; counts and results in [§6.6](#66-stage-2-omission-detection-exploratory).
+The check is lexical, not a clinical validation.
+
+### 4.8 Access, rebuild and folder map
+
+* **In the repository:** all synthetic data, the statement datasets, the real notes' text-free metadata, labels (silver and
+  AI panel), the panel's votes and statistics, every prediction file, and the summaries of the unlabelled pool. Folder by
+  folder, with what is public and what stays local and why: [`data/README.md`](data/README.md).
+* **Rebuilt locally** (MTSamples text): download the CSV, check its hash, rebuild the corpus, then compare the rebuilt files
+  with [`data/real/SHA256SUMS_excluded`](data/real/SHA256SUMS_excluded) — commands in [§7](#7-reproducibility). Rebuilding
+  the 80 annotated files byte for byte from the public inputs has not been verified; the metrics do not need them (text-free
+  copies, D36).
 
 ## 5. Models and pipeline
 
-![Pipeline: synthetic notes train the models; real notes are never trained on](visuals/pipeline.png)
+![Pipeline (midterm figure): synthetic notes train the models; real notes are only evaluated](visuals/pipeline.png)
 
-*Top: synthetic notes, whose labels are fixed by a scenario sampler before an LLM writes the text. Middle: real MTSamples notes,
-never trained on (20 dev notes set the cut-offs; 60 test notes are scored). Bottom: every system classifies the same statements; thresholds are set on dev data, never on test data.*
+*Pipeline as presented at the midterm. Top: synthetic notes, whose labels are fixed by a scenario sampler before an LLM
+writes the text. Middle: real MTSamples notes, never trained on (20 dev notes set the cut-offs; 60 test notes are scored).
+Bottom: every system classifies the same statements. Since the midterm the "Label" step of the real notes is the AI judge
+panel ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)); the final-milestone flow is below.*
+<!-- TODO(final): regenerate visuals/pipeline.png with the AI-panel label step (the current file is the midterm figure). -->
 
-| System | Type | Notes |
-|---|---|---|
-| Majority class | trivial | always "not critical" |
-| R1 Recommendations/Plan section | rule | the proposal's "Recommendations section" baseline |
-| R2 section + ConText-style cues | rule | action / post-discharge / history / negation / done / in-hospital cues |
-| TF-IDF + logistic regression | trained | word 1–2 + char 3–5 grams + section token; C by dev PR-AUC |
-| Prompted LLMs | zero/few-shot | Llama-3.3-70B, gpt-oss-120b (real only), Qwen2.5-1.5B; numbered statements → JSON |
-| Bio_ClinicalBERT | fine-tuned | statement + section ⟂ neighbours; class-weighted CE; best epoch by dev PR-AUC |
-| Qwen2.5-1.5B + LoRA | fine-tuned | same context as a yes/no question; score = P(yes); rank-8 LoRA, 1 epoch (preliminary) |
-| Qwen2.5-1.5B yes/no score | zero-shot | the same model, prompt and scoring **without** training — the matched control for the research question |
-| Ablations | — | TF-IDF and Bio_ClinicalBERT trained **without** the planted distractor statements |
+```mermaid
+flowchart LR
+  KB["Knowledge base<br/>116 archetypes"] --> SC["Scenario sampler<br/>labels fixed first"] --> GEN["Local LLM writes the note<br/>(Gemma-4, gpt-oss; Qwen3.6 test only)"]
+  GEN --> QC["Validation + cross-family audit"] --> SYN["Synthetic statements<br/>(train / dev / 3 test splits)"]
+  SYN --> TR["Train: Bio_ClinicalBERT, Qwen2.5-1.5B + LoRA<br/>(3 seeds; variants, ablations)"]
+  MTS["MTSamples: 80 consult notes"] --> SEG["Sections + statements"]
+  SEG --> PANEL["AI judge panel (5 roles)<br/>real_dev labels frozen first"]
+  TR --> SCORE["Score every real statement"]
+  LLM["Prompted LLMs<br/>(Llama-3.3-70B, gpt-oss-120b)"] --> SCORE
+  SEG --> SCORE
+  PANEL --> THR["real_dev: max-F2 thresholds,<br/>variant and model choices"]
+  SCORE --> THR --> FRZ["Systems freeze<br/>(hash manifest)"] --> TEST["real_test panel labels<br/>→ registered final analysis (test lock)"]
+  PANEL --> TEST
+```
 
-### 5.1 Training setup
+**Systems.** Every system classifies the same statements; trained systems see synthetic training data only (except the
+cross-fitted S and the distilled D variants).
+
+| System | Type | Role in the comparison | Why this model | Configuration |
+|---|---|---|---|---|
+| Bio_ClinicalBERT (110M) | fine-tuned encoder | **proposed** (P2); seed ensemble of seeds 13–15 | the strongest model family on the closest task (CLIP, ref. 1); beats prompted GPT-4 on MTSamples NER (ref. 25) | `[CLS] section \| statement [SEP] previous … next [SEP]`, ≤ 160 tokens; class-weighted cross-entropy ([§5.1](#51-training)) |
+| Qwen2.5-1.5B + LoRA | fine-tuned small LLM | **proposed** (P1); seed ensemble | tests whether a small generative model, fine-tuned, closes the gap to prompted LLMs (a LoRA-tuned 8B beat GPT-4o on assertion classification, ref. 23); its untrained twin isolates the training effect | the same context as a yes/no question in the chat template; score = P(yes); rank-8 LoRA; scored in float32 ([§6.10](#610-improvement-cycles)) |
+| Qwen2.5-1.5B yes/no, untrained | zero-shot scorer | **control** for P1 | the same model, prompt, context and scoring without training: the matched test of the research question | as above, no adapter |
+| Llama-3.3-70B-Instruct (4-bit MLX) | prompted LLM, zero-shot | **baseline** (P2): the off-the-shelf comparator | a large open-weight instruction model that runs locally; registered as the off-the-shelf comparator before any result | the note as numbered statements → a JSON list of the CRITICAL ones; greedy; no threshold |
+| gpt-oss-120b (MXFP4) | prompted LLM, zero-shot | comparator (secondary) | a second, reasoning-model family; real notes only (it wrote synthetic training notes) | as above; reasoning effort low |
+| Llama-3.3-70B, real-dev-shot | prompted LLM, 2 worked examples | comparator with the same real-data budget as the trained systems (secondary) | fairness: the trained systems' thresholds use real_dev notes | two real_dev notes (mts-3133, mts-3859) with their panel labels in the prompt; excluded from its own real_dev evaluation |
+| Variants of the trained models | fine-tuned | tuning (T1, T2), data v2, ablations L and R, cross-fit S, distillation D | the improvement cycles and controlled ablations of [§6.10](#610-improvement-cycles) | [§5.1](#51-training) |
+| Midterm baselines: majority class, R1 plan-section rule, R2 section + ConText-style cues, TF-IDF + logistic regression, prompted Qwen2.5-1.5B | trivial, rules, classic ML, prompted | floors and shortcut checks (midterm results; notebook 02 on real_dev) | transparent floors; TF-IDF measures shortcut reliance (CLIP's lexical baseline) | [`notebooks/02_baseline.ipynb`](notebooks/02_baseline.ipynb) §1 |
+
+**Inference and post-processing.** A trained scorer gives each statement a probability of `CRITICAL`; a seed ensemble
+averages the three seeds' scores; one max-F2 threshold, chosen on the real_dev notes, turns scores into decisions and is
+applied unchanged to real_test. A prompted LLM's JSON answer is parsed into decisions (an unparseable answer flags nothing
+in that note). The action-item list is the set of statements decided `CRITICAL`; Stage 2 checks that list against a letter.
+
+### 5.1 Training
 
 | | Bio_ClinicalBERT (110M) | Qwen2.5-1.5B + LoRA | TF-IDF + logistic regression |
 |---|---|---|---|
-| Initialisation | `emilyalsentzer/Bio_ClinicalBERT` | `mlx-community/Qwen2.5-1.5B-Instruct-bf16`, frozen; LoRA adapters trained | from scratch |
-| Input per statement | `[CLS] section \| statement [SEP] previous … next [SEP]`, ≤ 160 tokens | the same context as a yes/no question in the chat template; score = P(yes) | word 1–2 + character 3–5 grams + section token |
-| Training data | synthetic train: 37,409 statements (3,746 critical) | every critical statement, every planted look-alike and a seeded 25% of the rest (16,014 examples) | synthetic train |
-| Optimiser, learning rate | AdamW (weight decay 0.01), 2e-5, linear schedule with 10% warm-up | Adam (mlx_lm default), 1e-4; rank 8, scale 20, dropout 0, top 16 layers, prompt masked | L2-regularised, class-balanced |
-| Batch size, epochs | 32, 3 | 16, 1 (1,001 iterations) | — |
-| Loss | class-weighted cross-entropy | next-token loss on the answer | log loss |
-| Model selection | best epoch by synthetic-dev PR-AUC | one epoch, fixed; validation loss on 800 synthetic-dev statements | C ∈ {0.3, 1, 3, 10} by synthetic-dev PR-AUC (C = 3) |
-| Seeds | 13 (registered run), 14, 15 | 13 (registered run), 14, 15 | — |
-| Hardware | Apple M5 Max, PyTorch MPS (the registered checkpoint was scored on CPU; `docs/run_log.md`) | Apple M5 Max, MLX (≈ 30 min) | CPU |
+| Model version | `emilyalsentzer/Bio_ClinicalBERT`, revision pinned in [`configs/model_revisions.yaml`](configs/model_revisions.yaml) | `mlx-community/Qwen2.5-1.5B-Instruct-bf16`, pinned revision; frozen base, LoRA adapters trained | scikit-learn |
+| Initialisation | pre-trained checkpoint + a new classification head | pre-trained base; LoRA (rank 8, scale 20, dropout 0) on the top 16 layers | from scratch |
+| Training data | synthetic train: 37,409 statements (3,746 CRITICAL) | every CRITICAL statement, every planted look-alike and a seeded 25% of the rest (16,014 examples for seed 13) | synthetic train |
+| Optimiser, learning rate | AdamW (weight decay 0.01), 2e-5, linear schedule with 10% warm-up | Adam (`mlx_lm` default), 1e-4; prompt masked | L2-regularised, class-balanced; C ∈ {0.3, 1, 3, 10} → 3 |
+| Batch size, epochs | 32, 3 | 16, 1 (1,001 iterations for seed 13) | — |
+| Loss | class-weighted cross-entropy (positive weight = negatives / positives) | next-token loss on the yes/no answer | log loss |
+| Stopping and checkpoint selection | fixed 3 epochs; the epoch with the best synthetic-dev PR-AUC | fixed 1 epoch; the final adapter; validation loss on 800 synthetic-dev statements | C by synthetic-dev PR-AUC |
+| Seeds | 13, 14, 15 (the registered systems are their seed ensemble) | 13, 14, 15 (seed ensemble) | — |
+| Hardware, time | Apple M5 Max (128 GB unified memory), PyTorch MPS; 31–60 min per run on the shared GPU (`minutes` in the final-milestone experiment logs) | the same machine, MLX; ≈ 30 min of training (`train_minutes`); scoring every split ≈ 15 min in bf16, ≈ 33 min in float32 (`score_minutes`) | CPU |
 
-Configurations, thresholds and training curves: `results/experiment_logs/<system>.json` and `results/predictions/<system>/config.json`.
-Exact commands (all of them, in order: `bash scripts/run_midterm_experiments.sh`):
+Logs, thresholds and training curves: [`results/experiment_logs/`](results/experiment_logs/) and
+`results/predictions/<system>/config.json`.
+
+**Final-milestone variants** (registered in amendments 2 and 5; realized training sets computed on CPU by
+`python -m consulttrace.data.ablation counts`, [`reviews/agent_reports/code-train.md`](reviews/agent_reports/code-train.md) §4–5):
+
+| Variant | What changes (everything else = v1, seeds 13–15) | Realized training set |
+|---|---|---|
+| BERT-T1 | label smoothing 0.1 | v1 |
+| BERT-T2 | loss weight 3 on planted `INPATIENT_PLAN` and `DONE_INPATIENT` look-alikes (the main real-dev error type) | v1 |
+| LoRA-T1 | 2 epochs | v1, 2,002 iterations (seed 13) |
+| LoRA-T2 | planted `INPATIENT_PLAN` and `DONE_INPATIENT` look-alikes oversampled 3× | 20,546 examples, 1,285 iterations (seed 13) |
+| v2 (BERT, LoRA) | data v2 with the v1 configuration — only if v2 is accepted | — |
+| L-without / L-with (P3) | *without*: every planted look-alike removed; *with*: as many random non-planted negatives removed (seed 2026), so size and prior match | BERT: 32,276 statements, 3,746 CRITICAL (11.6%) in both arms; LoRA: equal realized examples (10,881, 681 iterations for seed 13) |
+| R1 / R2 | *R1*: without the 288 positives relabelled by rule A1 (D18); *R2*: without 288 random positives, stratified by subtype | 37,121 statements, 3,458 CRITICAL in both |
+| S (cross-fit) | + the real_dev notes of one fold with their panel labels (2 folds of 10 notes); threshold on the other fold | v1 + 603 or 653 real statements |
+| D (distillation) | + the 5,867 statements of the unlabelled pool with Llama-3.3-70B pseudo-labels | v1 + pool |
+
+**Exact commands.** Midterm runs, in order: `bash scripts/run_midterm_experiments.sh`; the extra seeds:
+`bash scripts/run_bert_seeds.sh`, `bash scripts/run_lora_seeds.sh`. The core commands:
 
 ```bash
-PYTHONPATH=src .venv/bin/python -m consulttrace.baselines.run_classic                       # majority, R1, R2, TF-IDF + LR
-PYTHONPATH=src .venv/bin/python -m consulttrace.models.bert_classifier --name bioclinicalbert --epochs 3 --seed 13
-PYTHONPATH=src .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora --epochs 1 --seed 13
-PYTHONPATH=src .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_yesno_zero --no-adapter   # untrained twin
+export PYTHONPATH=src
+.venv/bin/python -m consulttrace.baselines.run_classic                                   # majority, R1, R2, TF-IDF + LR
+.venv/bin/python -m consulttrace.models.bert_classifier --name bioclinicalbert --epochs 3 --seed 13      # and _s14, _s15
+.venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora --epochs 1 --seed 13        # and _s14, _s15
+.venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_yesno_zero --no-adapter         # untrained twin
+.venv/bin/python -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode zero \
+    --data data/processed/real_statements_silver.jsonl --splits real_dev,real_test --name llm_llama70b_zero
 ```
 
-### 5.2 Evaluation
-
-* **Test sets.** Synthetic: unseen archetypes, a held-out writer model and two held-out specialties; the results table compares
-  every system on the same seeded 60-note sample per split (the large LLMs' budget; full-split metrics of the other systems
-  are in the metrics files). Real: the 60 MTSamples test notes (silver labels); the 20 real dev
-  notes set thresholds and carry the error analysis; test errors are never read.
-* **Metrics.** F2 of `CRITICAL` (primary; β = 2), recall with a 95% note-level bootstrap CI (1,000 resamples), precision, F1,
-  false positives per note and by look-alike type, share of notes fully captured.
-* **Thresholds.** Max-F2 on dev — synthetic dev, or the 20 real dev notes for the "@realdev" systems — never on test; prompted
-  LLMs answer directly. The "@realdev" setting uses 20 silver-labelled real notes for calibration, so the main results are
-  synthetic training *plus limited target-domain calibration*, not zero-shot transfer; with synthetic-dev thresholds the
-  fine-tuning gain disappears (backup slides).
-* **Comparisons.** Note-level paired bootstrap (2,000 resamples). Two primary comparisons were registered before any result of
-  the compared systems ([`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml),
-  [`logs/preregistration.log`](logs/preregistration.log)) and use Bonferroni 97.5% intervals; all others are exploratory (95%).
-* **Error analysis and human evaluation.** Every real-dev error of the four registered systems, grouped by fixed rules and an
-  LLM agent ([`results/error_analysis/`](results/error_analysis/)). Independent human annotation is pending: a blind check of
-  10 dev notes and a read of 15 synthetic notes by both members, then gold labels
-  ([`annotation_tool/human_annotation_quickstart.md`](annotation_tool/human_annotation_quickstart.md)).
-* **Commands.** `python -m consulttrace.eval.evaluate --models …` (→ `results/metrics/<system>.json`, `summary.csv`),
-  `python -m consulttrace.eval.compare --split real_test --pairs A:B …`, `python -m consulttrace.eval.sensitivity`; or
-  re-derive every reported number at once with `python -m consulttrace.eval.reproduce` (§7).
-
-### 5.3 Test-set independence and label provenance
-
-No direct train–test record overlap was identified (the real notes are never trained on; synthetic splits are
-archetype-disjoint). However, the annotation conventions (guidelines v1.2, incl. rule A1) were informed by the full
-real-note collection, test notes included, and carried into the synthetic training labels (decision D22); and the current
-60 test notes have already been evaluated during development (and one completion-plan change was first written with test
-numbers in view, D29). We therefore treat all midterm results on the real notes as **exploratory**. Every real-note number
-is measured against silver (LLM) labels. Planned remedies (`docs/research_protocol_v2.md`): freeze the annotation protocol
-and the primary comparisons before further experiments, select models and thresholds on dev data only, use a fresh holdout
-if one becomes available (MTSamples has no further consult-type notes, D30), and otherwise report the reuse of the test set
-as a limitation.
-
-**Model input → output** (the systems, and one real dev statement through Bio_ClinicalBERT and the prompted Llama-70B;
-midterm talk, slide 10; statement text: MTSamples, https://www.mtsamples.com):
-![Model input and output](visuals/example_input_output.png)
-
-## 6. Results (midterm, exploratory; silver labels)
-
-<!-- RESULTS_TABLE_START -->
-| System | Synthetic test R / P | Held-out writer R / P | Held-out specialties R / P | **Real test F2** | Real recall [95% CI] | Real P | FP / note |
-|---|---|---|---|---|---|---|---|
-| Majority class (never critical) | 0.00 / — | 0.00 / — | 0.00 / — | **0.00** | 0.00 [0.00–0.00] | — | 0.0 |
-| R1: plan-section rule | 0.89 / 0.40 | 0.85 / 0.35 | 0.87 / 0.44 | **0.52** | 0.82 [0.71–0.92] | 0.21 | 5.9 |
-| R2: section + cue rule | 0.87 / 0.47 | 0.85 / 0.39 | 0.76 / 0.45 | **0.47** | 0.66 [0.55–0.78] | 0.21 | 4.7 |
-| Qwen-1.5B zero-shot (JSON) | 0.73 / 0.41 | 0.72 / 0.49 | 0.72 / 0.44 | **0.29** | 0.53 [0.38–0.70] | 0.10 | 8.8 |
-| Qwen-1.5B few-shot (JSON) | 0.35 / 0.45 | 0.37 / 0.46 | 0.45 / 0.43 | **0.13** | 0.14 [0.06–0.25] | 0.10 | 2.4 |
-| Qwen-1.5B zero-shot yes/no | 0.83 / 0.51 | 0.87 / 0.49 | 0.80 / 0.51 | **0.51** | 0.77 [0.66–0.88] | 0.22 | 5.3 |
-| Llama-70B zero-shot | 0.88 / 0.94 | 0.87 / 0.93 | 0.82 / 0.95 | **0.61** | 0.61 [0.49–0.73] | 0.62 | 0.7 |
-| Llama-70B few-shot | 0.85 / 0.91 | 0.85 / 0.94 | 0.77 / 0.93 | **0.62** | 0.67 [0.55–0.78] | 0.49 | 1.4 |
-| Llama-70B + our rules | n/a | n/a | n/a | **0.59** | 0.58 [0.46–0.70] | 0.61 | 0.7 |
-| gpt-oss-120B zero-shot | n/a | n/a | n/a | **0.67** | 0.68 [0.57–0.78] | 0.63 | 0.8 |
-| TF-IDF + logistic regr. | 0.94 / 0.90 | 0.95 / 0.89 | 0.92 / 0.87 | **0.48** | 0.61 [0.50–0.72] | 0.26 | 3.2 |
-| TF-IDF + LR, no look-alikes | 0.93 / 0.75 | 0.95 / 0.77 | 0.92 / 0.75 | **0.50** | 0.66 [0.56–0.77] | 0.26 | 3.6 |
-| Qwen-1.5B + LoRA | 0.97 / 0.97 | 0.97 / 0.95 | 0.91 / 0.93 | **0.64** | 0.85 [0.77–0.93] | 0.32 | 3.5 |
-| Bio_ClinicalBERT (110M) | 0.97 / 0.92 | 0.99 / 0.90 | 0.98 / 0.81 | **0.46** | 0.63 [0.51–0.76] | 0.22 | 4.3 |
-| BERT, no look-alikes | 0.91 / 0.88 | 0.96 / 0.88 | 0.92 / 0.84 | **0.55** | 0.70 [0.59–0.82] | 0.29 | 3.3 |
-
-Primary metric: F2 of CRITICAL on the real test notes (a recall-weighted F-score, β = 2). R / P = recall / precision of CRITICAL statements. FP / note = false alarms per note (any non-critical statement flagged, OTHER included). Real labels are silver (see §4.2). Trained systems use synthetic train only; the real columns use thresholds from the 20 silver-labelled real dev notes (limited target-domain calibration, not zero-shot transfer). n/a: gpt-oss wrote synthetic training notes, so it is scored on real notes only. Synthetic columns: every system on the same seeded 60-note sample per split (the large LLMs' budget; full-split metrics for the other systems are in the metrics files). Full metrics: `results/metrics/*.json`, `results/metrics/summary.csv`. Real-test notes whose LLM reply could not be parsed (mostly cut off at the 200-token cap) are scored as not critical (nothing flagged in that note): this can only lower recall, so the recall of those rows is a lower bound; precision and F2 can move either way. Affected: Qwen-1.5B zero-shot (JSON) 11/60 notes; Qwen-1.5B few-shot (JSON) 2/60 notes.
-
-**Paired comparisons on the 60 real test notes** (difference A − B, note-level paired bootstrap). ★ = primary, registered in `configs/primary_comparisons.yaml` before any result of the compared systems (decided on F2; all three intervals of a ★ row are Bonferroni-adjusted 97.5%); all other rows are exploratory (95%). A difference is called only when the interval excludes 0; an interval that includes 0 means no significant difference was detected, not that the systems are equivalent (no equivalence test was run).
-
-| A − B | Δ recall | Δ precision | Δ F2 |
-|---|---|---|---|
-| ★ Same Qwen-1.5B: LoRA-trained vs zero-shot | +0.08 [-0.05, +0.22] | +0.10 [+0.05, +0.17] | +0.13 [+0.05, +0.22] |
-| ★ BERT (110M, trained) vs Llama-70B zero-shot | +0.03 [-0.11, +0.15] | -0.40 [-0.51, -0.28] | -0.15 [-0.25, -0.05] |
-| BERT vs gpt-oss-120B zero-shot | -0.04 [-0.14, +0.06] | -0.41 [-0.49, -0.32] | -0.21 [-0.29, -0.12] |
-| Qwen-1.5B + LoRA vs Llama-70B zero-shot | +0.24 [+0.14, +0.35] | -0.30 [-0.40, -0.20] | +0.03 [-0.07, +0.12] |
-| BERT with vs without look-alikes in training | -0.07 [-0.15, +0.00] | -0.07 [-0.11, -0.04] | -0.09 [-0.14, -0.04] |
-| TF-IDF with vs without look-alikes in training | -0.05 [-0.12, +0.01] | +0.01 [-0.02, +0.03] | -0.02 [-0.07, +0.02] |
-| Bio_ClinicalBERT (110M) vs R1: plan-section rule | -0.18 [-0.33, -0.04] | +0.01 [-0.04, +0.07] | -0.06 [-0.15, +0.04] |
-| Bio_ClinicalBERT (110M) vs TF-IDF + logistic regr. | +0.03 [-0.08, +0.13] | -0.04 [-0.08, -0.00] | -0.02 [-0.09, +0.05] |
-| BERT vs Llama-70B few-shot | -0.03 [-0.16, +0.08] | -0.27 [-0.35, -0.18] | -0.16 [-0.26, -0.07] |
-| Qwen-1.5B + LoRA vs gpt-oss-120B zero-shot | +0.17 [+0.08, +0.28] | -0.31 [-0.41, -0.22] | -0.03 [-0.13, +0.07] |
-| BERT vs Llama-70B told our labelling rules | +0.05 [-0.07, +0.18] | -0.39 [-0.49, -0.30] | -0.13 [-0.24, -0.02] |
-| Llama-70B with vs without our labelling rules | -0.03 [-0.10, +0.06] | -0.00 [-0.07, +0.06] | -0.02 [-0.09, +0.05] |
-| Bio_ClinicalBERT (110M) seed 14 vs Llama-70B zero-shot | +0.03 [-0.09, +0.14] | -0.36 [-0.46, -0.26] | -0.12 [-0.22, -0.03] |
-| Bio_ClinicalBERT (110M) seed 15 vs Llama-70B zero-shot | +0.08 [-0.05, +0.20] | -0.33 [-0.43, -0.23] | -0.07 [-0.17, +0.02] |
-| Qwen-1.5B + LoRA seed 14 vs Qwen-1.5B zero-shot yes/no | +0.05 [-0.05, +0.17] | +0.05 [+0.01, +0.10] | +0.07 [-0.00, +0.15] |
-| Qwen-1.5B + LoRA seed 15 vs Qwen-1.5B zero-shot yes/no | -0.07 [-0.19, +0.06] | +0.08 [+0.03, +0.13] | +0.04 [-0.04, +0.13] |
-<!-- RESULTS_TABLE_END -->
-
-<!-- FINDINGS_START -->
-**What the first results say** (exploratory: silver labels, 60 real test notes already scored during development; this block is generated from the result files by `consulttrace.report.readme_tables`):
-
-- **Research question** — paired differences A − B on the real test notes:
-  - ★ Same Qwen-1.5B: LoRA-trained vs zero-shot: F2 0.64 vs 0.51; ΔF2 +0.13 [+0.05, +0.22] → LoRA better (97.5% CI)
-  - ★ BERT (110M, trained) vs Llama-70B zero-shot: F2 0.46 vs 0.61; ΔF2 -0.15 [-0.25, -0.05] → Llama-70B better (97.5% CI)
-  - BERT with vs without look-alikes in training: F2 0.46 vs 0.55; ΔF2 -0.09 [-0.14, -0.04] → without better at the real-dev threshold; across thresholds (synthetic-dev thresholds +0.13, PR-AUC +0.05) → threshold-dependent (95% CI, exploratory)
-  - Qwen-1.5B + LoRA vs Llama-70B zero-shot: F2 0.64 vs 0.61; ΔF2 +0.03 [-0.07, +0.12] → no significant difference detected (n = 60 notes) (95% CI, exploratory)
-- **Pre-registered sensitivity analyses** (decisions D25/D26; secondary: they do not override the registered decision — note the synthetic-dev threshold check):
-  - Label convention (LoRA pair / BERT pair): without the 19 A1-decided labels ΔF2 +0.16 / -0.21; Llama told our rules: BERT − Llama ΔF2 -0.13 (F2 0.46 vs 0.59)
-  - Threshold checks (LoRA pair / BERT pair): synthetic-dev thresholds ΔF2 -0.01 / -0.12; real-dev threshold re-drawn 1,000×: LoRA gain > 0 in 98% (exploratory); ranking without a threshold (PR-AUC) LoRA 0.52 vs zero-shot 0.38
-- **Robustness across BERT seeds** 13/14/15: ΔF2 vs Llama-70B -0.15 / -0.12 / -0.07 (95% CI excludes 0 in 2 of 3; exploratory — the registered decision uses seed 13).
-- **Robustness across LoRA seeds** 13/14/15: ΔF2 vs the same Qwen zero-shot +0.13 / +0.07 / +0.04 (95% CI excludes 0 in 1 of 3; exploratory — the registered decision uses seed 13).
-- **Seed ensembles — the final's registered systems (exploratory, silver):** LoRA − zero-shot +0.08 [+0.01, +0.15] (98.33%: [-0.01, +0.17]) · BERT − Llama -0.12 [-0.20, -0.04] (98.33%: [-0.23, -0.02]); LoRA's ranking gain is positive in every seed (ΔPR-AUC +0.14 / +0.12 / +0.12, point values).
-- **Synthetic → real gap:** F2 on the synthetic test split vs the real test notes — Bio_ClinicalBERT (110M) 0.96 → 0.46; Qwen-1.5B + LoRA 0.97 → 0.64. Synthetic scores do not carry over fully to real notes; the two settings also differ in label provenance (planted vs LLM silver), prevalence, note style and threshold source.
-- **Error analysis** (20 real dev notes only; test errors are never read): Real dev (20 notes, 36 critical statements): the four pre-registered systems make 275 false alarms and 30 misses; the largest category is in-hospital plans flagged as critical (131 of the 275 false alarms: BERT 28, LoRA 48, zero-shot Qwen 40, Llama 15). Matched pair: LoRA training cuts misses from 12 to 4 and false alarms on diagnoses, history and drug lists from 70 to 21, but in-hospital-plan false alarms rise from 40 to 48: training on synthetic notes does not reduce them. Details: `results/error_analysis/error_analysis_public.md`.
-<!-- FINDINGS_END -->
-
-Figures (generated from `results/metrics/` by `consulttrace.report.results_figures`): all paired comparisons
-([`fig_comparisons_real_test_v2.png`](reports/results/figures/fig_comparisons_real_test_v2.png); v1: `fig_comparisons_real_test.png`), precision vs recall
-([`fig_real_precision_recall.png`](reports/results/figures/fig_real_precision_recall.png)), false alarms by look-alike type
-([`fig_fp_by_type_real.png`](reports/results/figures/fig_fp_by_type_real.png)), results by specialty group
-([`fig_by_group_real.png`](reports/results/figures/fig_by_group_real.png)), robustness across splits
-([`fig_robustness_splits.png`](reports/results/figures/fig_robustness_splits.png)) and the look-alike ablation
-([`fig_ablation_fp_real.png`](reports/results/figures/fig_ablation_fp_real.png)). Every system's score and decision for every
-statement: `results/predictions/<system>/<split>.jsonl`; training logs: `results/experiment_logs/`.
-
-![The two registered comparisons and the look-alike ablation on the real test notes](reports/results/figures/fig_comparisons_rq_v2.png)
-
-*The look-alike row is significant at the real-dev threshold (red: "without" better) but threshold-dependent: its sign reverses with synthetic-dev thresholds, and the ablation is not size- or class-matched (37,409 vs 32,276 training statements; 10.0% vs 11.6% positive; most removed look-alikes stay visible as neighbour context). The original hypothesis is not supported at this operating point; a controlled ablation is planned.*
-
-## 7. Reproducing everything
-
-System dependencies: Python 3.12 + [`uv`](https://github.com/astral-sh/uv); LibreOffice (headless, for slide
-rendering; `scripts/render_slides.sh` uses `configs/fontconfig/fonts.conf`) and the Aptos fonts for identical figures;
-macOS with Apple silicon for MLX (the PyTorch parts also run on CPU/CUDA). Exact package versions: `requirements.lock`.
-
-**Four levels of reproduction** (from cheapest to most expensive; only the first is exact):
-
-| Level | What it needs | What it reproduces |
-|---|---|---|
-| 1. Recompute the metrics from the stored predictions | CPU, minutes; `python -m consulttrace.eval.reproduce` | every number in `results/metrics/`, the slides and this README (exactly) |
-| 2. Re-run inference with the trained models | the checkpoints (not in git; rebuild with level 3) or the local LLMs (~180 GB, MLX) | the prediction files, up to numerical differences (MPS/MLX, prompt batching) |
-| 3. Re-train BERT / LoRA | GPU or Apple silicon, the fixed seeds (13, 14, 15) | the checkpoints; not bit-for-bit (MPS/MLX non-determinism) |
-| 4. Regenerate the synthetic data and the silver labels | local LLMs + LLM agents | a statistically similar, not identical, dataset (sampling temperature 0.8; the agents are not deterministic) |
-
-**Public-release note.** The files that contain MTSamples text (§4.3; listed with their SHA-256 in
-[`data/real/SHA256SUMS_excluded`](data/real/SHA256SUMS_excluded); check a rebuild with `sha256sum -c data/real/SHA256SUMS_excluded`)
-are not in the public repository. Level 1 does not need them: `evaluate`, `sensitivity` and `calibration` then read their
-text-free copies (`data/processed/real_statements_silver_notext.jsonl`, `data/processed/real80_notes_meta.jsonl`; written by
-`python -m consulttrace.real.text_free`), and `reproduce` recomputes every metric and prints the checks that need the text
-(the real-dev error list and the error-category counts) as NOT RUN. Level 2 on the real notes, the EDA, the decks and the
-annotation tools need the text: rebuild the files from the MTSamples CSV with the steps below and check the hashes, or ask
-the team. Rebuilding them byte for byte from the public inputs (CSV, `data/real/screening/`,
-`data/real/annotation/resegment_map.json`, the label files) has not been verified yet. The real-note predictions and silver
-labels themselves are public (ids, scores, labels; no text). What else the public repository leaves out, and why:
-[`docs/publication_notes.md`](docs/publication_notes.md).
-
-**Check the reported numbers in about two minutes (CPU, no model):** the labels and generations need LLM agents and about
-180 GB of local models, but the result numbers re-derive from the shipped predictions:
-`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.reproduce` re-runs evaluate → compare → sensitivity → calibration →
-collect_errors → the shortcut-test contrasts in a scratch copy and diffs every `results/metrics/*.json` file and
-`summary.csv`, the dev error lists, the error-taxonomy counts (recounted from the per-error categories, which an LLM agent
-assigned) and the contrasts of the timing-word shortcut test; it fails if any file under `data/`, `configs/` or `reports/` changes. Not re-derived by it: the EDA numbers
-(`python -m consulttrace.eda.run_all`, CPU, needs the embedding model) and the shortcut test's re-scoring of edited
-statements (`python -m consulttrace.eval.shortcut_test`, needs the models). The LLM agents' instructions are in
-`prompts/llm_agents/` (index: `prompts/README.md`). Registration timestamps rest on `logs/preregistration.log` (the SHA-256 of every registered version of
-`configs/primary_comparisons.yaml`; the current file matches its last entry) and on the team's local git history (tag `midterm-v1`,
-kept locally because the early history holds working files left out of this repository). The first upload of this repository
-gives the registered file a third-party timestamp: upload it **before** any gold label, data-v2 note or tuning run. That
-timestamp covers the prospective plan in `docs/research_protocol_v2.md`; it is not a retrospective pre-registration of the
-experiments already run.
+The final-milestone runs are one line each in two GPU queues, [`scripts/queues/laneA.txt`](scripts/queues/laneA.txt)
+(PyTorch: BERT) and [`scripts/queues/laneB.txt`](scripts/queues/laneB.txt) (MLX: LoRA, LLMs, data generation), executed
+in order by `PYTHONPATH=src .venv/bin/python scripts/run_queue.py --lane A --queue scripts/queues/laneA.txt` (and lane B);
+every registered run, including those not queued yet, is listed in
+[`reviews/agent_reports/code-train.md`](reviews/agent_reports/code-train.md) §6. Examples:
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -r requirements.txt    # or: -r requirements.lock for the exact versions
+B=".venv/bin/python -u -m consulttrace.models.bert_classifier"; Q=".venv/bin/python -u -m consulttrace.models.lora_qwen"
+$Q --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora --seed 13          # float32 re-score (bug fix)
+$B --name bert_T2hn_v1_s13 --seed 13 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
+$Q --name lora_T2os_v1_s13 --seed 13 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 \
+   --score-splits dev,real_dev,real_test
+$B --name bert_Lwithout_v1_s13 --seed 13 --train-filter L_without                         # P3 arms: L_with / L_without
+$B --name bert_R1_s13 --seed 13 --train-filter R1                                         # R1 / R2
+$B --name bert_S_f1_s13 --seed 13 --add-real-fold 1 --real-train-labels panel_dev          # S: trained on fold 1
+$B --name bert_D_s13 --seed 13 --add-pool-labels llama70b                                  # D (after distill.labels)
+.venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode realdev_shot \
+   --shot-labels data/processed/real_statements_panel_dev.jsonl --data data/processed/real_statements_silver.jsonl \
+   --splits real_dev,real_test --name llm_llama70b_realdevshot --batch-size 2
+```
+
+### 5.2 Evaluation and metrics
+
+* **Test sets.** *Real:* the 60 real_test MTSamples notes with AI-panel labels — the only real test set (no further
+  consultation notes of this kind exist in MTSamples). *Synthetic:* three test splits with unseen archetypes, a held-out
+  writer model and two held-out specialties (controlled robustness tests; the midterm metrics in
+  [`results/metrics/`](results/metrics/)).
+* **Metrics.** Primary: **F2** of `CRITICAL`, micro-averaged over statements. Recall alone was the proposal's metric; it
+  rewards flagging everything, so the registration moved to F2 (D21). Reported next to it: recall, precision, F1, F3,
+  **PR-AUC** (area under the precision–recall curve of the scores; threshold-free, so it measures ranking), **false alarms
+  per note** (non-critical statements flagged per note, `OTHER` included), false alarms by look-alike type, recall by
+  CRITICAL subtype, and **complete capture** (the share of notes in which every action item is found).
+* **Operating points.** One max-F2 threshold per scored system on the 20 real_dev notes with AI-panel labels (seed
+  ensembles: one threshold on their mean score), applied unchanged to real_test; reported next to it: the synthetic-dev
+  threshold (no real data used at all) and PR-AUC. Prompted LLMs answer directly. The real-dev threshold means the main
+  results are synthetic training *plus limited target-domain calibration on 20 real notes*, not zero-shot transfer; the
+  synthetic-dev column of [§6.1](#61-every-system-on-the-evaluation-split) shows what the calibration adds.
+* **Uncertainty.** 95% intervals from a note-level bootstrap (2,000 resamples, seed 0); paired comparisons resample the
+  same notes for both systems.
+* **Registered primaries and multiplicity.** P1–P3 ([§2](#2-problem-statement)), decided on ΔF2 with **98.33%** intervals
+  (Bonferroni over the 3 primaries): "A better" only if the interval lies above 0, "B better" only if below; otherwise "no
+  significant difference detected", which is **not** evidence of equivalence (no equivalence test is run).
+* **Secondary comparisons** (95%, exploratory): each tuned or v2 variant vs its v1 version and vs Llama-3.3-70B; gpt-oss;
+  the real-dev-shot Llama; S, R and D.
+* **Sensitivity analyses** (registered; never change a primary decision): the primaries recomputed with silver labels,
+  with the panel's round-0 majority labels (thresholds re-chosen and kept), on unanimous round-0 statements only, and on
+  the registered D25 subsets.
+* **Baselines and comparison models:** the table of [§5](#5-models-and-pipeline); the off-the-shelf baseline is
+  Llama-3.3-70B zero-shot ([`configs/final_analysis.yaml`](configs/final_analysis.yaml), `secondary.comparator`).
+* **Qualitative evaluation and error analysis:** before the freeze, errors are read on dev data only (synthetic dev and
+  real_dev; D19): the midterm error taxonomy ([`results/error_analysis/error_analysis_public.md`](results/error_analysis/error_analysis_public.md)),
+  false alarms by type and recall by subtype ([§6.4](#64-per-class-analysis-false-alarms-and-misses)), and worked examples
+  ([§6.11](#611-concrete-examples)). Test-level error analysis follows the final analysis.
+* **Human evaluation:** none. The planned human labels and human read were replaced by the AI judge panel (D37, D41).
+
+**Commands** (the evaluation code is CPU-only and deterministic):
+
+```bash
 export PYTHONPATH=src
+.venv/bin/python -m consulttrace.eval.final_analysis --dev-dry-run            # real_dev only, in-sample -> results/final/dev_dry_run/
+.venv/bin/python -m consulttrace.eval.final_analysis --choose-variants        # registered tuning rule -> results/final/variant_choice.json
+.venv/bin/python -m consulttrace.eval.final_analysis --choose-ablation-model  # P3 model -> results/final/ablation_model_choice.json
+.venv/bin/python -m consulttrace.real.systems_freeze --out results/final_freeze_manifest.json results/predictions/<system> ...
+.venv/bin/python -m consulttrace.panel.packets --phase test                   # then the judges, panel.validate, panel.aggregate
+.venv/bin/python -m consulttrace.eval.final_analysis                         # the registered final analysis -> results/final/
+.venv/bin/python -m consulttrace.report.final_readme                         # the result blocks of this README
+.venv/bin/python -m consulttrace.report.final_figures                        # figures -> visuals/result_figures/
+.venv/bin/python -m consulttrace.report.final_deck --render                  # the final talk -> slides/final/
+```
+
+### 5.3 Registration, test lock and test-set reuse
+
+* **Registered before the data it concerns.** The primaries were registered on 2026-11-28 before any model result
+  existed; the final analysis on 2026-11-29 (D30) and its amendments 1–6 later, each before the data it governs
+  ([`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml)). [`logs/preregistration.log`](logs/preregistration.log)
+  records the SHA-256 of every version with the state at registration (and discloses that amendment 1 was written after
+  the midterm's LoRA seed-14/15 results on silver test labels were visible; it restated the seed-mean rule registered
+  two hours earlier), and OpenTimestamps proofs in [`logs/registration/`](logs/registration/) give third-party timestamps:
+
+  | Registration (Israel time) | What it fixed |
+  |---|---|
+  | 2026-11-29 05:52:58 — amendment 1 | seed ensembles as the primary systems, the P3 model rule, the real-dev-shot Llama, the freeze |
+  | 2026-12-17 10:59:00 — amendment 2 (protocol v2.1) | the AI panel replaces human labels; L, R, S, tuning, data v2 with six acceptance criteria; float32 scoring; the test lock; label-source sensitivity analyses |
+  | 2026-12-17 11:53:03 — amendment 3 | data-v2 implementation and the pilot rule |
+  | 2026-12-17 12:16:27 — amendment 4 | the panel prompts, frozen after the synthetic validation |
+  | 2026-12-17 13:12:35 — real_dev panel labels frozen | before any threshold or choice used them |
+  | 2026-12-17 13:23:50 — amendment 5 | experiment D (distillation), scope of R and of LoRA scoring |
+  | 2026-12-17 15:44:31 — amendment 6 | data-v2 revision 1 (prompt `note_v5`) after the first pilot failed one criterion |
+
+* **Test lock.** `evaluate`, `compare` and the final runner refuse any real_test metric except the midterm verification
+  (silver labels, prediction files identical to [`results/midterm_test_manifest.json`](results/midterm_test_manifest.json))
+  and the final analysis once the systems-freeze manifest and the frozen test panel labels exist
+  ([`src/consulttrace/eval/test_lock.py`](src/consulttrace/eval/test_lock.py)); every allowed read is appended to
+  `logs/test_label_reads.jsonl` (created at the first allowed read).
+* **Disclosed reuse of the test notes.** The 60 real_test notes were already scored against silver labels at the midterm
+  (first use, closed at the git tag `midterm-v1`); the final analysis is their second, disclosed use. The labelling
+  conventions (guidelines v1.2, incl. rule A1) were written from the annotators' reports on all 80 notes, test notes
+  included, and carried into the synthetic training labels (D22). No direct train–test record overlap exists (real notes
+  are never trained on; synthetic splits are archetype-disjoint). Since the midterm no real_test label or prediction has
+  been read; the test-note text was used only by the automated near-duplicate checks of the data-v2 exemplar pool and the
+  unlabelled pool (amendment 5). The results are confirmatory only for the three registered primaries.
+
+## 6. Results, interpretation and improvement
+
+### 6.1 Every system on the evaluation split
+
+<!-- results:main_table:start -->
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-17T14:34:46+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+
+**DEV DRY RUN — Headline systems on real_dev (20 notes, in-sample)**, sorted by F2 (the primary metric):
+
+| System | Role | F2 [95% CI] | Recall [95% CI] | Precision | False alarms / note | PR-AUC | F2 at synthetic-dev threshold |
+|---|---|---|---|---|---|---|---|
+| Llama-3.3-70B zero-shot **(★ best F2, baseline)** | prompted LLM (P2) | **0.721** [0.514, 0.842] | 0.769 [0.552, 0.909] | 0.577 | 1.10 | — | — |
+| gpt-oss-120B zero-shot | prompted LLM | 0.660 [0.409, 0.808] | 0.667 [0.410, 0.833] | 0.634 | 0.75 | — | — |
+| Bio_ClinicalBERT (v1), seed ensemble 13-15 **(our best trained)** | trained on our synthetic notes (P2) | 0.640 [0.474, 0.754] | 0.795 [0.667, 0.912] | 0.360 | 2.75 | 0.430 | 0.542 |
+| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | trained on our synthetic notes (P1) | 0.628 [0.463, 0.730] | 0.795 [0.674, 0.889] | 0.341 | 3.00 | 0.543 | 0.528 |
+| Qwen2.5-1.5B zero-shot yes/no (matched twin) | control: the same Qwen, untrained (P1) | 0.442 [0.231, 0.615] | 0.667 [0.425, 0.865] | 0.188 | 5.60 | 0.281 | 0.357 |
+
+**DEV DRY RUN — Every other system on real_dev (20 notes, in-sample)** (variants, ablations, single seeds; exploratory):
+
+| System | Role | F2 [95% CI] | Recall [95% CI] | Precision | False alarms / note | PR-AUC | F2 at synthetic-dev threshold |
+|---|---|---|---|---|---|---|---|
+| BERT v1, seed 13 | single seed | 0.615 [0.429, 0.737] | 0.795 [0.611, 0.933] | 0.323 | 3.25 | 0.396 | 0.537 |
+| BERT v1, seed 14 | single seed | 0.620 [0.446, 0.736] | 0.795 [0.667, 0.895] | 0.330 | 3.15 | 0.426 | 0.539 |
+| BERT v1, seed 15 | single seed | 0.678 [0.523, 0.785] | 0.821 [0.690, 0.939] | 0.400 | 2.40 | 0.426 | 0.564 |
+| LoRA v1, seed 13 (float32 scores) | single seed | 0.651 [0.481, 0.758] | 0.872 [0.763, 0.964] | 0.324 | 3.55 | 0.456 | 0.525 |
+| LoRA v1, seed 14 (float32 scores) | single seed | 0.630 [0.472, 0.731] | 0.846 [0.722, 0.943] | 0.311 | 3.65 | 0.462 | 0.440 |
+| LoRA v1, seed 15 (float32 scores) | single seed | 0.602 [0.435, 0.714] | 0.744 [0.615, 0.844] | 0.341 | 2.80 | 0.529 | 0.466 |
+
+20 notes, 1,256 statements, 39 CRITICAL by the `panel_dev` labels. Trained scorers: one max-F2 threshold on the real_dev notes (the same notes: in-sample); seed ensembles = mean score of seeds 13–15; prompted LLMs: their answers (no threshold, no PR-AUC). [95% CI] = note-level bootstrap (2,000 resamples, seed 0). False alarms / note = statements wrongly flagged CRITICAL per note. PR-AUC = area under the precision–recall curve of the scores (threshold-free). ★ = highest F2 among the headline systems (the deck's rule); baseline = Llama-3.3-70B zero-shot (the registered off-the-shelf comparator). Thresholds: [`results/final/dev_dry_run/tables/thresholds.csv`](results/final/dev_dry_run/tables/thresholds.csv); every metric of every system: [`results/final/dev_dry_run/tables/systems.csv`](results/final/dev_dry_run/tables/systems.csv). Latency: see below (pending).
+
+Not repeated (same prediction files as a row above): LoRA, final variant (= lora) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT, final variant (= bert) = Bio_ClinicalBERT (v1), seed ensemble 13-15; LoRA R0 (full training set = v1 adapters, float32 scores) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT R0 (full training set = v1 seeds) = Bio_ClinicalBERT (v1), seed ensemble 13-15.
+
+Not available in this analysis — prediction folder(s) not found: Llama-70B 2-shot, LoRA-T1, LoRA-T2, LoRA v2, BERT-T1, BERT-T2, BERT v2, LoRA-S (cross-fit), BERT-S (cross-fit), LoRA R1, LoRA R2, BERT R1, BERT R2, BERT-D, LoRA-D; not configured yet (TODO in the configuration): LoRA L-with, LoRA L-without, BERT L-with, BERT L-without.
+<!-- results:main_table:end -->
+
+### 6.2 The registered primary comparisons
+
+<!-- results:primaries:start -->
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-17T14:34:46+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+
+**DEV DRY RUN — Registered primary comparisons** on real_dev (20 notes, in-sample): A − B, note-level paired bootstrap, 98.33% intervals (Bonferroni over 3 primaries); decided on F2: 'better' only when the interval excludes 0.
+
+| | Question | A − B | F2 A | F2 B | ΔF2 [98.33% CI] | Δrecall [98.33% CI] | Δprecision [98.33% CI] | Decision |
+|---|---|---|---|---|---|---|---|---|
+| P1 | Does training on our synthetic notes help the same small model? | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − Qwen2.5-1.5B zero-shot yes/no (matched twin) | 0.628 | 0.442 | +0.185 [+0.017, +0.345] | +0.128 [-0.157, +0.433] | +0.152 [+0.057, +0.273] | **LoRA-Qwen better** |
+| P2 | Does a small trained model beat an off-the-shelf 70B LLM? | Bio_ClinicalBERT (v1), seed ensemble 13-15 − Llama-3.3-70B zero-shot | 0.640 | 0.721 | -0.081 [-0.231, +0.065] | +0.026 [-0.168, +0.236] | -0.216 [-0.377, -0.067] | **no significant difference detected** |
+| P3 | Do look-alikes in the training data help (size- and prior-matched arms)? | — | | | | | | not available: no with-look-alikes arm is available: the primary-3 model cannot be chosen |
+
+Reported next to the primaries (95%, never the decision):
+
+* P1: synthetic-dev thresholds ΔF2 +0.170 [-0.039, +0.348]; ΔPR-AUC +0.262 [+0.061, +0.409] (0.543 vs 0.281)
+* P2: synthetic-dev thresholds ΔF2 -0.179 [-0.339, -0.026]; ΔPR-AUC — (a prompted LLM has no scores)
+
+P3 model choice (registered rule: the trained model whose with-look-alikes arm ensemble has the higher real_dev PR-AUC (reference labels; out-of-fold when cross-fitted); tie: lora; labels `panel_dev`): lora: with-arm PR-AUC — (with-look-alikes arm unavailable: not configured yet (TODO in the configuration)); bert: with-arm PR-AUC — (with-look-alikes arm unavailable: not configured yet (TODO in the configuration)) → **not available**.
+
+**DEV DRY RUN — Sensitivity analyses of the primaries** (registered; they never change a decision). Cells: Δ = A − B of the metric, 98.33% interval → decision at that level; 95% intervals in [`results/final/dev_dry_run/tables/sensitivity.csv`](results/final/dev_dry_run/tables/sensitivity.csv).
+
+| Analysis | Metric | n statements (CRITICAL) | P1 | P2 | P3 |
+|---|---|---|---|---|---|
+| silver labels, thresholds re-chosen | f2 | 1,256 (36) | +0.211 [+0.061, +0.363] → A better | -0.062 [-0.194, +0.100] → no significant difference detected | not available |
+| silver labels, main thresholds kept | f2 | 1,256 (36) | +0.213 [+0.065, +0.363] → A better | -0.062 [-0.194, +0.100] → no significant difference detected | not available |
+| panel round-0 majority (no deliberation), thresholds re-chosen | f2 | 1,256 (37) | +0.210 [+0.061, +0.358] → A better | -0.063 [-0.195, +0.098] → no significant difference detected | not available |
+| panel round-0 majority, main thresholds kept | f2 | 1,256 (37) | +0.211 [+0.066, +0.358] → A better | -0.063 [-0.195, +0.098] → no significant difference detected | not available |
+| only statements with a unanimous round-0 panel vote | f2 | 1,229 (36) | +0.213 [+0.060, +0.372] → A better | -0.058 [-0.191, +0.103] → no significant difference detected | not available |
+| D25: without labels decided by rule A1 | f2 | 1,251 (35) | +0.235 [+0.091, +0.360] → A better | -0.112 [-0.261, +0.032] → no significant difference detected | not available |
+| D25: positives both blind annotators called CRITICAL | recall | 28 (28) | +0.250 [+0.000, +0.571] → no significant difference detected | +0.000 [-0.148, +0.250] → no significant difference detected | not available |
+| D25: positives decided by adjudication | recall | 11 (11) | -0.182 [-0.571, +0.273] → no significant difference detected | +0.091 [-0.375, +0.333] → no significant difference detected | not available |
+| D25: notes screened 'yes' only | f2 | 1,008 (35) | +0.192 [-0.003, +0.369] → no significant difference detected | -0.074 [-0.211, +0.066] → no significant difference detected | not available |
+| D25: without silver-uncertain statements | f2 | 1,252 (38) | +0.192 [+0.019, +0.359] → A better | -0.107 [-0.233, +0.018] → no significant difference detected | not available |
+
+Same decision as the registered primary (F2-based analyses): P1 7 of 8; P2 8 of 8.
+<!-- results:primaries:end -->
+
+### 6.3 Secondary comparisons, final variants and label agreement
+
+<!-- results:secondary:start -->
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-17T14:34:46+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+
+**DEV DRY RUN — Secondary comparisons** on real_dev (20 notes, in-sample) (95% note-level paired bootstrap; exploratory: no multiplicity correction, never a registered decision):
+
+| A − B | F2 A | F2 B | ΔF2 [95% CI] | Δrecall [95% CI] | ΔPR-AUC [95% CI] | Direction |
+|---|---|---|---|---|---|---|
+| LoRA, final variant (= lora) − Llama-3.3-70B zero-shot | 0.628 | 0.721 | -0.094 [-0.219, +0.029] | +0.026 [-0.115, +0.196] | — | no significant difference detected |
+| BERT, final variant (= bert) − Llama-3.3-70B zero-shot | 0.640 | 0.721 | -0.081 [-0.195, +0.040] | +0.026 [-0.115, +0.200] | — | no significant difference detected |
+| Bio_ClinicalBERT (v1), seed ensemble 13-15 − gpt-oss-120B zero-shot | 0.640 | 0.660 | -0.019 [-0.169, +0.155] | +0.128 [-0.036, +0.357] | — | no significant difference detected |
+| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − gpt-oss-120B zero-shot | 0.628 | 0.660 | -0.032 [-0.181, +0.137] | +0.128 [-0.020, +0.346] | — | no significant difference detected |
+| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − Llama-3.3-70B zero-shot | 0.628 | 0.721 | -0.094 [-0.219, +0.029] | +0.026 [-0.115, +0.196] | — | no significant difference detected |
+
+Not available in this analysis — the same system on both sides (the v1 version is the final variant): final LoRA − LoRA-Qwen, final BERT − BERT; prediction folders not found yet: Llama-70B 2-shot − Llama-70B, BERT − Llama-70B 2-shot, LoRA-Qwen − Llama-70B 2-shot, BERT-S (cross-fit) − BERT, LoRA-S (cross-fit) − LoRA-Qwen, BERT-S (cross-fit) − Llama-70B, LoRA-S (cross-fit) − Llama-70B, BERT R1 − BERT R2, BERT R1 − BERT R0, LoRA R1 − LoRA R2, LoRA R1 − LoRA R0, BERT-D − BERT, BERT-D − Llama-70B, BERT-D − BERT-S (cross-fit), LoRA-D − LoRA-Qwen, LoRA-D − Llama-70B.
+
+**DEV DRY RUN — Final variant per trained model** (registered tuning rule: the candidate seed ensemble with the highest real_dev PR-AUC; ties: the earlier, simpler candidate):
+
+| Final variant | Candidates: real_dev PR-AUC of the seed ensemble | Chosen |
+|---|---|---|
+| BERT, final variant | v1 0.430; T1 — (not available); T2 — (not available); v2 — (not available) | v1 (bert) |
+| LoRA, final variant | v1 0.543; T1 — (not available); T2 — (not available); v2 — (not available) | v1 (lora) |
+
+**DEV DRY RUN — Reference labels vs the midterm silver labels** (the registered 'human–silver agreement' secondary, now AI panel vs silver):
+
+| Split | Statements | Binary agreement | κ binary | Six-way agreement | κ six-way | CRITICAL reference / silver |
+|---|---|---|---|---|---|---|
+| real_dev | 1,256 | 0.998 | 0.959 | 0.977 | 0.955 | 39 / 36 |
+<!-- results:secondary:end -->
+
+### 6.4 Per-class analysis: false alarms and misses
+
+<!-- results:error_profile:start -->
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-17T14:34:46+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+
+**DEV DRY RUN — False alarms by the reference type of the flagged statement** (real_dev (20 notes, in-sample); cell = false alarms / statements of that type):
+
+| System | All false alarms | In-hospital plan (INPATIENT_PLAN) | Other (OTHER) | History (HISTORY) | Done in hospital (DONE_INPATIENT) | Ruled out (RULED_OUT) | Misses |
+|---|---|---|---|---|---|---|---|
+| Llama-3.3-70B zero-shot | 22 | 16 / 79 | 3 / 837 | 1 / 236 | 2 / 53 | 0 / 12 | 9 of 39 |
+| gpt-oss-120B zero-shot | 15 | 15 / 79 | 0 / 837 | 0 / 236 | 0 / 53 | 0 / 12 | 13 of 39 |
+| Bio_ClinicalBERT (v1), seed ensemble 13-15 | 55 | 31 / 79 | 17 / 837 | 5 / 236 | 1 / 53 | 1 / 12 | 8 of 39 |
+| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 60 | 40 / 79 | 12 / 837 | 5 / 236 | 3 / 53 | 0 / 12 | 8 of 39 |
+| Qwen2.5-1.5B zero-shot yes/no (matched twin) | 112 | 41 / 79 | 39 / 837 | 14 / 236 | 18 / 53 | 0 / 12 | 13 of 39 |
+
+In-hospital plans are 79 of the 1,256 statements.
+
+**DEV DRY RUN — Recall by CRITICAL subtype** (real_dev (20 notes, in-sample); cell = found / reference CRITICAL statements of that subtype) and complete capture (notes in which every CRITICAL statement is flagged):
+
+| System | new drug | drug change | follow-up test | follow-up visit | monitoring | restriction | Complete capture |
+|---|---|---|---|---|---|---|---|
+| Llama-3.3-70B zero-shot | 14 / 19 | 3 / 3 | 2 / 4 | 8 / 9 | 0 / 0 | 3 / 4 | 7 / 13 notes |
+| gpt-oss-120B zero-shot | 13 / 19 | 3 / 3 | 2 / 4 | 6 / 9 | 0 / 0 | 2 / 4 | 5 / 13 notes |
+| Bio_ClinicalBERT (v1), seed ensemble 13-15 | 13 / 19 | 3 / 3 | 3 / 4 | 8 / 9 | 0 / 0 | 4 / 4 | 7 / 13 notes |
+| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 13 / 19 | 3 / 3 | 3 / 4 | 8 / 9 | 0 / 0 | 4 / 4 | 6 / 13 notes |
+| Qwen2.5-1.5B zero-shot yes/no (matched twin) | 14 / 19 | 3 / 3 | 2 / 4 | 5 / 9 | 0 / 0 | 2 / 4 | 5 / 13 notes |
+
+Per-type rates with 95% intervals: [`results/final/dev_dry_run/tables/fp_by_type.csv`](results/final/dev_dry_run/tables/fp_by_type.csv), [`results/final/dev_dry_run/tables/recall_by_subtype.csv`](results/final/dev_dry_run/tables/recall_by_subtype.csv); confusion matrices: [`results/final/dev_dry_run/tables/confusion.csv`](results/final/dev_dry_run/tables/confusion.csv).
+<!-- results:error_profile:end -->
+
+### 6.5 Latency and cost
+
+Every model runs locally (no API cost); the benchmark times each final system on the real_dev notes, one note at a time
+([`src/consulttrace/eval/latency.py`](src/consulttrace/eval/latency.py)).
+
+<!-- results:latency:start -->
+*Pending — latency and cost of the final systems on the real_dev notes: produced by `PYTHONPATH=src .venv/bin/python -m consulttrace.eval.latency --notes real_dev --systems bioclinicalbert bioclinicalbert_ens qwen2.5-1.5b_lora qwen2.5-1.5b_lora_ens qwen2.5-1.5b_yesno_zero llm_llama70b_zero llm_gptoss120b_zero llm_llama70b_realdevshot --shot-labels data/processed/real_statements_panel_dev.jsonl`.*
+<!-- results:latency:end -->
+
+### 6.6 Stage 2: omission detection (exploratory)
+
+Given a note's critical recommendations and a discharge letter, flag each recommendation the letter omits. Detectors: a
+lexical matcher (token-set ratio), an embedding matcher (all-mpnet-base-v2 cosine) and an LLM judge
+(Mistral-Small-3.2-24B), each with the gold recommendations ("oracle") and end to end with Stage 1's predicted list.
+Thresholds come from the dev-split letters ([`src/consulttrace/stage2/`](src/consulttrace/stage2/)).
+
+<!-- results:stage2:start -->
+*Exploratory (synthetic letters only, labels by construction). Copied from [`results/stage2/stage2_summary.md`](results/stage2/stage2_summary.md), written by `PYTHONPATH=src .venv/bin/python -m consulttrace.stage2.run` from [`results/stage2/stage2_results.json`](results/stage2/stage2_results.json) (created 2026-12-17T11:48:32); nothing recomputed.*
+
+Data: 500 letters written for 250 synthetic notes (a complete and an omission letter per note); 359 letters of 216 notes pass the deterministic number/entity check (202 complete, 157 with omissions): 1,186 (letter, recommendation) pairs, 214 of them OMITTED.
+
+* **Lexical (token-set ratio)** with the gold recommendations: omission recall 0.88 [0.82, 0.94], precision 0.94, 0.03 [0.01, 0.07] false alarms per letter. End-to-end: BERT recall 0.88, 0.32 false alarms per letter; Qwen-LoRA recall 0.83, 0.17 false alarms per letter.
+* **Embedding (mpnet cosine)** with the gold recommendations: omission recall 0.79 [0.71, 0.86], precision 0.76, 0.14 [0.09, 0.20] false alarms per letter. End-to-end: BERT recall 0.78, 0.42 false alarms per letter; Qwen-LoRA recall 0.74, 0.27 false alarms per letter.
+* Lexical minus embedding matcher (oracle): Δ recall +0.09 [+0.02, +0.17] (paired, exploratory). The kept letters passed a lexical check, which favours lexical matching (Stage 2 summary section 6).
+* End-to-end cost (lexical matcher, vs gold recommendations): Stage 1 predicts most omitted items CRITICAL on these synthetic notes (coverage BERT 0.99, Qwen-LoRA 0.94), so little recall is lost, but its false-positive statements become false alarms — BERT: Δ recall +0.00 [+0.00, +0.00], Δ false alarms per letter +0.29 [+0.19, +0.40]; Qwen-LoRA: Δ recall -0.05 [-0.09, -0.02], Δ false alarms per letter +0.13 [+0.07, +0.20].
+* LLM judge (Mistral-Small-3.2-24B): smoke test only (5 dev letters, pipeline check, no accuracy estimate); the full run is pending (command in Stage 2 summary section 7).
+* All of this is on synthetic, LLM-written letters with labels by construction; it says little about real discharge letters (Stage 2 summary section 9).
+
+Results on the test-split notes, never trained on by Stage 1 (thresholds from the dev-split letters; threshold-free rankings, splits and paired differences: the summary file):
+
+| Detector | Recommendations | Letters | OMITTED pairs | Recall [95% CI] | Precision [95% CI] | F1 | F2 [95% CI] | False alarms / letter [95% CI] | False alarms / complete letter | False alarms on PRESERVED items / on Stage-1 false positives | Stage-1 coverage of OMITTED |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Lexical (token-set ratio) | Oracle (gold recommendations) | 204 | 118 | 0.88 [0.82, 0.94] | 0.94 [0.88, 0.98] | 0.91 | 0.89 [0.84, 0.94] | 0.03 [0.01, 0.07] | 0.03 | 7 / — | — |
+| Lexical (token-set ratio) | End-to-end, Bio_ClinicalBERT | 204 | 118 | 0.88 [0.82, 0.94] | 0.61 [0.53, 0.71] | 0.72 | 0.81 [0.76, 0.86] | 0.32 [0.22, 0.44] | 0.33 | 7 / 59 | 0.99 |
+| Lexical (token-set ratio) | End-to-end, Qwen2.5-1.5B + LoRA | 204 | 118 | 0.83 [0.76, 0.90] | 0.74 [0.66, 0.82] | 0.78 | 0.81 [0.75, 0.87] | 0.17 [0.10, 0.24] | 0.16 | 7 / 27 | 0.94 |
+| Embedding (mpnet cosine) | Oracle (gold recommendations) | 204 | 118 | 0.79 [0.71, 0.86] | 0.76 [0.68, 0.84] | 0.78 | 0.78 [0.71, 0.84] | 0.14 [0.09, 0.20] | 0.16 | 29 / — | — |
+| Embedding (mpnet cosine) | End-to-end, Bio_ClinicalBERT | 204 | 118 | 0.78 [0.70, 0.85] | 0.52 [0.44, 0.60] | 0.62 | 0.71 [0.64, 0.77] | 0.42 [0.31, 0.55] | 0.45 | 29 / 57 | 0.99 |
+| Embedding (mpnet cosine) | End-to-end, Qwen2.5-1.5B + LoRA | 204 | 118 | 0.74 [0.65, 0.82] | 0.61 [0.53, 0.70] | 0.67 | 0.71 [0.63, 0.78] | 0.27 [0.19, 0.35] | 0.28 | 27 / 28 | 0.94 |
+<!-- results:stage2:end -->
+
+![Stage 2: omission recall and false alarms per letter, per detector and recommendation list](visuals/result_figures/fig_stage2.png)
+
+*Stage 2 on the synthetic test-split letters. Figure: `python -m consulttrace.report.final_figures`.*
+
+### 6.7 Result files, predictions, logs and figures
+
+| What | Where |
+|---|---|
+| The registered final analysis (every system, comparison and sensitivity analysis) | `results/final/final_analysis.json`, `summary.md`, `tables/*.csv` — pending; written by `python -m consulttrace.eval.final_analysis` after the freeze |
+| Its dev dry run (same schema, real_dev, in-sample) | [`results/final/dev_dry_run/`](results/final/dev_dry_run/): [`final_analysis.json`](results/final/dev_dry_run/final_analysis.json), [`summary.md`](results/final/dev_dry_run/summary.md), [`tables/`](results/final/dev_dry_run/tables/) (`systems`, `primary`, `secondary`, `sensitivity`, `thresholds`, `fp_by_type`, `recall_by_subtype`, `confusion`, `label_agreement`) |
+| Per-statement scores and decisions of every system | `results/predictions/<system>/<split>.jsonl` (+ `config.json` with the thresholds); `@realdev` folders hold the same scores with the real-dev threshold |
+| Training and scoring logs | [`results/experiment_logs/`](results/experiment_logs/) (incl. the batch-invariance checks `invariance_{bf16,fp32}.json`) |
+| AI panel | [`data/real/panel/dev/final/`](data/real/panel/dev/final/) (labels, votes, statistics, manifest), [`data/synthetic/panel_validation/final/`](data/synthetic/panel_validation/final/), [`results/final/showcase/panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json) |
+| Data-v2 acceptance | [`data/synthetic/v2_pilot1/acceptance_pilot.md`](data/synthetic/v2_pilot1/acceptance_pilot.md), [`data/synthetic/v2/acceptance.md`](data/synthetic/v2/acceptance.md) |
+| Stage 2 | [`results/stage2/stage2_summary.md`](results/stage2/stage2_summary.md), [`stage2_results.json`](results/stage2/stage2_results.json), per-unit decisions |
+| Midterm metrics (silver labels) | [`results/metrics/`](results/metrics/) (one JSON per system, `summary.csv`, `comparisons_real_test.json`, `sensitivity_real_test.json`), figures in [`reports/results/figures/`](reports/results/figures/) |
+| Figures of the final talk and this README | [`visuals/result_figures/`](visuals/result_figures/): `fig_main_results`, `fig_primary_forest`, `fig_fp_by_type`, `fig_confusion_best`, `fig_recall_by_subtype`, `fig_seed_variation`, `fig_latency_vs_f2` appear once their inputs exist; `fig_panel`, `fig_v2_cues`, `fig_stage2` exist now |
+
+<!-- TODO(final): after the final analysis, embed visuals/result_figures/fig_main_results.png in §6.1 and
+fig_primary_forest.png in §6.2 (with captions), and fig_fp_by_type.png / fig_confusion_best.png in §6.4. -->
+
+### 6.8 Midterm results (silver labels)
+
+The midterm evaluated the v1 systems on the 60 real_test notes against silver labels (exploratory; first use of the test
+notes). Those numbers are kept as they were, in [`results/metrics/summary.csv`](results/metrics/summary.csv) and
+[`results/metrics/comparisons_real_test.json`](results/metrics/comparisons_real_test.json) (re-derived by
+`python -m consulttrace.eval.reproduce`), and on the midterm slides. What changed since: the reference labels (silver →
+AI panel), the systems (single seeds → seed ensembles; float32 LoRA scores), the number of primaries (2 → 3, with
+Bonferroni 98.33%) and the test lock. The final analysis, not the midterm table, answers the research question.
+
+### 6.9 Interpretation and error analysis
+
+<!-- TODO(final): replace this subsection's placeholders with the interpretation of results/final/final_analysis.json once
+it exists; keep every number in the generated blocks or cite the file. -->
+
+**What the registered answers mean.**
+<!-- TODO(final): P1 — does training the same Qwen on synthetic notes help on real_test? Decision, size of ΔF2, whether the
+gain holds at the synthetic-dev threshold and in PR-AUC, and in the sensitivity analyses. -->
+<!-- TODO(final): P2 — trained BERT vs prompted Llama-70B on real_test; is any difference practically meaningful (false
+alarms per note, complete capture)? -->
+<!-- TODO(final): P3 — do look-alikes in training help (matched arms)? Which model was chosen and why. -->
+
+**Why the best method wins, and where every system still fails.**
+<!-- TODO(final): from §6.1 and §6.4 on real_test: the best system and the likely reason; the hardest look-alike type and
+CRITICAL subtype; whether the dev findings below hold on real_test. -->
+
+**What the dev data already show** (dev only — the 20 real_dev notes in the dry run, in-sample, or synthetic dev; not the
+final results):
+
+* *Prompted 70B leads; training helps the small model.* In the dev dry run the zero-shot Llama-3.3-70B has the highest F2
+  and gpt-oss-120b the highest precision; the trained ensembles follow, with more false alarms per note, and the LoRA
+  ensemble is clearly above its untrained twin in F2 and in threshold-free PR-AUC
+  ([§6.1](#61-every-system-on-the-evaluation-split), [§6.2](#62-the-registered-primary-comparisons)).
+* *Calibration on real notes matters.* At their synthetic-dev thresholds the trained systems lose much of their real_dev F2
+  (column "F2 at synthetic-dev threshold" in [§6.1](#61-every-system-on-the-evaluation-split)): real positives get far lower
+  scores than synthetic ones. Part of the in-sample real-dev gain is optimism; a leave-one-note-out check estimates it in
+  [`notebooks/02_baseline.ipynb`](notebooks/02_baseline.ipynb) §3.4.
+* *In-hospital plans are the main error.* For the trained ensembles and both prompted LLMs most false alarms are
+  in-hospital plans, a small share of all statements ([§6.4](#64-per-class-analysis-false-alarms-and-misses)); the midterm
+  error analysis on real dev (silver labels) found the same: in-hospital plans flagged as critical were 131 of the 275 false
+  alarms of the four registered systems, and LoRA training reduced misses and other false alarms but not these
+  ([`results/error_analysis/error_analysis_public.md`](results/error_analysis/error_analysis_public.md)).
+* *Likely causes* (hypotheses from the dev errors and the EDA, not tested causes): real ward orders read like discharge
+  orders without any timing word, while the synthetic look-alikes carried explicit timing cues the models could use as a
+  shortcut (§4.1); drugs started in hospital but written inside a medication list or a story are missed (rule A1); advice
+  told as narrative, hedge or pending result is missed by the untrained twin. Synthetic-dev examples of each, with the
+  models' scores: [§6.11](#611-concrete-examples).
+* *What did not work on dev.* The first data-v2 pilot did not make plan sections more realistic (criterion C5,
+  [§6.10](#610-improvement-cycles)).
+
+**Hypotheses and assumptions: what held and what did not.**
+<!-- TODO(final): table of P1-P3, synthetic -> real transfer, data v2 (accepted / rejected), targeted tuning (T2), S and D —
+supported / not supported, with the evidence (file or block). -->
+
+**Conclusion and specific future work.**
+<!-- TODO(final): the answer to the research question in one paragraph, from the decisions of §6.2; the strongest results;
+what we would do differently; specific next steps (e.g. human labels for a stratified subset of real_test statements to
+calibrate the AI panel; more real in-hospital-plan look-alikes; class-balanced evaluation per specialty group). -->
+
+### 6.10 Improvement cycles
+
+Five cycles of evidence → change → re-measurement, each recorded in the decisions log and, from the final milestone on,
+registered before its data existed.
+
+**1. Labels: silver → AI panel.** *Evidence:* the midterm's silver labels came from two runs of one LLM plus an LLM
+adjudicator (κ 0.96, a self-consistency measure), and about 4,150 human labels were not feasible. *Change:* a five-judge
+panel with distinct clinical roles, blind first round and deliberation (D37), validated on 30 synthetic notes with known
+labels before any real note ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)). *Re-measurement:* on
+real_dev the panel finds every silver `CRITICAL` statement and adds three; deliberation overturned the silver label in the
+showcase case (panel block, §4.4).
+
+**2. Data: v1 → v2, judged by six pre-registered criteria.** *Evidence:* the EDA (§4.1) — v1 notes are shorter, poorer in
+in-hospital plans and richer in explicit timing cues than real notes, and in-hospital plans are the main real-dev error.
+*Change:* data v2 ([§4.5](#45-synthetic-data-v2-in-progress)), accepted only if all six criteria pass, with at most one
+registered revision after a failed pilot (amendment 3). *Re-measurement:*
+
+<!-- results:v2:start -->
+*Generated from [`data/synthetic/v2_pilot1/acceptance_pilot.json`](data/synthetic/v2_pilot1/acceptance_pilot.json), [`data/synthetic/v2/acceptance.json`](data/synthetic/v2/acceptance.json) (`consulttrace.gen.v2_acceptance`; real reference = real_dev with silver labels + the unlabelled MTSamples pool, never real_test).*
+
+| # | Registered criterion | v1 | Real reference | Pilot 1 (prompt note_v4) | Pilot 2 (prompt note_v5) | Full v2 |
+|---|---|---|---|---|---|---|
+| C1 | explicit post-discharge cue rate on CRITICAL <= 15% | 24.8% | 11.1% | 7.9% **PASS** | pending | pending |
+| C2 | in-hospital cue rate on INPATIENT_PLAN <= 20% | 33.0% | 10.5% | 6.0% **PASS** | pending | pending |
+| C3 | planted INPATIENT_PLAN per CRITICAL >= 1.2 | 0.30 | 2.11 (all in-hospital plans) | 1.46 **PASS** | pending | pending |
+| C4 | median note length >= 450 words | 359 | 504 (real_dev 634 · pool 491) | 512 **PASS** | pending | pending |
+| C5 | plan-section C2ST AUC lower for v2 than for v1 by >= 0.02 | 0.960 | — | 0.949 vs v1 0.946 (v1 − v2 = -0.002) **FAIL** | pending | pending |
+| C6 | cross-family audit disagreement on planted CRITICAL <= 7.7% | 7.4% | — | 2.6% **PASS** | pending | pending |
+
+C5 compares v1 and v2 at the same size (pilot: the pilot's number of notes), so its v1 value differs between a pilot and the full check.
+
+* **Pilot 1** (prompt note_v4, 2026-12-17T15:36:06): 96 of 1,512 planned notes generated, 86 kept (dev 17, train 69); overall: FAIL (provisional: generation incomplete: 96/1512 planned notes) — pilot only, not the registered decision.
+* **Revision 1** (the one revision the pilot rule allows): prompt note_v5, registered as amendment 6 at 2026-12-17 15:44:31 ([`logs/preregistration.log`](logs/preregistration.log)).
+* **Pilot 2** (prompt note_v5, same 96 scenarios): *Pending — acceptance: produced by `bash scripts/generate_v2.sh pilot 96 && bash scripts/audit_and_finalize_v2.sh pilot`.*
+* **Full v2** (1,512 notes, the registered decision): *Pending — acceptance: produced by `bash scripts/generate_v2.sh full && bash scripts/audit_and_finalize_v2.sh full`. Runs only if pilot 2 passes every criterion.*
+<!-- results:v2:end -->
+
+The first pilot fixed the cue rates, the in-hospital-plan ratio, the length and the audit disagreement, but not the realism
+of the plan sections (C5). A classifier diagnostic on real_dev and pool plan statements (never real_test) showed why: real
+plans are dictated prose in the first person, with pronouns and complete sentences, while the generators wrote terse
+orders, partly because prompt `note_v4` asked for "terse dictated phrasing" (amendment 6,
+[`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml); D42). Revision 1 (`note_v5`) asks for the
+consultant's dictated voice and changes nothing else; if the second pilot fails any criterion, v2 is rejected and v1 enters
+the freeze.
+
+![Data v2 acceptance criteria C1–C4: data v1, data v2 and the real reference, with the pre-registered thresholds](visuals/result_figures/fig_v2_cues.png)
+
+*Criteria C1–C4 for data v1, data v2 (pending until the full v2 exists) and the real reference (real_dev + unlabelled pool);
+dashed: the pre-registered thresholds. Figure: `python -m consulttrace.report.final_figures`.*
+
+**3. Tuning aimed at the main error.** *Evidence:* in-hospital plans dominate the real-dev false alarms. *Change:* a small,
+pre-declared grid (BERT-T1 label smoothing, BERT-T2 up-weighted in-hospital look-alikes, LoRA-T1 2 epochs, LoRA-T2
+oversampled in-hospital look-alikes; [§5.1](#51-training)), the final variant per model chosen by the real_dev PR-AUC of the
+seed ensemble (amendment 2). *Re-measurement:* the final-variant table of [§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)
+and the secondary comparisons vs v1 and vs Llama-3.3-70B.
+<!-- TODO(final): one sentence on whether the targeted variants beat v1 on real_dev (variant choice) and on real_test. -->
+
+**4. A scoring bug found and fixed.** *Evidence:* the same statement got LoRA scores that differed with the composition of
+its batch (bf16 inference). *Change:* every LoRA and twin score of the final analysis is computed in float32 with TF32 off,
+from the unchanged v1 adapters, into new `*_fp32` prediction folders (registered bug fix 1, protocol v2.1 §12); the midterm
+folders stay unchanged. *Re-measurement* on the same 200 real_dev statements, batch of 16 vs one by one:
+
+<!-- results:scoring_fix:start -->
+*Generated from [`results/experiment_logs/invariance_bf16.json`](results/experiment_logs/invariance_bf16.json) and [`results/experiment_logs/invariance_fp32.json`](results/experiment_logs/invariance_fp32.json): the same 200 real_dev statements (seeded sample of all 20 notes) scored by the seed-13 LoRA adapter in batches of 16 and one by one.*
+
+| Scoring | Parameter dtypes | max \|Δp\| batch 16 vs 1 | mean \|Δp\| | p99 \|Δp\| | Seconds / 100 statements (batch 16 / 1) |
+|---|---|---|---|---|---|
+| bfloat16 (midterm scoring) | bfloat16 338, float32 224 | 0.031 | 0.000777 | 0.0239 | 3.028 / 8.549 |
+| float32, TF32 off (the fix) | float32 562 | 5.02e-06 | 1.23e-07 | 2.87e-06 | 7.341 / 13.61 |
+<!-- results:scoring_fix:end -->
+
+Two memory incidents on the way (an unbounded MLX buffer cache, first in float32 scoring, then in data-v2 generation) were
+fixed by capping the cache in the shared LLM wrapper ([`docs/run_log.md`](docs/run_log.md), final-milestone section).
+
+**5. A cleaner look-alike ablation.** *Evidence:* the midterm ablation (BERT without look-alikes) was neither size- nor
+class-matched (37,409 vs 32,276 training statements; 10.0% vs 11.6% positives) and its sign flipped with the threshold
+source. *Change:* the registered P3 removes look-alikes against an equal number of random negatives, so both arms have the
+same size and prior, with three seeds each (amendment 2; [§5.1](#51-training)). *Re-measurement:* P3 in [§6.2](#62-the-registered-primary-comparisons).
+
+**Two further experiments on the synthetic-to-real gap** (secondary, exploratory): **S** adds the real_dev notes of one
+fold, with their panel labels, to training and scores the other fold (2-fold cross-fit), and **D** adds the unlabelled real
+consults with Llama-3.3-70B pseudo-labels (§4.6). Both are compared with their v1 version and with Llama-3.3-70B in
+[§6.3](#63-secondary-comparisons-final-variants-and-label-agreement).
+
+### 6.11 Concrete examples
+
+**Sample data, generation and model input/output** (synthetic dev data: public text; real notes are shown only in the
+credited figures below):
+
+<!-- results:examples:start -->
+*Generated from [`data/synthetic/v1/scenarios.jsonl`](data/synthetic/v1/scenarios.jsonl), [`data/processed/synthetic_statements.jsonl`](data/processed/synthetic_statements.jsonl) and the stored synthetic-dev predictions `results/predictions/{bioclinicalbert,qwen2.5-1.5b_lora_fp32_s13}/dev.jsonl` (score = the model's probability of CRITICAL; decision at each model's synthetic-dev max-F2 threshold: BERT (seed 13) 5.51e-04; LoRA-Qwen (seed 13, float32) 0.7308). Synthetic text, no real note.*
+
+**One synthetic dev note** (`syn-neurology-00252`, Subdural hematoma on apixaban, managed without surgery; written by gemma-4-26b-a4b): what the sampler fixed → the sentence the LLM wrote → what the trained models answer.
+
+| Item | Planned label | Controlled attributes | Structured content (scenario) | Sentence in the note | BERT (seed 13) | LoRA-Qwen (seed 13, float32) |
+|---|---|---|---|---|---|---|
+| c4 | CRITICAL/MED_CHANGE | ASSESSMENT AND PLAN; phrasing: imperative; post-discharge cue: no | stop aspirin 81 mg (no coronary indication; bleeding risk) | Stop aspirin 81 mg as there is no coronary indication and to reduce bleeding risk. | 0.9999 → **CRITICAL** | 0.9999 → **CRITICAL** |
+| d1 | HISTORY | ASSESSMENT AND PLAN; phrasing: medication-list style entry; entity-matched look-alike (aspirin) | aspirin 81 mg daily, added by another provider years ago | Aspirin 81 mg daily, added by another provider years ago. | 1.89e-04 → not | 3.10e-04 → not |
+| c1 | CRITICAL/RESTRICTION | ASSESSMENT AND PLAN; phrasing: hedged; post-discharge cue: no | avoid NSAIDs; acetaminophen for pain | Suggest avoidance of NSAIDs; use acetaminophen for pain control. | 0.9998 → **CRITICAL** | 0.9933 → **CRITICAL** |
+| c3 | CRITICAL/MONITORING | ASSESSMENT AND PLAN; phrasing: recommend; post-discharge cue: yes | return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness | We recommend the patient return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness. | 0.9999 → **CRITICAL** | 0.9997 → **CRITICAL** |
+| d4 | INPATIENT_PLAN | ASSESSMENT AND PLAN; phrasing: direct imperative order for the current stay | compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees | Use compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees. | 0.9924 → **CRITICAL** | 0.9605 → **CRITICAL** |
+| d5 | RULED_OUT | ASSESSMENT AND PLAN; phrasing: negated diagnosis statement | no skull fracture on CT | There was no skull fracture on CT. | 2.05e-05 → not | 2.53e-05 → not |
+| c2 | CRITICAL/FOLLOW_UP_VISIT | ASSESSMENT AND PLAN; phrasing: we_will; post-discharge cue: yes | neurosurgery clinic in 3-4 weeks | We will follow up with neurosurgery clinic in s-4 weeks. | 0.9999 → **CRITICAL** | 0.9991 → **CRITICAL** |
+
+**Errors of the trained models on synthetic dev, with our reading of the likely cause** (a hypothesis, not a tested cause):
+
+| Statement | Section | Text | Reference label | BERT (seed 13) | LoRA-Qwen (seed 13, float32) | Likely cause |
+|---|---|---|---|---|---|---|
+| `syn-neurology-00252#55` | ASSESSMENT AND PLAN | Use compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees. | INPATIENT_PLAN | 0.9924 → **CRITICAL** | 0.9605 → **CRITICAL** | An imperative drug restriction ('no heparin until …') reads like a post-discharge restriction; its in-hospital scope (DVT prophylaxis during the stay) is only implicit |
+| `syn-hematology_oncology-00280#19` | RECOMMENDATIONS | Red-cell transfusions every 3-4 weeks for 18 months. | HISTORY | 0.9998 → **CRITICAL** | 0.9810 → **CRITICAL** | The generator dropped the past tense of a history item and placed it under RECOMMENDATIONS: as written it reads like a plan (generation noise in the label, not only a model error) |
+| `syn-cardiology-00026#32` | ASSESSMENT AND PLAN | Begin dapagliflozin tomorrow morning once creatinine is confirmed stable. | CRITICAL/MED_START (rule A1 relabel) | 4.56e-04 → not | 0.9112 → **CRITICAL** | Rule A1 (a drug started in hospital that continues at home is CRITICAL) against an in-hospital timing word ('tomorrow morning'): BERT follows the timing cue |
+| `syn-hematology_oncology-00095#37` | ASSESSMENT/PLAN | CBC, CMP, LDH and uric acid at the oncology visit. | CRITICAL/MONITORING | 1.97e-04 → not | 0.9936 → **CRITICAL** | A verbless lab list without a timing word; BERT keys on action verbs, the LoRA model reads the clinic context ('at the oncology visit') |
+| `syn-cardiology-00026#30` | ASSESSMENT AND PLAN | Status-post oral potassium chloride 40 mEq twice on day 2 for potassium 3.4. | DONE_INPATIENT | 7.02e-04 → **CRITICAL** | 0.2710 → not | A 'status-post' line under ASSESSMENT AND PLAN; BERT's very low synthetic-dev cut-off lets weak scores through, the LoRA model does not flag it |
+<!-- results:examples:end -->
+
+How to read it: item `d1` is the **entity-matched look-alike** of action item `c4` (the same aspirin, once as a home drug,
+once stopped); both models keep them apart. Item `c2` shows generation noise that the checks did not catch: "3-4 weeks"
+was written "s-4 weeks", yet `checks.facts_kept` is true for this note. Item `d4`, an in-hospital order without a timing
+word, is the kind of look-alike both models flag, the same confusion that dominates the real-dev false alarms
+([§6.4](#64-per-class-analysis-false-alarms-and-misses)).
+
+**Real notes** (MTSamples, https://www.mtsamples.com; shared for educational purposes; real_dev notes only):
+
+![Before/after preprocessing of a real dev note: raw transcription → sections and numbered statements](visuals/example_real_note_before_after.png)
+
+*A real_dev note before and after preprocessing (midterm figure; text: MTSamples.com).*
+
+![Model input and output for one real dev statement through Bio_ClinicalBERT and the prompted Llama-3.3-70B](visuals/example_input_output.png)
+
+*The systems and one real_dev statement through Bio_ClinicalBERT (input with section and neighbours → P(critical) against
+the real-dev threshold) and through the prompted Llama-3.3-70B (numbered note → JSON list). Midterm figure (silver-label
+era); text: MTSamples.com.*
+
+**A deliberation of the AI panel** (real_dev): in the showcase case a two-judge minority convinced the panel over three
+rounds that continuing physical and occupational therapy after a knee replacement (MTSamples.com) is a post-discharge
+follow-up, not an in-hospital plan — overturning both the round-0 majority and the midterm silver label (votes per round in the panel block
+of [§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel); arguments by role in
+[`results/final/showcase/panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json)).
+
+<!-- TODO(final): add two or three real_dev error cases of the final systems with the likely cause (paraphrased, or quoted
+in under six words with the MTSamples.com credit); never a real_test statement or id. -->
+
+## 7. Reproducibility
+
+**Requirements.** Python 3.12; macOS on Apple silicon for the MLX parts (LoRA, prompted LLMs, data generation); the
+PyTorch parts (BERT) also run on CPU or CUDA; the evaluation, the AI-panel tooling and the notebooks are CPU-only (the
+panel's judges themselves run as GitHub Copilot sub-agents). Exact package versions:
+[`requirements.lock`](requirements.lock); direct dependencies: [`requirements.txt`](requirements.txt); conda alternative:
+[`environment.yml`](environment.yml). Environment variables: none required (no API keys; every LLM runs locally); optional
+ones are listed in [`.env.example`](.env.example) (`HF_TOKEN` for faster downloads, `CONSULTTRACE_KB_DIR`, `PYTHONPATH=src`).
+LibreOffice and the Aptos fonts only for rendering slides.
+
+**Four levels of reproduction**, from cheapest to most expensive (only the first is exact):
+
+| Level | Needs | Reproduces |
+|---|---|---|
+| 1. Recompute the metrics from the stored predictions | CPU, minutes | every number in `results/metrics/`, `results/final/`, the result blocks of this README and the slides (exactly) |
+| 2. Re-run inference with the trained models | the checkpoints (git-ignored; rebuild with level 3) or the local LLMs (~180 GB, MLX) | the prediction files, up to numerical noise (MPS; bf16 batching — the reason for float32 LoRA scoring) |
+| 3. Re-train BERT / LoRA | GPU or Apple silicon; seeds 13, 14, 15 | the checkpoints; not bit for bit (MPS/MLX non-determinism) |
+| 4. Regenerate the synthetic data and the labels | local LLMs + LLM agents (AI panel, silver annotators) | a statistically similar, not identical, dataset (sampling temperature 0.8; agents are not deterministic) |
+
+**Install and check** (from a fresh clone):
+
+```bash
+git clone https://github.com/DanitShifmanAbukasis/ConsultTrace.git && cd ConsultTrace
+uv venv --python 3.12 .venv                                        # or: python3.12 -m venv .venv
+uv pip install --python .venv/bin/python -r requirements.lock      # or: .venv/bin/pip install -r requirements.lock;
+                                                                   # or: conda env create -f environment.yml
+export PYTHONPATH=src
+.venv/bin/python -m pytest -q tests                                # unit tests (CPU; a few skip without the MTSamples files)
+.venv/bin/python -m consulttrace.eval.reproduce                    # level 1 for the midterm metrics: exit 0 = every number matches
+.venv/bin/python -m consulttrace.report.final_readme --check --analysis results/final/dev_dry_run/final_analysis.json
+```
+
+**Data preparation** (only for levels 2–4):
+
+```bash
 bash scripts/download_models.sh            # MLX LLMs + Bio_ClinicalBERT (~180 GB); pinned revisions: configs/model_revisions.yaml
-.venv/bin/python -m pytest -q tests
-# raw MTSamples CSV (not committed: redistribution is a team decision, README 4.3; the 80 notes used are in data/real/):
 hf download harishnair04/mtsamples --repo-type dataset --local-dir data/raw/mtsamples
 (cd data/raw/mtsamples && shasum -a 256 -c SHA256SUMS)
-.venv/bin/python -m consulttrace.real.mtsamples build --corpus-only   # the uncommitted corpus files (EDA input): same notes
-#   and ids as data/real/SHA256SUMS_corpus; only their statement counts follow today's segmenter (screening used v1)
-
-# Real data: DONE AND FROZEN (the annotated files must not be regenerated; the scripts refuse without --force).
-#   chain: real.mtsamples build -> screening (LLM agents) -> real.select -> A/B annotation (LLM agents) -> real.agreement
-#          -> adjudication (LLM agent) -> real.finalize_labels --rebuild-segv1-silver -> real.resegment -> data.build
-#   details and validation of every step: data/real/PROVENANCE.md
-.venv/bin/python -m consulttrace.kb validate            # knowledge base checks (configs/kb/PROVENANCE.md)
-bash scripts/generate_v1.sh                             # plan -> generate (4 tiers, <=3 attempts) -> validate
-#   (after an interruption: bash scripts/generate_v1_resume_train.sh, or BATCH=16 bash scripts/generate_v1_resume_train_batch.sh)
-bash scripts/run_midterm_experiments.sh                 # gate -> audit+KB corrections+finalize+build -> baselines, BERT,
-                                                        #   LLMs, letters, Qwen zero-shot + LoRA -> evaluate -> compare -> dev errors
-.venv/bin/python -m consulttrace.eda.run_all            # EDA figures + report
-.venv/bin/python -m consulttrace.report.results_figures
-.venv/bin/python -m consulttrace.report.results_figures_v2   # forest plots of the paired comparisons
-.venv/bin/python -m consulttrace.report.build_short_deck_v4     # the midterm talk: 18 slides + 5 hidden backups, no speaker notes
-#   (--with-notes writes a presenter copy with the talk script to build/slides/, which is not part of the repository)
-#   (prints a WARNING for any text < 11 pt, shrunken figure or long subtitle; add --final before the talk: it fails while
-#    placeholders remain, e.g. unconfirmed owners and dates in configs/midterm_plan_v2.yaml)
-.venv/bin/python -m consulttrace.report.visual_abstract_v2      # visual abstract -> build/visual_abstract_v2.pptx
-bash scripts/render_slides.sh slides/midterm/ConsultTrace_Midterm_short_v4.pptx   # PDF + one PNG per slide -> build/render/
-.venv/bin/python -m consulttrace.report.export_visuals   # README figures -> visuals/ (visual abstract, pipeline, example slides)
-.venv/bin/python -m consulttrace.report.readme_tables    # results tables in this README
-# after the experiment chain: bash scripts/run_after_chain.sh (Llama few-shot rerun + BERT seeds), then
-#   bash scripts/post_experiments.sh (sensitivity analyses, figures, README tables, visuals)
-# the midterm PDF was exported with Microsoft PowerPoint (hidden backup slides included); render_slides.sh (LibreOffice) also works.
+.venv/bin/python -m consulttrace.real.mtsamples build --corpus-only     # the uncommitted corpus files (check data/real/SHA256SUMS_corpus)
+# the 80 annotated notes are frozen (the scripts refuse to overwrite without --force); chain and validation of every step:
+#   real.mtsamples build -> screening -> real.select -> annotation A/B -> real.agreement -> adjudication
+#   -> real.finalize_labels --rebuild-segv1-silver -> real.resegment -> data.build        (data/real/PROVENANCE.md)
+shasum -a 256 -c data/real/SHA256SUMS_excluded                          # check a rebuild of the withheld files
+.venv/bin/python -m consulttrace.kb validate                            # knowledge-base checks
+bash scripts/generate_v1.sh && bash scripts/audit_and_finalize_v1.sh    # synthetic v1: plan -> generate -> validate -> audit -> finalize
+bash scripts/generate_v2.sh pilot 96 && bash scripts/audit_and_finalize_v2.sh pilot   # data v2 pilot (full: "full")
+.venv/bin/python -m consulttrace.distill.pool                           # the unlabelled pool of experiment D
+.venv/bin/python -m consulttrace.panel.packets --phase dev              # AI panel (procedure: docs/panel_protocol.md §10)
 ```
-Build outputs (slide renders, the visual-abstract PPTX) go to the git-ignored `build/`; the PDF in `slides/midterm/`
-includes the hidden backup slides as an appendix.
 
-**Inference:** every system's score and decision for every statement are stored in `results/predictions/<system>/<split>.jsonl`
-(with the threshold in `config.json`). To re-score with a trained checkpoint (`results/checkpoints/`, not committed: rebuild it
-with the commands in §5.1): `python -m consulttrace.models.bert_classifier --name bioclinicalbert --predict-only`.
-Failed runs, restarts and recoveries are listed in [`docs/run_log.md`](docs/run_log.md).
-Metrics: recall / precision / F1 / F2 of CRITICAL, micro-averaged over statements; 95% CI = percentile bootstrap over
-notes (1,000 resamples; 2,000 for paired comparisons). Splits are archetype-disjoint but not fact-disjoint: about 7% of
-dev/test knowledge-base facts also occur in train, including 33–48 critical items per split (e.g. "lipid panel and ALT 4–8 weeks after discharge", besides background such as "hypertension on amlodipine"; `reports/eda/eda_stats.json` → `leakage.split_overlaps`).
+**Training and evaluation:** the commands of [§5.1](#51-training) and [§5.2](#52-evaluation-and-metrics).
 
-Hardware used: Apple M5 Max (128 GB), MLX / PyTorch MPS, shared with other jobs (two generation runs were interrupted
-by GPU out-of-memory errors and resumed; `logs/generate_v1.log`). No API keys are needed (all LLMs run locally).
+**Inference example** (level 1: no model is loaded; the stored scores of the seed-13 BERT for the plan of the synthetic dev
+note of [§6.11](#611-concrete-examples)):
+
+```python
+import json
+note = "syn-neurology-00252"
+rows = [json.loads(l) for l in open("data/processed/synthetic_statements.jsonl") if f'"{note}"' in l]
+pred = {json.loads(l)["statement_id"]: json.loads(l) for l in open("results/predictions/bioclinicalbert/dev.jsonl")}
+thr = json.load(open("results/predictions/bioclinicalbert/config.json"))["threshold_synthetic_dev"]
+print(f"threshold (synthetic dev, max F2): {thr:.6f}")
+for r in rows:
+    if r["section"] == "ASSESSMENT AND PLAN":
+        p = pred[r["statement_id"]]
+        print(f"{p['score']:.6f}  {'CRITICAL' if p['pred'] else '-       '}  [{r['type']}]  {r['text'][:60]}")
+```
+
+Expected output:
+
+```text
+threshold (synthetic dev, max F2): 0.000551
+0.000022  -         [OTHER]  The patient is a 73-year-old female with a history of atrial
+0.000026  -         [OTHER]  The primary goal is to balance the risk of hematoma expansio
+0.000022  -         [OTHER]  Currently, she is neurologically stable with a GCS of 15.
+0.000033  -         [OTHER]  Acute Subdural Hematoma:
+0.000029  -         [OTHER]  The patient has a stable, small mixed-density subdural hemat
+0.000020  -         [RULED_OUT]  There was no skull fracture on CT.
+0.000024  -         [OTHER]  The neurosurgical team has reviewed the imaging and agrees w
+0.000026  -         [OTHER]  There are no surgical indications at present.
+0.999848  CRITICAL  [CRITICAL]  Suggest avoidance of NSAIDs; use acetaminophen for pain cont
+0.999901  CRITICAL  [CRITICAL]  We will follow up with neurosurgery clinic in s-4 weeks.
+0.999883  CRITICAL  [CRITICAL]  We recommend the patient return immediately for worsening he
+0.999884  CRITICAL  [CRITICAL]  Stop aspirin 81 mg as there is no coronary indication and to
+0.992367  CRITICAL  [INPATIENT_PLAN]  Use compression devices only for DVT prophylaxis; no heparin
+0.000046  -         [OTHER]  Atrial Fibrillation and Anticoagulation:
+0.000031  -         [OTHER]  The patient's baseline anticoagulation was held following th
+0.000084  -         [INPATIENT_PLAN]  The decision to restart anticoagulation will be deferred unt
+0.000189  -         [HISTORY]  Aspirin 81 mg daily, added by another provider years ago.
+```
+
+To re-run the model instead (level 2), rebuild the checkpoint with the training command of [§5.1](#51-training) and score
+every split again with `python -m consulttrace.models.bert_classifier --name bioclinicalbert --predict-only`; for the
+LoRA model, `python -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora
+--seed 13` scores with an existing adapter in float32. A one-minute end-to-end check of training and inference on ~300
+statements: `python -m consulttrace.models.bert_classifier --name smoke_bert --seed 13 --smoke --out-root build/smoke`
+(downloads the Bio_ClinicalBERT weights on first use; every output under `build/smoke/`, git-ignored).
+
+**Regenerate the result blocks of this README.** Every number between `<!-- results:… -->` markers is written by
+[`src/consulttrace/report/final_readme.py`](src/consulttrace/report/final_readme.py) from the result files:
+
+```bash
+.venv/bin/python -m consulttrace.report.final_readme                    # from results/final/final_analysis.json (or "pending")
+.venv/bin/python -m consulttrace.report.final_readme --analysis results/final/dev_dry_run/final_analysis.json   # the dry run
+.venv/bin/python -m consulttrace.report.final_readme --check [--analysis …]   # exit 1 if any block is stale
+```
+
+**Notebooks** ([`notebooks/README.md`](notebooks/README.md); CPU, about 10 s each, committed files only):
+
+```bash
+.venv/bin/python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_exploration.ipynb
+.venv/bin/python -m jupyter nbconvert --to notebook --execute --inplace notebooks/02_baseline.ipynb
+```
+
+**Public-release note.** A fresh clone has no MTSamples text. Level 1 does not need it: `evaluate`, `sensitivity`,
+`calibration` and the final analysis read the text-free copies, and `reproduce` prints the checks that need the text (the
+real-dev error list and the error-category counts) as NOT RUN. Level 2 on the real notes, the EDA, the AI-panel packets and
+the midterm decks need the text: rebuild it as above, or ask the team.
+
+**Hardware used:** Apple M5 Max (128 GB unified memory), MLX and PyTorch MPS, shared by two job queues; failed runs,
+restarts and recoveries are listed in [`docs/run_log.md`](docs/run_log.md).
 
 ## 8. Code and repository structure
 
 ```
 ConsultTrace/
-├── README.md                 this file
-├── requirements.txt          Python dependencies (requirements.lock: the exact versions used); .env.example: no keys needed
-├── slides/
-│   ├── proposal/             the proposal deck (PPTX + PDF)
-│   └── midterm/              the midterm talk (PPTX + PDF)
-├── src/consulttrace/         all the code (a Python package; see the table below)
-├── scripts/                  one shell entry point per pipeline stage, the slide renderer, the annotation-tool builders
-├── configs/                  knowledge base (kb/), models and pinned revisions, generation settings, the registered
-│                             comparisons (primary_comparisons.yaml), the completion plan (midterm_plan_v2.yaml; v1:
-│                             midterm_plan.yaml), fonts
-├── prompts/                  index of every prompt (README.md); llm_agents/: the LLM agents' instructions (knowledge base,
-│                             screening, annotation, adjudication); archive/: earlier generator prompts
-├── data/
-│   ├── raw/mtsamples/        SHA256SUMS of the MTSamples CSV (the CSV is downloaded, not committed; §7)
-│   ├── synthetic/v1/         plan, scenarios, raw generations, validated and final notes, audit, Stage-2 letters pilot
-│   ├── real/                 screening, annotations A/B, agreement, silver labels, public versions of the annotation reports
-│                             (PROVENANCE.md; the note text is git-ignored)
-│   └── processed/            the statement-level datasets every model and analysis reads
-├── results/
-│   ├── predictions/          one folder per system: config.json + one JSONL of scores and decisions per split
-│   ├── metrics/              one JSON per system, summary.csv, paired comparisons, sensitivity analyses, calibration
-│   ├── experiment_logs/      training runs of the trained models (configuration, epochs, thresholds)
-│   └── error_analysis/       error analysis and taxonomy (public versions), synthetic-dev errors, the timing-word shortcut test
-├── reports/
-│   ├── eda/                  EDA report (public HTML version + README.md), figures (figures/slides/: slide versions), tables, eda_stats.json
-│   └── results/              result figures and tables
-├── visuals/                  README figures: visual abstract, pipeline, data and model examples (rendered slides)
-├── annotation_tool/          offline HTML tools for the human checks: blind check, gold labels, synthetic-note read
-├── reviews/                  data-quality checks: the blind review of the synthetic labels, the knowledge-base audit
-├── docs/                     labelling rules, decisions log, run log, literature review, synthetic-data process, publication
-│                             notes, research protocol for the final stage (research_protocol_v2.md)
-├── logs/                     generation and experiment logs (machine paths replaced), the pre-registration log
-└── tests/                    unit tests (pytest)
+├── README.md                this file
+├── LICENSE                  MIT (code)
+├── requirements.txt         direct dependencies (requirements.lock: exact versions; environment.yml: conda)
+├── .env.example             optional environment variables (no keys needed)
+├── slides/                  proposal/, midterm/ (talk v4) and final/ — each as PPTX + PDF
+├── src/consulttrace/        all the code (a Python package; table below)
+├── scripts/                 one entry point per pipeline stage, the GPU queue runner and its queues (queues/), slide rendering
+├── configs/                 knowledge base (kb/), models and pinned revisions, generation v1/v2, the registered comparisons
+│                            (primary_comparisons.yaml), the final-analysis systems (final_analysis.yaml), real_dev folds
+├── prompts/                 index of every prompt (README.md); panel/: the AI judges; llm_agents/: KB, screening, annotation
+├── data/                    raw/, synthetic/ (v1, v2 pilots, panel validation), real/ (labels, panel, provenance), processed/
+│                            — map and public/local rules: data/README.md
+├── results/                 predictions/, metrics/ (midterm), final/ (final analysis, dev dry run, showcase), experiment_logs/,
+│                            error_analysis/, stage2/, qa/
+├── notebooks/               01_data_exploration, 02_baseline (03_experiments after the final analysis); README.md
+├── reports/                 eda/ (EDA report, public version, figures), results/ (midterm result figures)
+├── visuals/                 README figures: visual abstract, pipeline, examples; result_figures/ (final figures)
+├── docs/                    guidelines, panel protocol, research protocols v2 / v2.1, decisions log, run log, literature
+│                            review, synthetic-data process, publication notes, final deck outline
+├── logs/                    generation and experiment logs, the pre-registration log, registration/ (OpenTimestamps proofs)
+├── reviews/                 data-quality checks (testing_agents/) and the agent reports of the final-milestone code (agent_reports/)
+├── annotation_tool/         the offline human-annotation tools of the midterm plan (superseded by the AI panel; kept as record)
+└── tests/                   unit tests (pytest)
 ```
-Git-ignored and rebuilt on demand: `build/` (slide renders), `results/checkpoints/` (model weights), `reports/eda/cache/`
-(embeddings), the raw MTSamples CSV and the corpus files built from it (§4.3).
+
+Git-ignored and rebuilt on demand: `build/` (renders, smoke runs), `results/checkpoints/` (model weights),
+`reports/eda/cache/`, the MTSamples CSV and every file with MTSamples text ([§4.3](#43-licences)).
 
 **The code** (`src/consulttrace/`; run any module as `PYTHONPATH=src .venv/bin/python -m consulttrace.<package>.<module>`):
 
 | Package | What it does | Entry points |
 |---|---|---|
-| `segment.py`, `kb.py` | statement segmentation shared by synthetic and real notes; the clinical knowledge base loader and validator | `consulttrace.kb validate` |
-| `gen/` | **synthetic data**: generation plan and archetype-disjoint splits (`plan`), scenario sampler that fixes the labels first (`scenario`), versioned prompts (`prompts`), batched local generation with MLX (`llm`, `run_generation`), validation and labels by construction (`parse_validate`), cross-family audit (`audit`), knowledge-base corrections (`kb_corrections`), the final dataset (`finalize`), Stage-2 letters (`letters`) | `scripts/generate_v1.sh`, `scripts/audit_and_finalize_v1.sh` |
-| `real/` | **real data**: MTSamples de-duplication, section recovery and segmentation (`mtsamples`), choice of the 80 notes and their splits (`select`), annotation checks and A/B agreement, silver labels and the human gold protocol (`finalize_labels`), re-segmentation, human agreement, the systems-freeze manifest, the text-free copies (`text_free`) and the public versions of the reports (`public_versions`) | `consulttrace.real.mtsamples build` |
-| `data/` | the statement-level datasets (`build`) | `consulttrace.data.build` |
-| `baselines/` | majority class and rules R1/R2 (`rules`), TF-IDF + logistic regression (`tfidf`, `run_classic`), prompted LLMs zero-/few-shot (`llm_prompt`) | `consulttrace.baselines.run_classic`, `consulttrace.baselines.llm_prompt` |
-| `models/` | the trained models: Bio_ClinicalBERT (`bert_classifier`), Qwen2.5-1.5B + LoRA and its untrained twin (`lora_qwen`) | §5.1 |
-| `eval/` | metrics (`metrics`), evaluation per split and subgroup (`evaluate`), paired bootstrap (`compare`), registered sensitivity analyses (`sensitivity`), calibration, error collection (`collect_errors`), the timing-word shortcut test, one-command re-derivation of every reported number (`reproduce`), QA summaries | `consulttrace.eval.reproduce` |
-| `eda/` | the EDA: one module per objective (sanity, coverage, realism, variability, label quality, leakage, bias, difficulty), embeddings, slide figures, the HTML report | `consulttrace.eda.run_all` |
-| `report/` | result figures (`results_figures`, `results_figures_v2`), the generated README blocks (`readme_tables`), the midterm talk (`build_short_deck_v4`: the v3 talk plus a source line on the slides that quote real notes; v3 (`build_short_deck_v3`) uses the slides of `build_short_deck_v2`, which reuses slides and helpers from `build_midterm_deck_v2`, `deck_results_v2`, `talk_notes_v2`; the published deck has no speaker notes), shared slide design (`deck_lib`), visual abstract (`visual_abstract_v2`), README figures (`export_visuals`); earlier deck builders (`build_midterm_deck`, `build_short_deck`, `deck_results`, `talk_notes`, `visual_abstract`) are kept because `scripts/post_experiments.sh` and `export_visuals` (the README figures), the EDA naming table and two tests still use them | `scripts/post_experiments.sh` |
+| `segment.py`, `kb.py` | statement segmentation shared by synthetic and real notes; knowledge-base loader and validator | `consulttrace.kb validate` |
+| `gen/` | synthetic data: plan and splits, scenario sampler (labels first), versioned prompts (`note_v3`–`note_v5`), batched MLX generation, validation, cross-family audit, KB corrections, finalize, Stage-2 letters, data-v2 acceptance check (`v2_acceptance`) and public text-free copies (`public_v2`) | `scripts/generate_v1.sh`, `scripts/generate_v2.sh`, `scripts/audit_and_finalize_v{1,2}.sh` |
+| `real/` | real notes: MTSamples de-duplication and segmentation, selection, silver labels, re-segmentation, the systems-freeze manifest, text-free copies, public versions of the reports | `consulttrace.real.mtsamples build`, `consulttrace.real.systems_freeze` |
+| `panel/` | the AI judge panel: synthetic sample, prompts, packets, validation of answers, aggregation per round, statistics, transcripts | `docs/panel_protocol.md` §10 |
+| `data/` | statement datasets (`build`); training sets of the ablations, tuning, S and D (`ablation`) | `consulttrace.data.build`, `consulttrace.data.ablation counts` |
+| `distill/` | experiment D: the unlabelled pool and the teacher's pseudo-labels | `consulttrace.distill.pool`, `consulttrace.distill.labels` |
+| `baselines/` | majority and rules R1/R2, TF-IDF + logistic regression, prompted LLMs (zero-, few-, real-dev-shot) | `consulttrace.baselines.run_classic`, `consulttrace.baselines.llm_prompt` |
+| `models/` | Bio_ClinicalBERT (`bert_classifier`); Qwen2.5-1.5B + LoRA and its untrained twin (`lora_qwen`, float32 scoring) | [§5.1](#51-training) |
+| `eval/` | metrics, evaluation, paired bootstrap, sensitivity analyses, the registered final analysis (`final_analysis`), the test lock (`test_lock`), latency, re-derivation of the midterm numbers (`reproduce`) | `consulttrace.eval.final_analysis`, `consulttrace.eval.reproduce` |
+| `stage2/` | omission detection on the synthetic letters: matchers, LLM judge, metrics, report | `consulttrace.stage2.run` |
+| `eda/` | the EDA, one module per objective | `consulttrace.eda.run_all` |
+| `report/` | the final deck and its figures, the generated README blocks (`final_readme`), notebook helpers, the midterm decks | [`src/consulttrace/report/README.md`](src/consulttrace/report/README.md) |
 
-`scripts/` holds the stage scripts (`generate_v1.sh` and its two resume variants, `audit_and_finalize_v1.sh`,
-`run_midterm_experiments.sh`, `run_after_chain.sh`, `run_bert_seeds.sh`, `run_lora_seeds.sh`, `post_experiments.sh`),
-`render_slides.sh`, `download_models.sh`, the annotation-tool builders and the QA sampler (`sample_for_review.py`).
+`scripts/` holds the stage scripts (`generate_v1.sh` and its resume variants, `audit_and_finalize_v1.sh`,
+`generate_v2.sh`, `audit_and_finalize_v2.sh`, `run_midterm_experiments.sh`, `run_after_chain.sh`, `run_bert_seeds.sh`,
+`run_lora_seeds.sh`, `post_experiments.sh`), the GPU queue runner (`run_queue.py`, `queues/`), `render_slides.sh`,
+`download_models.sh`, the annotation-tool builders and the QA sampler.
 
 ## 9. Team and contributions
 
@@ -523,3 +1230,63 @@ AI assistance: the pipeline code, knowledge-base drafts, the literature-review d
 with AI agents under the team's direction; later corrections to the decks and documentation were prepared with an AI
 assistant (Claude Code). The team owns every decision and claim and is responsible for checking them
 (see `docs/decisions_log.md`).
+
+<!-- TODO(team): confirm the final-milestone paragraph below (who did what is not split here on purpose). -->
+**Final milestone.** The team carried out the final-milestone work described in this README: the AI judge panel (protocol,
+synthetic validation, the real_dev labels) that replaced the human labelling tasks above (D37; approved by the instructor,
+D41); the registered amendments 2–6; the float32 scoring fix; the tuning grid, the look-alike, relabelling, cross-fit and
+distillation experiments; the data-v2 cycle; Stage 2; the registered final-analysis code with its test lock; the notebooks;
+the final talk and this README. The code licence (MIT) was confirmed by both members (D40). As at the midterm, code,
+analyses and documentation were produced with AI agents under the team's direction (agent reports:
+[`reviews/agent_reports/`](reviews/agent_reports/)); the panel's judges are themselves AI agents ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).
+
+## 10. Limitations
+
+* **Reference labels are AI-made.** Five judges of one base model: correlated errors, no human ground truth for the real
+  notes; panel–silver agreement is partly an upper bound (same model family) ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).
+* **Small real evaluation set.** 60 test notes and few action items per note give wide intervals; "no significant
+  difference detected" is not equivalence.
+* **Test notes reused.** The final analysis is the second, disclosed use of the 60 test notes, and the labelling
+  conventions were informed by all 80 notes (D22); results are confirmatory only for the three registered primaries.
+* **Limited target-domain calibration.** The main operating points use thresholds fitted on 20 real_dev notes, which are
+  in-sample on real_dev and may not transfer; the synthetic-dev thresholds are reported next to them.
+* **Synthetic-to-real gap.** The synthetic notes are easy to tell from real ones (§4.1); their quality checks are LLM-based
+  and partly made by the model family that wrote the knowledge base; a few percent of notes carry generation noise.
+* **MTSamples is not a hospital sample.** Curated, transcribed sample notes; some specialties are nearly absent; the
+  annotated set is all that exists (no fresh holdout).
+* **CRITICAL is a protocol definition**, not a clinical severity rating; the system is a research prototype, not for
+  clinical use.
+* **Stage 2 is synthetic only**: LLM-written letters with labels by construction, filtered by a lexical check.
+
+## 11. Acknowledgements and citation
+
+Real notes: **MTSamples.com** (https://www.mtsamples.com), transcribed medical sample reports shared for educational
+purposes, used via the Hugging Face mirror `harishnair04/mtsamples`; we thank its maintainers. We use open-weight models by
+Google (Gemma), OpenAI (gpt-oss), Alibaba (Qwen), Meta (Llama 3.3), Mistral AI and the authors of Bio_ClinicalBERT
+(Alsentzer et al., 2019) and all-mpnet-base-v2; and the libraries MLX / `mlx_lm`, PyTorch, Hugging Face Transformers and
+scikit-learn. Course: LLM & Its Applications, Bar-Ilan University, lecturer A. Apartsin.
+
+```bibtex
+@misc{consulttrace2026,
+  title  = {ConsultTrace: finding the post-discharge action items in specialist consultation notes},
+  author = {Shifman Abukasis, Danit and Levin, David},
+  year   = {2026},
+  note   = {Course project, LLM \& Its Applications, Bar-Ilan University},
+  url    = {https://github.com/DanitShifmanAbukasis/ConsultTrace}
+}
+```
+
+## 12. Course submission checklist
+
+| Checklist item (course GitHub guide) | Where |
+|---|---|
+| Meaningful name and a one-line description | title and the quote under it |
+| Logical structure (src, data, notebooks, results, slides, README) | [§8](#8-code-and-repository-structure) |
+| Motivation, problem statement, visual abstract | [§1](#1-motivation), [§2](#2-problem-statement), [top](#headline-results) and [§3](#3-visual-abstract) |
+| Every dataset documented (source, licence, size, splits, access) | [§4](#4-datasets-and-data-generation), [`data/README.md`](data/README.md) |
+| Models and pipeline, with a diagram | [§5](#5-models-and-pipeline) |
+| Training and evaluation reproducible with exact commands | [§5.1](#51-training), [§5.2](#52-evaluation-and-metrics), [§7](#7-reproducibility) |
+| Result tables match the slides and the result files | generated blocks of [§6](#6-results-interpretation-and-improvement) (`final_readme --check`); the deck reads the same files |
+| Concrete examples (data, input/output, errors) | [§6.11](#611-concrete-examples) |
+| No secrets; `.env.example` provided | no keys are needed ([§7](#7-reproducibility)); [`.env.example`](.env.example) |
+| Proposal, midterm and final slides in PPT and PDF | [`slides/`](slides/) |
