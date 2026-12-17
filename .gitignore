@@ -81,3 +81,8 @@ data/real/panel/*/*
 !data/real/panel/*/final/
 # statement files built from the panel labels repeat the MTSamples statement text (like real_statements_silver.jsonl)
 data/processed/real_statements_panel*.jsonl
+
+# data v2: the scenario plan carries MTSamples style-exemplar excerpts (style_exemplars[].text); a text-free copy is published
+# instead (data/synthetic/v2/scenarios_public.jsonl). Raw generation records stay local until checked for exemplar text.
+data/synthetic/v2/scenarios.jsonl
+data/synthetic/v2/raw/
