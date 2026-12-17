@@ -1,0 +1,15 @@
+{
+ "what": "leakage check: v2 style-exemplar pool (configs/generation_v2.yaml style_exemplars) vs the 60 real_test notes (note text only; no labels read)",
+ "date": "2026-12-17",
+ "pool": {"source_notes": 46, "excerpts": 65, "pool_sha1": "a6923c78e9ba"},
+ "built_in_check": "prompts.build_exemplar_pool drops pool notes with word 5-gram Jaccard >= 0.5 to any real_dev note (max observed 0.0175)",
+ "added_check": {
+  "max_jaccard_source_note_vs_real_test_note": 0.093,
+  "max_jaccard_pair": ["mts-3430", "mts-2548"],
+  "max_excerpt_5gram_containment_in_a_real_test_note": 0.167,
+  "max_containment_pair": ["mts-4186:x1", "mts-4267"],
+  "shared_span_of_that_pair": "a stock opening phrase (patient age/sex/admission template), 10 words",
+  "threshold_for_near_duplicate": 0.5
+ },
+ "verdict": "no near-duplicate of a real_test note among the exemplar sources; no test content enters the v2 generation prompts"
+}
