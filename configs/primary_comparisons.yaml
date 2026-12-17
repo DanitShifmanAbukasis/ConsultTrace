@@ -124,7 +124,7 @@ final_analysis_amendment_4:
   synthetic_validation: "30 synthetic notes, 952 statements: round-0 Fleiss kappa 0.987 (6-way) / 0.998 (binary), 98.4% unanimous; the 15 disputes resolved by consensus in rounds 1-3; final panel labels vs dataset labels: CRITICAL recall 0.990, precision 0.915, F1 0.951, kappa binary 0.945 (data/synthetic/panel_validation/final/stats.json)"
   real_phases: "5 notes per packet (real_dev: 4 packets; real_test: 12 packets), 5 judges per packet, same launch messages; judges are GitHub Copilot sub-agents running an Anthropic Claude model (the platform default; the exact version is not exposed to the agents), each a fresh instance per packet and round"
 final_analysis_amendment_5:
-  registered: "2026-12-17 13:45 IST (exact time in logs/preregistration.log); after the real_dev panel labels were frozen (13:12:35); before any distillation-pool label, the systems freeze and any real_test panel label; code commit f7d50f3"
+  registered: "2026-12-17 13:23:50 IST (logs/preregistration.log); after the real_dev panel labels were frozen (13:12:35); before any distillation-pool label, the systems freeze and any real_test panel label; code commit f7d50f3"
   D_llm_distillation:
     status: "exploratory secondary (95% CIs, same note-level paired bootstrap), like S and R; never changes a primary decision"
     question: "Does adding unlabelled real consults, labelled by the prompted LLM, to the synthetic training data close the gap between the trained classifier and its prompted teacher on real notes?"
