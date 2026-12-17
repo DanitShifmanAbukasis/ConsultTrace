@@ -8,6 +8,8 @@ import re
 
 import pytest
 
+pytest.importorskip("mlx", reason="the prompted-LLM baseline imports MLX (Apple silicon only)")
+
 from consulttrace.baselines import llm_prompt as lp
 from consulttrace.baselines import reparse_llm
 from consulttrace.eval import latency as L
