@@ -1,0 +1,34 @@
+{
+ "overall": {
+  "kb_relabelled_statements": 0,
+  "kb_relabelled_notes": 0,
+  "audit_planted_items_judged": 984,
+  "audit_planted_items_judged:noncritical": 715,
+  "audit_planted_items_judged:critical": 269,
+  "keep": 86,
+  "audit_binary_disagreement_items": 9,
+  "audit_binary_disagreement_items:critical": 7,
+  "flag:audit_binary_disagreement": 8,
+  "flag:distractor_type_mismatch": 19,
+  "exclude": 10,
+  "excluded:validation": 8,
+  "repaired_notes": 5,
+  "deleted_sentences": 5,
+  "relabelled_inpatient_plan": 10,
+  "audit_binary_disagreement_items:noncritical": 2,
+  "audit_unparseable:gemma-4-26b-a4b": 5,
+  "flag:audit_unparseable": 5,
+  "excluded:unplanted_critical": 2,
+  "no_audit_record": 0
+ },
+ "by_generator": {
+  "gemma-4-26b-a4b": {
+   "keep": 44,
+   "exclude": 4
+  },
+  "gpt-oss-120b": {
+   "keep": 42,
+   "exclude": 6
+  }
+ }
+}
