@@ -14,6 +14,9 @@ invariance_bf16 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name in
 invariance_fp32 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name invariance_fp32 --adapter-from qwen2.5-1.5b_lora --invariance-check 200 --seed 13 --score-dtype float32
 # Registered system (amendment 1): Llama-3.3-70B with the two registered real_dev notes (+ frozen panel labels) as examples
 llama_realdevshot | .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode realdev_shot --shot-labels data/processed/real_statements_panel_dev.jsonl --data data/processed/real_statements_silver.jsonl --splits real_dev,real_test --name llm_llama70b_realdevshot --batch-size 2
+# Data v2, second pilot (amendment 6: revision 1 = prompt note_v5), the same 96 scenarios; the pilot rule decides
+v2_pilot2_gen | GPU_WAIT=60 BATCH=16 bash scripts/generate_v2.sh pilot 96
+v2_pilot2_audit | GPU_WAIT=60 bash scripts/audit_and_finalize_v2.sh pilot
 # D (amendment 5): teacher = Llama-3.3-70B zero-shot (registered prompt) on the 113 pool notes, then pseudo-label conversion
 llama_teacher_pool | .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode zero --data data/processed/pool_statements.jsonl --splits pool --name llama70b_zero_pool --out-root data/real/distill/teacher --batch-size 8
 distill_labels | .venv/bin/python -u -m consulttrace.distill.labels --teacher-dir data/real/distill/teacher/llama70b_zero_pool
