@@ -1,0 +1,33 @@
+system,label,kind,available,real_dev,real_dev_by_fold,real_test_applied,synthetic_dev,synthetic_dev_config,synthetic_dev_note,reason
+lora,"Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15",ensemble,True,0.058910331300770245,,,0.37776117952307686,,,
+lora_twin,Qwen2.5-1.5B zero-shot yes/no (matched twin),scored,True,0.28229665756225586,,,0.39182764291763306,0.39182764291763306,,
+bert,"Bio_ClinicalBERT (v1), seed ensemble 13-15",ensemble,True,0.0001291952818670931,,,0.0027560898840116956,,,
+llama,Llama-3.3-70B zero-shot,pred_only,True,,,,,,,
+gptoss,gpt-oss-120B zero-shot,pred_only,True,,,,,,,
+llama_realdev_shot,"Llama-3.3-70B, 2 real_dev notes as worked examples",pred_only,True,,,,,,,
+lora_lookalikes_with,"LoRA, with look-alikes (matched arm), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_Lwith_v1_s13@realdev', 'lora_Lwith_v1_s14@realdev', 'lora_Lwith_v1_s15@realdev']"
+lora_lookalikes_without,"LoRA, without look-alikes (matched arm), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_Lwithout_v1_s13@realdev', 'lora_Lwithout_v1_s14@realdev', 'lora_Lwithout_v1_s15@realdev']"
+bert_lookalikes_with,"BERT, with look-alikes (matched arm), seed ensemble",ensemble,True,0.001969315499688188,,,0.004271160112693906,,,
+bert_lookalikes_without,"BERT, without look-alikes (matched arm), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']"
+bert_T1,"BERT-T1 (label smoothing 0.1), seed ensemble",ensemble,True,0.33814286192258197,,,0.3666008412837982,,,
+bert_T2,"BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble",ensemble,True,0.0003519568272167817,,,0.0008674479953090971,,,
+lora_T1,"LoRA-T1 (2 epochs), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']"
+lora_T2,"LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_T2os_v1_s13@realdev', 'lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']"
+bert_S,"BERT + real_dev notes (S), 2-fold cross-fit",crossfit,False,,,,,,,"prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']"
+lora_S,"LoRA + real_dev notes (S), 2-fold cross-fit",crossfit,False,,,,,,,"prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']"
+bert_R0,BERT R0 (full training set = v1 seeds),ensemble,True,0.0001291952818670931,,,0.0027560898840116956,,,
+bert_R1,BERT R1 (without the A1-relabelled positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']"
+bert_R2,BERT R2 (without random positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['bert_R2_s13@realdev', 'bert_R2_s14@realdev', 'bert_R2_s15@realdev']"
+lora_R0,"LoRA R0 (full training set = v1 adapters, float32 scores)",ensemble,True,0.058910331300770245,,,0.37776117952307686,,,
+lora_R1,LoRA R1 (without the A1-relabelled positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_R1_s13@realdev', 'lora_R1_s14@realdev', 'lora_R1_s15@realdev']"
+lora_R2,LoRA R2 (without random positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_R2_s13@realdev', 'lora_R2_s14@realdev', 'lora_R2_s15@realdev']"
+bert_D,"BERT + Llama-labelled unlabelled real consults (D), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']"
+lora_D,"LoRA + Llama-labelled unlabelled real consults (D), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']"
+bert_s13,"BERT v1, seed 13",scored,True,0.00012080804299330339,,,0.0005508827161975205,0.0005508827161975205,,
+bert_s14,"BERT v1, seed 14",scored,True,6.224738172022626e-05,,,0.0006456031114794314,0.0006456031114794314,,
+bert_s15,"BERT v1, seed 15",scored,True,9.589315595803782e-05,,,0.0006787856691516936,0.0006787856691516936,,
+lora_s13,"LoRA v1, seed 13 (float32 scores)",scored,True,0.025326073169708252,,,0.7307933568954468,0.7307933568954468,,
+lora_s14,"LoRA v1, seed 14 (float32 scores)",scored,True,0.02565750665962696,,,0.5403422117233276,0.5403422117233276,,
+lora_s15,"LoRA v1, seed 15 (float32 scores)",scored,True,0.006206728518009186,,,0.08738615363836288,0.08738615363836288,,
+bert_best,"BERT, final variant (= bert_T1)",ensemble,True,0.33814286192258197,,,0.3666008412837982,,,
+lora_best,"LoRA, final variant (= lora)",ensemble,True,0.058910331300770245,,,0.37776117952307686,,,
