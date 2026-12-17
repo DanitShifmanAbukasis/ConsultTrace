@@ -1,0 +1,1 @@
+{"statement_id": "syn-neurology-00265#47", "label": "INPATIENT_PLAN", "subtype": null, "changed": false, "argument": "Strongest counter: it records a dose already given (DONE_INPATIENT); A1 allows either. But no past-tense verb, it is written as an order in the plan, and #41's 'tonight' puts the night ahead. §4 rules 4 and 6: overnight scope, IV bolus → INPATIENT_PLAN."}
