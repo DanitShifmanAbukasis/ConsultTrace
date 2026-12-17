@@ -2,7 +2,7 @@
  "schema_version": 1,
  "what": "ConsultTrace final analysis — DEV DRY RUN (in-sample, real_dev only)",
  "mode": "dev_dry_run",
- "created": "2026-12-17T18:44:59+02:00",
+ "created": "2026-12-17T23:41:53+02:00",
  "registered": "configs/primary_comparisons.yaml: final_analysis + final_analysis_amendment_1 (reference labels: 5-judge AI panel)",
  "evaluation_split": "real_dev",
  "in_sample": true,
@@ -27,9 +27,9 @@
  "inputs": {
   "config": {
    "path": "configs/final_analysis.yaml",
-   "sha256": "76939aec8a13459ec96fc2a67a6f49cf3c7bb08a92fce5f2265a857dac1c3097"
+   "sha256": "928836cb85d82357bce7b7aa7621dbf8f2ebc2eddf0102a723021b74b4304bfb"
   },
-  "git_head": "56a0c4a360713623cdc088833d3b84e5becb527f",
+  "git_head": "369011b4398a6c0e393df2b39bd608fecebac1a8",
   "labels": {
    "dev": {
     "set": "panel_dev",
@@ -95,6 +95,12 @@
    "results/predictions/bert_Lwith_v1_s14@realdev/real_dev.jsonl": "db188b60da47219a4048ae2a1f333e0da523689cfb94813cc602e93617ece796",
    "results/predictions/bert_Lwith_v1_s15/dev.jsonl": "74449db791bc921b558518c993e08d9f2833de951f23caabb4148b18674dba0b",
    "results/predictions/bert_Lwith_v1_s15@realdev/real_dev.jsonl": "1960b7d56b54c334f7880e8e916c18cf372b88e4dbf13e954d170109fba0c5b6",
+   "results/predictions/bert_Lwithout_v1_s13/dev.jsonl": "d0fc92db766f4bbdbd6d62cb9b68f9941cd1dbf5f9bf60d2155d379ab944a03f",
+   "results/predictions/bert_Lwithout_v1_s13@realdev/real_dev.jsonl": "bb9c4b0509552b8b8969e7328c340efbad5200fd8d8d48f1507bb3c01a103b17",
+   "results/predictions/bert_Lwithout_v1_s14/dev.jsonl": "1275d454661361ce8296f76feb759b52813fec98ac41f68f7ef56b4958df805f",
+   "results/predictions/bert_Lwithout_v1_s14@realdev/real_dev.jsonl": "0dd6b9f106c95bd1db2b3eac6132b331e7a789951d8dc72cae73f9146671f155",
+   "results/predictions/bert_Lwithout_v1_s15/dev.jsonl": "253724e6569594ef4b1f85fc0326976130fbaa10f02824b331baf1b1dc0649c4",
+   "results/predictions/bert_Lwithout_v1_s15@realdev/real_dev.jsonl": "bd2242fbbb7cb701caf0f98736a6cda2ea1fae2b31c247a4884888a13092b375",
    "results/predictions/bert_T1ls_v1_s13/dev.jsonl": "be3442995449e742e0790ff5f5699bfb17a072c72ef44c999d470ff40ab758a5",
    "results/predictions/bert_T1ls_v1_s13@realdev/real_dev.jsonl": "a34d6557bacc973d33d2308739ee041efac89bee51ab83f558b283b814522292",
    "results/predictions/bert_T1ls_v1_s14/dev.jsonl": "fb2803565aa2565a4ed807300ea5c1c0228fd4e2ac0722cc024095cf66a558c7",
@@ -116,6 +122,18 @@
    "results/predictions/llm_gptoss120b_zero/real_dev.jsonl": "589a4e801d7de0257a154355c6cc65fb9b73370f2397c13d8ec5d289b96f2d19",
    "results/predictions/llm_llama70b_realdevshot/real_dev.jsonl": "e0e00cff76a13b65d210b8abd0ab69614b5912fa62e3d7c22dfd32bcc8ac6f15",
    "results/predictions/llm_llama70b_zero/real_dev.jsonl": "62ce43c229b715ea7b7ec8e31e3194f4c8cc646243199fb4a59d385f9ac5275c",
+   "results/predictions/lora_Lwith_v1_s13/dev.jsonl": "a8bfa4c515af6ad593e806559481e766e3501b5e40a3f997017b8bcf51068886",
+   "results/predictions/lora_Lwith_v1_s13@realdev/real_dev.jsonl": "66d995deb38a11d8a9c3737d15df908531cdcd1b7764e5f932722c5b34be64de",
+   "results/predictions/lora_Lwith_v1_s14/dev.jsonl": "b9c0bd696fa11b8f2f07cc463ab41f822c5fb51460015f5a1edcd77a1b238d1e",
+   "results/predictions/lora_Lwith_v1_s14@realdev/real_dev.jsonl": "086cba1fbb77e8cb418ea70fab6631ef75a70412860a918a7650b02e69fc714d",
+   "results/predictions/lora_Lwith_v1_s15/dev.jsonl": "d16cb5947215ebf2c55903c7ccdcfd9eb09b09ec467e8d18b7118fe1d76e6783",
+   "results/predictions/lora_Lwith_v1_s15@realdev/real_dev.jsonl": "4b9b707badf543e3c516a697502b025625e3b4ba1f23f1ceddc5996b2d6be37a",
+   "results/predictions/lora_Lwithout_v1_s13/dev.jsonl": "fcfe0a06d5fc75817d3441771198183f3de865298c03732adae0ca80b1ed08de",
+   "results/predictions/lora_Lwithout_v1_s13@realdev/real_dev.jsonl": "49d416bbcdb1c69c25c5f41391ee10cf58de117807aaba363977c3120c20391b",
+   "results/predictions/lora_Lwithout_v1_s14/dev.jsonl": "48e3d7a65e46fb6bb1a8a6f811e159654e045088456927cb95971377ca21c582",
+   "results/predictions/lora_Lwithout_v1_s14@realdev/real_dev.jsonl": "e9e29880163bb52c7242e04e3e175671741950115fad8d1fad9072a19e3cf990",
+   "results/predictions/lora_Lwithout_v1_s15/dev.jsonl": "c80bac7f2db04cf1f77e65c78a4b33e779eefa1c8d357418b190f5c1fc1f3ff6",
+   "results/predictions/lora_Lwithout_v1_s15@realdev/real_dev.jsonl": "f5a594253300cb8a26cab085dcb8fa01e63f41d99018c29cc56a503524700dfe",
    "results/predictions/qwen2.5-1.5b_lora_fp32_s13/dev.jsonl": "c7092c1ba568921d5373d6b8c813b39338ea49c5c7e1e617209a1bf7ce2b741f",
    "results/predictions/qwen2.5-1.5b_lora_fp32_s13@realdev/real_dev.jsonl": "90eb612462b546bad9a80bd71ddc8424faf4dd61292b98616a84b38dbdac5610",
    "results/predictions/qwen2.5-1.5b_lora_fp32_s14/dev.jsonl": "801c7f69c07fb12b69152ff67e412c26e9b1d2f95f815d4f1c1a9a05c9982f50",
@@ -1852,13 +1870,372 @@
     "results/predictions/lora_Lwith_v1_s14@realdev",
     "results/predictions/lora_Lwith_v1_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['lora_Lwith_v1_s13@realdev', 'lora_Lwith_v1_s14@realdev', 'lora_Lwith_v1_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.3150311956803004,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.31254911919434863,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.42850345665747497,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 51,
+       "tp": 24,
+       "fp": 27,
+       "fn": 15,
+       "precision": 0.47058823529411764,
+       "recall": 0.6153846153846154,
+       "f1": 0.5333333333333333,
+       "f2": 0.5797101449275363,
+       "pr_auc": 0.42850345665747497,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 23,
+         "n": 79,
+         "rate": 0.2911392405063291,
+         "ci95": [
+          0.20251993253726616,
+          0.39912880173616216
+         ]
+        },
+        "OTHER": {
+         "fp": 4,
+         "n": 837,
+         "rate": 0.0047789725209080045,
+         "ci95": [
+          0.0018599715013561374,
+          0.012222896031187463
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.3076923076923077,
+       "fp_per_note": 1.35,
+       "ci95": {
+        "recall": [
+         0.36837719298245614,
+         0.793128803245436
+        ],
+        "precision": [
+         0.20581341911764706,
+         0.7458686440677961
+        ],
+        "f1": [
+         0.28,
+         0.7368421052631579
+        ],
+        "f2": [
+         0.3364583333333333,
+         0.7602394770195451
+        ]
+       },
+       "f3": 0.5970149253731343,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 4,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 7,
+         "recall": 0.3684210526315789,
+         "ci95": [
+          0.19149512641954003,
+          0.5896046699645555
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 24,
+         "pred_not_critical": 15
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 23,
+         "pred_not_critical": 56
+        },
+        "OTHER": {
+         "pred_critical": 4,
+         "pred_not_critical": 833
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 51,
+       "tp": 24,
+       "fp": 27,
+       "fn": 15,
+       "precision": 0.47058823529411764,
+       "recall": 0.6153846153846154,
+       "f1": 0.5333333333333333,
+       "f2": 0.5797101449275363,
+       "pr_auc": 0.42850345665747497,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 23,
+         "n": 79,
+         "rate": 0.2911392405063291,
+         "ci95": [
+          0.20251993253726616,
+          0.39912880173616216
+         ]
+        },
+        "OTHER": {
+         "fp": 4,
+         "n": 837,
+         "rate": 0.0047789725209080045,
+         "ci95": [
+          0.0018599715013561374,
+          0.012222896031187463
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.3076923076923077,
+       "fp_per_note": 1.35,
+       "ci95": {
+        "recall": [
+         0.36837719298245614,
+         0.793128803245436
+        ],
+        "precision": [
+         0.20581341911764706,
+         0.7458686440677961
+        ],
+        "f1": [
+         0.28,
+         0.7368421052631579
+        ],
+        "f2": [
+         0.3364583333333333,
+         0.7602394770195451
+        ]
+       },
+       "f3": 0.5970149253731343,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 4,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 7,
+         "recall": 0.3684210526315789,
+         "ci95": [
+          0.19149512641954003,
+          0.5896046699645555
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 24,
+         "pred_not_critical": 15
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 23,
+         "pred_not_critical": 56
+        },
+        "OTHER": {
+         "pred_critical": 4,
+         "pred_not_critical": 833
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "lora_lookalikes_without": {
    "label": "LoRA, without look-alikes (matched arm), seed ensemble",
@@ -1868,13 +2245,372 @@
     "results/predictions/lora_Lwithout_v1_s14@realdev",
     "results/predictions/lora_Lwithout_v1_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['lora_Lwithout_v1_s13@realdev', 'lora_Lwithout_v1_s14@realdev', 'lora_Lwithout_v1_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.2341538667678833,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.5857817182938257,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.5037521676341261,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 105,
+       "tp": 31,
+       "fp": 74,
+       "fn": 8,
+       "precision": 0.29523809523809524,
+       "recall": 0.7948717948717948,
+       "f1": 0.4305555555555556,
+       "f2": 0.5938697318007663,
+       "pr_auc": 0.5037521676341261,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 1,
+         "n": 236,
+         "rate": 0.00423728813559322,
+         "ci95": [
+          0.0007483774050630315,
+          0.02360712355187159
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 8,
+         "n": 53,
+         "rate": 0.1509433962264151,
+         "ci95": [
+          0.0785241781067037,
+          0.2705424938577089
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 52,
+         "n": 79,
+         "rate": 0.6582278481012658,
+         "ci95": [
+          0.5484909934404724,
+          0.753290268473597
+         ]
+        },
+        "OTHER": {
+         "fp": 13,
+         "n": 837,
+         "rate": 0.015531660692951015,
+         "ci95": [
+          0.009098926642053806,
+          0.026391068012822982
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.46153846153846156,
+       "fp_per_note": 3.7,
+       "ci95": {
+        "recall": [
+         0.6499662162162162,
+         0.9
+        ],
+        "precision": [
+         0.14704088952654232,
+         0.4677505147563486
+        ],
+        "f1": [
+         0.2438918345705196,
+         0.5926164874551971
+        ],
+        "f2": [
+         0.4072398190045249,
+         0.7193118984231005
+        ]
+       },
+       "f3": 0.6798245614035088,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 6,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 14,
+         "recall": 0.7368421052631579,
+         "ci95": [
+          0.5120844892295056,
+          0.8819358772791221
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 31,
+         "pred_not_critical": 8
+        },
+        "HISTORY": {
+         "pred_critical": 1,
+         "pred_not_critical": 235
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 8,
+         "pred_not_critical": 45
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 52,
+         "pred_not_critical": 27
+        },
+        "OTHER": {
+         "pred_critical": 13,
+         "pred_not_critical": 824
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 38,
+       "tp": 18,
+       "fp": 20,
+       "fn": 21,
+       "precision": 0.47368421052631576,
+       "recall": 0.46153846153846156,
+       "f1": 0.4675324675324675,
+       "f2": 0.46391752577319584,
+       "pr_auc": 0.5037521676341261,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 1,
+         "n": 53,
+         "rate": 0.018867924528301886,
+         "ci95": [
+          0.003338453351346228,
+          0.09942912151851982
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 17,
+         "n": 79,
+         "rate": 0.21518987341772153,
+         "ci95": [
+          0.13892204683157283,
+          0.3178716817231022
+         ]
+        },
+        "OTHER": {
+         "fp": 2,
+         "n": 837,
+         "rate": 0.0023894862604540022,
+         "ci95": [
+          0.0006555280738825787,
+          0.008670200098142535
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.15384615384615385,
+       "fp_per_note": 1.0,
+       "ci95": {
+        "recall": [
+         0.14285714285714285,
+         0.68
+        ],
+        "precision": [
+         0.14285714285714285,
+         0.75
+        ],
+        "f1": [
+         0.14695378151260502,
+         0.6600048543689321
+        ],
+        "f2": [
+         0.1461670480549199,
+         0.6632811838428317
+        ]
+       },
+       "f3": 0.46272493573264784,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 2,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 7,
+         "recall": 0.3684210526315789,
+         "ci95": [
+          0.19149512641954003,
+          0.5896046699645555
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 2,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.2076595988078242,
+          0.9385080559790691
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 5,
+         "recall": 0.5555555555555556,
+         "ci95": [
+          0.26665129180087416,
+          0.8112214802294544
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 18,
+         "pred_not_critical": 21
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 1,
+         "pred_not_critical": 52
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 17,
+         "pred_not_critical": 62
+        },
+        "OTHER": {
+         "pred_critical": 2,
+         "pred_not_critical": 835
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "bert_lookalikes_with": {
    "label": "BERT, with look-alikes (matched arm), seed ensemble",
@@ -2259,13 +2995,372 @@
     "results/predictions/bert_Lwithout_v1_s14@realdev",
     "results/predictions/bert_Lwithout_v1_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.00028688182040544535,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.9913056890169779,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.36968993976653947,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 102,
+       "tp": 31,
+       "fp": 71,
+       "fn": 8,
+       "precision": 0.30392156862745096,
+       "recall": 0.7948717948717948,
+       "f1": 0.4397163120567376,
+       "f2": 0.6007751937984496,
+       "pr_auc": 0.36968993976653947,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 6,
+         "n": 236,
+         "rate": 0.025423728813559324,
+         "ci95": [
+          0.011702854897792717,
+          0.054346855419956666
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 1,
+         "n": 12,
+         "rate": 0.08333333333333333,
+         "ci95": [
+          0.014865094239669363,
+          0.35387991372124555
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 3,
+         "n": 53,
+         "rate": 0.05660377358490566,
+         "ci95": [
+          0.019436661333595673,
+          0.15370208413471226
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 44,
+         "n": 79,
+         "rate": 0.5569620253164557,
+         "ci95": [
+          0.4473191286379794,
+          0.6613221256510855
+         ]
+        },
+        "OTHER": {
+         "fp": 17,
+         "n": 837,
+         "rate": 0.02031063321385902,
+         "ci95": [
+          0.012719040217308741,
+          0.03228523315860502
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.6153846153846154,
+       "fp_per_note": 3.55,
+       "ci95": {
+        "recall": [
+         0.6428571428571429,
+         0.9285714285714286
+        ],
+        "precision": [
+         0.1527751272264631,
+         0.47475997599759967
+        ],
+        "f1": [
+         0.25500692447001166,
+         0.6052724240177909
+        ],
+        "f2": [
+         0.41236148113826787,
+         0.7412815757818765
+        ]
+       },
+       "f3": 0.6843267108167771,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 8,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 15,
+         "recall": 0.7894736842105263,
+         "ci95": [
+          0.5666572136911628,
+          0.9149232342638266
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 2,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.2076595988078242,
+          0.9385080559790691
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 7,
+         "recall": 0.7777777777777778,
+         "ci95": [
+          0.4525889666922117,
+          0.9367748934594303
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 31,
+         "pred_not_critical": 8
+        },
+        "HISTORY": {
+         "pred_critical": 6,
+         "pred_not_critical": 230
+        },
+        "RULED_OUT": {
+         "pred_critical": 1,
+         "pred_not_critical": 11
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 3,
+         "pred_not_critical": 50
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 44,
+         "pred_not_critical": 35
+        },
+        "OTHER": {
+         "pred_critical": 17,
+         "pred_not_critical": 820
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 26,
+       "tp": 13,
+       "fp": 13,
+       "fn": 26,
+       "precision": 0.5,
+       "recall": 0.3333333333333333,
+       "f1": 0.4,
+       "f2": 0.3571428571428571,
+       "pr_auc": 0.36968993976653947,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 13,
+         "n": 79,
+         "rate": 0.16455696202531644,
+         "ci95": [
+          0.09876707160195684,
+          0.26145665314021593
+         ]
+        },
+        "OTHER": {
+         "fp": 0,
+         "n": 837,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.0045685888115066286
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.15384615384615385,
+       "fp_per_note": 0.65,
+       "ci95": {
+        "recall": [
+         0.18181818181818182,
+         0.4694177671068426
+        ],
+        "precision": [
+         0.2306818181818182,
+         0.8095238095238095
+        ],
+        "f1": [
+         0.21816205533596839,
+         0.5294117647058824
+        ],
+        "f2": [
+         0.2,
+         0.4777403791143825
+        ]
+       },
+       "f3": 0.3448275862068966,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 2,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 7,
+         "recall": 0.3684210526315789,
+         "ci95": [
+          0.19149512641954003,
+          0.5896046699645555
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 0,
+         "recall": 0.0,
+         "ci95": [
+          0.0,
+          0.5614970356393196
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 1,
+         "recall": 0.25,
+         "ci95": [
+          0.04558726029536886,
+          0.6993581599030918
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 4,
+         "recall": 0.4444444444444444,
+         "ci95": [
+          0.18877851977054566,
+          0.7333487081991259
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 1,
+         "recall": 0.25,
+         "ci95": [
+          0.04558726029536886,
+          0.6993581599030918
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 13,
+         "pred_not_critical": 26
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 13,
+         "pred_not_critical": 66
+        },
+        "OTHER": {
+         "pred_critical": 0,
+         "pred_not_critical": 837
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "bert_T1": {
    "label": "BERT-T1 (label smoothing 0.1), seed ensemble",
@@ -3042,7 +4137,7 @@
     "results/predictions/lora_T2os_v1_s15@realdev"
    ],
    "available": false,
-   "reason": "prediction folder(s) not found: ['lora_T2os_v1_s13@realdev', 'lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']",
+   "reason": "prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']",
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
    "thresholds": null,
@@ -3061,7 +4156,7 @@
     "results/predictions/bert_S_f2_s15@realdev"
    ],
    "available": false,
-   "reason": "prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
+   "reason": "prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
    "thresholds": null,
@@ -6955,24 +8050,28 @@
    "lora": {
     "with": "lora_lookalikes_with",
     "without": "lora_lookalikes_without",
-    "pr_auc_real_dev": null,
+    "pr_auc_real_dev": 0.42850345665747497,
     "cross_fitted": false,
-    "without_available": false,
-    "reason": "with-look-alikes arm unavailable: prediction folder(s) not found: ['lora_Lwith_v1_s13@realdev', 'lora_Lwith_v1_s14@realdev', 'lora_Lwith_v1_s15@realdev']"
+    "without_available": true,
+    "reason": null
    },
    "bert": {
     "with": "bert_lookalikes_with",
     "without": "bert_lookalikes_without",
     "pr_auc_real_dev": 0.4203971273699635,
     "cross_fitted": false,
-    "without_available": false,
+    "without_available": true,
     "reason": null
    }
   },
-  "chosen": "bert",
+  "chosen": "lora",
   "tie_break": "lora",
   "tied": false,
-  "record": null
+  "record": {
+   "path": "results/final/ablation_model_choice.json",
+   "chosen": "lora",
+   "matches": true
+  }
  },
  "variant_choice": {
   "bert_best": {
@@ -7009,7 +8108,7 @@
     },
     "lora_T2": {
      "pr_auc_real_dev": null,
-     "reason": "unavailable: prediction folder(s) not found: ['lora_T2os_v1_s13@realdev', 'lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']"
+     "reason": "unavailable: prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']"
     }
    },
    "chosen": "lora",
@@ -7308,23 +8407,151 @@
   {
    "id": "P3",
    "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-   "a": "bert_lookalikes_with",
-   "b": "bert_lookalikes_without",
-   "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-   "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+   "a": "lora_lookalikes_with",
+   "b": "lora_lookalikes_without",
+   "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+   "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
    "split": "real_dev",
    "in_sample": true,
    "metric": "f2",
    "level": 0.9833333333333333,
    "operating_point": "real_dev_threshold",
-   "available": false,
-   "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-   "result": null,
-   "decision": null,
-   "decision_text": null,
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.6153846153846154,
+     "precision": 0.47058823529411764,
+     "f1": 0.5333333333333333,
+     "f2": 0.5797101449275363
+    },
+    "b": {
+     "recall": 0.7948717948717948,
+     "precision": 0.29523809523809524,
+     "f1": 0.4305555555555556,
+     "f2": 0.5938697318007663
+    },
+    "delta": {
+     "recall": {
+      "value": -0.1794871794871794,
+      "ci95": [
+       -0.36666666666666664,
+       0.0
+      ],
+      "p_a_not_better": 0.9865,
+      "ci_primary": [
+       -0.4,
+       0.03235452586206905
+      ]
+     },
+     "precision": {
+      "value": 0.1753501400560224,
+      "ci95": [
+       0.03292423920872564,
+       0.3390282570258189
+      ],
+      "p_a_not_better": 0.004,
+      "ci_primary": [
+       0.014510646238220988,
+       0.39071716806091816
+      ]
+     },
+     "f1": {
+      "value": 0.10277777777777775,
+      "ci95": [
+       -0.04343963123490681,
+       0.23668054479452152
+      ],
+      "p_a_not_better": 0.091,
+      "ci_primary": [
+       -0.07642710170487955,
+       0.2697467354914254
+      ]
+     },
+     "f2": {
+      "value": -0.014159586873230046,
+      "ci95": [
+       -0.17795571251749057,
+       0.14922325160471694
+      ],
+      "p_a_not_better": 0.5765,
+      "ci_primary": [
+       -0.20658120185558362,
+       0.18020665507514075
+      ]
+     }
+    }
+   },
+   "decision": "no_significant_difference",
+   "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)",
    "reported_next_to_it": {
-    "synthetic_dev_threshold": null,
-    "pr_auc": null
+    "synthetic_dev_threshold": {
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "a": {
+      "recall": 0.6153846153846154,
+      "precision": 0.47058823529411764,
+      "f1": 0.5333333333333333,
+      "f2": 0.5797101449275363
+     },
+     "b": {
+      "recall": 0.46153846153846156,
+      "precision": 0.47368421052631576,
+      "f1": 0.4675324675324675,
+      "f2": 0.46391752577319584
+     },
+     "delta": {
+      "recall": {
+       "value": 0.15384615384615385,
+       "ci95": [
+        0.0,
+        0.4117647058823529
+       ],
+       "p_a_not_better": 0.043
+      },
+      "precision": {
+       "value": -0.0030959752321981227,
+       "ci95": [
+        -0.15392801164352884,
+        0.20001453488372087
+       ],
+       "p_a_not_better": 0.4475
+      },
+      "f1": {
+       "value": 0.0658008658008658,
+       "ci95": [
+        -0.05910616020205065,
+        0.2930652517417221
+       ],
+       "p_a_not_better": 0.158
+      },
+      "f2": {
+       "value": 0.11579261915434041,
+       "ci95": [
+        -0.022080951879740063,
+        0.3631610869683665
+       ],
+       "p_a_not_better": 0.054
+      }
+     }
+    },
+    "pr_auc": {
+     "n_notes": 20,
+     "n_statements": 1256,
+     "a_pr_auc": 0.42850345665747497,
+     "b_pr_auc": 0.5037521676341261,
+     "delta_pr_auc": {
+      "value": -0.07524871097665115,
+      "ci95": [
+       -0.17131398321152239,
+       0.09308351811508582
+      ]
+     }
+    }
    }
   }
  ],
@@ -7951,7 +9178,7 @@
    "in_sample": true,
    "level": 0.95,
    "available": false,
-   "reason": "bert_S: prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
+   "reason": "bert_S: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
    "result": null,
    "direction": null,
    "pr_auc": null
@@ -7981,7 +9208,7 @@
    "in_sample": true,
    "level": 0.95,
    "available": false,
-   "reason": "bert_S: prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
+   "reason": "bert_S: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
    "result": null,
    "direction": null,
    "pr_auc": null
@@ -8101,7 +9328,7 @@
    "in_sample": true,
    "level": 0.95,
    "available": false,
-   "reason": "bert_D: prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']; bert_S: prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
+   "reason": "bert_D: prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']; bert_S: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
    "result": null,
    "direction": null,
    "pr_auc": null
@@ -8163,13 +9390,15 @@
      "llama": {
       "unavailable": null
      },
-     "bert_lookalikes_with": {
-      "real_dev": 0.001969315499688188,
+     "lora_lookalikes_with": {
+      "real_dev": 0.3150311956803004,
       "real_dev_by_fold": null,
       "real_test_applied": null
      },
-     "bert_lookalikes_without": {
-      "unavailable": "prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']"
+     "lora_lookalikes_without": {
+      "real_dev": 0.2341538667678833,
+      "real_dev_by_fold": null,
+      "real_test_applied": null
      }
     },
     "thresholds_rechosen": [
@@ -8344,20 +9573,86 @@
      {
       "id": "P3",
       "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-      "a": "bert_lookalikes_with",
-      "b": "bert_lookalikes_without",
-      "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-      "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+      "a": "lora_lookalikes_with",
+      "b": "lora_lookalikes_without",
+      "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+      "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
       "split": "real_dev",
       "in_sample": true,
       "metric": "f2",
       "level": 0.9833333333333333,
       "operating_point": "real_dev_threshold",
-      "available": false,
-      "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-      "result": null,
-      "decision": null,
-      "decision_text": null
+      "available": true,
+      "reason": null,
+      "result": {
+       "n_notes": 20,
+       "n_statements": 1256,
+       "n_critical": 36,
+       "a": {
+        "recall": 0.6666666666666666,
+        "precision": 0.47058823529411764,
+        "f1": 0.5517241379310345,
+        "f2": 0.6153846153846154
+       },
+       "b": {
+        "recall": 0.8333333333333334,
+        "precision": 0.2857142857142857,
+        "f1": 0.42553191489361697,
+        "f2": 0.6024096385542168
+       },
+       "delta": {
+        "recall": {
+         "value": -0.16666666666666674,
+         "ci95": [
+          -0.38465909090909095,
+          0.01888642249352561
+         ],
+         "p_a_not_better": 0.974,
+         "ci_primary": [
+          -0.41477490421455937,
+          0.05714285714285705
+         ]
+        },
+        "precision": {
+         "value": 0.18487394957983194,
+         "ci95": [
+          0.0394184078674854,
+          0.34926795700375934
+         ],
+         "p_a_not_better": 0.0025,
+         "ci_primary": [
+          0.016389639639639637,
+          0.40341836734693876
+         ]
+        },
+        "f1": {
+         "value": 0.1261922230374175,
+         "ci95": [
+          -0.02767659127263177,
+          0.2611432735898203
+         ],
+         "p_a_not_better": 0.0525,
+         "ci_primary": [
+          -0.05340838815707314,
+          0.2996238526217425
+         ]
+        },
+        "f2": {
+         "value": 0.01297497683039861,
+         "ci95": [
+          -0.16141278888962082,
+          0.17830133729170092
+         ],
+         "p_a_not_better": 0.439,
+         "ci_primary": [
+          -0.19075399241125243,
+          0.21726860270693782
+         ]
+        }
+       }
+      },
+      "decision": "no_significant_difference",
+      "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
      }
     ],
     "thresholds_fixed": [
@@ -8532,20 +9827,86 @@
      {
       "id": "P3",
       "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-      "a": "bert_lookalikes_with",
-      "b": "bert_lookalikes_without",
-      "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-      "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+      "a": "lora_lookalikes_with",
+      "b": "lora_lookalikes_without",
+      "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+      "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
       "split": "real_dev",
       "in_sample": true,
       "metric": "f2",
       "level": 0.9833333333333333,
       "operating_point": "real_dev_threshold",
-      "available": false,
-      "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-      "result": null,
-      "decision": null,
-      "decision_text": null
+      "available": true,
+      "reason": null,
+      "result": {
+       "n_notes": 20,
+       "n_statements": 1256,
+       "n_critical": 36,
+       "a": {
+        "recall": 0.6666666666666666,
+        "precision": 0.47058823529411764,
+        "f1": 0.5517241379310345,
+        "f2": 0.6153846153846154
+       },
+       "b": {
+        "recall": 0.8333333333333334,
+        "precision": 0.2857142857142857,
+        "f1": 0.42553191489361697,
+        "f2": 0.6024096385542168
+       },
+       "delta": {
+        "recall": {
+         "value": -0.16666666666666674,
+         "ci95": [
+          -0.38465909090909095,
+          0.01888642249352561
+         ],
+         "p_a_not_better": 0.974,
+         "ci_primary": [
+          -0.41477490421455937,
+          0.05714285714285705
+         ]
+        },
+        "precision": {
+         "value": 0.18487394957983194,
+         "ci95": [
+          0.0394184078674854,
+          0.34926795700375934
+         ],
+         "p_a_not_better": 0.0025,
+         "ci_primary": [
+          0.016389639639639637,
+          0.40341836734693876
+         ]
+        },
+        "f1": {
+         "value": 0.1261922230374175,
+         "ci95": [
+          -0.02767659127263177,
+          0.2611432735898203
+         ],
+         "p_a_not_better": 0.0525,
+         "ci_primary": [
+          -0.05340838815707314,
+          0.2996238526217425
+         ]
+        },
+        "f2": {
+         "value": 0.01297497683039861,
+         "ci95": [
+          -0.16141278888962082,
+          0.17830133729170092
+         ],
+         "p_a_not_better": 0.439,
+         "ci_primary": [
+          -0.19075399241125243,
+          0.21726860270693782
+         ]
+        }
+       }
+      },
+      "decision": "no_significant_difference",
+      "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
      }
     ]
    },
@@ -8573,13 +9934,15 @@
      "llama": {
       "unavailable": null
      },
-     "bert_lookalikes_with": {
-      "real_dev": 0.001969315499688188,
+     "lora_lookalikes_with": {
+      "real_dev": 0.3150311956803004,
       "real_dev_by_fold": null,
       "real_test_applied": null
      },
-     "bert_lookalikes_without": {
-      "unavailable": "prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']"
+     "lora_lookalikes_without": {
+      "real_dev": 0.2341538667678833,
+      "real_dev_by_fold": null,
+      "real_test_applied": null
      }
     },
     "thresholds_rechosen": [
@@ -8754,20 +10117,86 @@
      {
       "id": "P3",
       "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-      "a": "bert_lookalikes_with",
-      "b": "bert_lookalikes_without",
-      "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-      "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+      "a": "lora_lookalikes_with",
+      "b": "lora_lookalikes_without",
+      "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+      "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
       "split": "real_dev",
       "in_sample": true,
       "metric": "f2",
       "level": 0.9833333333333333,
       "operating_point": "real_dev_threshold",
-      "available": false,
-      "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-      "result": null,
-      "decision": null,
-      "decision_text": null
+      "available": true,
+      "reason": null,
+      "result": {
+       "n_notes": 20,
+       "n_statements": 1256,
+       "n_critical": 37,
+       "a": {
+        "recall": 0.6486486486486487,
+        "precision": 0.47058823529411764,
+        "f1": 0.5454545454545454,
+        "f2": 0.6030150753768845
+       },
+       "b": {
+        "recall": 0.8378378378378378,
+        "precision": 0.29523809523809524,
+        "f1": 0.4366197183098592,
+        "f2": 0.6126482213438735
+       },
+       "delta": {
+        "recall": {
+         "value": -0.18918918918918914,
+         "ci95": [
+          -0.4054054054054054,
+          0.0
+         ],
+         "p_a_not_better": 0.9865,
+         "ci_primary": [
+          -0.43644497863247866,
+          0.03301816833518728
+         ]
+        },
+        "precision": {
+         "value": 0.1753501400560224,
+         "ci95": [
+          0.03292423920872564,
+          0.3390282570258189
+         ],
+         "p_a_not_better": 0.004,
+         "ci_primary": [
+          0.014510646238220988,
+          0.39071716806091816
+         ]
+        },
+        "f1": {
+         "value": 0.10883482714468623,
+         "ci95": [
+          -0.0383864674024032,
+          0.24575472189990827
+         ],
+         "p_a_not_better": 0.0775,
+         "ci_primary": [
+          -0.07145140949885474,
+          0.2745799178257165
+         ]
+        },
+        "f2": {
+         "value": -0.009633145966989054,
+         "ci95": [
+          -0.18037769204644888,
+          0.15405133498604842
+         ],
+         "p_a_not_better": 0.5535,
+         "ci_primary": [
+          -0.21334870089921826,
+          0.1876223567500896
+         ]
+        }
+       }
+      },
+      "decision": "no_significant_difference",
+      "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
      }
     ],
     "thresholds_fixed": [
@@ -8942,20 +10371,86 @@
      {
       "id": "P3",
       "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-      "a": "bert_lookalikes_with",
-      "b": "bert_lookalikes_without",
-      "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-      "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+      "a": "lora_lookalikes_with",
+      "b": "lora_lookalikes_without",
+      "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+      "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
       "split": "real_dev",
       "in_sample": true,
       "metric": "f2",
       "level": 0.9833333333333333,
       "operating_point": "real_dev_threshold",
-      "available": false,
-      "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-      "result": null,
-      "decision": null,
-      "decision_text": null
+      "available": true,
+      "reason": null,
+      "result": {
+       "n_notes": 20,
+       "n_statements": 1256,
+       "n_critical": 37,
+       "a": {
+        "recall": 0.6486486486486487,
+        "precision": 0.47058823529411764,
+        "f1": 0.5454545454545454,
+        "f2": 0.6030150753768845
+       },
+       "b": {
+        "recall": 0.8378378378378378,
+        "precision": 0.29523809523809524,
+        "f1": 0.4366197183098592,
+        "f2": 0.6126482213438735
+       },
+       "delta": {
+        "recall": {
+         "value": -0.18918918918918914,
+         "ci95": [
+          -0.4054054054054054,
+          0.0
+         ],
+         "p_a_not_better": 0.9865,
+         "ci_primary": [
+          -0.43644497863247866,
+          0.03301816833518728
+         ]
+        },
+        "precision": {
+         "value": 0.1753501400560224,
+         "ci95": [
+          0.03292423920872564,
+          0.3390282570258189
+         ],
+         "p_a_not_better": 0.004,
+         "ci_primary": [
+          0.014510646238220988,
+          0.39071716806091816
+         ]
+        },
+        "f1": {
+         "value": 0.10883482714468623,
+         "ci95": [
+          -0.0383864674024032,
+          0.24575472189990827
+         ],
+         "p_a_not_better": 0.0775,
+         "ci_primary": [
+          -0.07145140949885474,
+          0.2745799178257165
+         ]
+        },
+        "f2": {
+         "value": -0.009633145966989054,
+         "ci95": [
+          -0.18037769204644888,
+          0.15405133498604842
+         ],
+         "p_a_not_better": 0.5535,
+         "ci_primary": [
+          -0.21334870089921826,
+          0.1876223567500896
+         ]
+        }
+       }
+      },
+      "decision": "no_significant_difference",
+      "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
      }
     ]
    }
@@ -9138,20 +10633,86 @@
     {
      "id": "P3",
      "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-     "a": "bert_lookalikes_with",
-     "b": "bert_lookalikes_without",
-     "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-     "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+     "a": "lora_lookalikes_with",
+     "b": "lora_lookalikes_without",
+     "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+     "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
      "split": "real_dev",
      "in_sample": true,
      "metric": "f2",
      "level": 0.9833333333333333,
      "operating_point": "real_dev_threshold",
-     "available": false,
-     "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-     "result": null,
-     "decision": null,
-     "decision_text": null
+     "available": true,
+     "reason": null,
+     "result": {
+      "n_notes": 20,
+      "n_statements": 1229,
+      "n_critical": 36,
+      "a": {
+       "recall": 0.6666666666666666,
+       "precision": 0.47058823529411764,
+       "f1": 0.5517241379310345,
+       "f2": 0.6153846153846154
+      },
+      "b": {
+       "recall": 0.8333333333333334,
+       "precision": 0.2912621359223301,
+       "f1": 0.4316546762589928,
+       "f2": 0.6072874493927125
+      },
+      "delta": {
+       "recall": {
+        "value": -0.16666666666666674,
+        "ci95": [
+         -0.38465909090909095,
+         0.01888642249352561
+        ],
+        "p_a_not_better": 0.974,
+        "ci_primary": [
+         -0.41477490421455937,
+         0.05714285714285705
+        ]
+       },
+       "precision": {
+        "value": 0.17932609937178756,
+        "ci95": [
+         0.03693141301142883,
+         0.3397406237759495
+        ],
+        "p_a_not_better": 0.003,
+        "ci_primary": [
+         0.01420581988105353,
+         0.39826994928058757
+        ]
+       },
+       "f1": {
+        "value": 0.12006946167204169,
+        "ci95": [
+         -0.03118087768125719,
+         0.25225368485250355
+        ],
+        "p_a_not_better": 0.06,
+        "ci_primary": [
+         -0.059246087676320267,
+         0.28890549644833613
+        ]
+       },
+       "f2": {
+        "value": 0.00809716599190291,
+        "ci95": [
+         -0.16783294511304614,
+         0.17043626725853772
+        ],
+        "p_a_not_better": 0.463,
+        "ci_primary": [
+         -0.19675668249150197,
+         0.2092041580360503
+        ]
+       }
+      }
+     },
+     "decision": "no_significant_difference",
+     "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
     }
    ]
   },
@@ -9337,20 +10898,86 @@
       {
        "id": "P3",
        "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-       "a": "bert_lookalikes_with",
-       "b": "bert_lookalikes_without",
-       "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-       "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+       "a": "lora_lookalikes_with",
+       "b": "lora_lookalikes_without",
+       "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+       "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
        "split": "real_dev",
        "in_sample": true,
        "metric": "f2",
        "level": 0.9833333333333333,
        "operating_point": "real_dev_threshold",
-       "available": false,
-       "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-       "result": null,
-       "decision": null,
-       "decision_text": null
+       "available": true,
+       "reason": null,
+       "result": {
+        "n_notes": 20,
+        "n_statements": 1251,
+        "n_critical": 35,
+        "a": {
+         "recall": 0.6857142857142857,
+         "precision": 0.48,
+         "f1": 0.5647058823529412,
+         "f2": 0.631578947368421
+        },
+        "b": {
+         "recall": 0.8571428571428571,
+         "precision": 0.2912621359223301,
+         "f1": 0.43478260869565216,
+         "f2": 0.6172839506172838
+        },
+        "delta": {
+         "recall": {
+          "value": -0.17142857142857137,
+          "ci95": [
+           -0.35718864468864475,
+           0.0
+          ],
+          "p_a_not_better": 0.9815,
+          "ci_primary": [
+           -0.38888888888888895,
+           0.04166666666666674
+          ]
+         },
+         "precision": {
+          "value": 0.1887378640776699,
+          "ci95": [
+           0.051376414207689056,
+           0.3497210686171202
+          ],
+          "p_a_not_better": 0.001,
+          "ci_primary": [
+           0.027095904619458686,
+           0.39787503040157246
+          ]
+         },
+         "f1": {
+          "value": 0.129923273657289,
+          "ci95": [
+           -0.013197033551179233,
+           0.264422337383454
+          ],
+          "p_a_not_better": 0.041,
+          "ci_primary": [
+           -0.03858090691652332,
+           0.29576316008662334
+          ]
+         },
+         "f2": {
+          "value": 0.014294996751137212,
+          "ci95": [
+           -0.1432275697441138,
+           0.17133722655057446
+          ],
+          "p_a_not_better": 0.4285,
+          "ci_primary": [
+           -0.17630259195339834,
+           0.20580641844751432
+          ]
+         }
+        }
+       },
+       "decision": "no_significant_difference",
+       "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
       }
      ]
     },
@@ -9532,20 +11159,86 @@
       {
        "id": "P3",
        "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-       "a": "bert_lookalikes_with",
-       "b": "bert_lookalikes_without",
-       "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-       "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+       "a": "lora_lookalikes_with",
+       "b": "lora_lookalikes_without",
+       "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+       "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
        "split": "real_dev",
        "in_sample": true,
        "metric": "recall",
        "level": 0.9833333333333333,
        "operating_point": "real_dev_threshold",
-       "available": false,
-       "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-       "result": null,
-       "decision": null,
-       "decision_text": null
+       "available": true,
+       "reason": null,
+       "result": {
+        "n_notes": 12,
+        "n_statements": 28,
+        "n_critical": 28,
+        "a": {
+         "recall": 0.7857142857142857,
+         "precision": 1.0,
+         "f1": 0.88,
+         "f2": 0.8208955223880596
+        },
+        "b": {
+         "recall": 0.9642857142857143,
+         "precision": 1.0,
+         "f1": 0.9818181818181818,
+         "f2": 0.9712230215827338
+        },
+        "delta": {
+         "recall": {
+          "value": -0.1785714285714286,
+          "ci95": [
+           -0.3637121212121212,
+           -0.04166666666666663
+          ],
+          "p_a_not_better": 1.0,
+          "ci_primary": [
+           -0.4,
+           -0.02777777777777779
+          ]
+         },
+         "precision": {
+          "value": 0.0,
+          "ci95": [
+           0.0,
+           0.0
+          ],
+          "p_a_not_better": 1.0,
+          "ci_primary": [
+           0.0,
+           0.0
+          ]
+         },
+         "f1": {
+          "value": -0.10181818181818181,
+          "ci95": [
+           -0.24453512330692573,
+           -0.021276595744680882
+          ],
+          "p_a_not_better": 1.0,
+          "ci_primary": [
+           -0.280701754385965,
+           -0.014084507042253613
+          ]
+         },
+         "f2": {
+          "value": -0.15032749919467414,
+          "ci95": [
+           -0.32596134645556973,
+           -0.03361344537815114
+          ],
+          "p_a_not_better": 1.0,
+          "ci_primary": [
+           -0.36281179138321984,
+           -0.022346368715083886
+          ]
+         }
+        }
+       },
+       "decision": "b_better",
+       "decision_text": "lora_lookalikes_without better: the 98.33% interval of the recall difference lies below 0"
       }
      ]
     },
@@ -9727,20 +11420,86 @@
       {
        "id": "P3",
        "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-       "a": "bert_lookalikes_with",
-       "b": "bert_lookalikes_without",
-       "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-       "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+       "a": "lora_lookalikes_with",
+       "b": "lora_lookalikes_without",
+       "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+       "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
        "split": "real_dev",
        "in_sample": true,
        "metric": "recall",
        "level": 0.9833333333333333,
        "operating_point": "real_dev_threshold",
-       "available": false,
-       "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-       "result": null,
-       "decision": null,
-       "decision_text": null
+       "available": true,
+       "reason": null,
+       "result": {
+        "n_notes": 8,
+        "n_statements": 11,
+        "n_critical": 11,
+        "a": {
+         "recall": 0.18181818181818182,
+         "precision": 1.0,
+         "f1": 0.3076923076923077,
+         "f2": 0.2173913043478261
+        },
+        "b": {
+         "recall": 0.36363636363636365,
+         "precision": 1.0,
+         "f1": 0.5333333333333333,
+         "f2": 0.41666666666666674
+        },
+        "delta": {
+         "recall": {
+          "value": -0.18181818181818182,
+          "ci95": [
+           -0.5,
+           0.18181818181818177
+          ],
+          "p_a_not_better": 0.906,
+          "ci_primary": [
+           -0.625,
+           0.2048809523809528
+          ]
+         },
+         "precision": {
+          "value": 0.0,
+          "ci95": [
+           -1.0,
+           0.0
+          ],
+          "p_a_not_better": 1.0,
+          "ci_primary": [
+           -1.0,
+           0.0
+          ]
+         },
+         "f1": {
+          "value": -0.22564102564102562,
+          "ci95": [
+           -0.6666666666666666,
+           0.17254901960784308
+          ],
+          "p_a_not_better": 0.906,
+          "ci_primary": [
+           -0.7692307692307693,
+           0.23809523809523814
+          ]
+         },
+         "f2": {
+          "value": -0.19927536231884063,
+          "ci95": [
+           -0.5555555555555556,
+           0.18333333333333324
+          ],
+          "p_a_not_better": 0.906,
+          "ci_primary": [
+           -0.6756756756756757,
+           0.21645021645021645
+          ]
+         }
+        }
+       },
+       "decision": "no_significant_difference",
+       "decision_text": "no significant difference detected: the 98.33% interval of the recall difference includes 0 (not evidence of equivalence)"
       }
      ]
     },
@@ -9922,20 +11681,86 @@
       {
        "id": "P3",
        "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-       "a": "bert_lookalikes_with",
-       "b": "bert_lookalikes_without",
-       "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-       "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+       "a": "lora_lookalikes_with",
+       "b": "lora_lookalikes_without",
+       "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+       "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
        "split": "real_dev",
        "in_sample": true,
        "metric": "f2",
        "level": 0.9833333333333333,
        "operating_point": "real_dev_threshold",
-       "available": false,
-       "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-       "result": null,
-       "decision": null,
-       "decision_text": null
+       "available": true,
+       "reason": null,
+       "result": {
+        "n_notes": 15,
+        "n_statements": 1008,
+        "n_critical": 35,
+        "a": {
+         "recall": 0.6285714285714286,
+         "precision": 0.46808510638297873,
+         "f1": 0.5365853658536586,
+         "f2": 0.5882352941176471
+        },
+        "b": {
+         "recall": 0.8,
+         "precision": 0.3181818181818182,
+         "f1": 0.4552845528455285,
+         "f2": 0.6140350877192983
+        },
+        "delta": {
+         "recall": {
+          "value": -0.17142857142857149,
+          "ci95": [
+           -0.37840167753960857,
+           0.0
+          ],
+          "p_a_not_better": 0.9775,
+          "ci_primary": [
+           -0.43333333333333335,
+           0.040569444444444505
+          ]
+         },
+         "precision": {
+          "value": 0.14990328820116056,
+          "ci95": [
+           0.012993300181417498,
+           0.2777777777777778
+          ],
+          "p_a_not_better": 0.016,
+          "ci_primary": [
+           -0.01384505134505132,
+           0.30495057427629285
+          ]
+         },
+         "f1": {
+          "value": 0.08130081300813008,
+          "ci95": [
+           -0.07382316238921144,
+           0.19643142948600695
+          ],
+          "p_a_not_better": 0.1505,
+          "ci_primary": [
+           -0.10667927099184044,
+           0.22134983051498483
+          ]
+         },
+         "f2": {
+          "value": -0.02579979360165119,
+          "ci95": [
+           -0.1959655899856939,
+           0.1250070251030348
+          ],
+          "p_a_not_better": 0.6645,
+          "ci_primary": [
+           -0.2344261194560597,
+           0.15591037001314753
+          ]
+         }
+        }
+       },
+       "decision": "no_significant_difference",
+       "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
       }
      ]
     },
@@ -10117,20 +11942,86 @@
       {
        "id": "P3",
        "question": "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)",
-       "a": "bert_lookalikes_with",
-       "b": "bert_lookalikes_without",
-       "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
-       "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+       "a": "lora_lookalikes_with",
+       "b": "lora_lookalikes_without",
+       "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+       "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
        "split": "real_dev",
        "in_sample": true,
        "metric": "f2",
        "level": 0.9833333333333333,
        "operating_point": "real_dev_threshold",
-       "available": false,
-       "reason": "bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
-       "result": null,
-       "decision": null,
-       "decision_text": null
+       "available": true,
+       "reason": null,
+       "result": {
+        "n_notes": 20,
+        "n_statements": 1252,
+        "n_critical": 38,
+        "a": {
+         "recall": 0.6052631578947368,
+         "precision": 0.46938775510204084,
+         "f1": 0.5287356321839081,
+         "f2": 0.572139303482587
+        },
+        "b": {
+         "recall": 0.7894736842105263,
+         "precision": 0.297029702970297,
+         "f1": 0.43165467625899273,
+         "f2": 0.5928853754940712
+        },
+        "delta": {
+         "recall": {
+          "value": -0.1842105263157895,
+          "ci95": [
+           -0.3684210526315789,
+           0.0
+          ],
+          "p_a_not_better": 0.9865,
+          "ci_primary": [
+           -0.4,
+           0.03535547041294171
+          ]
+         },
+         "precision": {
+          "value": 0.17235805213174382,
+          "ci95": [
+           0.031906069279747665,
+           0.3389752661817415
+          ],
+          "p_a_not_better": 0.004,
+          "ci_primary": [
+           0.015583037375274814,
+           0.39385500594510553
+          ]
+         },
+         "f1": {
+          "value": 0.09708095592491534,
+          "ci95": [
+           -0.0482748474385429,
+           0.231155629289041
+          ],
+          "p_a_not_better": 0.1015,
+          "ci_primary": [
+           -0.07753693269559848,
+           0.26016506990277477
+          ]
+         },
+         "f2": {
+          "value": -0.02074607201148415,
+          "ci95": [
+           -0.18272575223006252,
+           0.14416977900512135
+          ],
+          "p_a_not_better": 0.608,
+          "ci_primary": [
+           -0.20875175811058824,
+           0.1715272231279181
+          ]
+         }
+        }
+       },
+       "decision": "no_significant_difference",
+       "decision_text": "no significant difference detected: the 98.33% interval of the F2 difference includes 0 (not evidence of equivalence)"
       }
      ]
     }
@@ -10200,12 +12091,9 @@
  },
  "dev_label_consistency": null,
  "warnings": [
-  "system lora_lookalikes_with unavailable: prediction folder(s) not found: ['lora_Lwith_v1_s13@realdev', 'lora_Lwith_v1_s14@realdev', 'lora_Lwith_v1_s15@realdev']",
-  "system lora_lookalikes_without unavailable: prediction folder(s) not found: ['lora_Lwithout_v1_s13@realdev', 'lora_Lwithout_v1_s14@realdev', 'lora_Lwithout_v1_s15@realdev']",
-  "system bert_lookalikes_without unavailable: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']",
   "system lora_T1 unavailable: prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']",
-  "system lora_T2 unavailable: prediction folder(s) not found: ['lora_T2os_v1_s13@realdev', 'lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']",
-  "system bert_S unavailable: prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
+  "system lora_T2 unavailable: prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']",
+  "system bert_S unavailable: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
   "system lora_S unavailable: prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']",
   "system bert_R1 unavailable: prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']",
   "system bert_R2 unavailable: prediction folder(s) not found: ['bert_R2_s13@realdev', 'bert_R2_s14@realdev', 'bert_R2_s15@realdev']",

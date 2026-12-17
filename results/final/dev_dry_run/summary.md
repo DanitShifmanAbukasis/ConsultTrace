@@ -2,7 +2,7 @@
 
 > **DEV DRY RUN — not the final analysis.** Thresholds, the primary-3 model choice and every number below use the same 20 real_dev notes (in-sample: optimistic for every thresholded system). No real_test file or label was read.
 
-Created 2026-12-17T18:44:59+02:00 · evaluation split **real_dev** · reference labels: dev = `panel_dev` · config `configs/final_analysis.yaml` (sha256 76939aec8a13…) · git 56a0c4a360
+Created 2026-12-17T23:41:53+02:00 · evaluation split **real_dev** · reference labels: dev = `panel_dev` · config `configs/final_analysis.yaml` (sha256 928836cb85d8…) · git 369011b439
 
 ## Primary comparisons (registered; decided on F2 with the 98.33% Bonferroni interval)
 
@@ -10,14 +10,15 @@ Created 2026-12-17T18:44:59+02:00 · evaluation split **real_dev** · reference 
 |---|---|---|---|---|---|---|---|
 | P1 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − Qwen2.5-1.5B zero-shot yes/no (matched twin) | 0.628 | 0.442 | +0.185 [+0.017, +0.345] | +0.128 [-0.157, +0.433] | +0.152 [+0.057, +0.273] | **a better** |
 | P2 | Bio_ClinicalBERT (v1), seed ensemble 13-15 − Llama-3.3-70B zero-shot | 0.640 | 0.721 | -0.081 [-0.231, +0.065] | +0.026 [-0.168, +0.236] | -0.216 [-0.377, -0.067] | **no significant difference** |
-| P3 | bert_lookalikes_with − bert_lookalikes_without | | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| P3 | LoRA, with look-alikes (matched arm), seed ensemble − LoRA, without look-alikes (matched arm), seed ensemble | 0.580 | 0.594 | -0.014 [-0.207, +0.180] | -0.179 [-0.400, +0.032] | +0.175 [+0.015, +0.391] | **no significant difference** |
 
 Reported next to it (95%, not the decision): ΔF2 with synthetic-dev thresholds; ΔPR-AUC (threshold-free).
 
 * P1: synthetic-dev thresholds ΔF2 +0.170 [-0.039, +0.348]; ΔPR-AUC +0.262 [+0.061, +0.409] (0.543 vs 0.281)
 * P2: synthetic-dev thresholds ΔF2 -0.179 [-0.339, -0.026]; ΔPR-AUC —
+* P3: synthetic-dev thresholds ΔF2 +0.116 [-0.022, +0.363]; ΔPR-AUC -0.075 [-0.171, +0.093] (0.429 vs 0.504)
 
-Primary-3 model choice (the trained model whose with-look-alikes arm ensemble has the higher real_dev PR-AUC (reference labels; out-of-fold when cross-fitted); tie: lora; labels `panel_dev`): lora —, bert 0.4204 → **bert**
+Primary-3 model choice (the trained model whose with-look-alikes arm ensemble has the higher real_dev PR-AUC (reference labels; out-of-fold when cross-fitted); tie: lora; labels `panel_dev`): lora 0.4285, bert 0.4204 → **lora** (recorded choice: lora, matches: True)
 Final variant `bert_best` (highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)): bert 0.4300, bert_T1 0.4441, bert_T2 0.4257 → **bert_T1**
 Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)): lora 0.5431, lora_T1 —, lora_T2 — → **lora**
 
@@ -34,8 +35,14 @@ Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (referen
 | Llama-3.3-70B zero-shot | answers | — | 0.769 [0.552, 0.909] | 0.577 [0.359, 0.763] | 0.659 | 0.721 [0.514, 0.842] | 0.744 | — | 0.538 | 1.10 |
 | gpt-oss-120B zero-shot | answers | — | 0.667 [0.410, 0.833] | 0.634 [0.357, 0.837] | 0.650 | 0.660 [0.409, 0.808] | 0.663 | — | 0.385 | 0.75 |
 | Llama-3.3-70B, 2 real_dev notes as worked examples | answers | — | 0.742 [0.536, 0.913] | 0.253 [0.126, 0.409] | 0.377 | 0.535 [0.347, 0.688] | 0.622 | — | 0.545 | 3.78 |
+| LoRA, with look-alikes (matched arm), seed ensemble | real dev threshold | 0.315 | 0.615 [0.368, 0.793] | 0.471 [0.206, 0.746] | 0.533 | 0.580 [0.336, 0.760] | 0.597 | 0.429 | 0.308 | 1.35 |
+| LoRA, with look-alikes (matched arm), seed ensemble | synthetic dev threshold | 0.3125 | 0.615 [0.368, 0.793] | 0.471 [0.206, 0.746] | 0.533 | 0.580 [0.336, 0.760] | 0.597 | 0.429 | 0.308 | 1.35 |
+| LoRA, without look-alikes (matched arm), seed ensemble | real dev threshold | 0.2342 | 0.795 [0.650, 0.900] | 0.295 [0.147, 0.468] | 0.431 | 0.594 [0.407, 0.719] | 0.680 | 0.504 | 0.462 | 3.70 |
+| LoRA, without look-alikes (matched arm), seed ensemble | synthetic dev threshold | 0.5858 | 0.462 [0.143, 0.680] | 0.474 [0.143, 0.750] | 0.468 | 0.464 [0.146, 0.663] | 0.463 | 0.504 | 0.154 | 1.00 |
 | BERT, with look-alikes (matched arm), seed ensemble | real dev threshold | 0.001969 | 0.718 [0.500, 0.875] | 0.452 [0.233, 0.631] | 0.554 | 0.642 [0.414, 0.779] | 0.678 | 0.420 | 0.538 | 1.70 |
 | BERT, with look-alikes (matched arm), seed ensemble | synthetic dev threshold | 0.004271 | 0.564 [0.294, 0.750] | 0.415 [0.175, 0.607] | 0.478 | 0.526 [0.267, 0.692] | 0.545 | 0.420 | 0.308 | 1.55 |
+| BERT, without look-alikes (matched arm), seed ensemble | real dev threshold | 0.0002869 | 0.795 [0.643, 0.929] | 0.304 [0.153, 0.475] | 0.440 | 0.601 [0.412, 0.741] | 0.684 | 0.370 | 0.615 | 3.55 |
+| BERT, without look-alikes (matched arm), seed ensemble | synthetic dev threshold | 0.9913 | 0.333 [0.182, 0.469] | 0.500 [0.231, 0.810] | 0.400 | 0.357 [0.200, 0.478] | 0.345 | 0.370 | 0.154 | 0.65 |
 | BERT-T1 (label smoothing 0.1), seed ensemble | real dev threshold | 0.3381 | 0.744 [0.500, 0.909] | 0.349 [0.157, 0.550] | 0.475 | 0.607 [0.366, 0.764] | 0.668 | 0.444 | 0.538 | 2.70 |
 | BERT-T1 (label smoothing 0.1), seed ensemble | synthetic dev threshold | 0.3666 | 0.564 [0.294, 0.750] | 0.440 [0.187, 0.625] | 0.494 | 0.534 [0.269, 0.702] | 0.549 | 0.444 | 0.308 | 1.40 |
 | BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble | real dev threshold | 0.000352 | 0.744 [0.543, 0.894] | 0.439 [0.237, 0.608] | 0.552 | 0.653 [0.444, 0.781] | 0.695 | 0.426 | 0.538 | 1.85 |
@@ -95,34 +102,34 @@ Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (referen
 |---|---|---|---|---|---|---|---|
 | labels:silver | thresholds_rechosen | P1 | 1256 (36) | +0.211 (f2) | [+0.086, +0.339] | [+0.061, +0.363] | a better |
 | labels:silver | thresholds_rechosen | P2 | 1256 (36) | -0.062 (f2) | [-0.169, +0.066] | [-0.194, +0.100] | no significant difference |
-| labels:silver | thresholds_rechosen | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| labels:silver | thresholds_rechosen | P3 | 1256 (36) | +0.013 (f2) | [-0.161, +0.178] | [-0.191, +0.217] | no significant difference |
 | labels:silver | thresholds_fixed | P1 | 1256 (36) | +0.213 (f2) | [+0.090, +0.339] | [+0.065, +0.363] | a better |
 | labels:silver | thresholds_fixed | P2 | 1256 (36) | -0.062 (f2) | [-0.169, +0.066] | [-0.194, +0.100] | no significant difference |
-| labels:silver | thresholds_fixed | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| labels:silver | thresholds_fixed | P3 | 1256 (36) | +0.013 (f2) | [-0.161, +0.178] | [-0.191, +0.217] | no significant difference |
 | labels:panel_r0maj | thresholds_rechosen | P1 | 1256 (37) | +0.210 (f2) | [+0.086, +0.335] | [+0.061, +0.358] | a better |
 | labels:panel_r0maj | thresholds_rechosen | P2 | 1256 (37) | -0.063 (f2) | [-0.168, +0.062] | [-0.195, +0.098] | no significant difference |
-| labels:panel_r0maj | thresholds_rechosen | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| labels:panel_r0maj | thresholds_rechosen | P3 | 1256 (37) | -0.010 (f2) | [-0.180, +0.154] | [-0.213, +0.188] | no significant difference |
 | labels:panel_r0maj | thresholds_fixed | P1 | 1256 (37) | +0.211 (f2) | [+0.090, +0.335] | [+0.066, +0.358] | a better |
 | labels:panel_r0maj | thresholds_fixed | P2 | 1256 (37) | -0.063 (f2) | [-0.168, +0.062] | [-0.195, +0.098] | no significant difference |
-| labels:panel_r0maj | thresholds_fixed | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| labels:panel_r0maj | thresholds_fixed | P3 | 1256 (37) | -0.010 (f2) | [-0.180, +0.154] | [-0.213, +0.188] | no significant difference |
 | unanimous_r0 | main_thresholds | P1 | 1229 (36) | +0.213 (f2) | [+0.087, +0.343] | [+0.060, +0.372] | a better |
 | unanimous_r0 | main_thresholds | P2 | 1229 (36) | -0.058 (f2) | [-0.169, +0.069] | [-0.191, +0.103] | no significant difference |
-| unanimous_r0 | main_thresholds | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| unanimous_r0 | main_thresholds | P3 | 1229 (36) | +0.008 (f2) | [-0.168, +0.170] | [-0.197, +0.209] | no significant difference |
 | d25:without_a1_decided | main_thresholds | P1 | 1251 (35) | +0.235 (f2) | [+0.119, +0.339] | [+0.091, +0.360] | a better |
 | d25:without_a1_decided | main_thresholds | P2 | 1251 (35) | -0.112 (f2) | [-0.222, +0.003] | [-0.261, +0.032] | no significant difference |
-| d25:without_a1_decided | main_thresholds | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| d25:without_a1_decided | main_thresholds | P3 | 1251 (35) | +0.014 (f2) | [-0.143, +0.171] | [-0.176, +0.206] | no significant difference |
 | d25:both_annotators_critical | main_thresholds | P1 | 28 (28) | +0.250 (recall) | [+0.034, +0.524] | [+0.000, +0.571] | no significant difference |
 | d25:both_annotators_critical | main_thresholds | P2 | 28 (28) | +0.000 (recall) | [-0.122, +0.182] | [-0.148, +0.250] | no significant difference |
-| d25:both_annotators_critical | main_thresholds | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| d25:both_annotators_critical | main_thresholds | P3 | 28 (28) | -0.179 (recall) | [-0.364, -0.042] | [-0.400, -0.028] | b better |
 | d25:adjudication_decided_positives | main_thresholds | P1 | 11 (11) | -0.182 (recall) | [-0.500, +0.200] | [-0.571, +0.273] | no significant difference |
 | d25:adjudication_decided_positives | main_thresholds | P2 | 11 (11) | +0.091 (recall) | [-0.250, +0.308] | [-0.375, +0.333] | no significant difference |
-| d25:adjudication_decided_positives | main_thresholds | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| d25:adjudication_decided_positives | main_thresholds | P3 | 11 (11) | -0.182 (recall) | [-0.500, +0.182] | [-0.625, +0.205] | no significant difference |
 | d25:screened_yes_notes | main_thresholds | P1 | 1008 (35) | +0.192 (f2) | [+0.035, +0.347] | [-0.003, +0.369] | no significant difference |
 | d25:screened_yes_notes | main_thresholds | P2 | 1008 (35) | -0.074 (f2) | [-0.181, +0.033] | [-0.211, +0.066] | no significant difference |
-| d25:screened_yes_notes | main_thresholds | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| d25:screened_yes_notes | main_thresholds | P3 | 1008 (35) | -0.026 (f2) | [-0.196, +0.125] | [-0.234, +0.156] | no significant difference |
 | d25:without_uncertain | main_thresholds | P1 | 1252 (38) | +0.192 (f2) | [+0.046, +0.335] | [+0.019, +0.359] | a better |
 | d25:without_uncertain | main_thresholds | P2 | 1252 (38) | -0.107 (f2) | [-0.210, -0.002] | [-0.233, +0.018] | no significant difference |
-| d25:without_uncertain | main_thresholds | P3 | | | | | not available: bert_lookalikes_without: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev'] |
+| d25:without_uncertain | main_thresholds | P3 | 1252 (38) | -0.021 (f2) | [-0.183, +0.144] | [-0.209, +0.172] | no significant difference |
 
 ## Reference labels vs silver
 
@@ -137,12 +144,9 @@ Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (referen
 
 ## Warnings
 
-* system lora_lookalikes_with unavailable: prediction folder(s) not found: ['lora_Lwith_v1_s13@realdev', 'lora_Lwith_v1_s14@realdev', 'lora_Lwith_v1_s15@realdev']
-* system lora_lookalikes_without unavailable: prediction folder(s) not found: ['lora_Lwithout_v1_s13@realdev', 'lora_Lwithout_v1_s14@realdev', 'lora_Lwithout_v1_s15@realdev']
-* system bert_lookalikes_without unavailable: prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']
 * system lora_T1 unavailable: prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']
-* system lora_T2 unavailable: prediction folder(s) not found: ['lora_T2os_v1_s13@realdev', 'lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']
-* system bert_S unavailable: prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']
+* system lora_T2 unavailable: prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']
+* system bert_S unavailable: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']
 * system lora_S unavailable: prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']
 * system bert_R1 unavailable: prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']
 * system bert_R2 unavailable: prediction folder(s) not found: ['bert_R2_s13@realdev', 'bert_R2_s14@realdev', 'bert_R2_s15@realdev']

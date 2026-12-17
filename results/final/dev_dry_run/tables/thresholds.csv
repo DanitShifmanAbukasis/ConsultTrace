@@ -5,15 +5,15 @@ bert,"Bio_ClinicalBERT (v1), seed ensemble 13-15",ensemble,True,0.00012919528186
 llama,Llama-3.3-70B zero-shot,pred_only,True,,,,,,,
 gptoss,gpt-oss-120B zero-shot,pred_only,True,,,,,,,
 llama_realdev_shot,"Llama-3.3-70B, 2 real_dev notes as worked examples",pred_only,True,,,,,,,
-lora_lookalikes_with,"LoRA, with look-alikes (matched arm), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_Lwith_v1_s13@realdev', 'lora_Lwith_v1_s14@realdev', 'lora_Lwith_v1_s15@realdev']"
-lora_lookalikes_without,"LoRA, without look-alikes (matched arm), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_Lwithout_v1_s13@realdev', 'lora_Lwithout_v1_s14@realdev', 'lora_Lwithout_v1_s15@realdev']"
+lora_lookalikes_with,"LoRA, with look-alikes (matched arm), seed ensemble",ensemble,True,0.3150311956803004,,,0.31254911919434863,,,
+lora_lookalikes_without,"LoRA, without look-alikes (matched arm), seed ensemble",ensemble,True,0.2341538667678833,,,0.5857817182938257,,,
 bert_lookalikes_with,"BERT, with look-alikes (matched arm), seed ensemble",ensemble,True,0.001969315499688188,,,0.004271160112693906,,,
-bert_lookalikes_without,"BERT, without look-alikes (matched arm), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['bert_Lwithout_v1_s13@realdev', 'bert_Lwithout_v1_s14@realdev', 'bert_Lwithout_v1_s15@realdev']"
+bert_lookalikes_without,"BERT, without look-alikes (matched arm), seed ensemble",ensemble,True,0.00028688182040544535,,,0.9913056890169779,,,
 bert_T1,"BERT-T1 (label smoothing 0.1), seed ensemble",ensemble,True,0.33814286192258197,,,0.3666008412837982,,,
 bert_T2,"BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble",ensemble,True,0.0003519568272167817,,,0.0008674479953090971,,,
 lora_T1,"LoRA-T1 (2 epochs), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']"
-lora_T2,"LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_T2os_v1_s13@realdev', 'lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']"
-bert_S,"BERT + real_dev notes (S), 2-fold cross-fit",crossfit,False,,,,,,,"prediction folder(s) not found: ['bert_S_f1_s13@realdev', 'bert_S_f1_s14@realdev', 'bert_S_f1_s15@realdev', 'bert_S_f2_s13@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']"
+lora_T2,"LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']"
+bert_S,"BERT + real_dev notes (S), 2-fold cross-fit",crossfit,False,,,,,,,"prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']"
 lora_S,"LoRA + real_dev notes (S), 2-fold cross-fit",crossfit,False,,,,,,,"prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']"
 bert_R0,BERT R0 (full training set = v1 seeds),ensemble,True,0.0001291952818670931,,,0.0027560898840116956,,,
 bert_R1,BERT R1 (without the A1-relabelled positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']"
