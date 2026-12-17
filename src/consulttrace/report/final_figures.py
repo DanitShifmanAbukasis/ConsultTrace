@@ -6,10 +6,15 @@ outdated figure (the deck shows an amber PENDING box instead). Figures are drawn
 (inches), so their text stays readable there (>= 11 pt).
 
 Inputs (paths relative to --root, default: the repository root; `REL` below):
-  results/final/final_analysis.json            registered final analysis (consulttrace.eval.final_analysis, schema 1)
+  results/final/final_analysis.json            registered final analysis (consulttrace.eval.final_analysis, schema 1);
+                                               Inputs(analysis=...) reads another file instead, e.g. the dev dry run
+  results/final/dev_dry_run/final_analysis.json  the dev dry run: only the dev evidence that motivated D is read from it
   results/final/latency.json                   latency and cost (consulttrace.eval.latency)
   data/synthetic/panel_validation/final/stats.json, data/real/panel/{dev,test}/final/stats.json   AI panel (panel.stats)
-  data/synthetic/v2/acceptance.json            data-v2 acceptance check (gen.v2_acceptance)
+  data/synthetic/v2/acceptance.json            data-v2 acceptance check with the registered decision and the pilot history
+                                               (gen.v2_acceptance; each pilot's acceptance_pilot.json + plan_summary.json)
+  data/real/distill/pool_manifest.json, teacher_summary.json   distillation (D) pool and teacher (consulttrace.distill)
+  results/qa/v2_exemplar_pool_vs_real_test.json  near-duplicate check of the v2 style exemplars against the test notes
   results/stage2/stage2_results.json           Stage 2, exploratory (stage2.run)
   + the midterm files the deck also reads (results/metrics/, results/experiment_logs/, reports/eda/eda_stats.json, ...)
 
@@ -43,12 +48,16 @@ MOCK_MARKER = "MOCK_DATA.json"  # a root holding this file is fake data: every s
 
 REL = {
     "final": "results/final/final_analysis.json",
+    "dry": "results/final/dev_dry_run/final_analysis.json",   # dev evidence only (what motivated D); never a test number
     "latency": "results/final/latency.json",
     "showcase": "results/final/showcase/panel_deliberation_showcase.json",
     "panel_syn": "data/synthetic/panel_validation/final/stats.json",
     "panel_dev": "data/real/panel/dev/final/stats.json",
     "panel_test": "data/real/panel/test/final/stats.json",
     "v2": "data/synthetic/v2/acceptance.json",
+    "pool": "data/real/distill/pool_manifest.json",
+    "teacher": "data/real/distill/teacher_summary.json",
+    "qa_exemplars": "results/qa/v2_exemplar_pool_vs_real_test.json",
     "stage2": "results/stage2/stage2_results.json",
     "eda": "reports/eda/eda_stats.json",
     "dataset": "data/processed/dataset_summary.json",
@@ -92,6 +101,8 @@ DISPLAY = {
     "bert_v2": ("BERT on data v2", "BERT v2"),
     "lora_S": ("LoRA + real dev notes (S)", "LoRA + real"),
     "bert_S": ("BERT + real dev notes (S)", "BERT + real"),
+    "bert_D": ("BERT + Llama-labelled real consults (D)", "BERT-D"),
+    "lora_D": ("LoRA + Llama-labelled real consults (D)", "LoRA-D"),
     "lora_lookalikes_with": ("LoRA, with look-alikes (matched)", "LoRA with"),
     "lora_lookalikes_without": ("LoRA, without look-alikes", "LoRA without"),
     "bert_lookalikes_with": ("BERT, with look-alikes (matched)", "BERT with"),
@@ -104,7 +115,8 @@ DISPLAY = {
     "bert_R2": ("BERT R2 (no random positives)", "BERT R2"),
 }
 ORDER = list(DISPLAY)
-MAIN_SET = ("gptoss", "llama", "llama_realdev_shot", "lora_twin", "lora", "bert", "lora_best", "bert_best", "lora_S", "bert_S")
+MAIN_SET = ("gptoss", "llama", "llama_realdev_shot", "lora_twin", "lora", "bert", "lora_best", "bert_best", "lora_S", "bert_S",
+            "bert_D", "lora_D")
 VARIANT_TAG = {"lora": "v1", "bert": "v1", "lora_T1": "T1", "lora_T2": "T2", "lora_v2": "v2", "bert_T1": "T1", "bert_T2": "T2",
                "bert_v2": "v2"}
 # latency.json system -> final-analysis system (the registered final systems)
@@ -158,11 +170,17 @@ class Row:
 
 
 class Inputs:
-    """Every input of the final deck and its figures, loaded once from `root` (None = file missing)."""
+    """Every input of the final deck and its figures, loaded once from `root` (None = file missing). `analysis` replaces the
+    final-analysis file (absolute, or relative to `root`), e.g. the dev dry run results/final/dev_dry_run/final_analysis.json."""
 
-    def __init__(self, root=None):
+    def __init__(self, root=None, analysis=None):
         self.root = Path(root or ROOT).resolve()
         self.data = {k: _load_json(self.root / rel) for k, rel in REL.items()}
+        self.analysis = Path(analysis) if analysis else self.root / REL["final"]
+        if not self.analysis.is_absolute():
+            self.analysis = self.root / self.analysis
+        if analysis:
+            self.data["final"] = _load_json(self.analysis)
         # midterm metrics: synthetic splits only. Real-test numbers of the final deck come from the final analysis (AI-panel
         # labels); the midterm's silver real-test entries are dropped here so that none can reach a slide by mistake.
         self.metrics = {k: {**v, "splits": {sp: m for sp, m in (v.get("splits") or {}).items() if not sp.startswith("real_")}}
@@ -267,6 +285,44 @@ class Inputs:
 
     def invariance_logs(self) -> list[dict]:
         return [v for v in self.explogs.values() if str(v.get("what", "")).startswith("batch-invariance check")]
+
+    def v2_verdict(self) -> dict | None:
+        """The registered data-v2 decision {result: "accepted" | "rejected", met, of, failed, pilots}, or None while there is
+        none (a provisional pilot check is not a decision). Source: acceptance.json `decision` (a rejection on a pilot,
+        gen.v2_acceptance) or, without it, the `overall` of a complete full-size check."""
+        acc = self["v2"] or {}
+        crit = acc.get("criteria") or []
+        met, failed = sum(bool(x.get("pass")) for x in crit), [x["id"] for x in crit if x.get("pass") is False]
+        dec = acc.get("decision") or {}
+        npil = len(acc.get("pilot_history") or [])
+        if dec.get("result"):
+            r = str(dec["result"]).lower()
+            return {"result": "rejected" if r.startswith("reject") else "accepted" if r.startswith("accept") else r,
+                    "met": dec.get("met", met), "of": dec.get("of", len(crit)), "failed": list(dec.get("failed", failed)),
+                    "pilots": npil}
+        st = acc.get("v2_status")
+        complete = st.get("complete", True) if isinstance(st, dict) else True
+        if acc.get("label") != "pilot" and acc.get("overall") in ("PASS", "FAIL") and complete:
+            return {"result": "accepted" if acc["overall"] == "PASS" else "rejected", "met": met, "of": len(crit),
+                    "failed": failed, "pilots": npil}
+        return None
+
+    def v2_pilots(self) -> list[dict]:
+        """The data-v2 pilots of acceptance.json `pilot_history`: {pilot, criteria {id: {v1, v2, pass}}, met, of, failed,
+        prompt (prompt_version of the plan_summary.json next to the pilot's acceptance file), generated, kept}."""
+        out = []
+        for p in (self["v2"] or {}).get("pilot_history") or []:
+            crit = p.get("criteria") or {}
+            src = self.root / str(p["file"]) if p.get("file") else None
+            acc = _load_json(src) if src else None
+            plan = _load_json(src.parent / "plan_summary.json") if src else None
+            st = (acc or {}).get("v2_status")
+            out.append({"pilot": p.get("pilot"), "criteria": crit, "met": sum(bool(x.get("pass")) for x in crit.values()),
+                        "of": len(crit), "failed": [k for k, x in crit.items() if x.get("pass") is False],
+                        "prompt": (plan or {}).get("prompt_version") or ((plan or {}).get("v2") or {}).get("prompt_version"),
+                        "generated": st.get("generated") if isinstance(st, dict) else None,
+                        "kept": (((acc or {}).get("values") or {}).get("v2") or {}).get("n_notes")})
+        return out
 
     def registrations(self) -> tuple[list[dict], int]:
         """The amendment registrations of the pre-registration log ({time, amendment, state}) and the number of external
@@ -570,36 +626,62 @@ def fig_fp_by_type(inp: Inputs, out: Path, size=(6.6, 4.3)) -> Path | None:
     return _save(fig, path, inp)
 
 
-def fig_recall_by_subtype(inp: Inputs, out: Path, size=(7.2, 4.2)) -> Path | None:
-    """Recall of every headline system per CRITICAL subtype (cells empty where the subtype has no statement)."""
-    path = out / "fig_recall_by_subtype.png"
-    rows = [r for r in inp.main_rows() if r.m.get("recall_by_subtype")]
+def key_systems(inp: Inputs) -> list[str]:
+    """The systems the interpretation discusses: the best headline system, the best trained one and the baseline."""
+    rows = inp.main_rows()
+    if not rows:
+        return []
+    trained = [r for r in rows if r.family in ("trained", "variant")]
+    names = [max(rows, key=lambda r: r.m["f2"]).name, max(trained, key=lambda r: r.m["f2"]).name if trained else None,
+             inp.baseline()]
+    return [n for i, n in enumerate(names) if n and n not in names[:i] and inp.row(n)]
+
+
+def fig_recall_by_subtype(inp: Inputs, out: Path, size=(6.1, 3.58), names=None,
+                          fname: str = "fig_recall_by_subtype.png", by_subtype: bool = False) -> Path | None:
+    """Recall per CRITICAL subtype of every headline system (or of `names`): systems as rows and subtypes as columns, or,
+    with `by_subtype` (few systems, narrow slot), subtypes as rows; cells empty where the subtype has no statement."""
+    path = out / fname
+    rows = [r for r in inp.main_rows() if r.m.get("recall_by_subtype") and (names is None or r.name in names)]
+    if names:
+        rows.sort(key=lambda r: names.index(r.name))
     if not rows:
         return _skip(path)
     _style()
     subs = [s for s in SUBTYPES if any((r.m["recall_by_subtype"].get(s) or {}).get("n") for r in rows)]
+    ns = {s: max((r.m["recall_by_subtype"].get(s) or {}).get("n", 0) for r in rows) for s in subs}
     fig, ax = plt.subplots(figsize=size)
-    fig.subplots_adjust(left=0.235, right=0.99, top=0.76, bottom=0.03)
+    fig.subplots_adjust(left=0.235, right=0.99, top=0.84 if by_subtype else 0.76 if len(rows) > 4 else 0.7, bottom=0.03)
     cmap = matplotlib.colormaps["BuGn"]
     for i, r in enumerate(rows):
         for j, s in enumerate(subs):
             v = (r.m["recall_by_subtype"].get(s) or {}).get("recall")
             if v is None:
                 continue
-            ax.add_patch(plt.Rectangle((j, i), 1, 1, color=cmap(0.15 + 0.75 * v), lw=0.8, ec="white"))
-            ax.text(j + 0.5, i + 0.5, f"{v:.2f}", ha="center", va="center", fontsize=11, color="white" if v > 0.6 else DARK)
-    ns = {s: max((r.m["recall_by_subtype"].get(s) or {}).get("n", 0) for r in rows) for s in subs}
-    ax.set_xlim(0, len(subs))
-    ax.set_ylim(len(rows), 0)
-    ax.set_xticks([j + 0.5 for j in range(len(subs))])
-    ax.set_xticklabels([f"{SUBTYPE_NAMES[s].replace(' ', chr(10), 1)}\nn = {ns[s]}" for s in subs], fontsize=11)
+            x, y = (i, j) if by_subtype else (j, i)
+            ax.add_patch(plt.Rectangle((x, y), 1, 1, color=cmap(0.15 + 0.75 * v), lw=0.8, ec="white"))
+            ax.text(x + 0.5, y + 0.5, f"{v:.2f}", ha="center", va="center", fontsize=11, color="white" if v > 0.6 else DARK)
+    sub_labels = [f"{SUBTYPE_NAMES[s]} (n = {ns[s]})" if by_subtype else f"{SUBTYPE_NAMES[s].replace(' ', chr(10), 1)}\nn = {ns[s]}"
+                  for s in subs]
+    cols, lines = (rows, subs) if by_subtype else (subs, rows)
+    ax.set_xlim(0, len(cols))
+    ax.set_ylim(len(lines), 0)
+    ax.set_xticks([j + 0.5 for j in range(len(cols))])
+    ax.set_xticklabels([r.short for r in rows] if by_subtype else sub_labels, fontsize=11)
     ax.xaxis.tick_top()
-    ax.set_yticks([i + 0.5 for i in range(len(rows))])
-    ax.set_yticklabels([r.short for r in rows])
+    ax.set_yticks([i + 0.5 for i in range(len(lines))])
+    ax.set_yticklabels(sub_labels if by_subtype else [r.short for r in rows])
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
+    _fit_left(fig, ax, minimum=0.12)
     return _save(fig, path, inp)
+
+
+def fig_recall_by_subtype_key(inp: Inputs, out: Path) -> Path | None:
+    """The interpretation slide's version: recall per subtype of the best system, the best trained one and the baseline."""
+    return fig_recall_by_subtype(inp, out, size=(5.2, 3.05), names=key_systems(inp), fname="fig_recall_by_subtype_key.png",
+                                 by_subtype=True)
 
 
 PANEL_SEGS = (("panel:unanimous_r0", "unanimous in round 0", TEAL), ("panel:consensus_r1", "consensus, round 1", "#4FA9AD"),
@@ -608,7 +690,7 @@ PANEL_SEGS = (("panel:unanimous_r0", "unanimous in round 0", TEAL), ("panel:cons
 PHASE_NAMES = {"syn": "synthetic", "dev": "real dev", "test": "real test"}
 
 
-def fig_panel(inp: Inputs, out: Path, size=(7.6, 4.6)) -> Path | None:
+def fig_panel(inp: Inputs, out: Path, size=(7.4, 4.48)) -> Path | None:
     """AI judge panel: round-0 agreement, how the final labels were decided, and the synthetic validation against labels
     known by construction."""
     path = out / "fig_panel.png"
@@ -658,7 +740,7 @@ def fig_panel(inp: Inputs, out: Path, size=(7.6, 4.6)) -> Path | None:
     present = [(lab, col) for key, lab, col in PANEL_SEGS
                if any(((s.get("resolution") or {}).get("by_source") or {}).get(key) for _, s in phases)]
     ax.legend(handles=[Patch(color=c, label=lab) for lab, c in present], loc="upper left", bbox_to_anchor=(-0.3, -0.24),
-              ncol=3, fontsize=10, handlelength=1, columnspacing=0.7)
+              ncol=3, fontsize=10.5, handlelength=1, columnspacing=0.7)
     # (c) synthetic validation
     ax = fig.add_subplot(gs[:, 1])
     syn = inp.panel("syn")
@@ -687,7 +769,7 @@ def fig_panel(inp: Inputs, out: Path, size=(7.6, 4.6)) -> Path | None:
         ax.axis("off")
         ax.text(0.5, 0.5, "synthetic validation\nnot finalized yet", ha="center", va="center", color=SLATE, fontsize=12)
     n = ", ".join(f"{PHASE_NAMES[p]} {s.get('n_statements', 0):,}" for p, s in phases)
-    _caption(fig, f"statements: {n}", size=10)
+    _caption(fig, f"statements: {n}", size=10.5)
     return _save(fig, path, inp)
 
 
@@ -735,7 +817,7 @@ def fig_seed_variation(inp: Inputs, out: Path, size=(5.6, 3.3)) -> Path | None:
         for k, (seed, v) in enumerate(pts[e]):
             y = i + (k - (len(pts[e]) - 1) / 2) * 0.24
             ax.plot([v], [y], "o", color=TEAL, ms=8.5, mec="white", zorder=3)
-            ax.text(v, y, f"   s{seed}", va="center", fontsize=10, color=SLATE)
+            ax.text(v, y, f"   s{seed}", va="center", fontsize=10.5, color=SLATE)
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels([inp.short(e) for e in names])
     ax.set_ylim(len(names) - 0.5, -0.5)
@@ -839,6 +921,7 @@ def fig_v2_cues(inp: Inputs, out: Path, size=(6.4, 4.4)) -> Path | None:
     fig, axes = plt.subplots(2, 2, figsize=size)
     fig.subplots_adjust(left=0.04, right=0.98, top=0.78, bottom=0.08, hspace=0.95, wspace=0.25)
     cols = {"v1": "#A9B4BE", "v2": TEAL, "real": NAVY}
+    v2_name = "v2 pilot" if (inp["v2"] or {}).get("label") == "pilot" else "data v2"   # the values of the last pilot
     for ax, (cid, _, _, title, pct) in zip(axes.flat, V2_PANELS):
         v = vals[cid]
         bars = [("v1", v["v1"]), ("v2", v["v2"]), ("real", v["real"])]
@@ -854,7 +937,7 @@ def fig_v2_cues(inp: Inputs, out: Path, size=(6.4, 4.4)) -> Path | None:
             ax.axhline(v["threshold"], color=AMBER, lw=1.6, ls="--")
         ax.set_ylim(0, top)
         ax.set_xticks(range(3))
-        ax.set_xticklabels(["data v1", "data v2", "real"], fontsize=11)
+        ax.set_xticklabels(["data v1", v2_name, "real"], fontsize=11)
         ax.set_yticks([])
         ax.spines["left"].set_visible(False)
         ax.set_title(f"{cid}: {title}", loc="left", fontsize=11.5)
@@ -923,7 +1006,8 @@ def fig_stage2(inp: Inputs, out: Path, size=(7.6, 3.9)) -> Path | None:
 
 
 FIGURES = {"main_results": fig_main_results, "primary_forest": fig_primary_forest, "confusion_best": fig_confusion_best,
-           "fp_by_type": fig_fp_by_type, "recall_by_subtype": fig_recall_by_subtype, "panel": fig_panel,
+           "fp_by_type": fig_fp_by_type, "recall_by_subtype": fig_recall_by_subtype,
+           "recall_by_subtype_key": fig_recall_by_subtype_key, "panel": fig_panel,
            "seed_variation": fig_seed_variation, "latency_vs_f2": fig_latency_vs_f2, "v2_cues": fig_v2_cues,
            "stage2": fig_stage2}
 
@@ -954,12 +1038,12 @@ _MOCK_SYSTEMS = {  # name: (kind, F2, recall, precision, real_dev PR-AUC, predic
     "bert_lookalikes_without": ("ensemble", 0.50, 0.70, 0.20, 0.30, [f"bert_Lwithout_v1_s{s}@realdev" for s in (13, 14, 15)]),
     "bert_T1": ("ensemble", 0.50, 0.60, 0.30, 0.40, [f"bert_T1ls_v1_s{s}@realdev" for s in (13, 14, 15)]),
     "bert_T2": ("ensemble", 0.60, 0.70, 0.30, 0.50, [f"bert_T2hn_v1_s{s}@realdev" for s in (13, 14, 15)]),
-    "bert_v2": ("ensemble", 0.60, 0.70, 0.40, 0.45, [f"bert_v2_s{s}@realdev" for s in (13, 14, 15)]),
     "lora_T1": ("ensemble", 0.60, 0.80, 0.30, 0.50, [f"lora_T1ep2_v1_s{s}@realdev" for s in (13, 14, 15)]),
     "lora_T2": ("ensemble", 0.60, 0.80, 0.40, 0.50, [f"lora_T2os_v1_s{s}@realdev" for s in (13, 14, 15)]),
-    "lora_v2": ("ensemble", 0.70, 0.80, 0.40, 0.60, [f"lora_v2_s{s}@realdev" for s in (13, 14, 15)]),
     "bert_S": ("crossfit", 0.60, 0.70, 0.40, 0.50, [f"bert_S_f{k}_s{s}@realdev" for k in (1, 2) for s in (13, 14, 15)]),
     "lora_S": ("crossfit", 0.70, 0.80, 0.50, 0.60, [f"lora_S_f{k}_s{s}@realdev" for k in (1, 2) for s in (13, 14, 15)]),
+    "bert_D": ("ensemble", 0.60, 0.70, 0.40, 0.50, [f"bert_D_s{s}@realdev" for s in (13, 14, 15)]),
+    "lora_D": ("ensemble", 0.60, 0.80, 0.40, 0.50, [f"lora_D_s{s}@realdev" for s in (13, 14, 15)]),
     "bert_R1": ("ensemble", 0.50, 0.60, 0.30, 0.40, [f"bert_R1_s{s}@realdev" for s in (13, 14, 15)]),
     "bert_R2": ("ensemble", 0.50, 0.60, 0.30, 0.40, [f"bert_R2_s{s}@realdev" for s in (13, 14, 15)]),
     "lora_R1": ("ensemble", 0.60, 0.80, 0.30, 0.50, [f"lora_R1_s{s}@realdev" for s in (13, 14, 15)]),
@@ -972,7 +1056,10 @@ _MOCK_SYSTEMS = {  # name: (kind, F2, recall, precision, real_dev PR-AUC, predic
     "bert_s14": ("scored", 0.50, 0.60, 0.30, 0.40, ["bioclinicalbert_s14@realdev"]),
     "bert_s15": ("scored", 0.50, 0.70, 0.30, 0.40, ["bioclinicalbert_s15@realdev"]),
 }
-_MOCK_ALIAS = {"bert_R0": "bert", "lora_R0": "lora", "bert_best": "bert_T2", "lora_best": "lora_v2"}
+_MOCK_ALIAS = {"bert_R0": "bert", "lora_R0": "lora", "bert_best": "bert_T2", "lora_best": "lora_T1"}
+# registered as "only if compute allows": the mock reports it as not run, as the final analysis would
+_MOCK_UNAVAILABLE = {"lora_D": "prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', "
+                                "'lora_D_s15@realdev']"}
 _MOCK_NT = {"HISTORY": 600, "RULED_OUT": 50, "DONE_INPATIENT": 150, "INPATIENT_PLAN": 200, "OTHER": 1900}
 _MOCK_FP_SHARE = {"INPATIENT_PLAN": 0.5, "OTHER": 0.2, "HISTORY": 0.15, "DONE_INPATIENT": 0.1, "RULED_OUT": 0.05}
 _MOCK_SUB_N = {"MED_START": 30, "MED_CHANGE": 20, "FOLLOW_UP_TEST": 20, "FOLLOW_UP_VISIT": 15, "MONITORING": 10,
@@ -1052,6 +1139,8 @@ def _mock_final() -> dict:
                                                    "n_critical": 40, "pr_auc": auc, "operating_points": {op: dev}},
                                       "real_test": {"in_sample_threshold": False, "n_notes": 60, "n_statements": 3000,
                                                     "n_critical": 100, "pr_auc": test["pr_auc"], "operating_points": ops_t}}}
+        if name in _MOCK_UNAVAILABLE:
+            systems[name].update({"available": False, "reason": _MOCK_UNAVAILABLE[name], "thresholds": None, "metrics": {}})
 
     def prim(pid, a, b, d, dec, q):
         A, B = spec[a], spec[b]
@@ -1083,9 +1172,17 @@ def _mock_final() -> dict:
                  ("llama_realdev_shot", "llama", None), ("bert", "llama_realdev_shot", None),
                  ("lora", "llama_realdev_shot", None), ("bert_S", "bert", None), ("lora_S", "lora", None),
                  ("bert_S", "llama", None), ("lora_S", "llama", None), ("bert_R1", "bert_R2", None),
-                 ("bert_R1", "bert_R0", None), ("lora_R1", "lora_R2", None), ("lora_R1", "lora_R0", None)]
+                 ("bert_R1", "bert_R0", None), ("lora_R1", "lora_R2", None), ("lora_R1", "lora_R0", None),
+                 ("bert_D", "bert", None), ("bert_D", "llama", None), ("bert_D", "bert_S", None), ("lora_D", "lora", None),
+                 ("lora_D", "llama", None)]
     sec = []
     for a, b, q in sec_pairs:
+        gone = next((n for n in (a, b) if n in _MOCK_UNAVAILABLE), None)
+        if gone:
+            sec.append({"a": a, "b": b, "a_label": systems[a]["label"], "b_label": systems[b]["label"], "question": q,
+                        "split": "real_test", "in_sample": False, "level": 0.95, "available": False,
+                        "reason": f"{gone}: {_MOCK_UNAVAILABLE[gone]}", "result": None, "direction": None, "pr_auc": None})
+            continue
         A, B = spec[a], spec[b]
         dv = round(A[1] - B[1], 2)
         lo, hi = round(dv - 0.1, 2), round(dv + 0.1, 2)
@@ -1150,12 +1247,12 @@ def _mock_final() -> dict:
                                                     "pr_auc_real_dev": 0.4, "cross_fitted": False, "without_available": True,
                                                     "reason": None}}},
             "variant_choice": {
-                "lora_best": {"rule": "MOCK", "labels": "panel_dev", "chosen": "lora_v2", "record": None,
+                "lora_best": {"rule": "MOCK", "labels": "panel_dev", "chosen": "lora_T1", "record": None,
                               "candidates": {c: {"pr_auc_real_dev": _MOCK_SYSTEMS[c][4], "reason": None}
-                                             for c in ("lora", "lora_T1", "lora_T2", "lora_v2")}},
+                                             for c in ("lora", "lora_T1", "lora_T2")}},
                 "bert_best": {"rule": "MOCK", "labels": "panel_dev", "chosen": "bert_T2", "record": None,
                               "candidates": {c: {"pr_auc_real_dev": _MOCK_SYSTEMS[c][4], "reason": None}
-                                             for c in ("bert", "bert_T1", "bert_T2", "bert_v2")}}},
+                                             for c in ("bert", "bert_T1", "bert_T2")}}},
             "primary": P, "secondary": sec, "sensitivity": sens, "label_agreement": agree,
             "dev_label_consistency": {"dev_labels": "panel_dev", "test_labels": "panel", "n": 1200, "n_differ": 0,
                                       "examples": []},
@@ -1249,23 +1346,59 @@ def _mock_showcase() -> dict:
             "why_interesting": "MOCK: a minority view convinced the panel by citing a guideline rule."}
 
 
-def _mock_acceptance() -> dict:
-    crit = [("C1", "explicit post-discharge cue rate on CRITICAL <= 15%", 0.15, 0.25, 0.10),
-            ("C2", "in-hospital cue rate on INPATIENT_PLAN <= 20%", 0.2, 0.35, 0.10),
-            ("C3", "planted INPATIENT_PLAN per CRITICAL >= 1.2", 1.2, 0.30, 1.50),
-            ("C4", "median note length >= 450 words", 450, 350.0, 500.0),
-            ("C5", "plan-section C2ST AUC lower for v2 than for v1 by >= 0.02", 0.02, 0.96, 0.90),
-            ("C6", "cross-family audit disagreement on planted CRITICAL <= 7.7%", 0.077, 0.07, 0.05)]
-    return {"generated_at": "MOCK", "label": "", "splits": ["dev", "train"], "registered": "MOCK",
-            "thresholds": {c[0]: c[2] for c in crit},
-            "criteria": [{"id": c, "criterion": t, "threshold": th, "v1": v1, "v2": v2,
-                          "v1_minus_v2": round(v1 - v2, 4), "pass": True, "v1_would_pass": False} for c, t, th, v1, v2 in crit],
-            "overall": "PASS", "v2_status": {"complete": True},
-            "values": {"v1": {"n_notes": 1300}, "v2": {"n_notes": 1500},
-                       "real": {"real_dev_silver_labels": {"post_discharge_cue_on_critical": {"rate": 0.1, "k": 4, "n": 40},
-                                                           "inpatient_cue_on_inpatient_plan": {"rate": 0.1, "k": 8, "n": 80},
-                                                           "inpatient_plan_per_critical_all": {"value": 2.0}},
-                                "length_real_dev_plus_pool": {"median": 500.0}}}}
+_MOCK_V2_CRIT = [("C1", "explicit post-discharge cue rate on CRITICAL <= 15%", 0.15),
+                 ("C2", "in-hospital cue rate on INPATIENT_PLAN <= 20%", 0.2),
+                 ("C3", "planted INPATIENT_PLAN per CRITICAL >= 1.2", 1.2),
+                 ("C4", "median note length >= 450 words", 450),
+                 ("C5", "plan-section C2ST AUC lower for v2 than for v1 by >= 0.02", 0.02),
+                 ("C6", "cross-family audit disagreement on planted CRITICAL <= 7.7%", 0.077)]
+# (v1, pilot-1 v2, pilot-2 v2) per criterion; C5: (v1 AUC, v2 AUC) per pilot. Pilot 2 fails C5 only -> rejected, as the
+# registered decision schema of gen.v2_acceptance (decision + pilot_history) records it.
+_MOCK_V2_VALUES = {"C1": (0.25, 0.10, 0.10), "C2": (0.35, 0.10, 0.05), "C3": (0.30, 1.50, 1.50), "C4": (350.0, 500.0, 600.0),
+                   "C5": ((0.95, 0.96), (0.95, 0.94)), "C6": (0.07, 0.03, 0.03)}
+_MOCK_V2_PILOT_DIRS = ("data/synthetic/v2_pilot1", "data/synthetic/v2")
+
+
+def _mock_v2_criteria(pilot: int) -> dict:
+    out = {}
+    for cid, _, th in _MOCK_V2_CRIT:
+        v = _MOCK_V2_VALUES[cid]
+        if cid == "C5":
+            v1, v2 = v[pilot - 1]
+            out[cid] = {"v1": v1, "v2": v2, "pass": round(v1 - v2, 4) >= th}
+        else:
+            v1, v2 = v[0], v[pilot]
+            out[cid] = {"v1": v1, "v2": v2, "pass": v2 >= th if cid in ("C3", "C4") else v2 <= th}
+    return out
+
+
+def _mock_acceptance(pilot: int | None = None) -> dict:
+    """The final acceptance.json (pilot=None: decision + pilot_history) or one pilot's acceptance_pilot.json."""
+    last = 2 if pilot is None else pilot
+    cr = _mock_v2_criteria(last)
+    crit = [{"id": c, "criterion": t, "threshold": th, "v1": cr[c]["v1"], "v2": cr[c]["v2"],
+             "v1_minus_v2": round(cr[c]["v1"] - cr[c]["v2"], 4) if c == "C5" else None, "pass": cr[c]["pass"],
+             "v1_would_pass": None} for c, t, th in _MOCK_V2_CRIT]
+    failed = [c["id"] for c in crit if not c["pass"]]
+    out = {"generated_at": "MOCK", "label": "pilot", "splits": ["dev", "train"], "registered": "MOCK",
+           "thresholds": {c: th for c, _, th in _MOCK_V2_CRIT}, "criteria": crit,
+           "overall": "FAIL" if failed else "PASS",
+           "v2_status": {"planned": 1500, "generated": 100, "complete": False, "stale_final": False, "passing_not_in_final": 0},
+           "values": {"v1": {"n_notes": 1300}, "v2": {"n_notes": 95},
+                      "real": {"real_dev_silver_labels": {"post_discharge_cue_on_critical": {"rate": 0.1, "k": 4, "n": 40},
+                                                          "inpatient_cue_on_inpatient_plan": {"rate": 0.1, "k": 8, "n": 80},
+                                                          "inpatient_plan_per_critical_all": {"value": 2.0}},
+                               "length_real_dev_plus_pool": {"median": 500.0}}}}
+    if pilot is None:
+        out["v2_status"] = f"rejected on its pilot 2 (criteria failed: {', '.join(failed)})"
+        out["decision"] = {"result": "REJECTED", "failed": failed, "met": len(crit) - len(failed), "of": len(crit),
+                           "decided_on": f"{_MOCK_V2_PILOT_DIRS[1]}/acceptance_pilot.json",
+                           "rule": "MOCK: if the second pilot fails any criterion, v2 is rejected on its pilot",
+                           "notes": "MOCK: pilot 2 moved C5 the right way but not far enough.",
+                           "consequence": "MOCK: generation stopped; v1 enters the systems freeze"}
+        out["pilot_history"] = [{"pilot": k, "file": f"{_MOCK_V2_PILOT_DIRS[k - 1]}/acceptance_pilot.json", "label": "pilot",
+                                 "generated_at": "MOCK", "criteria": _mock_v2_criteria(k)} for k in (1, 2)]
+    return out
 
 
 def _mock_stage2() -> dict:
@@ -1295,6 +1428,21 @@ def write_mock(root, marker: bool = True) -> Path:
     for ph, n in (("syn", 1000), ("dev", 1200), ("test", 3000)):
         _w(root, REL[f"panel_{ph}"], _mock_panel(ph, n))
     _w(root, REL["v2"], _mock_acceptance())
+    for k, d in enumerate(_MOCK_V2_PILOT_DIRS, 1):
+        _w(root, f"{d}/acceptance_pilot.json", _mock_acceptance(k))
+        _w(root, f"{d}/plan_summary.json", {"v2": {"prompt_version": f"mock_v{k}"}, "what": _MOCK_NOTE})
+    _w(root, REL["pool"], {"what": _MOCK_NOTE, "counts": {"corpus_notes": 2000, "start": 300, "after_scope_filters": 100,
+                                                         "near_duplicates_dropped": 0, "kept_notes": 100, "statements": 5000},
+                           "spec": {"near_duplicate": {"measure": "word 5-gram Jaccard", "drop_if_at_least": 0.5}},
+                           "annotated_id_check": {"max_jaccard_kept_to_annotated": 0.1}})
+    _w(root, REL["teacher"], {"what": _MOCK_NOTE, "teacher": {"model": "llama-3.3-70b", "mode": "zero"},
+                              "pool": {"notes": 100, "statements": 5000}, "notes": 100, "statements": 5000, "positives": 500,
+                              "positive_rate": 0.1, "notes_dropped": [], "statements_dropped": 0})
+    _w(root, REL["qa_exemplars"], {"what": _MOCK_NOTE, "added_check": {"max_jaccard_source_note_vs_real_test_note": 0.1,
+                                                                       "threshold_for_near_duplicate": 0.5}})
+    dry = _mock_final()
+    dry.update({"mode": "dev_dry_run", "evaluation_split": "real_dev", "in_sample": True})
+    _w(root, REL["dry"], dry)
     _w(root, REL["stage2"], _mock_stage2())
     _w(root, REL["eda"], {"realism": {"length": {"synthetic": {"median": 400.0}, "real_dev": {"median": 600.0},
                                                  "real (80 annotated)": {"median": 550.0}}}})

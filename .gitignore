@@ -50,8 +50,9 @@ slides/midterm/ConsultTrace_Midterm_short_v2.pptx
 slides/midterm/ConsultTrace_Midterm_short_v2.pdf
 slides/midterm/ConsultTrace_Midterm_short_v3.pptx
 slides/midterm/ConsultTrace_Midterm_short_v3.pdf
-# the v1 visual abstract, which export_visuals still writes (the README shows visuals/visual_abstract_v2.png)
-visuals/visual_abstract.png
+# the v1 (midterm) visual abstract, which export_visuals still writes; the README shows visuals/visual_abstract.png, the
+# final visual abstract (report/final_visuals)
+visuals/visual_abstract_v1.png
 # ---------------------------------------------------------------------------------------------------------------------
 # MTSamples text: these files contain the text of the 80 MTSamples notes or statement-level excerpts of them. MTSamples'
 # current terms allow users to "print, share, or link to these sample reports for educational purposes"; republishing them
@@ -95,3 +96,5 @@ data/real/distill/pool_notes.jsonl
 data/real/distill/pool_statements.jsonl
 data/real/distill/teacher/*/raw_responses.jsonl
 data/processed/pool_statements*.jsonl
+# midterm pipeline figure re-exported by report.export_visuals (the README shows the final visuals/pipeline.png)
+visuals/pipeline_midterm.png

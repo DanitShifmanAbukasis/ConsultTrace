@@ -1,8 +1,9 @@
-"""The final deck builder (consulttrace.report.final_deck) and its figures (consulttrace.report.final_figures), on toy inputs
-in temporary folders only: the fake input tree that follows the documented result schemas (final_figures.write_mock), a
-root without any result file (every input missing), PENDING placeholders and --final, MOCK watermarking, hidden backup
-slides, speaker notes, the showcase schema and the layout checker. No real result file is read and nothing is written to
-slides/ or visuals/."""
+"""The final deck builder (consulttrace.report.final_deck), its figures (consulttrace.report.final_figures) and the README
+figures drawn with its design (consulttrace.report.final_visuals), on toy inputs in temporary folders only: the fake input
+tree that follows the documented result schemas (final_figures.write_mock), a root without any result file (every input
+missing), PENDING placeholders and --final, MOCK watermarking, a dev dry run, hidden backup slides, speaker notes, the
+showcase schema, the data-v2 decision with its pilot history, the distillation (D) and real-dev-shot rows and the layout
+checker. No real result file is read and nothing is written to slides/ or visuals/."""
 from __future__ import annotations
 
 import json
@@ -13,6 +14,7 @@ from pptx import Presentation
 
 from consulttrace.report import final_deck as FD
 from consulttrace.report import final_figures as F
+from consulttrace.report import final_visuals as V
 
 
 @pytest.fixture(scope="module")
@@ -106,7 +108,7 @@ def test_figures_skip_gracefully_and_remove_stale_files(tmp_path, mock_root):
 def test_derived_quantities_follow_the_schema(mock_root):
     inp = F.Inputs(mock_root)
     assert F.best_system(inp) == "gptoss"                             # highest F2 among the headline systems
-    assert inp.label("lora_best").endswith("(= v2)")                  # final variant named after the registered choice
+    assert inp.label("lora_best").endswith("(= T1)")                  # final variant named after the registered choice
     assert {e: [s for s, _ in v] for e, v in F.seed_points(inp).items()} == {"lora": ["13", "14", "15"],
                                                                             "bert": ["13", "14", "15"]}
     assert [r["system"] for r in F.latency_rows(inp)][:2] == ["bert", "lora"]
@@ -122,6 +124,8 @@ def test_showcase_schema_checks():
     assert FD.showcase_problems(good) == []
     assert "missing excerpt" in FD.showcase_problems({**good, "excerpt": ""})
     assert "excerpt longer than 25 words" in FD.showcase_problems({**good, "excerpt": "word " * 26})
+    assert "a real_test statement may not be shown (D35)" in FD.showcase_problems({**good, "phase": "test"})
+    assert FD.showcase_problems({**good, "phase": None, "note_id": "mts-1"})          # a real note must say dev (or syn)
     bad_judge = {**good, "rounds": [{"round": 0, "votes": {"surgeon": "CRITICAL"}}]}
     assert "unknown judge in votes" in FD.showcase_problems(bad_judge)
     by_title = {**good, "rounds": [{"round": r["round"], "arguments": r["arguments"],
@@ -144,3 +148,93 @@ def test_layout_checker_and_inline_placeholder_highlight(tmp_path):
     assert [r.text for r in runs if "Decided" in r.text or "PENDING" in r.text] == ["Decided at 98.33%: ",
                                                                                     "PENDING: final analysis"]
     assert FD.placeholders(d.prs) == ["slide 1: Decided at 98.33%: PENDING: final analysis"]
+
+
+def _slide_texts(prs, key: str) -> list[str]:
+    """Every text of the slides a builder made (slide names are '<builder>#k')."""
+    return [x for s in prs.slides if s.name.split("#")[0] == key for x in FD._texts(s)]
+
+
+def test_data_v2_decision_and_pilot_history(mock_root, mock_build, tmp_path):
+    inp = F.Inputs(mock_root)
+    assert inp.v2_verdict() == {"result": "rejected", "met": 5, "of": 6, "failed": ["C5"], "pilots": 2}
+    assert [(p["pilot"], p["met"], p["failed"], p["prompt"]) for p in inp.v2_pilots()] == [(1, 5, ["C5"], "mock_v1"),
+                                                                                            (2, 5, ["C5"], "mock_v2")]
+    prs = Presentation(str(mock_build["pptx"]))
+    v2 = _slide_texts(prs, "s_v2")
+    assert v2[0] == "Data v2: 5 of 6 criteria twice, realism missed → rejected"
+    assert {"Pilot 1", "Pilot 2", "-0.010 ✗", "+0.010 ✗"} <= set(v2)          # C5 per pilot: the AUC drop, failed
+    assert any(t.startswith("Rejected: v1 enters the freeze") for t in v2)
+    cycles = _slide_texts(prs, "s_cycles")
+    assert "2 pilots: 5/6, realism missed → rejected" in cycles
+    assert any(t.startswith("DEBUGGING") and "out-of-memory" in t for t in cycles)   # docs/run_log.md incidents
+    pilot_only = {**json.loads((mock_root / F.REL["v2"]).read_text()), "decision": None}
+    (tmp_path / F.REL["v2"]).parent.mkdir(parents=True)
+    (tmp_path / F.REL["v2"]).write_text(json.dumps(pilot_only))
+    assert F.Inputs(tmp_path).v2_verdict() is None                    # a provisional pilot check is not a decision
+
+
+def test_distillation_and_real_example_rows(mock_root, mock_build):
+    inp = F.Inputs(mock_root)
+    names = [r.name for r in inp.main_rows()]
+    assert "bert_D" in names and "lora_D" not in names                # D is a headline system; LoRA-D was not run
+    c = FD.Ctx(inp, {}, FD.FinalDeck())
+    assert FD.d_phrase(c) == "D: BERT-D +0.10 F2 vs BERT"
+    assert FD.shot_finding(c)[0]["t"].startswith("Two real dev notes as examples did not change Llama-70B's F2 (0.60 → 0.60")
+    prs = Presentation(str(mock_build["pptx"]))
+    hyp = _slide_texts(prs, "s_hypotheses")
+    for label, verdict in (("LLM labels on unlabelled real notes help (D)", "helped"),
+                           ("Real worked examples help prompted Llama", "no detected gain")):
+        i = hyp.index(label)
+        assert hyp[i + 2] == verdict
+    real = _slide_texts(prs, "s_bk_realdata")
+    assert {"D: BERT-D − BERT", "D: LoRA-D − LoRA-Qwen", "Examples: Llama-70B 2-shot − Llama-70B"} <= set(real)
+    assert "not run" in real and any("labelled 10.0% of 5,000 statements CRITICAL" in t for t in real)
+    comparisons = _slide_texts(prs, "s_bk_comparisons")
+    assert "BERT-D − Llama-70B" in comparisons and "not run (no predictions)" in comparisons
+
+
+def test_dev_dry_run_deck_goes_to_build_never_slides(tmp_path):
+    root = F.write_mock(tmp_path / "complete", marker=False)
+    r = FD.build(root=root, analysis=F.REL["dry"], out=root / "dry.pptx")
+    assert r["dry_run"] and not r["official"] and r["pending"] == []
+    prs = Presentation(str(r["pptx"]))
+    banner = "DEV DRY RUN · real dev, in-sample · not the final analysis"
+    assert banner in _slide_texts(prs, "s_results_main")
+    assert "on the 20 dev (dry run) notes" in _slide_texts(prs, "s_results_main")[0]
+    with pytest.raises(SystemExit, match="DEV DRY RUN"):
+        FD.build(root=root, analysis=F.REL["dry"], out=FD.ROOT / "slides" / "final" / "should_not_exist.pptx")
+    with pytest.raises(SystemExit, match="--final"):
+        FD.build(root=root, analysis=F.REL["dry"], out=root / "dry2.pptx", final=True)
+
+
+def test_readme_figures_follow_the_deck_design(tmp_path, mock_root):
+    d, _ = V.draw(mock_root)
+    abstract, pipeline = ([" ".join(t.split()) for t in FD._texts(s)] for s in d.prs.slides)
+    assert any(t.startswith("Result on the 60 real test notes (AI-panel labels):") for t in abstract)
+    for want in ("1 · INPUT: A CONSULT NOTE", "2 · PROCESSING", "3 · MODEL", "4 · OUTPUT: ACTION ITEMS", "5 · USE"):
+        assert want in abstract
+    for want in ("Data v2 · EDA fix", "2 pilots: 5 of 6 criteria → rejected", "Label · 5 AI judges", "Teacher · Llama-3.3-70B",
+                 "Freeze", "Test once", "Stage 2"):
+        assert want in pipeline
+    with pytest.raises(SystemExit, match="MOCK"):
+        V.build(mock_root, out_dir=V.VIS)
+    root = F.write_mock(tmp_path / "dry_only", marker=False)
+    fa = json.loads((root / F.REL["final"]).read_text())
+    (root / F.REL["final"]).unlink()                                  # only a dev dry run exists: no result number
+    (root / F.REL["dry"]).write_text(json.dumps({**fa, "mode": "dev_dry_run"}))
+    d, c = V.draw(root)
+    assert c.fa is None and V.headline(c) is None
+    assert any(" ".join(t.split()).startswith("Research question:") for t in FD._texts(d.prs.slides[0]))
+
+
+def test_memory_incidents_from_the_run_log(tmp_path):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / FD.RUN_LOG).write_text(
+        "# Run log\n\n## Final milestone (2026-12-17 onward): failures\n\n| Time | Run | What happened | Effect | Recovery |\n"
+        "|---|---|---|---|---|\n| 2026-12-17, 11:36 | Scoring (`x`) | grew to 9 GB: memory cache | stopped | cache capped (4 GB); re-run |\n"
+        "| 2026-12-17, 12:00 | Training | a typo | none | fixed |\n\n## Later\n| 2026-12-18 | Other | memory | - | - |\n",
+        encoding="utf-8")
+    inc = FD.memory_incidents(tmp_path)
+    assert [(x["run"], FD._clause(x["what"], ":"), FD._clause(x["recovery"])) for x in inc] == \
+        [("Scoring (`x`)", "grew to 9 GB", "cache capped")]

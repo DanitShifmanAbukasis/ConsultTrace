@@ -2,20 +2,25 @@
 
 Follows the course's final-presentation guide (7 parts): project definition, achievements and contributions, methodology,
 improvement cycles (effort), experimental results, interpretation and error analysis, conclusion and future work, plus
-hidden backup slides (full tables, sensitivity analyses, panel statistics, ablations, data v2, Stage 2, synthetic splits,
-limitations). Every number is read from a result file through consulttrace.report.final_figures.Inputs (no number is
-typed by hand). A missing input renders an amber "PENDING: <what>" box, so the deck builds at every stage; --final fails
-while any placeholder remains, and also for mock inputs or a dev dry run of the final analysis. Design system: deck_lib
-(the proposal's navy/teal/amber, Aptos, label colours). Slide-by-slide design and data sources: docs/final_deck_outline.md.
+hidden backup slides (full tables, sensitivity analyses, panel statistics, ablations, real data in training and prompting
+(S, D, worked examples), data v2, Stage 2, synthetic splits, debugging, limitations). Every number is read from a result
+file through consulttrace.report.final_figures.Inputs (no number is typed by hand). A missing input renders an amber
+"PENDING: <what>" box, so the deck builds at every stage; --final fails while any placeholder remains, and also for mock
+inputs or a dev dry run of the final analysis. Design system: deck_lib (the proposal's navy/teal/amber, Aptos, label
+colours). Slide-by-slide design and data sources: docs/final_deck_outline.md.
 
 Speaker notes (2-5 sentences per slide) only with --with-notes (presenter copy, by default in build/slides/).
 
 Usage:
   PYTHONPATH=src .venv/bin/python -m consulttrace.report.final_deck [--with-notes] [--final] [--out PATH] [--render]
+  PYTHONPATH=src .venv/bin/python -m consulttrace.report.final_deck --analysis results/final/dev_dry_run/final_analysis.json
+        # the dev dry run (DEV DRY RUN banners) -> build/slides/ConsultTrace_Final_DRY_RUN.pptx, never slides/
   PYTHONPATH=src .venv/bin/python -m consulttrace.report.final_figures --write-mock build/mock_final      # fake inputs
   PYTHONPATH=src .venv/bin/python -m consulttrace.report.final_deck --root build/mock_final --render       # MOCK deck
 --render exports the PDF (hidden backup slides included, as scripts/render_slides.sh does) and one PNG per slide with
-LibreOffice + PyMuPDF; unlike render_slides.sh, its LibreOffice profile and font cache live under build/, not /tmp.
+LibreOffice + PyMuPDF; unlike render_slides.sh, its LibreOffice profile and font cache live under build/, not /tmp. For the
+deck of the repository's own inputs it also refreshes the README figures visuals/visual_abstract.png and visuals/pipeline.png
+(consulttrace.report.final_visuals: drawn with this deck's design; the pipeline is the diagram of slide 3).
 
 Showcase input (written by the orchestrator): results/final/showcase/panel_deliberation_showcase.json; schema:
 SHOWCASE_SCHEMA below (also docs/final_deck_outline.md).
@@ -41,12 +46,14 @@ from consulttrace.report import final_figures as F
 ROOT = D.ROOT
 OUT = ROOT / "slides" / "final" / "ConsultTrace_Final.pptx"
 OUT_NOTES = ROOT / "build" / "slides" / "ConsultTrace_Final_with_notes.pptx"  # presenter copy (git-ignored)
+OUT_DRY = ROOT / "build" / "slides" / "ConsultTrace_Final_DRY_RUN.pptx"        # a deck of the dev dry run (git-ignored)
 RENDER_DIR = ROOT / "build" / "final_render"
 FOOTER = "ConsultTrace  ·  Final  ·  Bar-Ilan University"
 SEC = {"def": "Project definition", "contrib": "Contributions", "method": "Methodology", "cycles": "Improvement cycles",
        "results": "Results", "interp": "Interpretation", "concl": "Conclusion", "backup": "Backup"}
 PEND_FILL, PEND_TEXT, AMBER_DARK = "FFF4DE", "8A5A00", "9A6B12"
 GOOD, BAD = "1F7A5C", "B4473E"
+BAD_FILL, BAD_BORDER = "F8E9E7", "E7C4BF"    # a tested and rejected component (data v2)
 MAX_WORDS = 150
 SOURCE_URL = "https://www.mtsamples.com"
 SOURCE_LINE = f"Real-note text: MTSamples, {SOURCE_URL} (shared for educational purposes)"
@@ -233,6 +240,34 @@ class Ctx:
     def panel(self, phase: str) -> dict | None:
         return self.inp.panel(phase)
 
+    def sec(self, a: str, b: str) -> dict | None:
+        """The exploratory comparison A − B (95%) when the final analysis could compute it."""
+        r = self.inp.secondary(a, b)
+        return r if r and r.get("available") else None
+
+    def sys_state(self, name: str) -> str:
+        """'ok' (metrics on the evaluation split), 'pending' (no final analysis yet) or 'not run' (registered, unavailable)."""
+        if self.m(name):
+            return "ok"
+        return "pending" if self.fa is None else "not run"
+
+    def near_dup(self) -> tuple[float | None, float | None]:
+        """(highest word 5-gram Jaccard of any D-pool or v2-exemplar source note to an annotated / test note, the
+        near-duplicate threshold) from the pool manifest and the exemplar check."""
+        pool, qa = self.inp["pool"] or {}, self.inp["qa_exemplars"] or {}
+        vals = [((pool.get("annotated_id_check") or {}).get("max_jaccard_kept_to_annotated")),
+                ((qa.get("added_check") or {}).get("max_jaccard_source_note_vs_real_test_note"))]
+        vals = [v for v in vals if v is not None]
+        th = (((pool.get("spec") or {}).get("near_duplicate") or {}).get("drop_if_at_least")
+              or (qa.get("added_check") or {}).get("threshold_for_near_duplicate"))
+        return (max(vals) if vals else None), th
+
+    def dry_op(self, name: str) -> dict | None:
+        """real_dev metrics of a system in the dev dry run (dev evidence only, e.g. what motivated D)."""
+        s = (((self.inp["dry"] or {}).get("systems") or {}).get(name)) or {}
+        ops = (((s.get("metrics") or {}).get("real_dev") or {}).get("operating_points") or {}) if s.get("available") else {}
+        return ops.get("real_dev_threshold") or ops.get("answers")
+
     def watermark(self) -> bool:
         return self.inp.mock
 
@@ -247,9 +282,9 @@ P_PHRASE = {"P1": {"a_better": "training helps the small Qwen", "b_better": "tra
 P_SIDES = {"P1": ("trained", "untrained"), "P2": ("BERT", "Llama-70B"), "P3": ("with look-alikes", "without")}
 P_KICKER = {"P1": "★1  SAME QWEN: TRAINED VS UNTRAINED", "P2": "★2  TRAINED BERT VS PROMPTED LLAMA-70B",
             "P3": "★3  LOOK-ALIKES IN TRAINING: WITH VS WITHOUT"}
-HYPOTHESIS = {"P1": "Training on our synthetic notes helps a small model",
-              "P2": "A small trained model beats a large prompted LLM",
-              "P3": "Planted look-alikes in the training data help"}
+HYPOTHESIS = {"P1": "Training on synthetic notes helps a small model",
+              "P2": "Small trained model beats big prompted LLM",
+              "P3": "Planted look-alikes in training help"}
 
 
 def verdict(p: dict | None) -> str | None:
@@ -354,66 +389,137 @@ def s_task(d: FinalDeck, c: Ctx):
           "Kripalani et al., JAMA 2007 (docs/literature_review.md).")
 
 
+D_FILL, D_BORDER = "EEF2F7", "D5DEE8"   # the unlabelled-real-notes (distillation) row
+
+
+def pipeline_rows(c: Ctx, detail: bool = False) -> list[tuple[str, str, str, list[tuple[str, str, str | None]]]]:
+    """The final pipeline as rows (kicker, fill, border, [(box title, box text, style)]): synthetic notes (v1; data v2
+    tested and rejected), real notes with AI-panel labels, unlabelled real notes for distillation (D), and the models with
+    the registered evaluation (dev thresholds, freeze, test once) and Stage 2. Slide 3 draws the compact version, the README
+    figure visuals/pipeline.png (consulttrace.report.final_visuals) the detailed one."""
+    kb, mts, pool = c.kb or {}, c.inp["mtsamples"] or {}, c.inp["pool"] or {}
+    n_dev, n_test = c.real_split("real_dev"), c.real_split("real_test")
+    vd = c.inp.v2_verdict()
+    if vd and vd["result"] == "rejected":
+        v2 = ("Data v2 · EDA fix", (f"{plural(vd['pilots'], 'pilot')}: {vd['met']} of {vd['of']} criteria → rejected" if detail
+                                    else f"{plural(vd['pilots'], 'pilot')} → rejected"), "bad")
+    elif vd:
+        v2 = ("Data v2 · EDA fix", f"{vd['met']} of {vd['of']} criteria → accepted", None)
+    else:
+        v2 = ("Data v2 · EDA fix", c.d.pend("data-v2 decision"), None)
+    pc_ = pool.get("counts") or {}
+    syn_n = f"{c.v(c.syn_total('notes'), 'synthetic notes')} notes"
+    judges = f"Label · {len(F.JUDGES)} AI judges", " · ".join(F.ROLE_SHORT[j] for j in F.JUDGES), None
+    select = ("Select", f"{c.v(c.real_total('notes'), 'real notes')} consult notes: {c.v(n_dev, 'dev')} dev / "
+                        f"{c.v(n_test, 'test')} test", None)
+    if detail:
+        syn = [("1  Knowledge base", f"{c.v(kb.get('archetypes'), 'KB')} case archetypes, {c.v(kb.get('specialties'), 'KB')} "
+                                     "specialties", None),
+               ("2  Scenario", "actions + typed look-alikes; labels fixed first", None),
+               ("3  LLM writes the note", "Gemma-4 · gpt-oss (Qwen3.6: test only)", None),
+               ("4  Checks + audit", f"v1: {syn_n}, {c.v(c.syn_total('statements'), 'statements')} statements", None), v2]
+        real = [("MTSamples", f"{c.v(mts.get('csv_rows'), 'MTSamples counts')} reports → "
+                              f"{c.v(mts.get('unique_transcriptions'), 'MTSamples counts')} unique texts", None), select,
+                ("Preprocess", f"sections restored; {c.v(c.real_total('statements'), 'real statements')} statements", None),
+                judges]
+        dist = [("Pool", f"{c.v(pc_.get('kept_notes'), 'D pool manifest')} in-scope consults outside the "
+                         f"{c.v(c.real_total('notes'), 'real notes')}; no near-duplicate", None),
+                ("Teacher · Llama-3.3-70B", f"zero-shot labels for {c.v(pc_.get('statements'), 'D pool manifest')} "
+                                            "statements", None),
+                ("Student · BERT-D", "synthetic v1 + pseudo-labelled real statements, 3 seeds", None)]
+        ev = [("Classify", "BERT, BERT-D · Qwen + LoRA · prompted LLMs", None),
+              ("Thresholds", f"max F2 on the {c.v(n_dev, 'dev notes')} dev notes", None),
+              ("Freeze", "systems and thresholds hashed", None),
+              ("Test once", f"{c.v(n_test, 'test notes')} notes · 3 registered comparisons", None),
+              ("Stage 2", "omissions in letters (synthetic, exploratory)", None)]
+        kick = ("SYNTHETIC NOTES · training data and controlled tests", "REAL NOTES · MTSamples, evaluation only",
+                "UNLABELLED REAL NOTES · LLM distillation (D), exploratory",
+                "MODELS AND REGISTERED EVALUATION · the same statements for every system")
+    else:
+        syn = [("1  Knowledge base", f"{c.v(kb.get('archetypes'), 'KB')} archetypes", None),
+               ("2  Scenario", "labels fixed first", None), ("3  LLM writes", "Gemma-4 · gpt-oss", None),
+               ("4  Checks + audit", f"v1: {syn_n}", None), v2]
+        real = [select, ("Preprocess", f"{c.v(c.real_total('statements'), 'real statements')} statements", None), judges]
+        dist = [("Pool", f"{c.v(pc_.get('kept_notes'), 'D pool manifest')} unlabelled consults", None),
+                ("Teacher · Llama-70B", f"labels {c.v(pc_.get('statements'), 'D pool manifest')} statements", None),
+                ("Student · BERT-D", "synthetic + pseudo-labels", None)]
+        ev = [("Classify", "BERT · Qwen + LoRA · BERT-D · LLMs", None),
+              ("Thresholds", f"max F2, {c.v(n_dev, 'dev notes')} dev notes", None), ("Freeze", "systems hashed", None),
+              ("Test once", f"{c.v(n_test, 'test notes')} notes, 3 primaries", None), ("Stage 2", "omissions in letters", None)]
+        kick = ("SYNTHETIC NOTES · training", "REAL NOTES (MTSamples) · evaluation only",
+                "UNLABELLED REAL NOTES · distillation (D)", "MODELS · REGISTERED EVALUATION")
+    return [(kick[0], D.PANEL, D.BORDER, syn), (kick[1], D.WHITE, D.BORDER, real), (kick[2], D_FILL, D_BORDER, dist),
+            (kick[3], D.PANEL_TEAL, D.BORDER_TEAL, ev)]
+
+
+def draw_pipeline(d: FinalDeck, s, c: Ctx, top: float = 1.72, x0: float = 0.65, width: float = 12.0,
+                  detail: bool = False) -> float:
+    """Draw the pipeline rows from `top`; returns the y below the last row (or below the caption, in detail)."""
+    y = top
+    bh = 0.9 if detail else 0.84
+    for kicker, fill, border, boxes in pipeline_rows(c, detail):
+        d.kicker(s, x0, y, width, kicker)
+        n = len(boxes)
+        w = (width - 0.3 * (n - 1)) / n
+        for i, (t, b, style) in enumerate(boxes):
+            x = x0 + i * (w + 0.3)
+            bad = style == "bad"
+            d.rect(s, x, y + 0.29, w, bh, fill=BAD_FILL if bad else fill, border=BAD_BORDER if bad else border,
+                   line_w=1.2 if bad else 0.9)
+            d.text(s, x + 0.12, y + 0.33, w - 0.24, 0.3, t, size=13.5, bold=True, color=BAD if bad else D.NAVY)
+            d.text(s, x + 0.12, y + 0.64, w - 0.24, bh - 0.38, b, size=12 if not detail else 11.5)
+            if i < n - 1:
+                d.arrow(s, x + w + 0.05, y + 0.29 + bh / 2 - 0.13, 0.2, 0.26)
+        y += bh + 0.39
+    if detail:
+        d.caption(s, x0, y - 0.04, width, "The 80 annotated real notes are never trained on (exception: the registered "
+                                          "cross-fit S on dev notes) · test labels exist only after the freeze · every "
+                                          "prompt, seed and raw output is stored")
+        y += 0.3
+    return y
+
+
 def s_pipeline(d: FinalDeck, c: Ctx):
     n_dev, n_test = c.real_split("real_dev"), c.real_split("real_test")
-    mts = c.inp["mtsamples"] or {}
-    s = d.content_slide("Pipeline: train on synthetic notes, test on real ones",
-                        f"Synthetic labels are fixed before the text exists; real notes are only evaluated "
-                        f"({c.v(n_dev, 'dev notes')} dev: thresholds; {c.v(n_test, 'test notes')} test: scored once)",
-                        SEC["def"])
-    kb = c.kb or {}
-    rows = [("SYNTHETIC · training + controlled tests", D.PANEL, [
-                ("1  Knowledge base", f"{c.v(kb.get('archetypes'), 'KB')} case archetypes, {c.v(kb.get('specialties'), 'KB')} "
-                                      "specialties"),
-                ("2  Scenario", "critical items + typed look-alikes; labels fixed first"),
-                ("3  LLM writes the note", "Gemma-4 · gpt-oss (Qwen3.6: test only)"),
-                ("4  Checks + audit", f"{c.v(c.syn_total('notes'), 'synthetic notes')} notes · "
-                                      f"{c.v(c.syn_total('statements'), 'statements')} statements")]),
-            ("REAL · never trained on", D.WHITE, [
-                ("MTSamples", f"{c.v(mts.get('csv_rows'), 'MTSamples counts')} reports → "
-                              f"{c.v(mts.get('unique_transcriptions'), 'MTSamples counts')} unique texts"),
-                ("Select", f"{c.v(c.real_total('notes'), 'real notes')} consult notes: {c.v(n_dev, 'dev')} dev / "
-                           f"{c.v(n_test, 'test')} test"),
-                ("Preprocess", f"sections restored; {c.v(c.real_total('statements'), 'real statements')} statements"),
-                ("Label  ·  new", "AI panel: 5 judges, ≤ 3 deliberation rounds")]),
-            ("MODELS AND EVALUATION", D.PANEL_TEAL, [
-                ("Classify", "BERT · Qwen + LoRA · prompted LLMs"),
-                ("Decide", f"max-F2 threshold on the {c.v(n_dev, 'dev notes')} dev notes"),
-                ("Evaluate", f"F2 on the {c.v(n_test, 'test notes')} test notes, registered comparisons")])]
-    y = 1.72
-    for label, fill, boxes in rows:
-        d.kicker(s, 0.65, y, 6, label)
-        n = len(boxes)
-        w = (12.0 - 0.32 * (n - 1)) / n
-        for i, (t, b) in enumerate(boxes):
-            x = 0.65 + i * (w + 0.32)
-            d.rect(s, x, y + 0.3, w, 1.02, fill=fill, border=D.BORDER_TEAL if fill == D.PANEL_TEAL else D.BORDER)
-            d.text(s, x + 0.14, y + 0.36, w - 0.28, 0.32, t, size=14, bold=True, color=D.NAVY)
-            d.text(s, x + 0.14, y + 0.7, w - 0.28, 0.6, b, size=12)
-            if i < n - 1:
-                d.arrow(s, x + w + 0.06, y + 0.68, 0.2, 0.26)
-        y += 1.45
-    d.rect(s, 0.65, 6.15, 12.0, 0.75, fill=D.WHITE, border=D.AMBER, line_w=1.2)
-    d.text(s, 0.82, 6.2, 11.7, 0.66, [[{"t": "NEW SINCE THE MIDTERM  ", "bold": True, "color": AMBER_DARK},
-                                      {"t": "AI-panel labels · 3 registered primaries · matched ablation · tuning · "
-                                            "data v2 · scoring fix · cross-fit · latency · Stage 2"}]], size=12.5,
-           anchor="m")
-    d.say(s, "Synthetic notes are generated from a knowledge base: a sampler fixes the critical items and the look-alikes "
-             "first, an LLM writes the note around them, and code plus a second LLM family check it. Real MTSamples notes "
-             f"are only evaluated: {c.n_dev()} dev notes set the thresholds, {c.n_test()} test notes are scored once. "
-             "New since the midterm: "
-             "an AI panel labels the real notes, and the final analysis was registered before any new label or model.",
-          "data/processed/dataset_summary.json, data/real/mtsamples_stats.json, configs/kb/ (KB loader).")
+    s = d.content_slide("Pipeline: train on synthetic notes, test once on real ones",
+                        f"Labels fixed before the text exists · real notes: {c.v(n_dev, 'dev notes')} dev (thresholds), "
+                        f"{c.v(n_test, 'test notes')} test (scored once)", SEC["def"])
+    draw_pipeline(d, s, c, top=1.78)
+    d.say(s, "Synthetic notes are generated from a knowledge base: a sampler fixes the actions and the look-alikes first, "
+             "an LLM writes the note around them, and code plus a second LLM family check it; a revised data v2 was tested "
+             f"and rejected by its pre-set criteria. Real MTSamples notes are only evaluated: {c.n_dev()} dev notes set the "
+             f"thresholds, {c.n_test()} test notes are scored once, after the systems freeze, against labels from five AI "
+             "judges. Unlabelled real consults, labelled by Llama-70B, train a distilled BERT student (D).",
+          "data/processed/dataset_summary.json, data/real/mtsamples_stats.json, configs/kb/ (KB loader), "
+          "data/synthetic/v2/acceptance.json, data/real/distill/pool_manifest.json; visuals/pipeline.png is the detailed "
+          "version of this diagram (consulttrace.report.final_visuals).")
 
 
 # ---------------------------------------------------------------------------------------------- 2 · contributions
+def v2_phrase(c: Ctx, pilots: bool = True) -> str:
+    """'Data v2: 5 of 6 criteria on both pilots → rejected' from the registered decision (a placeholder while undecided)."""
+    vd, pil = c.inp.v2_verdict(), c.inp.v2_pilots()
+    if not vd:
+        return "Data v2: " + c.d.pend("data-v2 decision")
+    same = pilots and len(pil) > 1 and len({(x["met"], x["of"]) for x in pil}) == 1
+    where = (" on both pilots" if len(pil) == 2 else f" on all {len(pil)} pilots") if same else ""
+    return f"Data v2: {vd['met']} of {vd['of']} criteria{where} → {vd['result']}"
+
+
+def d_phrase(c: Ctx) -> str:
+    """The distillation result in a few words: 'D: BERT-D +0.04 F2 vs BERT' (placeholder before the final analysis)."""
+    r = c.sec("bert_D", "bert")
+    if r:
+        return f"D: BERT-D {sg(r['result']['delta']['f2']['value'])} F2 vs BERT"
+    return "D: " + (c.d.pend("final analysis (D)") if c.fa is None else "not run")
+
+
 def s_contrib(d: FinalDeck, c: Ctx):
     s = d.content_slide("Six contributions, each backed by a result file",
-                        f"Achievements; limitations and future work: slide {NUM.get('s_conclusion', '?')}", SEC["contrib"])
+                        f"Achievements · future work: slide {NUM.get('s_conclusion', '?')}", SEC["contrib"])
     syn = c.panel("syn")
     lvl = c.lvl()
     p = {k: c.prim(k) for k in ("P1", "P2", "P3")}
-    acc = c.inp["v2"] or {}
     vc = (c.fa or {}).get("variant_choice") or {}
     s2 = F.stage2_rows(c.inp)
     lex = next((r["m"] for r in s2 if r["detector"] == "lexical" and r["setting"] == "oracle"), None)
@@ -427,26 +533,24 @@ def s_contrib(d: FinalDeck, c: Ctx):
          [f"{c.v(c.real_total('notes'), 'real notes')} MTSamples notes, {c.v(c.real_total('statements'), 'statements')} "
           "statements; "
           + (f"panel recall {f2(syn['reference']['final']['critical']['recall'])}, precision "
-             f"{f2(syn['reference']['final']['critical']['precision'])} on known synthetic labels."
+             f"{f2(syn['reference']['final']['critical']['precision'])} on known labels."
              if syn else d.pend("panel validation stats") + ".")], "panel_validation/final/stats.json"),
         ("A registered, test-locked answer",
          [f"Decided at {lvl}: " + ("; ".join(P_PHRASE[k][p[k]["decision"]] for k in p if p[k]) + "."
                                                    if any(p.values()) else d.pend("final analysis") + ".")],
          "results/final/final_analysis.json"),
         ("Improvement cycles with pre-set criteria",
-         [("Data v2: " + (f"{sum(bool(x.get('pass')) for x in acc.get('criteria', []))} of "
-                                     f"{len(acc.get('criteria', []))} criteria met ({acc.get('overall')})"
-                                     if acc.get("overall") in ("PASS", "FAIL") else d.pend("v2 acceptance")))
-          + "; final variants " + (", ".join(f"{'LoRA' if k.startswith('lora') else 'BERT'} "
-                                             f"{F.VARIANT_TAG.get(v.get('chosen'), '—')}" for k, v in vc.items())
-                                   or d.pend("variant choice")) + "."],
-         "data/synthetic/v2/acceptance.json"),
+         [f"{v2_phrase(c, pilots=False)}; variants " + (", ".join(f"{'LoRA' if k.startswith('lora') else 'BERT'} "
+                                                                  f"{F.VARIANT_TAG.get(v.get('chosen'), '—')}"
+                                                                  for k, v in vc.items()) or d.pend("variant choice"))
+          + f"; {d_phrase(c)}."],
+         "acceptance.json; final_analysis.json"),
         ("Stage 2 omission check",
          [f"Synthetic letters: omission recall {f2(lex['recall'])} {ci((lex.get('ci95') or {}).get('recall'))}, "
           f"{f2(lex['fa_per_letter'])} false alarms per letter."
           if lex else d.pend("Stage 2 results")], "results/stage2/stage2_results.json"),
         ("Reproducible, firewalled",
-         ["Numbers re-derive from stored predictions; prompts, seeds, hashes kept"
+         ["Every number re-derives from stored predictions and hashes"
           + (f"; {plural(reads, 'logged test-label read')}." if reads is not None else ".")],
          "logs/, configs/, prompts/")]
     for i, (title, body, src) in enumerate(items):
@@ -459,15 +563,16 @@ def s_contrib(d: FinalDeck, c: Ctx):
         d.text(s, x + 0.6, y + 0.48, 5.18, 0.8, body, size=12)
         d.text(s, x + 0.6, y + 1.24, 5.18, 0.26, src, size=11, color=D.SLATE, italic=True)
     d.say(s, "Six achievements, each with the file that backs it. The corpus and the real benchmark are reusable; the "
-             "registered analysis answers the research question; two improvement cycles were judged by criteria fixed in "
-             "advance; Stage 2 is an exploratory extension; and every number can be re-derived.",
-          "dataset_summary.json; panel stats (syn); final_analysis.json (primary); acceptance.json; variant_choice; "
-          "stage2_results.json; logs/test_label_reads.jsonl.")
+             "registered analysis answers the research question; the improvement cycles were judged by criteria fixed in "
+             "advance, and data v2 was rejected by its own rule; Stage 2 is an exploratory extension; and every number can "
+             "be re-derived.",
+          "dataset_summary.json; panel stats (syn); final_analysis.json (primary, variant_choice, secondary bert_D − bert); "
+          "acceptance.json (decision, pilot_history); stage2_results.json; logs/test_label_reads.jsonl.")
 
 
 # ------------------------------------------------------------------------------------------------ 3 · methodology
 def s_panel(d: FinalDeck, c: Ctx):
-    s = d.content_slide("Reference labels: five AI judges, validated on known labels",
+    s = d.content_slide(f"Reference labels: {NUM_WORDS[len(F.JUDGES)]} AI judges, validated on known labels",
                         "Every statement of the 80 real notes · blind round 0 → up to 3 deliberation rounds → majority "
                         "fallback · 'AI-panel labels', not human gold", SEC["method"])
     d.rect(s, 0.65, 1.8, 4.35, 1.95, fill=D.PANEL)
@@ -496,16 +601,22 @@ def s_panel(d: FinalDeck, c: Ctx):
         runs.append({"t": " "})
     if dev or test:
         runs.append({"t": "Round-0 unanimity on real notes: " + ", ".join(
-            f"{n} {pc(x['round0']['unanimous_6way']['rate'])}" for n, x in (("dev", dev), ("test", test)) if x) + ". "})
-    runs.append({"t": "Caveat: one base model → correlated errors; course-staff approval requested.", "color": D.SLATE})
+            f"{n} {pc(x['round0']['unanimous_6way']['rate'])}" for n, x in (("dev", dev), ("test", test)) if x)
+                          + ("" if test else "; test ")})
+        if not test:
+            runs.append(d.pend_run("test-phase panel statistics"))
+        runs.append({"t": ". "})
+    runs.append({"t": "Caveat: one base model → correlated errors. Approved by the course instructor (D41).",
+                 "color": D.SLATE})
     d.text(s, 0.65, 6.3, 12.0, 0.65, [runs], size=12)
     d.say(s, f"Human labels for all {c.v(c.real_total('statements'), 'real statements')} real statements were not "
              "feasible, so a panel of five LLM judges with distinct "
              "clinical roles labels every statement, blind at first; disagreements are deliberated with arguments for up to "
              "three rounds, then a fixed majority rule decides. Before any real note, we ran the same procedure on synthetic "
-             "notes whose labels we know. These are AI-panel labels, not human gold, and all judges share one base model.",
+             "notes whose labels we know. These are AI-panel labels, not human gold, all judges share one base model, and "
+             "the course instructor approved the panel in place of human labels.",
           "docs/panel_protocol.md; data/synthetic/panel_validation/final/stats.json; data/real/panel/{dev,test}/final/stats.json;"
-          " decision D37.")
+          " decisions D37 (panel) and D41 (instructor approval).")
 
 
 def _vote(v: str | None) -> tuple[str, str | None]:
@@ -531,6 +642,11 @@ def showcase_problems(sc: dict) -> list[str]:
         out.append("unknown judge in votes")
     if words(str(sc.get("excerpt", ""))) > 25:
         out.append("excerpt longer than 25 words")
+    ph = sc.get("phase")
+    if ph == "test":
+        out.append("a real_test statement may not be shown (D35)")
+    elif ph not in ("syn", "dev") and str(sc.get("note_id", "")).startswith("mts-"):
+        out.append("phase must be syn or dev for a real note (D35: no real_test text or ids)")
     return out
 
 
@@ -589,86 +705,102 @@ def s_showcase(d: FinalDeck, c: Ctx):
                  "argument that changed minds, and the outcome. It is filled in from the showcase file chosen among the "
                  "panel's transcripts.", F.REL["showcase"])
         return
+    import collections
     out = sc["outcome"] if isinstance(sc["outcome"], dict) else {"label": str(sc["outcome"])}
     lab, sub = out.get("label"), out.get("subtype")
     rounds = sorted(sc["rounds"], key=lambda r: r.get("round", 0))
-    s = d.content_slide("One deliberation: a disputed statement, round by round",
-                        f"{'Synthetic' if sc.get('phase') == 'syn' else 'Real'} note {sc['note_id']}"
-                        + (f" ({sc['section']})" if sc.get("section") else "")
-                        + f" · {plural(len(rounds) - 1, 'deliberation round')}", SEC["method"])
-    d.rect(s, 0.65, 1.8, 12.0, 0.82, fill=D.PANEL, border=D.BORDER)
-    d.text(s, 0.85, 1.86, 11.6, 0.72, f"“{_short_words(sc['excerpt'])}”", size=16, italic=True, color=D.NAVY, anchor="m")
+    nr = len(rounds) - 1
+    r0c = collections.Counter(_vote(v)[0] for v in rounds[0]["votes"].values())
+    k, n = r0c.get(lab, 0), sum(r0c.values())
+    r0_major = r0c.most_common(1)[0][0] if r0c else None
+    if 0 < k and 2 * k < n:   # the final label was a minority view in the blind round
+        title = f"A {k}-of-{n} minority convinced the AI panel in {plural(nr, 'round')}"
+    else:
+        title = "One deliberation: a disputed statement, round by round"
+    where = f"{'Synthetic' if sc.get('phase') == 'syn' else 'Real dev'} note {sc['note_id']}" + (
+        f" ({sc['section']})" if sc.get("section") else "")
+    ctx = str(sc.get("context") or "").split(";")[0].strip()
+    s = d.content_slide(title, where + (f" · {_short_words(ctx, 16)}" if ctx else f" · {plural(nr, 'deliberation round')}"),
+                        SEC["method"])
+    d.rect(s, 0.65, 1.8, 12.0, 0.7, fill=D.PANEL, border=D.BORDER)
+    d.text(s, 0.85, 1.83, 11.6, 0.64, f"“{_short_words(sc['excerpt'])}”", size=18, italic=True, color=D.NAVY, anchor="m")
     head = ["Judge"] + [("Round 0 (blind)" if r.get("round", 0) == 0 else f"Round {r['round']}") for r in rounds]
     rows = [head]
     for j in F.JUDGES:
         row = [F.ROLE_SHORT[j]]
         for r in rounds:
-            v = {_judge_id(k): x for k, x in r["votes"].items()}.get(j)
-            L, S = _vote(v)
-            row.append({"t": D.LABEL_NAMES.get(L, L or "—") + (f" · {S.lower().replace('_', ' ')}" if S else ""),
-                        "color": D.CHIP_TEXT.get(L, D.LABEL_COLORS.get(L, D.DARK)), "bold": True, "size": 11})
+            L, _ = _vote({_judge_id(kk): x for kk, x in r["votes"].items()}.get(j))
+            row.append({"t": D.LABEL_NAMES.get(L, L or "—"), "color": D.CHIP_TEXT.get(L, D.LABEL_COLORS.get(L, D.DARK)),
+                        "bold": True, "size": 11})
         rows.append(row)
-    tw = 6.9
-    d.table(s, 0.65, 2.78, tw, rows, col_w=[1.6] + [1.8] * len(rounds), font=11.5, row_h=0.4, bold_first_col=True)
-    d.rect(s, 7.75, 2.78, 4.9, 2.42, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
-    d.kicker(s, 7.92, 2.85, 4.6, "ARGUMENTS THAT CHANGED MINDS")
+    d.table(s, 0.65, 2.66, 7.3, rows, col_w=[1.25] + [1.55] * len(rounds), font=11.5, row_h=0.4, bold_first_col=True)
+    d.rect(s, 8.15, 2.66, 4.5, 2.4, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
+    d.kicker(s, 8.32, 2.73, 4.2, "ARGUMENTS THAT CHANGED MINDS" + (" (CONDENSED)" if sc.get("arguments_note") else ""))
     args = key_arguments(sc, n=2)
     paras = [[{"t": f"{F.ROLE_SHORT.get(j, j)} (round {r}): ", "bold": True, "color": D.NAVY},
               {"t": _short_words(a, 22)}] for r, j, a in args] or [[{"t": "—"}]]
-    d.text(s, 7.92, 3.15, 4.6, 2.0, paras, size=11.5, space_after=4)
-    import collections
-    r0c = collections.Counter(_vote(v)[0] for v in rounds[0]["votes"].values())
-    r0_txt = ", ".join(f"{D.LABEL_NAMES.get(k, k)} {v}" for k, v in r0c.most_common())
-    d.rect(s, 0.65, 5.38, 5.9, 1.52, fill=D.WHITE, border=D.BORDER)
-    d.kicker(s, 0.82, 5.45, 5.6, "OUTCOME")
-    d.text(s, 0.82, 5.75, 5.6, 1.1, [[{"t": D.LABEL_NAMES.get(lab, lab or "—"), "bold": True,
-                                       "color": D.CHIP_TEXT.get(lab, D.LABEL_COLORS.get(lab, D.NAVY)), "size": 18},
-                                      {"t": f"  {sub.lower().replace('_', ' ')}" if sub else "", "color": D.SLATE}],
-                                     [{"t": f"decided by {source_text(out.get('source'))}", "color": D.SLATE}],
-                                     [{"t": f"round 0: {r0_txt}", "color": D.SLATE}]], size=12.5)
-    d.rect(s, 6.75, 5.38, 5.9, 1.52, fill=D.WHITE, border=D.BORDER)
-    d.kicker(s, 6.92, 5.45, 5.6, "WHY THIS ONE")
-    d.text(s, 6.92, 5.75, 5.6, 1.1, _short_words(sc.get("why_interesting") or "—", 25), size=12.5)
+    d.text(s, 8.32, 3.03, 4.2, 1.98, paras, size=11.5, space_after=5)
+    over, silver = [], sc.get("silver_label")
+    if r0_major and r0_major != lab:
+        over.append(f"the round-0 majority ({r0c[r0_major]} of {n}"
+                    + (")" if silver == r0_major else f", {D.LABEL_NAMES.get(r0_major, r0_major)})"))
+    if silver and silver != lab:
+        over.append("the midterm silver label" + (f", both {D.LABEL_NAMES.get(silver, silver)}" if silver == r0_major
+                                                  else f" ({D.LABEL_NAMES.get(silver, silver)})"))
+    d.rect(s, 0.65, 5.25, 12.0, 0.95, fill=D.WHITE, border=D.BORDER)
+    d.kicker(s, 0.82, 5.31, 11.6, "OUTCOME")
+    d.text(s, 0.82, 5.6, 11.6, 0.55, [[{"t": D.LABEL_NAMES.get(lab, lab or "—"), "bold": True, "size": 16,
+                                        "color": D.CHIP_TEXT.get(lab, D.LABEL_COLORS.get(lab, D.NAVY))},
+                                       {"t": f" · {F.SUBTYPE_NAMES.get(sub, sub.lower().replace('_', ' '))}" if sub else "",
+                                        "color": D.SLATE},
+                                       {"t": f" · {source_text(out.get('source'))}"
+                                             + (f"; overturns {' and '.join(over)}" if over else ""), "color": D.DARK}]],
+           size=12.5, anchor="m")
     if sc.get("phase") in ("dev", "test") or str(sc["note_id"]).startswith("mts-"):
         d.source_line(s)
     d.say(s, "One statement the judges disagreed on. Each row is a judge, each column a round: in round 0 they vote blind, "
-             "then they read each other's arguments, attributed by role, and may change their label. The outcome and the "
-             "decisive arguments are shown on the right.", F.REL["showcase"])
+             "then they read each other's arguments, attributed by role, and may change their label. "
+             + (f"{_cap(_short_words(sc['why_interesting'], 40))} " if sc.get("why_interesting") else "")
+             + "The arguments shown are condensed from the judges' answers.", F.REL["showcase"])
 
 
 def s_systems(d: FinalDeck, c: Ctx):
     bert, lora = c.inp.explogs.get("bioclinicalbert") or {}, c.inp.explogs.get("qwen2.5-1.5b_lora") or {}
     bc, lc = bert.get("config") or {}, lora.get("config") or {}
     n_dev = c.real_split("real_dev")
-    s = d.content_slide("Systems: two trained models, matched controls, prompted LLMs",
+    pool = (c.inp["pool"] or {}).get("counts") or {}
+    s = d.content_slide("Systems: two trained models, a distilled student, prompted LLMs",
                         f"Same {c.v(c.real_total('statements'), 'real statements')} statements for all · trained: 3-seed "
                         f"ensembles, max-F2 threshold on the {c.v(n_dev, 'dev notes')} dev notes", SEC["method"])
-    bset = (f"lr {bc['lr']:g}, {bc['epochs']} epochs, batch {bc['batch_size']}; best epoch on synthetic dev" if bc
-            else d.pend("BERT experiment log"))
-    lset = (f"rank {lc['rank']}, lr {lc['lr']:g}, {lc['epochs']:g} epoch; float32 P(yes)" if lc
-            else d.pend("LoRA experiment log"))
+    bset = (f"lr {bc['lr']:g}, {bc['epochs']} epochs, batch {bc['batch_size']}" if bc else d.pend("BERT experiment log"))
+    lset = (f"rank {lc['rank']}, lr {lc['lr']:g}, {lc['epochs']:g} epoch, float32" if lc else d.pend("LoRA experiment log"))
     rows = [["System", "Type", "Trained on / prompted with", "Key settings", "Role"],
             ["Bio_ClinicalBERT (110M)", "fine-tuned", f"{c.v(bert.get('n_train'), 'BERT log')} synthetic statements",
              bset, "★2 vs Llama-70B"],
             ["Qwen2.5-1.5B + LoRA", "fine-tuned", f"{c.v(lora.get('n_train_examples'), 'LoRA log')} synthetic examples",
              lset, "★1 vs its twin"],
             ["Qwen2.5-1.5B, untrained", "control", "same prompt and scoring", "—", "isolates training"],
+            ["BERT-D (student)", "fine-tuned", f"+ {c.v(pool.get('statements'), 'D pool manifest')} Llama-labelled real "
+                                               "statements", "as BERT", "student vs teacher"],
             ["Llama-3.3-70B", "prompted", "numbered statements → JSON", "zero-shot", "baseline (★2)"],
             ["gpt-oss-120B", "prompted", "the same prompt", "zero-shot", "alternative"],
-            ["Llama-70B, 2 real examples", "prompted", "2 real dev notes as examples", "AI-panel labels",
+            ["Llama-70B + 2 real notes", "prompted", "2 dev notes as worked examples", "AI-panel labels",
              "same real-data budget"]]
-    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[2.45, 1.45, 2.85, 3.55, 1.7], font=11.5, row_h=0.5, header_h=0.38,
+    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[2.45, 1.4, 3.0, 3.45, 1.7], font=11.5, row_h=0.47, header_h=0.36,
             bold_first_col=True, highlight_rows=(1, 2))
-    d.rect(s, 0.65, 5.55, 12.0, 1.0, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
-    d.text(s, 0.82, 5.58, 11.7, 0.94, [[{"t": "Why these: ", "bold": True, "color": D.NAVY},
-                                       {"t": "BERT is the encoder of the closest prior work (CLIP); the LoRA model has an "
-                                             "untrained twin, the cleanest test of training; big LLMs are the off-the-shelf "
-                                             "alternative. Variants and ablations: backup."}]], size=12.5, anchor="m")
+    d.rect(s, 0.65, 5.6, 12.0, 1.0, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
+    d.text(s, 0.82, 5.64, 11.7, 0.92, [[{"t": "Why these: ", "bold": True, "color": D.NAVY},
+                                       {"t": "BERT = the closest prior work's encoder (CLIP); LoRA-Qwen has an untrained "
+                                             "twin; big LLMs = the off-the-shelf option; BERT-D = LLM labels on real notes. "
+                                             "Variants: backup."}]],
+           size=12.5, anchor="m")
     d.say(s, "We train two models: Bio_ClinicalBERT, the encoder used in the closest prior work, and Qwen 1.5B with LoRA, "
              "whose untrained copy gives the cleanest test of training. We compare them with prompted Llama-70B and "
              "gpt-oss-120B, and with Llama given two real dev notes as examples, the same real-data budget the trained "
-             "models use for their threshold.",
-          "results/experiment_logs/{bioclinicalbert,qwen2.5-1.5b_lora}.json; configs/final_analysis.yaml.")
+             "models use for their threshold. BERT-D, an exploratory student, adds unlabelled real consults labelled by its "
+             "teacher, the zero-shot Llama-70B.",
+          "results/experiment_logs/{bioclinicalbert,qwen2.5-1.5b_lora}.json; data/real/distill/pool_manifest.json; "
+          "configs/final_analysis.yaml (bert_D, llama_realdev_shot); amendment 5 (D).")
 
 
 def s_protocol(d: FinalDeck, c: Ctx):
@@ -680,15 +812,15 @@ def s_protocol(d: FinalDeck, c: Ctx):
     from consulttrace.eval import final_analysis as FA
     n_boot = ((c.fa or {}).get("settings") or {}).get("n_boot", FA.N_BOOT)
     later = [x for x in regs if clean and x["amendment"] > clean["amendment"]]
-    sub = (f"Registered {clean['time']} (amendment {clean['amendment']}), before any panel label, v2 note or tuned model "
+    sub = (f"Registered {clean['time']} (amendment {clean['amendment']}), before any new label, data or model "
            f"· {plural(len(later), 'later amendment')} · {plural(n_ots, 'timestamp proof')}"
            if clean else d.pend("registration log (logs/preregistration.log)"))
     s = d.content_slide("Evaluation: registered first, test notes opened once", sub, SEC["method"])
     d.rect(s, 0.65, 1.8, 6.7, 5.1, fill=D.PANEL, border=D.BORDER)
     d.kicker(s, 0.82, 1.88, 6.4, f"THREE REGISTERED PRIMARIES · ΔF2, Bonferroni {c.lvl()}")
-    prim = [("★1", "Same Qwen-1.5B: LoRA ensemble − untrained twin", "does training on our synthetic notes help?"),
+    prim = [("★1", "Same Qwen-1.5B: LoRA − untrained twin", "does training on our synthetic notes help?"),
             ("★2", "BERT ensemble − Llama-70B zero-shot", "can a small trained model beat a big prompted one?"),
-            ("★3", "With − without look-alikes (matched size and prior, 3 seeds)", "do planted look-alikes help?")]
+            ("★3", "With − without look-alikes (matched, 3 seeds)", "do planted look-alikes help?")]
     for i, (k, a, q) in enumerate(prim):
         y = 2.3 + i * 1.08
         d.text(s, 0.82, y, 0.6, 0.45, k, size=19, bold=True, color=D.TEAL)
@@ -696,30 +828,37 @@ def s_protocol(d: FinalDeck, c: Ctx):
         d.text(s, 1.45, y + 0.4, 5.8, 0.4, q, size=13.5, italic=True, color=D.SLATE)
     d.rect(s, 0.82, 5.62, 6.35, 1.08, fill=D.WHITE, border=D.BORDER)
     d.text(s, 0.97, 5.66, 6.1, 1.0, f"Note-level paired bootstrap ({n_boot:,} resamples): 'better' only if the interval "
-                                    "excludes 0, never 'equivalent'. All else exploratory (95%).", size=13, anchor="m")
+                                    "excludes 0. All else exploratory (95%).", size=13, anchor="m")
     d.rect(s, 7.55, 1.8, 5.1, 5.1, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
     d.kicker(s, 7.72, 1.88, 4.8, "LEAKAGE AND OVERFITTING CONTROLS")
-    d.bullets(s, 7.72, 2.3, 4.78, 4.5, [
-        ("Splits: ", "archetype-disjoint synthetic splits; real notes never trained on (except S: cross-fitted)."),
-        ("Dev only: ", f"thresholds, final variants and the ★3 model use the {c.n_dev()} real dev notes."),
-        ("Test lock: ", "no test metric before the systems freeze"
+    jac, th = c.near_dup()
+    d.bullets(s, 7.72, 2.25, 4.78, 4.6, [
+        ("Splits: ", "archetype-disjoint synthetic splits; annotated notes trained on only in S (cross-fitted)."),
+        ("Dev only: ", f"thresholds, variants, ★3 model: the {c.n_dev()} dev notes."),
+        ("Test lock: ", "no test metric before the freeze"
                         + (f" ({str(fz.get('created_at'))[:10]})" if fz.get("created_at") else "")
                         + (f"; {plural(reads, 'logged read')}." if reads is not None else ".")),
-        ("Disclosed: ", f"second use of the {c.n_test()} test notes (first: midterm).")], size=13.5, gap=12)
+        ("Near-duplicates: ", "D pool, v2 examples vs annotated notes: "
+                              + (f"max 5-gram Jaccard {f2(jac)} (cut-off {f2(th, 1)})." if jac is not None and th
+                                 else d.pend("near-duplicate checks") + ".")),
+        ("Disclosed: ", f"second use of the {c.n_test()} test notes (first: midterm).")], size=13, gap=8)
     d.say(s, "The analysis was fixed before the data it concerns: three primary comparisons, each a difference in F2 with a "
              "Bonferroni-corrected note-level bootstrap interval. Thresholds and model choices use only the 20 dev notes; a "
-             f"test lock in the code refuses any test metric until the systems are frozen. The {c.n_test()} test notes "
-             "were also used "
-             "at the midterm, which we disclose.",
+             f"test lock in the code refuses any test metric until the systems are frozen. The unlabelled notes of D and "
+             f"the v2 style examples were checked for near-duplicates of the annotated notes, and the {c.n_test()} test "
+             "notes were also used at the midterm, which we disclose.",
           "configs/primary_comparisons.yaml, docs/research_protocol_v2_1.md, logs/preregistration.log, logs/registration/, "
-          "src/consulttrace/eval/test_lock.py.")
+          "src/consulttrace/eval/test_lock.py, data/real/distill/pool_manifest.json, "
+          "results/qa/v2_exemplar_pool_vs_real_test.json.")
 
 
 # ------------------------------------------------------------------------------------------- 7 · improvement cycles
 V2_SHORT = {"C1": ("Post-discharge cue on CRITICAL", "≤", "pct"), "C2": ("In-hospital cue on in-hospital plans", "≤", "pct"),
-            "C3": ("Planted in-hospital plans per CRITICAL", "≥", "num"), "C4": ("Median note length (words)", "≥", "int"),
-            "C5": ("Plan-text real-vs-synthetic AUC: v1 − v2", "≥", "auc"),
+            "C3": ("In-hospital plans per CRITICAL", "≥", "num"), "C4": ("Median note length (words)", "≥", "int"),
+            "C5": ("Realism: plan-text AUC drop vs v1", "≥", "auc"),
             "C6": ("Audit disagreement on CRITICAL", "≤", "pct")}
+V2_WORD = {"C1": "the post-discharge cue", "C2": "the in-hospital cue", "C3": "in-hospital plans", "C4": "note length",
+           "C5": "realism", "C6": "the audit"}
 
 
 def _v2_fmt(kind: str, x) -> str:
@@ -728,12 +867,40 @@ def _v2_fmt(kind: str, x) -> str:
     return {"pct": pc(x, 1), "num": f2(x), "int": f"{x:.0f}", "auc": f"{x:.3f}"}[kind]
 
 
-def v2_status(c: Ctx) -> tuple[str | None, int, int]:
-    """('PASS' | 'FAIL' | None if not final, criteria met, criteria)."""
-    acc = c.inp["v2"] or {}
-    crit = acc.get("criteria") or []
-    final = acc.get("overall") if acc.get("overall") in ("PASS", "FAIL") else None
-    return final, sum(bool(x.get("pass")) for x in crit), len(crit)
+def _v2_thr(cid: str, th) -> str:
+    kind = V2_SHORT.get(cid, ("", "", "num"))[2]
+    return "—" if th is None else (f2(th) if kind == "auc" else _v2_fmt(kind, th))
+
+
+def _v2_drop(rec: dict | None):
+    """C5: the AUC drop v1 − v2 (positive = v2 harder to tell from real plans)."""
+    rec = rec or {}
+    return None if rec.get("v1") is None or rec.get("v2") is None else rec["v1"] - rec["v2"]
+
+
+def _v2_cell(cid: str, rec: dict | None, size: float | None = None) -> dict:
+    """One pilot's value of a criterion with its pass mark; a failed criterion is red on a red tint."""
+    if not rec:
+        return {"t": "—", "color": D.SLATE}
+    x = _v2_drop(rec) if cid == "C5" else rec.get("v2")
+    txt = "—" if x is None else (f"{x:+.3f}" if cid == "C5" else _v2_fmt(V2_SHORT.get(cid, ("", "", "num"))[2], x))
+    ok = rec.get("pass")
+    out = {"t": f"{txt} {'✓' if ok else '✗' if ok is False else ''}".rstrip(), "bold": ok is False,
+           "color": BAD if ok is False else D.DARK}
+    if ok is False:
+        out["fill"] = BAD_FILL
+    if size:
+        out["size"] = size
+    return out
+
+
+def _v2_columns(c: Ctx) -> list[tuple[str, dict]]:
+    """[(column title, {criterion: {v1, v2, pass}})]: one column per pilot, or the acceptance check itself without pilots."""
+    pil = c.inp.v2_pilots()
+    if pil:
+        return [(f"Pilot {x['pilot']}" + (" (revised)" if k else ""), x["criteria"]) for k, x in enumerate(pil)]
+    crit = {x["id"]: x for x in (c.inp["v2"] or {}).get("criteria") or []}
+    return [("Data v2", crit)] if crit else []
 
 
 def _variant_auc(c: Ctx, best: str, cand: str):
@@ -771,110 +938,181 @@ def _error_counts(c: Ctx) -> tuple[int | None, int | None, str | None]:
     return (sum((ip.get("count") or {}).values()) if ip else None), tot, (ip or {}).get("name")
 
 
+RUN_LOG = "docs/run_log.md"
+
+
+def memory_incidents(root: Path = ROOT) -> list[dict]:
+    """The out-of-memory incidents of the final milestone, from the table of docs/run_log.md ('Final milestone ...
+    failures, restarts and recoveries'): [{time, run, what, recovery}] for rows whose description mentions memory."""
+    p = Path(root) / RUN_LOG
+    text = p.read_text(encoding="utf-8") if p.exists() else ""
+    m = re.search(r"^## Final milestone[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    out = []
+    for ln in (m.group(1).splitlines() if m else []):
+        cells = [x.strip() for x in ln.strip().strip("|").split("|")]
+        if len(cells) >= 5 and re.match(r"\d{4}-\d{2}-\d{2}", cells[0]) and re.search(r"memory", cells[2], re.I):
+            out.append({"time": cells[0], "run": cells[1], "what": cells[2], "recovery": cells[4]})
+    return out
+
+
+def incidents_text(c: Ctx) -> list[dict] | None:
+    """Runs of the one-line debugging note: how many out-of-memory crashes, in which runs, the shared cause and fix."""
+    inc = memory_incidents(c.inp.root if (c.inp.root / RUN_LOG).exists() else ROOT)
+    if not inc:
+        return None
+    names = [re.split(r" \(|`| of ", x["run"])[0].strip() for x in inc]
+    runs = "; ".join(x[:1].lower() + x[1:] for x in names)
+    cache = all("cache" in (x["what"] + x["recovery"]).lower() for x in inc)
+    n = NUM_WORDS.get(len(inc), str(len(inc)))
+    return [{"t": "DEBUGGING  ", "bold": True, "color": AMBER_DARK},
+            {"t": f"{_cap(n)} out-of-memory crash{'es' if len(inc) > 1 else ''} ({runs})"
+                  + (" → MLX cache capped for all MLX jobs" if cache else "")}]
+
+
+CYCLES = ("Reference labels", "Training data", "Model tuning", "Scoring bug", "Ablation design", "Real-data gap (D)")
+
+
 def s_cycles(d: FinalDeck, c: Ctx):
-    s = d.content_slide("Five improvement cycles: evidence → fix → re-measure",
-                        "Each fix came from dev or synthetic evidence and was judged by a pre-set criterion; test notes "
-                        "stayed closed", SEC["cycles"])
-    sa, syn, dev = c.inp["silver_agreement"] or {}, c.panel("syn"), c.panel("dev")
+    s = d.content_slide(f"{_cap(NUM_WORDS[len(CYCLES)])} improvement cycles: evidence → fix → re-measure",
+                        "Fixes from dev or synthetic evidence; test notes stayed closed", SEC["cycles"])
+    sa, syn = c.inp["silver_agreement"] or {}, c.panel("syn")
     vals = F.v2_values(c.inp) or {}
-    status, k_ok, k_all = v2_status(c)
+    vd, pil = c.inp.v2_verdict(), c.inp.v2_pilots()
     ip, fp, _ = _error_counts(c)
     vc = (c.fa or {}).get("variant_choice") or {}
     inv = _invariance(c)
     p3 = c.prim("P3")
-    gen2 = F._load_yaml(ROOT / "configs" / "generation_v2.yaml") or {}
-
-    def run(x, what):
-        return x if x is not None else d.pend(what)
-
+    pool = (c.inp["pool"] or {}).get("counts") or {}
     r_lab = (f"known labels: recall {f2(syn['reference']['final']['critical']['recall'])}, precision "
              f"{f2(syn['reference']['final']['critical']['precision'])}" if syn else d.pend("panel validation stats"))
     c1, c3 = vals.get("C1") or {}, vals.get("C3") or {}
-    ev_data = (f"Timing cue: {pc(c1.get('v1'))} (synthetic) vs {pc(c1.get('real'))} (real) of CRITICAL; in-hospital "
-               f"plans per CRITICAL {f2(c3.get('v1'))} vs {f2(c3.get('real'))}" if c1.get("v1") is not None
+    ev_data = (f"Timing cue {pc(c1.get('v1'))} vs {pc(c1.get('real'))} (real) of CRITICAL; {f2(c3.get('v1'))} vs "
+               f"{f2(c3.get('real'))} in-hospital plans/CRITICAL" if c1.get("v1") is not None
                else d.pend("acceptance.json (v1 values)"))
-    fix_data = (f"Data v2: cue rate {gen2.get('p_explicit_discharge_cue', '—')}, more in-hospital plans, longer notes")
-    if status:
-        auc = [(m, _variant_auc(c, f"{m}_best", m), _variant_auc(c, f"{m}_best", f"{m}_v2")) for m in ("bert", "lora")]
-        auc = [f"{m.upper() if m == 'bert' else 'LoRA'} {f2(a)} → {f2(b)}" for m, a, b in auc if a is not None and b is not None]
-        r_data = f"{k_ok}/{k_all} criteria → {'accepted' if status == 'PASS' else 'rejected'}" + (
-            f"; dev PR-AUC {', '.join(auc)}" if auc else "")
+    fix_data = "Data v2" + (" + one revision" if len(pil) > 1 else "")
+    if vd:
+        miss = ", ".join(V2_WORD.get(x, x) for x in vd["failed"])
+        r_data = ((f"{plural(len(pil), 'pilot')}: " if pil else "") + f"{vd['met']}/{vd['of']}"
+                  + (f", {miss} missed" if miss else "") + f" → {vd['result']}")
     else:
-        r_data = d.pend("data-v2 acceptance (generation running)")
-    ev_model = (f"In-hospital plans: {ip} of {fp} dev false alarms (midterm)" if ip is not None
-                else d.pend("error taxonomy"))
-    r_model = ("chosen on dev PR-AUC: " + ", ".join(
+        r_data = d.pend("data-v2 decision")
+    ev_model = (f"In-hospital plans: {ip} of {fp} dev false alarms" if ip is not None else d.pend("error taxonomy"))
+    r_model = ("dev PR-AUC → " + ", ".join(
         f"{'LoRA' if k.startswith('lora') else 'BERT'} {F.VARIANT_TAG.get(v.get('chosen'), v.get('chosen'))}"
         for k, v in vc.items() if v.get("chosen")) if vc else d.pend("variant choice"))
-    bf = inv.get("bf16")
-    fp32 = inv.get("fp32")
-    ev_bug = (f"bf16 batches moved LoRA scores (max |Δp| {bf['max']:.3f})" if bf
-              else "bf16 LoRA scores depended on the batch; " + d.pend("invariance log (bf16)"))
+    bf, fp32 = inv.get("bf16"), inv.get("fp32")
+    ev_bug = (f"bf16: max |Δp| {bf['max']:.3f} across batches" if bf
+              else "bf16 scores depended on the batch; " + d.pend("invariance log (bf16)"))
     r_bug = f"max |Δp| {fp32['max']:.1e}" if fp32 else d.pend("invariance log (float32)")
     r_abl = (f"★3 ({'LoRA' if str(p3['a']).startswith('lora') else 'BERT'}): {decision_short('P3', p3)}" if p3
              else d.pend("primary 3") if c.fa is None else "★3 not available (see backup)")
-    rows = [["Cycle", "Evidence", "Fix", "Re-evaluation"],
-            ["Reference labels", f"Silver labels: one LLM twice (κ {f2(sa.get('kappa_6way'))} = self-consistency)" if sa
-             else d.pend("silver agreement"), "Five-judge AI panel, validated first", r_lab],
-            ["Training data", ev_data, fix_data, r_data],
-            ["Model tuning", ev_model, "Grid: smoothing, loss weight, epochs, oversampling", r_model],
-            ["Scoring bug", ev_bug, "float32 batch-invariant re-scoring", r_bug],
-            ["Ablation design", "Midterm look-alike ablation: unmatched, one seed", "Matched arms, 3 seeds → ★3", r_abl]]
-    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[1.75, 3.65, 3.0, 3.6], font=12, row_h=0.88, header_h=0.36,
+    bd, ll = c.dry_op("bert"), c.dry_op("llama")
+    ev_d = (f"Dev F2: BERT {f2(bd['f2'])}, Llama-70B {f2(ll['f2'])}" if bd and ll
+            else "Trained models vs prompted Llama-70B on dev")
+    fix_d = f"Llama labels {c.v(pool.get('statements'), 'D pool manifest')} real statements → BERT-D"
+    rd = c.sec("bert_D", "bert")
+    r_d = (f"ΔF2 vs BERT {sg(rd['result']['delta']['f2']['value'])} {ci(rd['result']['delta']['f2'].get('ci95'), True)}"
+           if rd else d.pend("final analysis (D)") if c.fa is None else "BERT-D not run")
+    body = [[f"Silver: one LLM twice (κ {f2(sa.get('kappa_6way'))})" if sa else d.pend("silver agreement"),
+             "5-judge AI panel", r_lab],
+            [ev_data, fix_data, r_data],
+            [ev_model, "Smoothing, weights, epochs, oversampling", r_model],
+            [ev_bug, "float32 re-scoring", r_bug],
+            ["Midterm: unmatched, one seed", "Matched arms, 3 seeds → ★3", r_abl],
+            [ev_d, fix_d, r_d]]
+    rows = [["Cycle", "Evidence", "Fix", "Re-measured"]] + [[name] + cells for name, cells in zip(CYCLES, body)]
+    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[1.6, 3.9, 3.15, 3.35], font=12, row_h=0.66, header_h=0.34,
             bold_first_col=True)
-    d.say(s, "Five cycles since the midterm, each from evidence to a fix to a new measurement. Silver labels from one LLM "
-             "became a validated five-judge panel; the EDA's timing-word shortcut led to data v2 with pass/fail criteria; "
-             "the dominant false alarm led to a tuning grid chosen on dev; a batch-size scoring bug was fixed; and the "
-             "look-alike ablation was rebuilt as a matched, registered comparison.",
-          "data/real/annotation/agreement.json; panel stats; data/synthetic/v2/acceptance.json; error_taxonomy.json; "
-          "final_analysis.json variant_choice / primary P3; experiment_logs (batch-invariance check).")
+    inc = incidents_text(c)
+    if inc:
+        d.rect(s, 0.65, 6.3, 12.0, 0.55, fill=D.WHITE, border=D.AMBER, line_w=1.2)
+        d.text(s, 0.82, 6.33, 11.7, 0.49, [inc], size=12, anchor="m")
+    d.say(s, "Six cycles, each from evidence to a fix to a new measurement. Silver labels from one LLM became a validated "
+             "five-judge panel; the EDA's timing-word shortcut led to data v2, which fixed the cues but failed its pre-set "
+             "realism test on both pilots and was rejected; the dominant false alarm led to a tuning grid "
+             "chosen on dev; a batch-size scoring bug was fixed; the look-alike ablation became a matched, registered "
+             "comparison; and the gap to the prompted LLM led to distilling its labels on unlabelled real notes.",
+          "data/real/annotation/agreement.json; panel stats; data/synthetic/v2/acceptance.json (decision, pilot_history); "
+          "error_taxonomy.json; final_analysis.json variant_choice / primary P3 / secondary bert_D − bert; "
+          "experiment_logs (batch-invariance check); results/final/dev_dry_run (dev evidence for D); docs/run_log.md.")
 
 
 def s_v2(d: FinalDeck, c: Ctx):
-    status, k_ok, k_all = v2_status(c)
-    acc = c.inp["v2"] or {}
-    title = ("Data v2 met all six pre-set acceptance criteria" if status == "PASS" and k_ok == k_all else
-             f"Data v2 met {k_ok} of {k_all} pre-set criteria: rejected" if status == "FAIL" else
-             "Data v2: an EDA-driven fix, judged by six pre-set criteria")
-    s = d.content_slide(title, "EDA: synthetic notes spelled out timing and had few in-hospital plans → v2 · criteria "
-                               "registered before any v2 note", SEC["cycles"])
-    d.figure(s, c.figs.get("v2_cues"), 0.65, 1.75, 6.3, 4.33, "data-v2 acceptance values (gen.v2_acceptance)")
-    crit = {x["id"]: x for x in acc.get("criteria") or []}
-    rows = [["", "Criterion", "v1", "v2", "pass"]]
-    for cid, (name, op, kind) in V2_SHORT.items():
-        x = crit.get(cid) or {}
-        th = x.get("threshold")
-        thr = {"pct": pc(th, 1), "num": f2(th), "int": f"{th:.0f}" if th is not None else "—",
-               "auc": f2(th)}[kind] if th is not None else "—"
-        ok = x.get("pass")
-        rows.append([cid, f"{name} {op} {thr}", _v2_fmt(kind, x.get("v1")), _v2_fmt(kind, x.get("v2")),
-                     {"t": {True: "✓", False: "✗", None: "…"}[ok], "bold": True,
-                      "color": {True: GOOD, False: BAD, None: D.SLATE}[ok]}])
-    d.table(s, 7.15, 1.8, 5.5, rows, col_w=[0.45, 2.95, 0.7, 0.7, 0.55], font=11, row_h=0.42, header_h=0.34)
-    y = 1.8 + 0.34 + 6 * 0.42 + 0.2
-    if status:
-        auc = [(m, _variant_auc(c, f"{m}_best", m), _variant_auc(c, f"{m}_best", f"{m}_v2")) for m in ("bert", "lora")]
-        eff = "; ".join(f"{'BERT' if m == 'bert' else 'LoRA'} {f2(a)} → {f2(b)}" for m, a, b in auc
-                        if a is not None and b is not None)
-        d.rect(s, 7.15, y, 5.5, 6.85 - y, fill=D.PANEL_TEAL if status == "PASS" else "F8E9E7",
-               border=D.BORDER_TEAL if status == "PASS" else "E7C4BF")
-        d.text(s, 7.3, y + 0.08, 5.2, 6.75 - y - 0.1, [
-            [{"t": "Verdict: ", "bold": True, "color": D.NAVY},
-             {"t": "accepted — v2 models trained with the v1 settings (3 seeds)." if status == "PASS" else
-              "rejected — v1 stays the training set; reported as a tested, failed cycle."}],
-            [{"t": "Effect on models (real-dev PR-AUC, v1 → v2): ", "bold": True, "color": D.NAVY},
-             {"t": eff or (d.pend("v2 models in the final analysis") if status == "PASS" else "not trained")}]],
-            size=12, space_after=4)
+    vd, pil, acc = c.inp.v2_verdict(), c.inp.v2_pilots(), c.inp["v2"] or {}
+    n_crit = len(acc.get("criteria") or []) or len(V2_SHORT)
+    k_crit = NUM_WORDS.get(n_crit, str(n_crit))
+    same = len(pil) > 1 and len({(x["met"], x["of"]) for x in pil}) == 1
+    miss = ", ".join(V2_WORD.get(x, x) for x in (vd or {}).get("failed") or [])
+    if vd and vd["result"] == "rejected":
+        title = (f"Data v2: {vd['met']} of {vd['of']} criteria {'twice' if len(pil) == 2 else 'on every pilot'}, "
+                 f"{miss} missed → rejected" if same and miss else f"Data v2 met {vd['met']} of {vd['of']} pre-set criteria: "
+                                                                    "rejected")
+    elif vd:
+        title = (f"Data v2 met all {k_crit} pre-set acceptance criteria" if vd["met"] == vd["of"] else
+                 f"Data v2 met {vd['met']} of {vd['of']} pre-set criteria")
     else:
-        d.pending_box(s, 7.15, y, 5.5, 6.85 - y, f"final v2 acceptance check (now: {acc.get('overall', 'no file')})", size=12)
-    d.caption(s, 0.65, 6.15, 6.3, "Dashed: registered threshold · real = 20 real dev notes (silver labels) + unlabelled "
-                                  "MTSamples consults · never real test", h=0.5)
+        title = f"Data v2: an EDA-driven fix, judged by {k_crit} pre-set criteria"
+    s = d.content_slide(title, f"{_cap(k_crit)} criteria registered before any v2 note; one revision allowed", SEC["cycles"])
+    cols = _v2_columns(c)
+    th = acc.get("thresholds") or {x["id"]: x.get("threshold") for x in acc.get("criteria") or []}
+    if cols:
+        last = cols[-1][1]
+        rows = [["", "Criterion (threshold)", "v1"] + [t.replace(" (revised)", "") for t, _ in cols]]
+        for cid, (name, op, kind) in V2_SHORT.items():
+            rows.append([cid, f"{name} {op} {_v2_thr(cid, th.get(cid))}",
+                         "—" if cid == "C5" else _v2_fmt(kind, (last.get(cid) or {}).get("v1"))]
+                        + [_v2_cell(cid, crit.get(cid)) for _, crit in cols])
+        w0 = [0.45, 3.35, 0.8] + [1.0] * len(cols)
+        d.table(s, 0.65, 1.8, 6.5, rows, col_w=w0, font=11.5, row_h=0.43, header_h=0.36)
+        d.caption(s, 0.65, 1.8 + 0.36 + 6 * 0.43 + 0.1, 6.5,
+                  "C5: AUC of a real-vs-synthetic plan-sentence classifier; lower = more real-like", h=0.5)
+    else:
+        d.pending_box(s, 0.65, 1.8, 6.5, 3.0, "data-v2 acceptance check (data/synthetic/v2/acceptance.json)", size=12)
+    # the story, one box per step: pilot 1 → diagnostic and revision → pilot 2 → the registered decision
+    x, w, y = 7.4, 5.25, 1.8
+    steps = []
+    for k, p in enumerate(pil):
+        c5 = p["criteria"].get("C5") or {}
+        dr = _v2_drop(c5)
+        n_notes = p.get("generated") or p.get("kept")
+        if dr is None:
+            real = ""
+        elif dr <= 0:
+            real = f"; realism unchanged (AUC drop {dr:+.3f})"
+        elif not c5.get("pass"):
+            real = f"; realism improved (AUC {c5['v1']:.3f} → {c5['v2']:.3f}), short of {_v2_thr('C5', th.get('C5'))}"
+        else:
+            real = f"; realism improved (AUC drop {dr:+.3f})"
+        steps.append((f"PILOT {p['pilot']}" + (f" · {n_notes} notes" if n_notes else ""),
+                      f"{p['met']} of {p['of']} met{real}.", "pilot"))
+        if k == 0 and len(pil) > 1:
+            steps.append(("DIAGNOSTIC → REVISION",
+                          "Real plans: dictated prose ('I', 'we'); ours: terse orders ('daily', 'mg') → prompt rewritten "
+                          "in the dictated voice.", "fix"))
+    if vd:
+        steps.append(("REGISTERED DECISION", ("Rejected: v1 enters the freeze."
+                                              if vd["result"] == "rejected" else
+                                              "Accepted: v2 models trained with the v1 settings."), vd["result"]))
+    else:
+        steps.append(("REGISTERED DECISION", [d.pend_run("data-v2 decision")], None))
+    hs = {"pilot": 1.08, "fix": 1.38, "rejected": 0.86, "accepted": 0.86, None: 0.86}
+    for kick, body, kind in steps:
+        h = hs.get(kind, 1.0)
+        fill, border = ((BAD_FILL, BAD_BORDER) if kind == "rejected" else (D.PANEL_TEAL, D.BORDER_TEAL) if kind == "fix"
+                        else (D.PANEL, D.BORDER))
+        d.rect(s, x, y, w, h, fill=fill, border=border)
+        d.kicker(s, x + 0.17, y + 0.07, w - 0.3, kick, color=BAD if kind == "rejected" else D.TEAL)
+        d.text(s, x + 0.17, y + 0.36, w - 0.32, h - 0.42, [body] if isinstance(body, list) else body, size=12)
+        y += h + 0.12
     d.say(s, "The midterm EDA showed that our synthetic notes spell out timing far more often than real notes and contain few "
-             "in-hospital plans, so a model can learn the words instead of the meaning. Data v2 removes most timing cues, "
-             "plants more in-hospital plans and writes longer notes. We fixed six acceptance criteria before generating a "
-             "single v2 note; this slide shows whether v2 met them and what it did to the models on dev.",
-          "data/synthetic/v2/acceptance.json (gen.v2_acceptance; registered in amendment 2); configs/generation_v2.yaml; "
-          "final_analysis.json variant_choice.")
+             "in-hospital plans. Data v2 was designed to fix this, and its acceptance criteria were registered before a "
+             "single v2 note existed. The first pilot fixed the cues, counts and length but not realism: a classifier still "
+             "told its plan sentences from real ones. We found why, real plans are dictated prose while ours were terse "
+             "orders, made the one allowed revision, and the second pilot improved realism but not enough, so v2 was "
+             "rejected by our own rule and v1 stays the training data.",
+          "data/synthetic/v2/acceptance.json (decision, pilot_history), data/synthetic/v2_pilot1/ and data/synthetic/v2/ "
+          "(acceptance_pilot.json, plan_summary.json); configs/primary_comparisons.yaml amendments 2, 3 and 6 (the "
+          "diagnostic); decisions D42, D43.")
 
 
 # ----------------------------------------------------------------------------------------------------- 4 · results
@@ -922,7 +1160,7 @@ def s_results_primary(d: FinalDeck, c: Ctx):
     ch = ((c.fa or {}).get("primary_3_model_choice") or {}).get("chosen")
     s = d.content_slide(title, f"ΔF2 = A − B on the {c.v(c.n_eval_notes(), 'test notes')} {c.eval_words()} notes · "
                                f"{c.lvl()} Bonferroni intervals · ★3 model: "
-                               f"{'LoRA' if ch == 'lora' else 'BERT' if ch == 'bert' else '—'} (higher real-dev PR-AUC)",
+                               f"{c.v({'lora': 'LoRA', 'bert': 'BERT'}.get(ch), 'choice', '{}')} (higher real-dev PR-AUC)",
                         SEC["results"])
     _dry_banner(d, c, s)
     kick = {"P1": "★1 SAME QWEN: TRAINED vs UNTRAINED", "P2": "★2 TRAINED BERT vs PROMPTED LLAMA",
@@ -1131,26 +1369,43 @@ def why_best(c: Ctx) -> tuple[str, str] | None:
         reason = "it misses the fewest actions"
     else:
         reason = "the best balance of recall and precision"
-    sent = (f"Precision {f2(b.m['precision'])} vs {_range([r.m['precision'] for r in other])} for the {grp}, at recall "
-            f"{f2(b.m['recall'])} vs {_range([r.m['recall'] for r in other])}: {b.m['fp_per_note']:.1f} false alarms per note "
-            f"instead of {_range([r.m.get('fp_per_note') for r in other], lambda x: f'{x:.1f}')}.")
+    sent = (f"Precision {f2(b.m['precision'])} vs {_range([r.m['precision'] for r in other])} ({grp}), recall "
+            f"{f2(b.m['recall'])} vs {_range([r.m['recall'] for r in other])}: {b.m['fp_per_note']:.1f} vs "
+            f"{_range([r.m.get('fp_per_note') for r in other], lambda x: f'{x:.1f}')} false alarms per note.")
     return reason, sent
+
+
+def shot_finding(c: Ctx) -> list[dict] | None:
+    """The real-dev-shot finding from the final analysis: what the worked examples from real dev notes did to Llama-70B
+    (F2, the paired 95% interval, false alarms per note and the look-alike type behind the extra false alarms)."""
+    a, b = c.m("llama_realdev_shot"), c.m("llama")
+    if not (a and b):
+        return None
+    r = c.sec("llama_realdev_shot", "llama")
+    n_ex = len((((c.fa or {}).get("systems") or {}).get("llama_realdev_shot") or {}).get("excluded_dev_notes") or [])
+    who = f"{_cap(NUM_WORDS.get(n_ex, str(n_ex)))} real dev notes as examples" if n_ex else "Real worked examples"
+    verb = ("did not change" if f2(a["f2"]) == f2(b["f2"]) else "lowered" if a["f2"] < b["f2"] else "raised")
+    dl = (r or {}).get("result", {}).get("delta", {}).get("f2") or {}
+    extra = {t: ((a.get("fp_by_type") or {}).get(t) or {}).get("fp", 0) - ((b.get("fp_by_type") or {}).get(t) or {}).get("fp", 0)
+             for t in F.LOOKALIKES}
+    top = max(extra, key=extra.get)
+    more = a.get("fp", 0) - b.get("fp", 0)
+    why = (f", mostly {TYPE_PLURAL[top].lower()}" if more > 0 and extra[top] > more / 2 else "")
+    return [{"t": f"{who} {verb} Llama-70B's F2 ({f2(b['f2'])} → {f2(a['f2'])}"
+                  + (f", ΔF2 {sg(dl['value'])} {ci(dl.get('ci95'), True)}" if dl else "") + "); false alarms per note "
+                  f"{b['fp_per_note']:.1f} → {a['fp_per_note']:.1f}{why}."}]
 
 
 def s_interpret(d: FinalDeck, c: Ctx):
     best, wb = c.best(), why_best(c)
     title = f"Why {c.inp.short(best)} wins: {wb[0]}" if wb else "Interpretation: why the best system wins, where all fail"
-    s = d.content_slide(title, "Interpretation of the final results; likely causes from the real-dev error analysis (test "
-                               "errors are never read one by one)", SEC["interp"])
+    s = d.content_slide(title, "Causes: real-dev error analysis; test errors are only counted", SEC["interp"])
     _dry_banner(d, c, s)
     m = c.m(best) if best else None
     top, _, _ = _top_fp_type(c)
     rows = c.inp.main_rows()
-    cards = []
-    if wb:
-        cards.append(("WHY THE BEST WINS", [[{"t": wb[1]}]]))
-    else:
-        cards.append(("WHY THE BEST WINS", [[d.pend_run("final analysis")]]))
+    pend = [[d.pend_run("final analysis")]] if c.fa is None else None
+    cards = [("WHY THE BEST WINS", [[{"t": wb[1]}]] if wb else pend or [[{"t": "not available"}]])]
     if top and rows:
         rates = [(r.m["fp_by_type"].get(top) or {}).get("rate") for r in rows]
         subs = {}
@@ -1159,44 +1414,45 @@ def s_interpret(d: FinalDeck, c: Ctx):
                 if v.get("n") and v.get("recall") is not None:
                     subs.setdefault(k, []).append(v["recall"])
         hard = min(subs, key=lambda k: sum(subs[k]) / len(subs[k])) if subs else None
-        cards.append(("WHERE ALL SYSTEMS FAIL", [[{"t": f"{TYPE_PLURAL[top]}: {_range(rates, lambda x: pc(x))} of them flagged "
-                                                        "as CRITICAL across systems"
+        cards.append(("WHERE ALL SYSTEMS FAIL", [[{"t": f"{TYPE_PLURAL[top]}: {_range(rates, lambda x: pc(x))} flagged "
+                                                        "by the systems"
                                                         + (f"; hardest action type: {F.SUBTYPE_NAMES.get(hard, hard)} (mean "
                                                            f"recall {f2(sum(subs[hard]) / len(subs[hard]))})." if hard else
                                                            ".")}]]))
     else:
-        cards.append(("WHERE ALL SYSTEMS FAIL", [[d.pend_run("final analysis")]]))
+        cards.append(("WHERE ALL SYSTEMS FAIL", pend or [[{"t": "not available"}]]))
+    sf = shot_finding(c)
+    cards.append(("REAL EXAMPLES IN THE PROMPT", [sf] if sf else pend or [[{"t": "not available"}]]))
     if m:
         cc = m.get("note_complete_capture")
-        cards.append(("PRACTICAL MEANING", [[{"t": f"With {c.inp.short(best)}, the letter writer checks "
-                                                   f"{m['fp_per_note']:.1f} false alarms per note, and every action of a note "
-                                                   f"is found in {pc(cc)} of the notes: a draft for a human to review, not an "
-                                                   "automatic letter."}]]))
+        cards.append(("PRACTICAL MEANING", [[{"t": f"{c.inp.short(best)}: {m['fp_per_note']:.1f} false alarms per note to "
+                                                   f"check; all actions found in {pc(cc)} of notes: a draft to review."}]]))
     else:
-        cards.append(("PRACTICAL MEANING", [[d.pend_run("final analysis")]]))
+        cards.append(("PRACTICAL MEANING", pend or [[{"t": "not available"}]]))
     for i, (k, body) in enumerate(cards):
-        y = 1.8 + i * 1.72
-        d.rect(s, 0.65, y, 6.55, 1.58, fill=D.PANEL if i % 2 == 0 else D.PANEL_TEAL,
+        y = 1.8 + i * 1.28
+        d.rect(s, 0.65, y, 6.55, 1.18, fill=D.PANEL if i % 2 == 0 else D.PANEL_TEAL,
                border=D.BORDER if i % 2 == 0 else D.BORDER_TEAL)
-        d.kicker(s, 0.82, y + 0.08, 6.2, k)
-        d.text(s, 0.82, y + 0.38, 6.25, 1.15, body, size=12.5)
-    d.figure(s, c.figs.get("recall_by_subtype"), 7.45, 1.72, 5.2, 3.05, "recall by CRITICAL subtype (final analysis)")
+        d.kicker(s, 0.82, y + 0.07, 6.2, k)
+        d.text(s, 0.82, y + 0.35, 6.25, 0.8, body, size=12)
+    d.figure(s, c.figs.get("recall_by_subtype_key"), 7.45, 1.72, 5.2, 3.05, "recall by CRITICAL subtype (final analysis)")
     cats = (c.inp["errors"] or {}).get("categories") or []
-    top_cats = sorted([x for x in cats if x.get("kind") == "FP"], key=lambda x: -sum((x.get("count") or {}).values()))[:2]
+    top_cats = sorted([x for x in cats if x.get("kind") == "FP"], key=lambda x: -sum((x.get("count") or {}).values()))[:1]
     top_cats += sorted([x for x in cats if x.get("kind") == "FN"], key=lambda x: -sum((x.get("count") or {}).values()))[:1]
-    d.rect(s, 7.45, 4.9, 5.2, 2.0, fill=D.WHITE, border=D.BORDER)
-    d.kicker(s, 7.6, 4.96, 4.9, "LIKELY CAUSES · real-dev error analysis (midterm)")
+    d.rect(s, 7.45, 5.1, 5.2, 1.8, fill=D.WHITE, border=D.BORDER)
+    d.kicker(s, 7.6, 5.16, 4.9, "LIKELY CAUSES · real-dev errors (midterm)")
     if top_cats:
         paras = [[{"t": f"{x['name']} ({sum((x.get('count') or {}).values())}): ", "bold": True, "color": D.NAVY},
                   {"t": _short_words(str(x.get("cause", "")).replace("Likely: ", ""), 13)}] for x in top_cats]
     else:
         paras = [[d.pend_run("error taxonomy")]]
-    d.text(s, 7.6, 5.25, 4.95, 1.6, paras, size=11, space_after=2)
+    d.text(s, 7.6, 5.46, 4.95, 1.4, paras, size=11.5, space_after=4)
     d.say(s, "Why the best system wins and where everyone fails. The decisive difference is in the false alarms; the hardest "
              "look-alikes and action types are the same for all systems, so they reflect the notes more than any one model. "
-             "The causes come from reading the dev errors at the midterm; test errors are only counted, never read.",
-          "final_analysis.json (fp_by_type, recall_by_subtype, note_complete_capture); results/error_analysis/"
-          "error_taxonomy.json (dev only, silver labels).")
+             "Worked examples from real notes are the cheapest way to give a prompted LLM real data; the third card shows "
+             "what they did to Llama-70B. The causes come from reading the dev errors; test errors are only counted.",
+          "final_analysis.json (fp_by_type, recall_by_subtype, note_complete_capture; systems llama, llama_realdev_shot and "
+          "secondary llama_realdev_shot − llama); results/error_analysis/error_taxonomy.json (dev only, silver labels).")
 
 
 def _gap(c: Ctx) -> tuple[str, str | None]:
@@ -1214,7 +1470,7 @@ def _gap(c: Ctx) -> tuple[str, str | None]:
         below.append(None if sf is None or hi is None else hi < sf)
     if None in syn + real:
         return d_missing("synthetic or real F2"), None
-    ev = f"F2 {_range(syn)} on synthetic (seed 13) vs {_range(real)} on real test notes (BERT, LoRA)"
+    ev = f"F2 {_range(syn)} synthetic vs {_range(real)} real (BERT, LoRA)"
     return ev, ("wrong" if all(below) else "holds" if not any(below) else "partly")
 
 
@@ -1222,14 +1478,30 @@ def d_missing(what: str) -> str:
     return f"PENDING: {what}"
 
 
+SEC_VERDICT = {"a_better": "helped", "b_better": "hurt", "no_significant_difference": "no detected gain"}
+
+
+def _sec_evidence(c: Ctx, pairs: list[tuple[str, str, str]]) -> tuple[str, str] | None:
+    """('ΔF2 BERT +0.05 [−0.02, +0.11]; LoRA … (95%)', verdict) of exploratory comparisons A − B; the verdict follows the
+    first pair's direction family (all pairs agree → that word, else 'mixed')."""
+    recs = [(n, c.sec(a, b)) for n, a, b in pairs]
+    recs = [(n, r) for n, r in recs if r]
+    if not recs:
+        return None
+    txt = "; ".join(f"{n + ' ' if n else ''}{sg(r['result']['delta']['f2']['value'])} "
+                    f"{ci(r['result']['delta']['f2'].get('ci95'), True)}" for n, r in recs)
+    dirs = {r["direction"] for _, r in recs}
+    return txt, (SEC_VERDICT.get(dirs.pop(), "—") if len(dirs) == 1 else "mixed")
+
+
 def s_hypotheses(d: FinalDeck, c: Ctx):
     ps = {k: c.prim(k) for k in ("P1", "P2", "P3")}
     k_sup = sum(1 for p in ps.values() if p and p["decision"] == "a_better")
-    rows = [["Hypothesis or assumption", "Evidence", "Verdict"]]
+    rows = [["Hypothesis or assumption", f"Evidence (ΔF2; ★ {c.lvl()} intervals)", "Verdict"]]
     for pid, p in ps.items():
         if p:
             dl = c.delta(p)
-            rows.append([f"{pid.replace('P', '★')}  {HYPOTHESIS[pid]}", f"ΔF2 {sg(dl['value'])} {ci(dl['ci'], True)}",
+            rows.append([f"{pid.replace('P', '★')}  {HYPOTHESIS[pid]}", f"{sg(dl['value'])} {ci(dl['ci'], True)}",
                          verdict(p)])
         elif c.fa is None:
             rows.append([f"{pid.replace('P', '★')}  {HYPOTHESIS[pid]}", d.pend("final analysis"), "…"])
@@ -1237,34 +1509,38 @@ def s_hypotheses(d: FinalDeck, c: Ctx):
             rows.append([f"{pid.replace('P', '★')}  {HYPOTHESIS[pid]}", "not available in the final analysis", "—"])
     ev, vd = _gap(c)
     rows.append(["Synthetic test scores predict real performance", ev, vd or "…"])  # vd: holds / partly / wrong
-    status, k_ok, k_all = v2_status(c)
-    if status:
-        chosen = [v.get("chosen") for v in ((c.fa or {}).get("variant_choice") or {}).values()]
-        v2_chosen = any(str(x).endswith("_v2") for x in chosen)
-        rows.append(["More real-like synthetic notes (v2) help", f"acceptance {k_ok}/{k_all}; chosen on dev: "
-                                                                 f"{'yes' if v2_chosen else 'no'}",
-                     "held" if status == "PASS" and v2_chosen else ("not met" if status == "FAIL" else "no gain on dev")])
+    v2 = c.inp.v2_verdict()
+    pil = c.inp.v2_pilots()
+    if v2:
+        miss = ", ".join(V2_WORD.get(x, x) for x in v2["failed"])
+        rows.append(["Notes can be made real-like (v2)",
+                     (f"{plural(len(pil), 'pilot')}: " if pil else "") + f"{v2['met']} of {v2['of']}"
+                     + (f"; {miss} missed" + (" twice" if len(pil) == 2 else "") if miss else ""),
+                     "held" if v2["result"] == "accepted" else "not met"])
     else:
-        rows.append(["More real-like synthetic notes (v2) help", d.pend("v2 acceptance"), "…"])
+        rows.append(["Notes can be made real-like (v2)", d.pend("data-v2 decision"), "…"])
     vc = (c.fa or {}).get("variant_choice") or {}
     if vc:
         tuned = [v.get("chosen") for v in vc.values() if str(v.get("chosen")).endswith("_T2")]
-        rows.append(["Targeting in-hospital look-alikes (T2) helps", "final variants: " + ", ".join(
+        rows.append(["Targeting in-hospital look-alikes helps (T2)", "chosen: " + ", ".join(
             f"{'LoRA' if k.startswith('lora') else 'BERT'} {F.VARIANT_TAG.get(v.get('chosen'), v.get('chosen'))}"
             for k, v in vc.items()), "helped (dev)" if tuned else "no gain on dev"])
     else:
-        rows.append(["Targeting in-hospital look-alikes (T2) helps", d.pend("variant choice"), "…"])
-    s_rows = [(m, c.inp.secondary(f"{m}_S", m)) for m in ("bert", "lora")]
-    s_rows = [(m, r) for m, r in s_rows if r and r.get("available")]
-    if s_rows:
-        txt = "; ".join(f"{'BERT' if m == 'bert' else 'LoRA'} {sg(r['result']['delta']['f2']['value'])} "
-                        f"{ci(r['result']['delta']['f2']['ci95'], True)}" for m, r in s_rows)
-        dirs = {r["direction"] for _, r in s_rows}
-        vd_s = "helped" if dirs == {"a_better"} else ("hurt" if dirs == {"b_better"} else "no detected gain")
-        rows.append(["A few real dev notes in training help (S)", "ΔF2 " + txt + " (95%)", vd_s])
-    else:
-        rows.append(["A few real dev notes in training help (S)",
-                     d.pend("S cross-fit results") if c.fa is None else "not run", "…" if c.fa is None else "—"])
+        rows.append(["Targeting in-hospital look-alikes helps (T2)", d.pend("variant choice"), "…"])
+    for label, pairs, extra in (
+            ("A few panel-labelled real notes help (S)", [("BERT", "bert_S", "bert"), ("LoRA", "lora_S", "lora")], None),
+            ("LLM labels on unlabelled real notes help (D)", [("BERT", "bert_D", "bert"), ("LoRA", "lora_D", "lora")],
+             ("vs teacher", "bert_D", "llama")),
+            ("Real worked examples help prompted Llama", [("", "llama_realdev_shot", "llama")], None)):
+        e = _sec_evidence(c, pairs)
+        if e:
+            txt, v = e
+            t = c.sec(extra[1], extra[2]) if extra else None
+            if t:
+                txt += f"; {extra[0]} {sg(t['result']['delta']['f2']['value'])}"
+            rows.append([label, txt, v])
+        else:
+            rows.append([label, d.pend("final analysis") if c.fa is None else "not run", "…" if c.fa is None else "—"])
     good, bad = {"supported", "held", "helped", "helped (dev)", "holds"}, {"contradicted", "wrong", "hurt", "not met"}
     for r in rows[1:]:
         v = r[2]
@@ -1273,23 +1549,24 @@ def s_hypotheses(d: FinalDeck, c: Ctx):
     title = (f"{k_sup} of 3 registered hypotheses supported" + (f"; {plural(n_wrong, 'assumption')} failed" if n_wrong
                                                                      else "")
              if any(ps.values()) else "Hypotheses and assumptions: what held, what did not")
-    s = d.content_slide(title, f"Registered hypotheses (★, {c.lvl()} intervals) and the working assumptions behind the "
-                               "design; negative results included", SEC["interp"])
+    s = d.content_slide(title, "★ registered hypotheses; the rest are design assumptions (95% intervals)", SEC["interp"])
     _dry_banner(d, c, s)
-    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[4.6, 5.6, 1.8], font=12, row_h=0.6, header_h=0.38, bold_first_col=True,
+    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[4.5, 5.75, 1.75], font=11.5, row_h=0.47, header_h=0.36, bold_first_col=True,
             highlight_rows=(1, 2, 3))
     d.say(s, "Each hypothesis and design assumption with its evidence and verdict, negative results included. The three "
-             "starred rows are the registered primaries; the others are exploratory checks of assumptions we made when "
-             "designing the data and the training.",
-          "final_analysis.json (primary, secondary S pairs, variant_choice); results/metrics/{bioclinicalbert,"
-          "qwen2.5-1.5b_lora}.json (synthetic test F2, midterm models); data/synthetic/v2/acceptance.json.")
+             "starred rows are the registered primaries; the others are exploratory checks of the assumptions behind the "
+             "data and the training: whether synthetic scores carry over, whether the notes could be made more real-like, "
+             "and whether real data helps, as training data or as worked examples.",
+          "final_analysis.json (primary; secondary bert_S/lora_S, bert_D/lora_D, llama_realdev_shot pairs; variant_choice); "
+          "results/metrics/{bioclinicalbert,qwen2.5-1.5b_lora}.json (synthetic test F2, midterm models); "
+          "data/synthetic/v2/acceptance.json (decision, pilot_history).")
 
 
 # ------------------------------------------------------------------------------------------------ 6 · conclusion
 def s_conclusion(d: FinalDeck, c: Ctx):
     ans = rq_answer(c)
-    s = d.content_slide(ans[0] if ans else "Conclusion and specific future work",
-                        "The registered answer, its limits and our next steps", SEC["concl"])
+    s = d.content_slide(ans[0] if ans else "Conclusion and specific future work", "The answer, its limits, next steps",
+                        SEC["concl"])
     p3 = c.prim("P3")
     best = c.best()
     bt = c.best_trained()
@@ -1298,39 +1575,53 @@ def s_conclusion(d: FinalDeck, c: Ctx):
         eff = {"a_better": "they help", "b_better": "they hurt", "no_significant_difference": "no detected effect"}
         found.append(f"Look-alikes in training: {eff[p3['decision']]} (ΔF2 {sg(c.delta(p3)['value'])}).")
     if best and c.m(best):
-        found.append(f"Best system: {c.inp.short(best)}, F2 {f2(c.f2_of(best))}, {c.m(best)['fp_per_note']:.1f} false "
-                     "alarms per note.")
+        found.append(f"Best: {c.inp.short(best)}, F2 {f2(c.f2_of(best))}, {c.m(best)['fp_per_note']:.1f} false alarms "
+                     "per note.")
     ev, vd = _gap(c)
     if vd == "wrong":
         found.append(f"Synthetic scores overstate real ones ({ev.split(' (')[0]}).")
     fpn = (c.m(bt) or {}).get("fp_per_note") if bt else None
+    v2 = c.inp.v2_verdict()
+    th5 = _v2_thr("C5", ((c.inp["v2"] or {}).get("thresholds") or {}).get("C5"))
+    limits = ["Reference labels: five roles of one LLM, not humans.",
+              f"{c.n_test()} test notes, used twice (disclosed): wide intervals.",
+              "MTSamples: curated samples, not a hospital sample."]
+    if v2 and v2["result"] == "rejected":
+        limits.append("Training data stays v1, with its timing-cue shortcut.")
+        limits.append(("Do differently: ", "pilot-test realism before generating the corpus."))
     cols = [("WHAT WE FOUND", found, D.PANEL, D.BORDER),
-            ("LIMITATIONS", ["Reference labels from five roles of one LLM, not humans.",
-                             f"{c.n_test()} test notes, used twice (disclosed): wide intervals.",
-                             "MTSamples: curated sample notes, not a hospital sample.",
-                             "Stage 2: synthetic letters only."], D.WHITE, D.BORDER),
+            ("LIMITATIONS · LESSON", limits, D.WHITE, D.BORDER),
             ("FUTURE WORK (SPECIFIC)", ["Human labels on disputed test statements → the panel's error rate.",
                                         "Trained high-recall filter + LLM verifier on its "
                                         + (f"{fpn:.1f} flags per note." if fpn is not None else "flags."),
-                                        "MIMIC-IV notes with real letters for Stage 2.",
-                                        "Explicit timing targets for in-hospital plans."], D.PANEL_TEAL, D.BORDER_TEAL)]
+                                        f"Restyle synthetic plans from real consults; keep if realism (C5) gains ≥ {th5}.",
+                                        "MIMIC-IV notes with real letters for Stage 2."], D.PANEL_TEAL, D.BORDER_TEAL)]
     for i, (k, items, fill, border) in enumerate(cols):
         x = 0.65 + i * 4.06
-        d.rect(s, x, 1.8, 3.9, 4.45, fill=fill, border=border)
+        d.rect(s, x, 1.8, 3.9, 5.05, fill=fill, border=border)
         d.kicker(s, x + 0.17, 1.88, 3.6, k)
-        d.bullets(s, x + 0.17, 2.2, 3.6, 4.0, items, size=12.5, gap=6)
-    d.rect(s, 0.65, 6.38, 12.0, 0.52, fill=D.WHITE, border=D.BORDER)
-    d.text(s, 0.82, 6.4, 11.7, 0.48, [[{"t": "Reproduce: ", "bold": True, "color": D.NAVY},
-                                      {"t": "eval.final_analysis → report.final_figures → report.final_deck (README)."}]],
-           size=12, anchor="m")
+        d.bullets(s, x + 0.17, 2.2, 3.6, 4.6, items, size=12.5, gap=6)
     d.say(s, "Our answer to the research question, the main limitations, and four concrete next steps. The most important "
              "limitation is that the reference labels come from AI judges; the first next step is to measure their error "
-             "with human labels on the statements they disputed.",
-          "final_analysis.json; README; docs/research_protocol_v2_1.md §4.6 (limitations).")
+             "with human labels on the statements they disputed. With hindsight, we would test the realism of the "
+             "synthetic text on a pilot before generating the whole corpus.",
+          "final_analysis.json; data/synthetic/v2/acceptance.json; README; docs/research_protocol_v2_1.md §4.6.")
 
 
 # ---------------------------------------------------------------------------------------------------------- backups
 KIND_SHORT = {"ensemble": "3-seed ensemble", "scored": "single model", "pred_only": "prompted", "crossfit": "2-fold cross-fit"}
+
+
+def short_reason(reason) -> str:
+    """Why a system or comparison is unavailable, in a few words (the full reason is in final_analysis.json)."""
+    r = str(reason or "").lower()
+    if "not found" in r:
+        return "not run (no predictions)"
+    if "not configured" in r:
+        return "not configured"
+    if "same system" in r:
+        return "same system (v1 chosen)"
+    return "not available: " + _short_words(str(reason or "—"), 7)
 
 
 def _pages(rows: list, n: int) -> list[list]:
@@ -1349,8 +1640,7 @@ def s_bk_systems(d: FinalDeck, c: Ctx):
         m = c.m(n)
         if not m:
             body.append([c.inp.label(n), KIND_SHORT.get(s_.get("kind"), s_.get("kind") or "—"),
-                         {"t": f"not available: {str(s_.get('reason') or '—')[:70]}", "color": D.SLATE}, "", "", "", "", "",
-                         ""])
+                         {"t": short_reason(s_.get("reason")), "color": D.SLATE}, "", "", "", "", "", ""])
             continue
         th = (s_.get("thresholds") or {})
         thr = th.get("real_test_applied") if th.get("real_test_applied") is not None else th.get("real_dev")
@@ -1388,16 +1678,15 @@ def s_bk_comparisons(d: FinalDeck, c: Ctx):
             body.append([{"t": lab, "bold": True}, f"{100 * p['level']:.2f}%"] + _cmp_cells(p, "ci_primary")
                         + [{"t": DECISION_WORD[p["decision"]], "color": DEC_COL[p["decision"]], "bold": True}])
         else:
-            body.append([{"t": lab, "bold": True}, "—", {"t": f"not available: {str(p.get('reason'))[:60]}", "color": D.SLATE},
-                         "", "", ""])
+            body.append([{"t": lab, "bold": True}, "—", {"t": short_reason(p.get("reason")), "color": D.SLATE}, "", "", ""])
     for r in (c.fa or {}).get("secondary") or []:
         lab = f"{c.inp.short(r['a'])} − {c.inp.short(r['b'])}"
         if r.get("available"):
             body.append([lab, "95%"] + _cmp_cells(r, "ci95")
                         + [{"t": DECISION_WORD[r["direction"]], "color": DEC_COL[r["direction"]]}])
         else:
-            body.append([lab, "—", {"t": f"not available: {str(r.get('reason'))[:60]}", "color": D.SLATE}, "", "", ""])
-    pages = _pages(body, 14)
+            body.append([lab, "—", {"t": short_reason(r.get("reason")), "color": D.SLATE}, "", "", ""])
+    pages = _pages(body, 13)
     for k, page in enumerate(pages, 1):
         s = d.content_slide(_bk_title("Backup — every paired comparison", k, len(pages)),
                             f"Note-level paired bootstrap · ★ registered primaries ({c.lvl()}) · others exploratory (95%) "
@@ -1461,7 +1750,7 @@ def s_bk_subtypes(d: FinalDeck, c: Ctx):
     for r in c.inp.main_rows():
         rows.append([r.short] + [pc((r.m.get("fp_by_type", {}).get(t) or {}).get("rate"), 1) for t in F.LOOKALIKES])
     if len(rows) > 1:
-        d.table(s, 6.95, 1.8, 5.7, rows, col_w=[1.7, 0.9, 0.85, 0.8, 0.8, 0.65], font=10, row_h=0.34, header_h=0.5,
+        d.table(s, 6.95, 1.8, 5.7, rows, col_w=[1.7, 0.9, 0.85, 0.8, 0.8, 0.65], font=10.5, row_h=0.34, header_h=0.5,
                 bold_first_col=True)
     else:
         d.pending_box(s, 6.95, 1.8, 5.7, 3.6, "false-alarm rates by type (final analysis)")
@@ -1554,43 +1843,88 @@ def s_bk_judges(d: FinalDeck, c: Ctx):
           "panel stats.json → judges_vs_final, reference.judges_round0, deliberation.per_judge.")
 
 
-def s_bk_ablations(d: FinalDeck, c: Ctx):
-    s = d.content_slide("Backup — ablations: look-alikes (L), relabelling (R), real notes (S)",
-                        "Seed ensembles · test F2 at the real-dev threshold · ★3 on the model whose with-arm has the "
-                        "higher dev PR-AUC · others 95%", SEC["backup"])
-    if c.fa is None:
-        d.pending_box(s, 0.65, 1.85, 12.0, 4.9, "final analysis (L, R and S systems)")
-        d.say(s, "The look-alike, relabelling and real-note ablations. They are filled in by the final analysis.",
-              "final_analysis.json")
-        return
-    ch = (c.fa.get("primary_3_model_choice") or {})
-    pairs = [("lora_lookalikes_with", "lora_lookalikes_without"), ("bert_lookalikes_with", "bert_lookalikes_without"),
-             ("bert_R1", "bert_R2"), ("bert_R1", "bert_R0"), ("lora_R1", "lora_R2"), ("lora_R1", "lora_R0"),
-             ("bert_S", "bert"), ("lora_S", "lora"), ("bert_S", "llama"), ("lora_S", "llama")]
+def _pair_rows(c: Ctx, pairs: list[tuple[str, str, str]]) -> list[list]:
+    """Table rows [A − B, F2 of A, F2 of B, ΔF2 [CI], level, result] of registered comparisons (primary 3 at its
+    Bonferroni level, the rest 95%); a pair the final analysis could not compute says why."""
+    ch = ((c.fa or {}).get("primary_3_model_choice") or {})
     rows = [["A − B", "F2 of A", "F2 of B", "ΔF2 [CI]", "Level", "Result"]]
-    for a, b in pairs:
+    for tag, a, b in pairs:
         rec = c.inp.secondary(a, b)
         p3 = next((p for p in c.inp.primaries() if p.get("a") == a and p.get("b") == b), None)
         r = p3 or rec
+        name = (tag + " " if tag else "") + ("★3 " if p3 else "") + f"{c.inp.short(a)} − {c.inp.short(b)}"
         if r and r.get("available"):
             dl = r["result"]["delta"]["f2"]
             dec = r.get("decision") or r.get("direction")
-            rows.append([("★3 " if p3 else "") + f"{c.inp.short(a)} − {c.inp.short(b)}", f2(c.f2_of(a)), f2(c.f2_of(b)),
-                         f"{sg(dl['value'])} {ci(dl.get('ci_primary') or dl['ci95'], True)}",
+            rows.append([name, f2(c.f2_of(a)), f2(c.f2_of(b)), f"{sg(dl['value'])} {ci(dl.get('ci_primary') or dl['ci95'], True)}",
                          c.lvl() if p3 else "95%", {"t": DECISION_WORD[dec], "color": DEC_COL[dec]}])
         else:
-            other = "not compared" + (f" (★3 model: {ch.get('chosen')})" if "lookalikes" in a and ch.get("chosen") else "")
-            rows.append([f"{c.inp.short(a)} − {c.inp.short(b)}", f2(c.f2_of(a)), f2(c.f2_of(b)),
-                         {"t": other if (c.m(a) and c.m(b)) else "not available", "color": D.SLATE}, "—", "—"])
-    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[4.4, 1.0, 1.0, 2.6, 1.0, 2.0], font=11, row_h=0.38, header_h=0.36)
+            if c.m(a) and c.m(b):
+                why = "not compared" + (f" (★3 model: {ch.get('chosen')})" if "lookalikes" in a and ch.get("chosen") else "")
+            else:
+                why = "not run" if c.fa is not None else "pending"
+            rows.append([name, f2(c.f2_of(a)), f2(c.f2_of(b)), {"t": why, "color": D.SLATE}, "—", "—"])
+    return rows
+
+
+def s_bk_ablations(d: FinalDeck, c: Ctx):
+    s = d.content_slide("Backup — ablations: look-alikes (L) and relabelling (R)",
+                        "Seed ensembles · test F2 at the real-dev threshold · ★3 on the model whose with-arm has the "
+                        "higher dev PR-AUC · others 95%", SEC["backup"])
+    if c.fa is None:
+        d.pending_box(s, 0.65, 1.85, 12.0, 4.9, "final analysis (L and R systems)")
+        d.say(s, "The look-alike and relabelling ablations. They are filled in by the final analysis.", "final_analysis.json")
+        return
+    ch = (c.fa.get("primary_3_model_choice") or {})
+    pairs = [("", "lora_lookalikes_with", "lora_lookalikes_without"), ("", "bert_lookalikes_with", "bert_lookalikes_without"),
+             ("", "bert_R1", "bert_R2"), ("", "bert_R1", "bert_R0"), ("", "lora_R1", "lora_R2"), ("", "lora_R1", "lora_R0")]
+    d.table(s, 0.65, 1.8, 12.0, _pair_rows(c, pairs), col_w=[4.4, 1.0, 1.0, 2.6, 1.0, 2.0], font=11, row_h=0.4,
+            header_h=0.36)
     cand = ch.get("candidates") or {}
-    d.text(s, 0.65, 6.15, 12.0, 0.7, "★3 model choice (real-dev PR-AUC of the with-look-alikes arm): " + ", ".join(
+    d.text(s, 0.65, 4.95, 12.0, 0.9, "★3 model choice (real-dev PR-AUC of the with-look-alikes arm): " + ", ".join(
         f"{'LoRA' if k == 'lora' else 'BERT'} {f2(v.get('pr_auc_real_dev'))}" for k, v in cand.items())
         + f" → {ch.get('chosen', '—')}. L arms: same size, positives and iterations; R: without the A1-relabelled positives "
-          "(R1) or as many random positives (R2).", size=11, color=D.SLATE)
-    d.say(s, "The matched look-alike arms, the relabelling ablation and the cross-fit with real dev notes. Only the "
-             "starred row is registered as a primary; the rest are exploratory.",
+          "(R1) or as many random positives (R2); R0 = the v1 models.", size=11, color=D.SLATE)
+    d.say(s, "The matched look-alike arms and the relabelling ablation. Only the starred row is registered as a primary; the "
+             "rest are exploratory.",
           "final_analysis.json → primary P3, secondary pairs, primary_3_model_choice.")
+
+
+def s_bk_realdata(d: FinalDeck, c: Ctx):
+    s = d.content_slide("Backup — real data: worked examples, cross-fit (S), distillation (D)",
+                        "Three ways to use real notes · exploratory, 95% intervals · test F2 · the 80 annotated notes enter "
+                        "training only in S (cross-fitted dev notes)", SEC["backup"])
+    pairs = [("Examples:", "llama_realdev_shot", "llama"), ("Examples:", "bert", "llama_realdev_shot"),
+             ("Examples:", "lora", "llama_realdev_shot"), ("S:", "bert_S", "bert"), ("S:", "lora_S", "lora"),
+             ("S:", "bert_S", "llama"), ("S:", "lora_S", "llama"), ("D:", "bert_D", "bert"), ("D:", "bert_D", "llama"),
+             ("D:", "bert_D", "bert_S"), ("D:", "lora_D", "lora"), ("D:", "lora_D", "llama")]
+    if c.fa is None:
+        d.pending_box(s, 0.65, 1.85, 12.0, 3.6, "final analysis (worked-example, S and D comparisons)")
+    else:
+        d.table(s, 0.65, 1.8, 12.0, _pair_rows(c, pairs), col_w=[4.6, 0.95, 0.95, 2.55, 0.85, 2.1], font=10.5, row_h=0.31,
+                header_h=0.32)
+    pool, teach = c.inp["pool"] or {}, c.inp["teacher"]
+    pc_ = pool.get("counts") or {}
+    jac, th = c.near_dup()
+    tline = ([{"t": f"labelled {pc(teach.get('positive_rate'), 1)} of {teach.get('statements', 0):,} statements CRITICAL"
+                    + (f" ({plural(len(teach.get('notes_dropped') or []), 'note')} without a usable reply dropped)"
+                       if teach.get("notes_dropped") else "") + "."}] if teach else
+             [d.pend_run("teacher summary (data/real/distill/teacher_summary.json)"), {"t": "."}])
+    d.text(s, 0.65, 5.92, 12.0, 1.0, [
+        [{"t": "D pool: ", "bold": True, "color": D.NAVY},
+         {"t": f"{c.v(pc_.get('kept_notes'), 'D pool manifest')} unlabelled in-scope MTSamples consults outside the 80 "
+               f"annotated notes, {c.v(pc_.get('statements'), 'D pool manifest')} statements"
+               + (f"; max 5-gram Jaccard to an annotated note {f2(jac)} (cut-off {f2(th, 1)})" if jac is not None and th
+                  else "") + ". "},
+         {"t": "Teacher ", "bold": True, "color": D.NAVY}, {"t": "(Llama-3.3-70B zero-shot, registered prompt): "}] + tline,
+        [{"t": "S: ", "bold": True, "color": D.NAVY},
+         {"t": "trained on synthetic + one fold of the dev notes (panel labels), scored on the other fold (2 folds, 3 seeds)."}]],
+        size=11, space_after=3)
+    d.say(s, "Three ways of using real notes, all exploratory: two real dev notes as worked examples for the prompted Llama, "
+             "a few panel-labelled dev notes in training (S, cross-fitted), and many unlabelled consults labelled by Llama "
+             "for a BERT student (D). The pool notes are not among the annotated notes and none is a near-duplicate of one.",
+          "final_analysis.json → secondary; data/real/distill/pool_manifest.json, teacher_summary.json; configs/"
+          "final_analysis.yaml; configs/primary_comparisons.yaml amendment 5.")
 
 
 def s_bk_variants(d: FinalDeck, c: Ctx):
@@ -1631,33 +1965,49 @@ def s_bk_variants(d: FinalDeck, c: Ctx):
 def s_bk_v2(d: FinalDeck, c: Ctx):
     acc = c.inp["v2"]
     s = d.content_slide("Backup — data v2 acceptance check, in full",
-                        "All six must pass (amendment 2) · same code for v1 and v2 · real reference: dev notes + "
-                        "unlabelled MTSamples consults", SEC["backup"])
+                        "All must pass (amendment 2) · pilot rule: one revision, then stop (amendments 3, 6) · real "
+                        "reference: dev notes + unlabelled consults", SEC["backup"])
     if not acc:
         d.pending_box(s, 0.65, 1.85, 12.0, 4.9, "data/synthetic/v2/acceptance.json (gen.v2_acceptance)")
         d.say(s, "The full acceptance table of data v2. It is filled in by the acceptance check.", "acceptance.json")
         return
     vals = F.v2_values(c.inp) or {}
-    rows = [["", "Registered criterion", "Threshold", "v1", "v2", "Real", "Pass"]]
+    cols = _v2_columns(c)
+    last = cols[-1][1] if cols else {}
+    pil = c.inp.v2_pilots()
+    head = ["", "Registered criterion", "Threshold", "v1"] + [t + (f"\n{p['prompt']}" if p.get("prompt") else "")
+                                                             for (t, _), p in zip(cols, pil or [{}] * len(cols))] + ["Real"]
+    rows = [head]
     for x in acc.get("criteria") or []:
-        kind = V2_SHORT.get(x["id"], ("", "", "num"))[2]
-        real = (vals.get(x["id"]) or {}).get("real")
-        rows.append([x["id"], x.get("criterion", ""), _v2_fmt(kind, x.get("threshold")) if kind != "auc" else f2(x.get("threshold")),
-                     _v2_fmt(kind, x.get("v1")), _v2_fmt(kind, x.get("v2")), _v2_fmt(kind, real) if real is not None else "—",
-                     {"t": {True: "✓", False: "✗", None: "pending"}[x.get("pass")], "bold": True,
-                      "color": {True: GOOD, False: BAD, None: D.SLATE}[x.get("pass")]}])
-    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[0.5, 5.4, 1.2, 1.1, 1.1, 1.1, 1.0], font=11, row_h=0.42, header_h=0.36)
-    st = acc.get("v2_status") or {}
-    d.text(s, 0.65, 5.0, 12.0, 1.8, [[{"t": "Overall: ", "bold": True, "color": D.NAVY}, {"t": str(acc.get("overall"))}],
-                                     [{"t": "v2 generation: ", "bold": True, "color": D.NAVY},
-                                      {"t": ", ".join(f"{k} {v}" for k, v in st.items() if not isinstance(v, (dict, list)))
-                                       or "no v2 notes yet"}],
-                                     [{"t": "Definitions: ", "bold": True, "color": D.NAVY},
-                                      {"t": "data/synthetic/v2/acceptance.md (C5: plan-section real-vs-synthetic classifier, "
-                                            "same sizes for v1 and v2; C6: cross-family audit)."}]], size=11.5, space_after=4)
-    d.say(s, "The full acceptance table of data v2 with its real reference values. All six criteria had to pass for v2 to "
-             "replace v1.",
-          "data/synthetic/v2/acceptance.json and acceptance.md.")
+        cid = x["id"]
+        kind = V2_SHORT.get(cid, ("", "", "num"))[2]
+        real = (vals.get(cid) or {}).get("real")
+        v1 = (last.get(cid) or {}).get("v1", x.get("v1"))
+        rows.append([cid, str(x.get("criterion", "")).replace("<=", "≤").replace(">=", "≥"), _v2_thr(cid, x.get("threshold")),
+                     ("AUC " + "/".join(f"{(cr.get(cid) or {}).get('v1'):.3f}" for _, cr in cols
+                                        if (cr.get(cid) or {}).get("v1") is not None) if cid == "C5" else _v2_fmt(kind, v1)),
+                     *[_v2_cell(cid, cr.get(cid), size=10.5) for _, cr in cols],
+                     _v2_fmt(kind, real) if real is not None else "—"])
+    n = len(cols)
+    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[0.45, 5.0, 1.0, 1.25] + [1.15] * n + [0.95], font=10.5, row_h=0.4,
+            header_h=0.5)
+    dec = acc.get("decision") or {}
+    y = 1.8 + 0.5 + 0.4 * len(rows[1:]) + 0.15
+    lines = [[{"t": "C5 cells: ", "bold": True, "color": D.NAVY},
+              {"t": "AUC drop v1 − v2 (v1 recomputed at each pilot's size; the v1 column lists its AUC per pilot)."}]]
+    if dec:
+        lines += [[{"t": "Decision: ", "bold": True, "color": D.NAVY},
+                   {"t": f"{str(dec.get('result', '—')).lower()} — {dec.get('consequence', '')}"}],
+                  [{"t": "Rule: ", "bold": True, "color": D.NAVY}, {"t": str(dec.get("rule", ""))}],
+                  [{"t": "Notes: ", "bold": True, "color": D.NAVY}, {"t": str(dec.get("notes", ""))}]]
+    else:
+        lines.append([{"t": "Overall: ", "bold": True, "color": D.NAVY}, {"t": str(acc.get("overall"))}])
+    d.text(s, 0.65, y, 12.0, 6.95 - y, lines, size=10.5, space_after=3)
+    d.say(s, "The full acceptance table of data v2: every registered criterion with its threshold, the v1 value, each "
+             "pilot's value and the real reference. All six criteria had to pass; under the registered pilot rule one "
+             "revision was allowed, and the second pilot's failure on C5 ended v2.",
+          "data/synthetic/v2/acceptance.json (criteria, decision, pilot_history) and acceptance.md; "
+          "data/synthetic/v2_pilot1/ and data/synthetic/v2/ (acceptance_pilot.json, plan_summary.json).")
 
 
 def s_bk_stage2(d: FinalDeck, c: Ctx):
@@ -1709,9 +2059,15 @@ def s_bk_synthetic(d: FinalDeck, c: Ctx):
              "never saw. The drop on real notes is the main lesson of the project.", "results/metrics/*.json (midterm).")
 
 
+def _clause(cell: str, stop: str = ";") -> str:
+    """The first clause of a run-log cell, without code marks and parentheses."""
+    t = re.sub(r"\s*\([^()]+\)", "", cell.replace("`", ""))
+    return " ".join(t.split(stop)[0].split()).rstrip(".")
+
+
 def s_bk_bugfix(d: FinalDeck, c: Ctx):
     inv = _invariance(c)
-    s = d.content_slide("Backup — the batch-invariance bug fix (LoRA scoring)",
+    s = d.content_slide("Backup — debugging: the scoring bug fix and the memory crashes",
                         "Same statements at batch 16 and batch 1 · bf16 = midterm scoring · float32, TF32 off = final "
                         "scoring (protocol v2.1 §12)", SEC["backup"])
     if inv:
@@ -1723,17 +2079,27 @@ def s_bk_bugfix(d: FinalDeck, c: Ctx):
             sec = v["sec"]
             rows.append([INV_NAMES[key], str(v.get("n", "—")), f"{v['max']:.2e}",
                          " / ".join(f"{x:.2f}" for x in sec.values()) if sec else "—"])
-        d.table(s, 0.65, 1.8, 12.0, rows, col_w=[2.5, 2.0, 3.5, 4.0], font=12, row_h=0.45, header_h=0.4)
+        d.table(s, 0.65, 1.8, 12.0, rows, col_w=[2.5, 2.0, 3.5, 4.0], font=12, row_h=0.42, header_h=0.38)
     else:
-        d.pending_box(s, 0.65, 1.85, 12.0, 2.6, "batch-invariance logs (models.lora_qwen --invariance-check 200, bf16 and "
+        d.pending_box(s, 0.65, 1.85, 12.0, 1.3, "batch-invariance logs (models.lora_qwen --invariance-check 200, bf16 and "
                                                "float32) in results/experiment_logs/", size=13)
-    d.text(s, 0.65, 4.7, 12.0, 1.6, "Why it matters: with bf16, a statement's score depended on which other statements "
-                                    "shared its batch, so thresholds and comparisons could shift for no reason. Every LoRA "
-                                    "and twin score of the final analysis is a float32 re-score (*_fp32 folders); the "
-                                    "midterm folders stay unchanged.", size=12)
+    d.text(s, 0.65, 3.25, 12.0, 0.7, "Why it matters: with bf16, a statement's score depended on which other statements "
+                                     "shared its batch, so thresholds and comparisons could shift for no reason. Every LoRA "
+                                     "and twin score of the final analysis is a float32 re-score (*_fp32 folders); the "
+                                     "midterm folders stay unchanged.", size=11.5)
+    inc = memory_incidents(c.inp.root if (c.inp.root / RUN_LOG).exists() else ROOT)
+    d.kicker(s, 0.65, 4.1, 12.0, "OUT-OF-MEMORY CRASHES OF THE FINAL MILESTONE (docs/run_log.md)")
+    if inc:
+        rows = [["When", "Run", "What happened", "Fix"]] + [
+            [x["time"], _clause(x["run"]), _clause(x["what"], ":"), _clause(x["recovery"])] for x in inc]
+        d.table(s, 0.65, 4.42, 12.0, rows, col_w=[1.9, 2.9, 3.9, 3.3], font=10.5, row_h=0.6, header_h=0.32)
+    else:
+        d.text(s, 0.65, 4.42, 12.0, 0.4, "none logged", size=11.5, color=D.SLATE)
     d.say(s, "A bug found after the midterm: half-precision batched scoring made LoRA scores depend on batch composition. "
-             "The fix scores in float32 with TF32 disabled; this slide shows the before/after invariance check.",
-          "results/experiment_logs/* (what = batch-invariance check); reviews/agent_reports/code-train.md §3.")
+             "The fix scores in float32 with TF32 disabled; this slide shows the before/after invariance check, and the "
+             "out-of-memory crashes we hit on the way, both caused by MLX's unbounded buffer cache.",
+          "results/experiment_logs/* (what = batch-invariance check); docs/run_log.md (final milestone failures); "
+          "reviews/agent_reports/code-train.md §3.")
 
 
 def s_bk_latency(d: FinalDeck, c: Ctx):
@@ -1764,15 +2130,23 @@ def s_bk_limitations(d: FinalDeck, c: Ctx):
     acc = c.inp["v2"] or {}
     c6 = next((x for x in acc.get("criteria") or [] if x.get("id") == "C6"), {})
     left = [("Labels: ", "AI-panel labels from five roles of one base model; correlated errors; unanimity is not "
-                         "correctness; no human ground truth for the real notes."),
+                         "correctness; no human ground truth for the real notes (the instructor approved the panel)."),
             ("Validation: ", "the synthetic validation compares the panel with labels our own pipeline produced."),
             ("Test reuse: ", f"the {c.n_test()} test notes were scored at the midterm (silver) and again now; confirmatory only for "
                              "the three primaries.")]
+    vd = c.inp.v2_verdict()
+    if vd and vd["result"] == "rejected":
+        left.append(("Training data: ", "data v2 was rejected, so every model trains on v1, whose timing cues and few "
+                                        "in-hospital plans the EDA flagged; v2 was never trained, so its effect is unknown."))
     right = [("Data: ", "80 curated MTSamples notes, not a hospital sample; wide intervals; pulmonology nearly absent."),
              ("Synthetic labels: ", "audit disagreement on planted CRITICAL "
                                     + (pc(c6.get("v1"), 1) if c6.get("v1") is not None else "—")
                                     + " in v1; rule A1 is a convention, not clinical truth."),
-             ("Stage 2: ", "synthetic letters only; LLM judge not fully evaluated.")]
+             ("Distillation (D): ", "the student learns from the teacher's LLM labels, errors included; one teacher, one "
+                                    "prompt, no check of the pseudo-labels."),
+             ("Stage 2: ", "synthetic letters only, written by LLMs given the items verbatim"
+                           + ("." if ((c.inp["stage2"] or {}).get("detector_b") or {}).get("metrics")
+                              else "; LLM judge not fully evaluated."))]
     d.bullets(s, 0.65, 1.85, 5.9, 4.9, left, size=12, gap=8)
     d.bullets(s, 6.75, 1.85, 5.9, 4.9, right, size=12, gap=8)
     d.say(s, "The limitations in full. The most important is that no human has labelled the real notes, so every real-note "
@@ -1799,7 +2173,7 @@ def s_bk_prior(d: FinalDeck, c: Ctx):
                                                                    "papers that shaped the design" if rows else ""),
                         SEC["backup"])
     if rows:
-        d.table(s, 0.65, 1.8, 12.0, rows, col_w=[2.0, 2.4, 2.6, 2.6, 2.4], font=10, row_h=0.62, header_h=0.34,
+        d.table(s, 0.65, 1.8, 12.0, rows, col_w=[2.0, 2.4, 2.6, 2.6, 2.4], font=10.5, row_h=0.66, header_h=0.34,
                 bold_first_col=True)
     else:
         d.pending_box(s, 0.65, 1.85, 12.0, 4.9, "docs/literature_review.md §6 (slide version)")
@@ -1813,7 +2187,8 @@ def s_bk_prior(d: FinalDeck, c: Ctx):
 MAIN = (s_title, s_task, s_pipeline, s_contrib, s_panel, s_showcase, s_systems, s_protocol, s_cycles, s_v2, s_results_main,
         s_results_primary, s_results_types, s_results_cost, s_robust, s_interpret, s_hypotheses, s_conclusion)
 BACKUP = (s_bk_systems, s_bk_comparisons, s_bk_sensitivity, s_bk_subtypes, s_bk_panel, s_bk_judges, s_bk_ablations,
-          s_bk_variants, s_bk_v2, s_bk_stage2, s_bk_synthetic, s_bk_bugfix, s_bk_latency, s_bk_limitations, s_bk_prior)
+          s_bk_realdata, s_bk_variants, s_bk_v2, s_bk_stage2, s_bk_synthetic, s_bk_bugfix, s_bk_latency, s_bk_limitations,
+          s_bk_prior)
 NUM = {fn.__name__: i + 1 for i, fn in enumerate(MAIN)}  # every main builder adds exactly one slide
 
 
@@ -1879,7 +2254,7 @@ def final_problems(prs, inp: F.Inputs) -> list[str]:
     if inp.mock:
         out.append(f"the inputs are MOCK data ({inp.root / F.MOCK_MARKER})")
     if inp.dry_run:
-        out.append("results/final/final_analysis.json is a dev dry run, not the final analysis")
+        out.append(f"{inp.analysis} is a dev dry run, not the final analysis")
     return out
 
 
@@ -1977,10 +2352,10 @@ def watermark(prs) -> None:
             clr.append(a)
 
 
-def set_metadata(d: FinalDeck, with_notes: bool, mock: bool) -> None:
+def set_metadata(d: FinalDeck, with_notes: bool, mock: bool, dry_run: bool = False) -> None:
     cp = d.prs.core_properties
     now = _dt.datetime.now(_dt.timezone.utc).replace(tzinfo=None, microsecond=0)
-    cp.title = "ConsultTrace — Final presentation" + (" (MOCK DATA)" if mock else "")
+    cp.title = "ConsultTrace — Final presentation" + (" (MOCK DATA)" if mock else "") + (" (DEV DRY RUN)" if dry_run else "")
     cp.subject = ("Final talk with hidden backup slides; " + ("presenter copy with speaker notes" if with_notes
                                                               else "no speaker notes"))
     cp.author = "Danit Shifman Abukasis; David Levin"
@@ -2030,20 +2405,36 @@ def render(pptx: Path, out_dir: Path = RENDER_DIR, dpi: int = 110) -> Path:
     return pdf
 
 
+def official(inp: F.Inputs) -> bool:
+    """The repository's own, real inputs (not mock data, not a dev dry run): the deck that goes to slides/final/."""
+    return inp.root == ROOT.resolve() and not inp.mock and not inp.dry_run
+
+
 def build(root=None, out=None, final: bool = False, with_notes: bool = False, fig_dir=None, mock: bool | None = None,
-          render_dir=None) -> dict:
-    """Build the deck; returns {pptx, pdf, slides, pending, warnings}. --final raises SystemExit on any placeholder."""
-    inp = F.Inputs(root)
+          render_dir=None, analysis=None) -> dict:
+    """Build the deck; returns {pptx, pdf, slides, pending, warnings}. --final raises SystemExit on any placeholder.
+    `analysis` replaces results/final/final_analysis.json (e.g. the dev dry run: its deck goes to build/, never slides/)."""
+    inp = F.Inputs(root, analysis=analysis)
     is_root = inp.root == ROOT.resolve()
     if mock is not None:
         inp.mock = inp.mock or mock
-    fig_dir = Path(fig_dir) if fig_dir else (F.OUT if is_root and not inp.mock else inp.root / "figures")
+    if fig_dir:
+        fig_dir = Path(fig_dir)
+    elif official(inp):
+        fig_dir = F.OUT
+    else:
+        fig_dir = (ROOT / "build" / "final_dry_run" / "figures") if is_root and not inp.mock else inp.root / "figures"
     if out is None:
-        out = (OUT_NOTES if with_notes else OUT) if is_root and not inp.mock else \
-            inp.root / f"ConsultTrace_Final{'_MOCK' if inp.mock else ''}{'_with_notes' if with_notes else ''}.pptx"
+        tag = f"{'_MOCK' if inp.mock else ''}{'_DRY_RUN' if inp.dry_run else ''}{'_with_notes' if with_notes else ''}"
+        if official(inp):
+            out = OUT_NOTES if with_notes else OUT
+        elif is_root and not inp.mock:
+            out = OUT_DRY.with_name(f"ConsultTrace_Final{tag}.pptx")
+        else:
+            out = inp.root / f"ConsultTrace_Final{tag}.pptx"
     out = Path(out)
-    if inp.mock and (ROOT / "slides").resolve() in out.resolve().parents:
-        raise SystemExit("refusing to write a MOCK deck into slides/")
+    if (inp.mock or inp.dry_run) and (ROOT / "slides").resolve() in out.resolve().parents:
+        raise SystemExit(f"refusing to write a {'MOCK' if inp.mock else 'DEV DRY RUN'} deck into slides/")
     figs = F.make_all(inp, fig_dir)
     d = FinalDeck(with_notes=with_notes)
     c = Ctx(inp, figs, d)
@@ -2064,15 +2455,19 @@ def build(root=None, out=None, final: bool = False, with_notes: bool = False, fi
         for p in problems:
             print("FINAL-CHECK", p)
         raise SystemExit(f"--final: {len(problems)} problem(s): placeholders or non-final inputs left in the deck")
-    set_metadata(d, with_notes, inp.mock)
+    set_metadata(d, with_notes, inp.mock, inp.dry_run)
     d.save(out)
     pdf = None
+    if render_dir == "auto":
+        render_dir = (RENDER_DIR if official(inp) else ROOT / "build" / "final_dry_run" / "render" if is_root and not inp.mock
+                      else inp.root / "render")
     if render_dir is not None:
         pdf = render(out, Path(render_dir))
         shutil.copyfile(pdf, out.with_suffix(".pdf"))
         pdf = out.with_suffix(".pdf")
     return {"pptx": out, "pdf": pdf, "slides": len(d.prs.slides), "main": len(MAIN), "backup": len(d.prs.slides) - len(MAIN),
-            "pending": placeholders(d.prs), "warnings": warnings, "mock": inp.mock}
+            "pending": placeholders(d.prs), "warnings": warnings, "mock": inp.mock, "dry_run": inp.dry_run,
+            "official": official(inp)}
 
 
 def main(argv=None) -> None:
@@ -2087,18 +2482,25 @@ def main(argv=None) -> None:
     ap.add_argument("--render", action="store_true", help="also export the PDF and slide PNGs (LibreOffice)")
     ap.add_argument("--render-dir", default=None, help=f"PNG/PDF folder for --render (default: "
                                                        f"{RENDER_DIR.relative_to(ROOT)}, or <root>/render for other roots)")
+    ap.add_argument("--analysis", default=None, help=f"final-analysis JSON instead of {F.REL['final']} (relative to --root), "
+                                                     f"e.g. the dev dry run {F.REL['dry']}")
+    ap.add_argument("--no-visuals", action="store_true", help="with --render: do not refresh visuals/visual_abstract.png and "
+                                                              "visuals/pipeline.png")
     a = ap.parse_args(argv)
-    rd = None
-    if a.render:
-        rd = Path(a.render_dir) if a.render_dir else (RENDER_DIR if Path(a.root).resolve() == ROOT.resolve()
-                                                     else Path(a.root) / "render")
-    r = build(a.root, a.out, final=a.final, with_notes=a.with_notes, fig_dir=a.figures, mock=a.mock or None, render_dir=rd)
+    rd = (Path(a.render_dir) if a.render_dir else "auto") if a.render else None
+    r = build(a.root, a.out, final=a.final, with_notes=a.with_notes, fig_dir=a.figures, mock=a.mock or None, render_dir=rd,
+              analysis=a.analysis)
     for w in r["warnings"]:
         print("WARNING", w)
     for p in r["pending"]:
         print("PENDING", p)
     print(f"{r['pptx']}: {r['main']} main + {r['backup']} backup slides; {len(r['pending'])} placeholder(s)"
-          + (" [MOCK]" if r["mock"] else "") + (f"; PDF {r['pdf']}" if r["pdf"] else ""))
+          + (" [MOCK]" if r["mock"] else "") + (" [DEV DRY RUN]" if r["dry_run"] else "")
+          + (f"; PDF {r['pdf']}" if r["pdf"] else ""))
+    if a.render and r["official"] and not a.no_visuals:
+        from consulttrace.report import final_visuals
+        for k, v in final_visuals.build(final=a.final).items():
+            print(f"{k}: {v}")
 
 
 if __name__ == "__main__":
