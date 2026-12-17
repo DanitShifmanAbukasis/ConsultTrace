@@ -6,10 +6,16 @@ better are reported. Pairs listed in configs/primary_comparisons.yaml (registere
 are marked primary and decided on F2 with a Bonferroni-adjusted interval at level 1 - 0.05 / n_primary (`ci_primary`;
 97.5% for the midterm's 2 primaries, also kept as `ci_bonferroni2`); all other pairs are exploratory.
 
+The real_test split is guarded by the test lock (consulttrace.eval.test_lock): silver labels only for the unchanged midterm
+prediction files, the final panel labels only after the systems freeze; a refusal is an error and every allowed comparison
+is logged in logs/test_label_reads.jsonl. The midterm registration's primary pairs are marked primary only with silver
+labels (the final analysis and its primaries: consulttrace.eval.final_analysis).
+
 Usage:
     PYTHONPATH=src .venv/bin/python -m consulttrace.eval.compare --split real_test \
         --pairs qwen2.5-1.5b_lora@realdev:qwen2.5-1.5b_yesno_zero@realdev bioclinicalbert@realdev:llm_llama70b_zero
-Writes results/metrics/comparisons_<split>.json
+        [--real-labels silver|panel_dev|panel|panel_r0maj|panel_dev_r0maj]
+Writes results/metrics/comparisons_<split>.json (silver labels) or results/metrics/<labels>/comparisons_<split>.json
 """
 from __future__ import annotations
 
@@ -20,14 +26,24 @@ from pathlib import Path
 
 import numpy as np
 
-from consulttrace.eval.evaluate import load_gold
+from consulttrace.eval import test_lock
+from consulttrace.eval.evaluate import DEFAULT_LABELS, check_label_set, excluded_notes, load_gold
 
 ROOT = Path(__file__).resolve().parents[3]
 
 
-def _load(model: str, split: str) -> dict:
+def _load(model: str, split: str, label_set: str = DEFAULT_LABELS) -> dict:
+    """{statement_id: pred} of one system without the notes its run excluded on purpose (config.json excluded_note_ids);
+    a real_test file is read only if the test lock allows it for `label_set`."""
     f = ROOT / "results" / "predictions" / model / f"{split}.jsonl"
-    return {json.loads(l)["statement_id"]: int(json.loads(l)["pred"]) for l in open(f)} if f.exists() else {}
+    if not f.exists():
+        return {}
+    if split == test_lock.TEST_SPLIT:
+        test_lock.require([model], label_set, tool="compare", root=ROOT, log=False)
+    cfg_p = f.parent / "config.json"
+    excl = excluded_notes(json.loads(cfg_p.read_text()), split) if cfg_p.exists() else set()
+    rows = (json.loads(l) for l in open(f))
+    return {r["statement_id"]: int(r["pred"]) for r in rows if r.get("note_id") not in excl}
 
 
 def _prf(tp, fp, fn):
@@ -91,20 +107,27 @@ def paired(gold: dict, a: dict, b: dict, n_boot: int = 2000, seed: int = 0, n_pr
     return out
 
 
-def main() -> None:
+def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="real_test")
     ap.add_argument("--pairs", nargs="+", required=True, help="modelA:modelB (difference = A - B)")
-    ap.add_argument("--real-labels", default="silver")
+    ap.add_argument("--real-labels", default=DEFAULT_LABELS)
+    ap.add_argument("--out-dir", default=None, help="default: results/metrics (silver) or results/metrics/<labels>/")
+    ap.add_argument("--purpose", default=None, help="why real_test is read (logged in logs/test_label_reads.jsonl)")
     ap.add_argument("--n-boot", type=int, default=2000)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+    check_label_set(a.real_labels)
+    if a.split == test_lock.TEST_SPLIT:
+        models = list(dict.fromkeys(m for pair in a.pairs for m in pair.split(":")))
+        print(f"test lock: {test_lock.require(models, a.real_labels, tool='compare', purpose=a.purpose, root=ROOT)}")
     gold = load_gold(a.real_labels)
     res = {}
     for pair in a.pairs:
         ma, mb = pair.split(":")
-        prim = primary_pairs().get(pair)
+        prim = primary_pairs().get(pair) if a.real_labels == DEFAULT_LABELS else None  # the midterm (silver) registration
         is_prim = bool(prim and prim["split"] == a.split)
-        r = paired(gold, _load(ma, a.split), _load(mb, a.split), a.n_boot, n_primary=prim["n_primary"] if is_prim else None)
+        r = paired(gold, _load(ma, a.split, a.real_labels), _load(mb, a.split, a.real_labels), a.n_boot,
+                   n_primary=prim["n_primary"] if is_prim else None)
         if r is None:
             print(f"skip {pair}: no common predictions on {a.split}")
             continue
@@ -121,7 +144,9 @@ def main() -> None:
               + (f"  PRIMARY ({100 * r['ci_primary_level']:.2f}%; A better: {r['primary_decision']['a_better']}, "
                  f"B better: {r['primary_decision']['b_better']})"
                  if r["primary"] else ""))
-    out = ROOT / "results" / "metrics" / f"comparisons_{a.split}.json"
+    out_dir = Path(a.out_dir) if a.out_dir else \
+        ROOT / "results" / "metrics" / ("" if a.real_labels == DEFAULT_LABELS else a.real_labels)
+    out = out_dir / f"comparisons_{a.split}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     old = json.loads(out.read_text()) if out.exists() else {}
     old.update(res)

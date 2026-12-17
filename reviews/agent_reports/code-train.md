@@ -11,7 +11,7 @@ read.
 the stored v1 **real_dev** scores of `qwen2.5-1.5b_lora` (invariance check).
 
 **Smoke output folder.** The brief asked for `/tmp/ct_smoke`; this agent's environment forbids writing to `/tmp`, so every
-smoke output went to `<session>/ct_smoke` (`/Users/davidlevin/.copilot/chats/2026-11-28/i-would-like-your-help-with-the-followin-e39d023f/ct_smoke`,
+smoke output went to `<session>/ct_smoke` (the assistant's session scratch folder,
 outside the repository). The commands below take any `--out-root`; `/tmp/ct_smoke` works the same way.
 
 ## 1. Backward compatibility (defaults = v1)
@@ -130,7 +130,7 @@ INPATIENT_PLAN + DONE_INPATIENT × 2).
 ## 6. Commands for every registered run (one line per run; none was run)
 
 ```bash
-cd /Users/davidlevin/ConsultTrace_final
+cd <repository root>
 PY="env PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PATH=/opt/homebrew/bin:$PATH .venv/bin/python -u -m"
 B="$PY consulttrace.models.bert_classifier"; Q="$PY consulttrace.models.lora_qwen"
 V2="--synthetic-data data/processed/synthetic_statements_v2.jsonl"
