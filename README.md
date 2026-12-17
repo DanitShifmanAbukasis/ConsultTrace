@@ -915,23 +915,23 @@ in-hospital plans and richer in explicit timing cues than real notes, and in-hos
 registered revision after a failed pilot (amendment 3). *Re-measurement:*
 
 <!-- results:v2:start -->
-*Generated from [`data/synthetic/v2_pilot1/acceptance_pilot.json`](data/synthetic/v2_pilot1/acceptance_pilot.json), [`data/synthetic/v2/acceptance.json`](data/synthetic/v2/acceptance.json) (`consulttrace.gen.v2_acceptance`; real reference = real_dev with silver labels + the unlabelled MTSamples pool, never real_test).*
+*Generated from [`data/synthetic/v2_pilot1/acceptance_pilot.json`](data/synthetic/v2_pilot1/acceptance_pilot.json), [`data/synthetic/v2/acceptance_pilot.json`](data/synthetic/v2/acceptance_pilot.json), [`data/synthetic/v2/acceptance.json`](data/synthetic/v2/acceptance.json) (`consulttrace.gen.v2_acceptance`; real reference = real_dev with silver labels + the unlabelled MTSamples pool, never real_test).*
 
-| # | Registered criterion | v1 | Real reference | Pilot 1 (prompt note_v4) | Pilot 2 (prompt note_v5) | Full v2 |
-|---|---|---|---|---|---|---|
-| C1 | explicit post-discharge cue rate on CRITICAL <= 15% | 24.8% | 11.1% | 7.9% **PASS** | pending | pending |
-| C2 | in-hospital cue rate on INPATIENT_PLAN <= 20% | 33.0% | 10.5% | 6.0% **PASS** | pending | pending |
-| C3 | planted INPATIENT_PLAN per CRITICAL >= 1.2 | 0.30 | 2.11 (all in-hospital plans) | 1.46 **PASS** | pending | pending |
-| C4 | median note length >= 450 words | 359 | 504 (real_dev 634 · pool 491) | 512 **PASS** | pending | pending |
-| C5 | plan-section C2ST AUC lower for v2 than for v1 by >= 0.02 | 0.960 | — | 0.949 vs v1 0.946 (v1 − v2 = -0.002) **FAIL** | pending | pending |
-| C6 | cross-family audit disagreement on planted CRITICAL <= 7.7% | 7.4% | — | 2.6% **PASS** | pending | pending |
+| # | Registered criterion | v1 | Real reference | Pilot 1 (prompt note_v4) | Pilot 2 (prompt note_v5) |
+|---|---|---|---|---|---|
+| C1 | explicit post-discharge cue rate on CRITICAL <= 15% | 24.8% | 11.1% | 7.9% **PASS** | 7.9% **PASS** |
+| C2 | in-hospital cue rate on INPATIENT_PLAN <= 20% | 33.0% | 10.5% | 6.0% **PASS** | 5.6% **PASS** |
+| C3 | planted INPATIENT_PLAN per CRITICAL >= 1.2 | 0.30 | 2.11 (all in-hospital plans) | 1.46 **PASS** | 1.47 **PASS** |
+| C4 | median note length >= 450 words | 359 | 504 (real_dev 634 · pool 491) | 512 **PASS** | 589 **PASS** |
+| C5 | plan-section C2ST AUC lower for v2 than for v1 by >= 0.02 | 0.951 | — | 0.949 vs v1 0.946 (v1 − v2 = -0.002) **FAIL** | 0.939 vs v1 0.951 (v1 − v2 = +0.012) **FAIL** |
+| C6 | cross-family audit disagreement on planted CRITICAL <= 7.7% | 7.4% | — | 2.6% **PASS** | 2.5% **PASS** |
 
 C5 compares v1 and v2 at the same size (pilot: the pilot's number of notes), so its v1 value differs between a pilot and the full check.
 
 * **Pilot 1** (prompt note_v4, 2026-12-17T15:36:06): 96 of 1,512 planned notes generated, 86 kept (dev 17, train 69); overall: FAIL (provisional: generation incomplete: 96/1512 planned notes) — pilot only, not the registered decision.
 * **Revision 1** (the one revision the pilot rule allows): prompt note_v5, registered as amendment 6 at 2026-12-17 15:44:31 ([`logs/preregistration.log`](logs/preregistration.log)).
-* **Pilot 2** (prompt note_v5, same 96 scenarios): *Pending — acceptance: produced by `bash scripts/generate_v2.sh pilot 96 && bash scripts/audit_and_finalize_v2.sh pilot`.*
-* **Full v2** (1,512 notes, the registered decision): *Pending — acceptance: produced by `bash scripts/generate_v2.sh full && bash scripts/audit_and_finalize_v2.sh full`. Runs only if pilot 2 passes every criterion.*
+* **Pilot 2** (prompt note_v5, 2026-12-17T17:04:10): 96 of 1,512 notes; overall: FAIL (provisional: generation incomplete: 96/1512 planned notes) — pilot only, not the registered decision.
+* **Decision (registered pilot rule): REJECTED on pilot 2** — 5 of 6 criteria met, failed C5; generation stopped; v1 enters the systems freeze; v2 is reported as a tested, rejected improvement cycle. No v2 note trains any model ([`data/synthetic/v2/acceptance.json`](data/synthetic/v2/acceptance.json); decisions log D43).
 <!-- results:v2:end -->
 
 The first pilot fixed the cue rates, the in-hospital-plan ratio, the length and the audit disagreement, but not the realism

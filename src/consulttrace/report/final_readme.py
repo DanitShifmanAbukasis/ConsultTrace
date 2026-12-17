@@ -1122,17 +1122,20 @@ def block_v2(S: Sources) -> str:
                    if rv else "—"),
             "C5": "—", "C6": "—"}
     fv1 = {"C1": pct, "C2": pct, "C3": lambda x: f"{x:.2f}", "C4": lambda x: f"{x:.0f}", "C5": lambda x: f"{x:.3f}", "C6": pct}
-    full_done = bool(full) and any(c.get("v2") is not None for c in full.get("criteria") or [])
+    decision = (full or {}).get("decision")   # gen.v2_acceptance --record-pilot-rejection: v2 rejected on a pilot
+    full_done = not decision and bool(full) and any(c.get("v2") is not None for c in full.get("criteria") or [])
     L = ["*Generated from " + ", ".join(link(SRC[f"v2_{k}"]) for k in ("pilot1", "pilot2", "full") if S.v2.get(k))
          + " (`consulttrace.gen.v2_acceptance`; real reference = real_dev with silver labels + the unlabelled MTSamples "
            "pool, never real_test).*", "",
-         "| # | Registered criterion | v1 | Real reference | Pilot 1 (prompt note_v4) | Pilot 2 (prompt note_v5) | Full v2 |",
-         "|---|---|---|---|---|---|---|"]
+         "| # | Registered criterion | v1 | Real reference | Pilot 1 (prompt note_v4) | Pilot 2 (prompt note_v5) |"
+         + ("" if decision else " Full v2 |"),
+         "|---|---|---|---|---|---|" + ("" if decision else "---|")]
     for c in crit:
         cid = c["id"]
         v1 = next((x for x in (full or base).get("criteria") or [] if x["id"] == cid), c).get("v1")
         L.append(f"| {cid} | {esc(c.get('criterion', ''))} | {fv1[cid](v1) if v1 is not None else '—'} | {real[cid]} | "
-                 f"{_v2_cell(p1, cid)} | {_v2_cell(p2, cid)} | {_v2_cell(full if full_done else None, cid)} |")
+                 f"{_v2_cell(p1, cid)} | {_v2_cell(p2, cid)} |"
+                 + ("" if decision else f" {_v2_cell(full if full_done else None, cid)} |"))
     L += ["", "C5 compares v1 and v2 at the same size (pilot: the pilot's number of notes), so its v1 value differs between "
           "a pilot and the full check."]
     hist = []
@@ -1151,7 +1154,12 @@ def block_v2(S: Sources) -> str:
                     f"{num(st.get('planned'))} notes; overall: {p2.get('overall', '?')}.")
     else:
         hist.append(f"* **Pilot 2** (prompt note_v5, same 96 scenarios): {pending('acceptance', CMD['v2_pilot'])}")
-    if full_done:
+    if decision:
+        hist.append(f"* **Decision (registered pilot rule): {decision.get('result', '?')} on pilot 2** — "
+                    f"{decision.get('met', '?')} of {decision.get('of', '?')} criteria met, failed "
+                    f"{', '.join(decision.get('failed') or [])}; {decision.get('consequence', '')}. No v2 note trains any "
+                    f"model ({link(SRC['v2_full'])}; decisions log D43).")
+    elif full_done:
         hist.append(f"* **Full v2**: overall **{full.get('overall', '?')}** ({link(SRC['v2_full'])}).")
     else:
         hist.append(f"* **Full v2** (1,512 notes, the registered decision): {pending('acceptance', CMD['v2_full'], 'Runs only if pilot 2 passes every criterion.')}")
