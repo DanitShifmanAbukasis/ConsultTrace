@@ -36,9 +36,8 @@ ROOT = D.ROOT
 OUT = ROOT / "results" / "stage2"
 SUBSETS_ORACLE = ("all", "test", "dev_train", "dev", "train", "test_id", "test_ood_generator", "test_ood_specialty")
 SUBSETS_E2E = ("all", "test", "dev_train", "dev", "test_id", "test_ood_generator", "test_ood_specialty")
-FULL_RUN_COMMAND = ("cd ~/ConsultTrace_final && PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 "
-                    "PATH=/opt/homebrew/bin:$PATH .venv/bin/python -u -m consulttrace.stage2.run --llm full "
-                    "2>&1 | tee -a results/stage2/llm_cache/judge_full_run.log")
+FULL_RUN_COMMAND = ("PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -u -m consulttrace.stage2.run --llm full"
+                    "   # from the repository root; the final-milestone run's log: logs/queue/B/stage2_llm.log")
 
 
 def load_config(path: str | Path) -> dict:

@@ -1,6 +1,6 @@
-# Final analysis — configuration of `python -m consulttrace.eval.final_analysis` (TEMPLATE written 2026-12-17; the team
-# fills in every `TODO` before the systems freeze and hashes this file into the freeze; nothing in it can change the
-# registered analysis).
+# Final analysis — configuration of `python -m consulttrace.eval.final_analysis` (written 2026-12-17 as a template; the
+# team filled in every TODO before the systems freeze; the file is hashed into the freeze manifest). Nothing in it can
+# change the registered analysis.
 #
 # The runner implements the REGISTERED final analysis — configs/primary_comparisons.yaml → `final_analysis` and
 # `final_analysis_amendment_1`, operationalised by `final_analysis_amendment_2` — with the labels of the 5-judge AI panel as
