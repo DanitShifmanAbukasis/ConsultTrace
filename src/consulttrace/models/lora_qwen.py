@@ -32,6 +32,14 @@ Final-milestone options (training-set logic in consulttrace.data.ablation; the d
   --add-real-fold {1,2} --real-train-labels panel_dev
                           S cross-fit: that fold's real_dev notes go through the builder (all positives, all non-OTHER
                           look-alike types, other_frac of OTHER); the @realdev threshold uses the other fold only
+  --add-pool-labels NAME  D, LLM distillation (amendment 5): the teacher-labelled pool rows
+                          (data/processed/pool_statements_<NAME>.jsonl; a .jsonl path is used as is) go through the builder
+                          like the S rows (teacher labels are CRITICAL/OTHER only: all positives, other_frac of the rest);
+                          thresholds as for v1 (@realdev: all 20 real_dev notes); excludes --add-real-fold
+  --score-splits dev,real_dev,real_test
+                          score and write only these splits (default: all six; dev and real_dev are mandatory); amendment 5
+                          lora_scoring_scope for tuning, S, D and v2-seed runs; recorded as `scored_splits` in the log
+                          and the prediction config
   --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3
                           each planted look-alike of those types appears 3 times in the realized training set
   --smoke --out-root DIR  ~300 train statements, <= 64 rows per evaluation split (real_test is never scored), <= 5
@@ -44,6 +52,8 @@ Usage:
     PYTHONPATH=src .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 \\
         --adapter-from qwen2.5-1.5b_lora --seed 13
     PYTHONPATH=src .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s13 --seed 13 --train-filter L_with
+    PYTHONPATH=src .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s13 --seed 13 --add-pool-labels llama70b \\
+        --score-splits dev,real_dev,real_test
 """
 from __future__ import annotations
 
@@ -64,8 +74,8 @@ import yaml
 from consulttrace.baselines.run_classic import REAL_SPLITS, SYN_SPLITS, best_f2_threshold, write_preds
 from consulttrace.data.ablation import (HARD_TYPES, MATCH_SEED, RESULTS, SMOKE_EVAL, SMOKE_LORA_ITERS, SMOKE_TRAIN,
                                         SYNTHETIC_DEFAULT, TRAIN_FILTERS, file_sha256, fold_record, heldout_index,
-                                        ids_sha256, load_data, load_real_fold, lora_iters, lora_realized, out_root,
-                                        parse_types, rel, smoke_eval, smoke_sample, v1_selection)
+                                        ids_sha256, load_data, load_pool_rows, load_real_fold, lora_iters, lora_realized,
+                                        out_root, parse_types, pool_record, rel, smoke_eval, smoke_sample, v1_selection)
 
 ROOT = Path(__file__).resolve().parents[3]
 QUESTION = ("Question: is the STATEMENT a recommendation that the primary-care physician must act on after discharge "
@@ -86,6 +96,23 @@ def prompt(r: dict) -> str:
 
 def to_example(r: dict) -> dict:
     return {"prompt": prompt(r), "completion": "yes" if r["binary"] else "no"}
+
+
+SCORE_SPLITS = tuple(SYN_SPLITS + REAL_SPLITS)   # every split a LoRA / twin run can score (the default)
+REQUIRED_SCORE_SPLITS = ("dev", "real_dev")      # validation sample and both thresholds come from these
+
+
+def parse_score_splits(spec: str) -> list[str]:
+    """--score-splits: comma list from SCORE_SPLITS, returned in that order; dev and real_dev are mandatory (amendment 5
+    lora_scoring_scope: tuning, S, D and v2-seed runs score dev, real_dev and real_test only)."""
+    want = [s.strip() for s in (spec or "").split(",") if s.strip()]
+    bad = sorted(set(want) - set(SCORE_SPLITS))
+    if bad:
+        raise SystemExit(f"--score-splits: unknown split(s) {bad}; choose from {', '.join(SCORE_SPLITS)}")
+    missing = [s for s in REQUIRED_SCORE_SPLITS if s not in want]
+    if missing:
+        raise SystemExit(f"--score-splits must include {' and '.join(REQUIRED_SCORE_SPLITS)} (missing: {', '.join(missing)})")
+    return [s for s in SCORE_SPLITS if s in want]
 
 
 def build_training_set(train: list[dict], dev: list[dict], seed: int, other_frac: float, n_valid: int) -> tuple[list, list]:
@@ -247,7 +274,7 @@ def _invariance(a, out: Path, repo: str, by_split: dict, data_info: dict) -> Non
     print(json.dumps({k: v for k, v in log.items() if k not in ("config", "adapter_source", "scores")}, indent=1))
 
 
-def main(argv: list[str] | None = None) -> None:
+def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", default="qwen2.5-1.5b_lora")
     ap.add_argument("--model", default="qwen2.5-1.5b", help="key in configs/models.yaml")
@@ -272,40 +299,59 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--match-seed", type=int, default=MATCH_SEED, help="seed of the L_with fill and of the R2 draw")
     g.add_argument("--add-real-fold", type=int, choices=(1, 2), help="S: add the real_dev notes of this fold to training")
     g.add_argument("--real-train-labels", default="panel_dev", help="labels of the added rows: real_statements_<X>.jsonl")
+    g.add_argument("--add-pool-labels", metavar="NAME_OR_PATH",
+                   help="D: add every pool statement with its teacher label (data/processed/pool_statements_<NAME>.jsonl, or "
+                        "a .jsonl path) through the builder like S rows; real-dev threshold as for v1; excludes --add-real-fold")
     g.add_argument("--oversample-types", default=HARD_TYPES, help="planted look-alike types for --oversample-factor")
     g.add_argument("--oversample-factor", type=int, default=1, help="> 1: those planted look-alikes appear this many times")
     g.add_argument("--score-dtype", choices=("float32", "bfloat16"), default="float32",
                    help="float32 = parameters upcast before scoring (batch-invariant); bfloat16 = as loaded (the v1 scoring)")
     g.add_argument("--score-batch-size", type=int, default=16)
+    g.add_argument("--score-splits", default=",".join(SCORE_SPLITS),
+                   help="comma list of the splits to score and write (dev and real_dev mandatory; default: all = %(default)s)")
     g.add_argument("--adapter-from", metavar="NAME", help="score results/checkpoints/NAME/adapter under --name (no training)")
     g.add_argument("--invariance-check", type=int, default=0, metavar="N",
                    help="with --adapter-from/--no-adapter: batch-invariance check on N real_dev statements, then exit")
     g.add_argument("--smoke", action="store_true", help="tiny run for plumbing checks (needs --out-root outside results/)")
     g.add_argument("--out-root", help="root of checkpoints/, predictions/, experiment_logs/ (default: results/)")
-    a = ap.parse_args(argv)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> None:
+    a = build_parser().parse_args(argv)
+    scored = parse_score_splits(a.score_splits)
+    if a.add_pool_labels and a.add_real_fold:
+        raise SystemExit("--add-pool-labels (D) and --add-real-fold (S) exclude each other")
     out = out_root(a.out_root, a.smoke)
     if a.adapter_from and a.no_adapter:
         raise SystemExit("--adapter-from and --no-adapter exclude each other")
     if a.adapter_from == a.name:
         raise SystemExit("--adapter-from needs a NEW --name: the source run's folders are never written")
-    if (a.adapter_from or a.no_adapter) and (a.train_filter or a.add_real_fold or a.oversample_factor != 1 or a.skip_train):
+    if (a.adapter_from or a.no_adapter) and (a.train_filter or a.add_real_fold or a.add_pool_labels or a.oversample_factor != 1
+                                             or a.skip_train):
         raise SystemExit("--adapter-from / --no-adapter train nothing: drop the training options")
     oversample_types = parse_types(a.oversample_types)
     random.seed(a.seed); np.random.seed(a.seed)
     repo = yaml.safe_load(open(ROOT / "configs" / "models.yaml"))["generators"][a.model]["repo"]
-    syn, by_split, data_info = load_data(a.synthetic_data, a.real_labels, SYN_SPLITS, REAL_SPLITS)
+    syn, by_split, data_info = load_data(a.synthetic_data, a.real_labels, [s for s in SYN_SPLITS if s in scored],
+                                         [s for s in REAL_SPLITS if s in scored])
     if a.invariance_check:
         return _invariance(a, out, repo, by_split, data_info)
     train = [r for r in syn if r["split"] == "train"]
     real_add, fold = load_real_fold(a.add_real_fold, a.real_train_labels) if a.add_real_fold else ([], None)
+    pool = None
+    if a.add_pool_labels:  # D: the teacher-labelled pool rows take the place of the S rows (no fold: v1 thresholds)
+        real_add, pool = load_pool_rows(a.add_pool_labels)
     if a.smoke:
         train = smoke_sample(train, SMOKE_TRAIN, a.seed)
         real_add = smoke_sample(real_add, SMOKE_EVAL, a.seed)
         by_split = smoke_eval(by_split, a.seed)
         if fold:
             fold["n_rows_after_smoke_sampling"] = len(real_add)
+        if pool:
+            pool["n_rows_after_smoke_sampling"] = len(real_add)
     work = out / "checkpoints" / a.name
-    log = {"config": vars(a), "repo": repo, "data": data_info}
+    log = {"config": vars(a), "repo": repo, "data": data_info, "scored_splits": list(by_split)}
     t0 = time.time()
     prov = None
     if a.no_adapter:
@@ -338,7 +384,7 @@ def main(argv: list[str] | None = None) -> None:
         # the adapter scored is always the final one, as in v1
         save_every = max(100, iters // 2) if a.epochs <= 1 else max(1, len(tr) // a.batch_size)
         log.update({"n_train_examples": len(tr), "n_pos": sum(r["completion"] == "yes" for r in tr), "n_valid": len(va),
-                    "iters": iters, "save_every": save_every, "train_set": tinfo, "real_fold": fold})
+                    "iters": iters, "save_every": save_every, "train_set": tinfo, "real_fold": fold, **pool_record(pool)})
         if not a.skip_train:
             lora_cfg = work / "lora_config.yaml"
             lora_cfg.write_text(yaml.safe_dump({"lora_parameters": {"rank": a.rank, "scale": a.scale, "dropout": a.dropout}}))
@@ -377,7 +423,7 @@ def main(argv: list[str] | None = None) -> None:
     log["yes_no_probability_mass"] = masses  # share of next-token probability on the yes/no variants (diagnostic)
     gold_dev = np.array([r["binary"] for r in by_split["dev"]])
     thr = best_f2_threshold(scores["dev"], gold_dev)
-    thr_r, extra = None, fold_record(fold)
+    thr_r, extra = None, {**fold_record(fold), **pool_record(pool)}
     if "real_dev" in scores:  # S runs: max-F2 on the held-out fold only (the training fold's scores are in-sample)
         rd = by_split["real_dev"]
         idx = heldout_index(rd, fold)
@@ -386,6 +432,7 @@ def main(argv: list[str] | None = None) -> None:
     log.update({"threshold": thr, "threshold_realdev": thr_r, "dev_pr_auc": float(average_precision_score(gold_dev, scores["dev"])),
                 **extra})
     write_preds(a.name, by_split, scores, thr, thr_r, {"model": a.name, "base": repo, **vars(a), **extra,
+                                                        "scored_splits": list(by_split),
                                                         **({"adapter_source": prov} if prov else {})},
                 pred_root=out / "predictions")
     (out / "experiment_logs").mkdir(parents=True, exist_ok=True)

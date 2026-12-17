@@ -17,6 +17,9 @@ sets can therefore be built, counted and unit-tested on CPU without training any
   from the remaining other positives).
 * S, cross-fit: configs/real_dev_folds.json = 2 folds of the 20 real_dev notes (stratified by specialty_group, seed 2026);
   `real_fold_rows` returns one fold's real_dev rows (never a real_test row) to add to training.
+* D, LLM distillation (amendment 5): `load_pool_rows` reads the teacher-labelled pool rows
+  (data/processed/pool_statements_<name>.jsonl, consulttrace.distill) behind a firewall (split "pool" only, no row of the
+  80 annotated notes, every row labelled 0/1); they enter training through the same path as the S rows.
 * Tuning: per-example loss weights on planted look-alikes of given types (BERT), oversampling of them (LoRA).
 * Smoke runs: small deterministic subsamples, outputs under an explicit --out-root outside results/.
 
@@ -34,6 +37,7 @@ import hashlib
 import json
 import math
 import random
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -378,6 +382,85 @@ def load_real_fold(fold: int, labels: str, folds_path: str | Path = FOLDS_FILE) 
     info.update({"labels": labels, "label_file": rel(lab), "label_sha256": file_sha256(lab),
                  "folds_file": rel(resolve(folds_path)), "folds_sha256": file_sha256(folds_path)})
     return rows, info
+
+
+# ------------------------------------------------------------------------------------- D: teacher-labelled pool rows
+POOL_SPLIT = "pool"
+REAL80_NOTES = ROOT / "data" / "real" / "real80.jsonl"
+REAL80_META = ROOT / "data" / "processed" / "real80_notes_meta.jsonl"
+_ID_PREFIX = re.compile(r'^\{"(?:id|note_id)": "([^"]+)"')
+
+
+def pool_label_path(name_or_path: str) -> Path:
+    """--add-pool-labels: NAME -> data/processed/pool_statements_<NAME>.jsonl; a value ending in .jsonl is used as a path."""
+    s = str(name_or_path)
+    if s.endswith(".jsonl"):
+        return resolve(s)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.\-]*", s):
+        raise SystemExit(f"--add-pool-labels {s!r}: give a label-set name (data/processed/pool_statements_<NAME>.jsonl) "
+                         "or a .jsonl path")
+    return ROOT / "data" / "processed" / f"pool_statements_{s}.jsonl"
+
+
+def annotated_note_ids(notes_path: str | Path = REAL80_NOTES, meta_path: str | Path = REAL80_META) -> set[str]:
+    """Ids of the 80 annotated real notes: the id at the start of every line of data/real/real80.jsonl (a line is never
+    JSON-parsed: test firewall) and of the text-free metadata file."""
+    ids = set()
+    for path in (notes_path, meta_path):
+        p = resolve(path)
+        if not p.exists():
+            continue
+        for line in open(p, encoding="utf-8"):
+            if not line.strip():
+                continue
+            m = _ID_PREFIX.match(line)
+            if not m:
+                raise SystemExit(f"{rel(p)}: a line does not start with its id")
+            ids.add(m.group(1))
+    if not ids:
+        raise SystemExit(f"no list of the annotated real notes ({rel(resolve(notes_path))}, {rel(resolve(meta_path))})")
+    return ids
+
+
+def pool_rows_firewall(rows: list[dict], annotated: set[str], source: str) -> None:
+    """D firewall: only pool rows (split "pool"), none of an annotated real note (real_dev or real_test), each with a 0/1
+    label; statement ids unique. SystemExit otherwise."""
+    if not rows:
+        raise SystemExit(f"{source}: no rows")
+    bad = [r.get("statement_id") for r in rows if r.get("split") != POOL_SPLIT]
+    if bad:
+        raise SystemExit(f"firewall: {source} has {len(bad)} row(s) outside split {POOL_SPLIT!r}, e.g. {bad[:3]}; only pool "
+                         "rows may be added with --add-pool-labels")
+    leak = sorted({str(r.get("note_id")) for r in rows} & set(annotated))
+    if leak:
+        raise SystemExit(f"firewall: {source} has rows of {len(leak)} annotated real note(s), e.g. {leak[:3]}; no real_dev "
+                         "or real_test note enters D")
+    unlabelled = [r.get("statement_id") for r in rows if type(r.get("binary")) is not int or r["binary"] not in (0, 1)]
+    if unlabelled:
+        raise SystemExit(f"{source}: {len(unlabelled)} row(s) without a 0/1 label, e.g. {unlabelled[:3]} (the unlabelled "
+                         "pool file is the teacher's input; train on the file written by consulttrace.distill.labels)")
+    if len({r["statement_id"] for r in rows}) != len(rows):
+        raise SystemExit(f"{source}: duplicate statement ids")
+
+
+def load_pool_rows(name_or_path: str, annotated_ids=None) -> tuple[list[dict], dict]:
+    """--add-pool-labels (D): the teacher-labelled pool rows (firewall-checked) and the record of what was added. They are
+    appended to training like the S rows; thresholds stay as for v1 (every real_dev note)."""
+    path = pool_label_path(name_or_path)
+    if not path.exists():
+        raise SystemExit(f"{rel(path)} does not exist (--add-pool-labels {name_or_path}; written by consulttrace.distill.labels)")
+    rows = load_jsonl(path)
+    annotated = annotated_note_ids() if annotated_ids is None else set(annotated_ids)
+    pool_rows_firewall(rows, annotated, rel(path))
+    return rows, {"labels": str(name_or_path), "label_file": rel(path), "label_sha256": file_sha256(path),
+                  "n_rows": len(rows), "n_pos": sum(r["binary"] for r in rows), "n_notes": len({r["note_id"] for r in rows}),
+                  "label_source": sorted({str(r.get("label_source")) for r in rows}),
+                  "annotated_notes_checked": len(annotated)}
+
+
+def pool_record(pool: dict | None) -> dict:
+    """What a prediction folder says about a D model: the teacher-labelled pool rows it was trained on."""
+    return {"pool_labels": pool} if pool else {}
 
 
 def heldout_index(rows: list[dict], fold: dict | None) -> list[int]:

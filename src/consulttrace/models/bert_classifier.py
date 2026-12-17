@@ -12,6 +12,10 @@ Final-milestone options (training-set logic in consulttrace.data.ablation; the d
   --add-real-fold {1,2} --real-train-labels panel_dev
                           S cross-fit: that fold's real_dev rows appended to train (class weight recomputed); the
                           @realdev threshold uses the other fold only
+  --add-pool-labels NAME  D, LLM distillation (amendment 5): every statement of the unlabelled MTSamples pool with its
+                          teacher label (data/processed/pool_statements_<NAME>.jsonl from consulttrace.distill.labels; a
+                          .jsonl path is used as is) appended to train like the S rows (class weight recomputed);
+                          thresholds as for v1 (@realdev: all 20 real_dev notes); excludes --add-real-fold
   --label-smoothing F     label smoothing of the cross-entropy (default 0 = v1)
   --hard-neg-weight W --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
                           per-example loss weight W on planted look-alikes of those types (default 1 = v1)
@@ -21,6 +25,7 @@ Final-milestone options (training-set logic in consulttrace.data.ablation; the d
 Usage:
     PYTHONPATH=src .venv/bin/python -m consulttrace.models.bert_classifier --name bioclinicalbert --epochs 3 --seed 13
     PYTHONPATH=src .venv/bin/python -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s13 --seed 13 --train-filter L_with
+    PYTHONPATH=src .venv/bin/python -m consulttrace.models.bert_classifier --name bert_D_s13 --seed 13 --add-pool-labels llama70b
 """
 from __future__ import annotations
 
@@ -40,7 +45,8 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 from consulttrace.baselines.run_classic import REAL_SPLITS, SYN_SPLITS, best_f2_threshold, write_preds
 from consulttrace.data.ablation import (HARD_TYPES, MATCH_SEED, SMOKE_EVAL, SMOKE_TRAIN, SYNTHETIC_DEFAULT, TRAIN_FILTERS,
                                         bert_train_rows, example_weights, fold_record, heldout_index, load_data,
-                                        load_real_fold, out_root, parse_types, rel, smoke_eval, smoke_sample)
+                                        load_pool_rows, load_real_fold, out_root, parse_types, pool_record, rel, smoke_eval,
+                                        smoke_sample)
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -116,7 +122,7 @@ def _predict_only(a, ckpt: Path, tok, by_split: dict, device, out: Path, info: d
     scores = {sp: predict(model, tok, rows, device, a.max_len) for sp, rows in by_split.items()}
     gold_dev = np.array([r["binary"] for r in by_split["dev"]])
     thr, thr_r = _thresholds(scores, by_split, info.get("real_fold"))
-    extra = fold_record(info.get("real_fold"))
+    extra = {**fold_record(info.get("real_fold")), **pool_record(info.get("pool_labels"))}
     pr = float(average_precision_score(gold_dev, scores["dev"]))
     write_preds(a.name, by_split, scores, thr, thr_r, {"model": a.name, "base": a.base, "best_epoch": None, "dev_pr_auc": pr,
                                                         "recovered_by_predict_only": True, **{k: v for k, v in vars(a).items()},
@@ -130,7 +136,7 @@ def _predict_only(a, ckpt: Path, tok, by_split: dict, device, out: Path, info: d
     print(json.dumps({k: v for k, v in log.items() if k != "config"}, indent=1))
 
 
-def main(argv: list[str] | None = None) -> None:
+def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", default="bioclinicalbert")
     ap.add_argument("--base", default="emilyalsentzer/Bio_ClinicalBERT")
@@ -152,12 +158,21 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--match-seed", type=int, default=MATCH_SEED, help="seed of the L_with drop and of the R2 draw")
     g.add_argument("--add-real-fold", type=int, choices=(1, 2), help="S: add the real_dev notes of this fold to training")
     g.add_argument("--real-train-labels", default="panel_dev", help="labels of the added rows: real_statements_<X>.jsonl")
+    g.add_argument("--add-pool-labels", metavar="NAME_OR_PATH",
+                   help="D: add every pool statement with its teacher label: data/processed/pool_statements_<NAME>.jsonl "
+                        "(or a .jsonl path); real-dev threshold as for v1; excludes --add-real-fold")
     g.add_argument("--label-smoothing", type=float, default=0.0)
     g.add_argument("--hard-neg-weight", type=float, default=1.0, help="loss weight of planted look-alikes of --hard-neg-types")
     g.add_argument("--hard-neg-types", default=HARD_TYPES)
     g.add_argument("--smoke", action="store_true", help="tiny run for plumbing checks (needs --out-root outside results/)")
     g.add_argument("--out-root", help="root of checkpoints/, predictions/, experiment_logs/ (default: results/)")
-    a = ap.parse_args(argv)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> None:
+    a = build_parser().parse_args(argv)
+    if a.add_pool_labels and a.add_real_fold:
+        raise SystemExit("--add-pool-labels (D) and --add-real-fold (S) exclude each other")
     out = out_root(a.out_root, a.smoke)
     hard_types = parse_types(a.hard_neg_types)
     if a.smoke:
@@ -167,17 +182,23 @@ def main(argv: list[str] | None = None) -> None:
     syn, by_split, data_info = load_data(a.synthetic_data, a.real_labels, SYN_SPLITS, REAL_SPLITS)
     train = [r for r in syn if r["split"] == "train"]
     real_add, fold = load_real_fold(a.add_real_fold, a.real_train_labels) if a.add_real_fold else ([], None)
+    pool = None
+    if a.add_pool_labels:  # D: the teacher-labelled pool rows take the place of the S rows (no fold: v1 thresholds)
+        real_add, pool = load_pool_rows(a.add_pool_labels)
     if a.smoke:
         train = smoke_sample(train, SMOKE_TRAIN, a.seed)
         real_add = smoke_sample(real_add, SMOKE_EVAL, a.seed)
         by_split = smoke_eval(by_split, a.seed)
         if fold:
             fold["n_rows_after_smoke_sampling"] = len(real_add)
+        if pool:
+            pool["n_rows_after_smoke_sampling"] = len(real_add)
     train, tinfo = bert_train_rows(train, train_filter=a.train_filter, match_seed=a.match_seed, real_rows=real_add)
     weights = example_weights(train, hard_types, a.hard_neg_weight) if a.hard_neg_weight != 1.0 else None
     tok = AutoTokenizer.from_pretrained(a.base)
     n_pos = sum(r["binary"] for r in train)
-    info = {"data": data_info, "n_train": len(train), "n_pos": n_pos, "train_set": tinfo, "real_fold": fold}
+    info = {"data": data_info, "n_train": len(train), "n_pos": n_pos, "train_set": tinfo, "real_fold": fold,
+            **pool_record(pool)}
     ckpt = out / "checkpoints" / a.name
     if a.predict_only:
         return _predict_only(a, ckpt, tok, by_split, device, out, info)
@@ -230,7 +251,7 @@ def main(argv: list[str] | None = None) -> None:
     model = AutoModelForSequenceClassification.from_pretrained(ckpt).to(device)
     scores = {sp: predict(model, tok, rows, device, a.max_len) for sp, rows in by_split.items()}
     thr, thr_r = _thresholds(scores, by_split, fold)
-    extra = fold_record(fold)
+    extra = {**fold_record(fold), **pool_record(pool)}
     write_preds(a.name, by_split, scores, thr, thr_r, {"model": a.name, "base": a.base, "best_epoch": best["epoch"],
                                                         "dev_pr_auc": best["pr_auc"], **{k: v for k, v in vars(a).items()},
                                                         **extra}, pred_root=out / "predictions")

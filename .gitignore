@@ -86,3 +86,12 @@ data/processed/real_statements_panel*.jsonl
 # instead (data/synthetic/v2/scenarios_public.jsonl). Raw generation records stay local until checked for exemplar text.
 data/synthetic/v2/scenarios.jsonl
 data/synthetic/v2/raw/
+
+# experiment D, LLM distillation (amendment 5): the unlabelled pool notes and statements, every processed pool statement
+# file (pool_statements.jsonl and the teacher-labelled pool_statements_<name>.jsonl) and the teacher's raw replies (they may
+# quote statements) hold MTSamples text. Public: data/real/distill/pool_manifest.json, teacher_summary.json and the
+# teacher's text-free prediction files (ids and 0/1 predictions) and config.json.
+data/real/distill/pool_notes.jsonl
+data/real/distill/pool_statements.jsonl
+data/real/distill/teacher/*/raw_responses.jsonl
+data/processed/pool_statements*.jsonl
