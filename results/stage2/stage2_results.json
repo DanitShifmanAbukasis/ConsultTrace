@@ -1,12 +1,12 @@
 {
  "meta": {
   "stage": "Stage 2 (exploratory)",
-  "created": "2026-12-17T11:48:32",
-  "git_commit": "e41dab6c01f55aab70c92a123991d54251259d4a",
+  "created": "2026-12-17T17:59:21",
+  "git_commit": "26578ad1bc674380c1d1af678fb543440c4d9bc3",
   "python": "3.12.13",
   "n_boot": 2000,
   "seed": 0,
-  "command": "python -m consulttrace.stage2.run",
+  "command": "python -m consulttrace.stage2.run --llm full",
   "labels": "by construction (the letter writer was told to include / leave out each item); synthetic letters only",
   "input_sha256": {
    "data/synthetic/v1/letters/letters_raw.jsonl": "ea017c99d9cdaedb2adedd37cc437354f713d30d1b114da47efb055b443c79d7",
@@ -5766,7 +5766,16 @@
    }
   },
   "tokenizer_note": "transformers warns that this tokenizer's pre-tokenizer regex is incorrect; with fix_mistral_regex=True the token ids of all 516 planned prompts are identical, so the stock tokenizer (LocalLLM) is used",
-  "run_stats": {},
+  "run_stats": {
+   "full": {
+    "jobs": 516,
+    "batches": 65,
+    "batches_to_run": 65,
+    "generated": 516,
+    "seconds": 1428.8086078166962,
+    "load_seconds": 1.579313039779663
+   }
+  },
   "full_run_command": "cd ~/ConsultTrace_final && PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PATH=/opt/homebrew/bin:$PATH .venv/bin/python -u -m consulttrace.stage2.run --llm full 2>&1 | tee -a results/stage2/llm_cache/judge_full_run.log",
   "smoke": {
    "cache": "results/stage2/llm_cache/judge_smoke.jsonl",
@@ -6111,34 +6120,1496 @@
    "cache": "results/stage2/llm_cache/judge_full.jsonl",
    "prompt_version": "omission_judge_v2",
    "n_prompts_planned": 516,
-   "n_prompts_cached": 0,
+   "n_prompts_cached": 516,
    "settings": {
     "oracle": {
      "coverage": {
       "letters": 359,
-      "letters_answered": 0,
-      "letters_missing": 359,
-      "complete": false
+      "letters_answered": 359,
+      "letters_missing": 0,
+      "complete": true
+     },
+     "metrics": {
+      "all": {
+       "tp": 199,
+       "fp": 2,
+       "fn": 15,
+       "fp_preserved": 2,
+       "fp_stage1": 0,
+       "n_letters": 359,
+       "n_complete": 202,
+       "n_omission_letters": 157,
+       "fp_complete": 2,
+       "fp_omission": 0,
+       "n_omitted": 214,
+       "n_omitted_covered": 214,
+       "n_units": 1186,
+       "n_flags": 201,
+       "n_preserved_units": 972,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 142,
+       "complete_letters_no_flag": 200,
+       "n_unanswered": 0,
+       "recall": 0.9299065420560748,
+       "precision": 0.9900497512437811,
+       "f1": 0.9590361445783133,
+       "f2": 0.9413434247871334,
+       "fa_per_letter": 0.005571030640668524,
+       "fa_per_complete_letter": 0.009900990099009901,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.00205761316872428,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9299065420560748,
+       "omission_letters_all_caught_rate": 0.9044585987261147,
+       "complete_letters_no_flag_rate": 0.9900990099009901,
+       "n_notes": 216,
+       "ci95": {
+        "recall": [
+         0.8940092165898618,
+         0.9620853080568721
+        ],
+        "precision": [
+         0.9739572010869566,
+         1.0
+        ],
+        "f1": [
+         0.9386643734643735,
+         0.9767495445289893
+        ],
+        "f2": [
+         0.9115281501340483,
+         0.9672908937209411
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.014245014245014245
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.025252525252525252
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 216
+       }
+      },
+      "test": {
+       "tp": 108,
+       "fp": 1,
+       "fn": 10,
+       "fp_preserved": 1,
+       "fp_stage1": 0,
+       "n_letters": 204,
+       "n_complete": 116,
+       "n_omission_letters": 88,
+       "fp_complete": 1,
+       "fp_omission": 0,
+       "n_omitted": 118,
+       "n_omitted_covered": 118,
+       "n_units": 679,
+       "n_flags": 109,
+       "n_preserved_units": 561,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 78,
+       "complete_letters_no_flag": 115,
+       "n_unanswered": 0,
+       "recall": 0.9152542372881356,
+       "precision": 0.9908256880733946,
+       "f1": 0.9515418502202644,
+       "f2": 0.9294320137693631,
+       "fa_per_letter": 0.004901960784313725,
+       "fa_per_complete_letter": 0.008620689655172414,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.0017825311942959,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9152542372881356,
+       "omission_letters_all_caught_rate": 0.8863636363636364,
+       "complete_letters_no_flag_rate": 0.9913793103448276,
+       "n_notes": 126,
+       "ci95": {
+        "recall": [
+         0.8617716802168022,
+         0.963302752293578
+        ],
+        "precision": [
+         0.9716981132075472,
+         1.0
+        ],
+        "f1": [
+         0.9218089103596349,
+         0.9773755656108597
+        ],
+        "f2": [
+         0.8849472430224643,
+         0.9683156888349966
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.01507537688442211
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.02654867256637168
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 126
+       }
+      },
+      "dev_train": {
+       "tp": 91,
+       "fp": 1,
+       "fn": 5,
+       "fp_preserved": 1,
+       "fp_stage1": 0,
+       "n_letters": 155,
+       "n_complete": 86,
+       "n_omission_letters": 69,
+       "fp_complete": 1,
+       "fp_omission": 0,
+       "n_omitted": 96,
+       "n_omitted_covered": 96,
+       "n_units": 507,
+       "n_flags": 92,
+       "n_preserved_units": 411,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 64,
+       "complete_letters_no_flag": 85,
+       "n_unanswered": 0,
+       "recall": 0.9479166666666666,
+       "precision": 0.9891304347826086,
+       "f1": 0.9680851063829786,
+       "f2": 0.9558823529411764,
+       "fa_per_letter": 0.0064516129032258064,
+       "fa_per_complete_letter": 0.011627906976744186,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.0024330900243309003,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9479166666666666,
+       "omission_letters_all_caught_rate": 0.927536231884058,
+       "complete_letters_no_flag_rate": 0.9883720930232558,
+       "n_notes": 90,
+       "ci95": {
+        "recall": [
+         0.9,
+         0.9888888888888889
+        ],
+        "precision": [
+         0.9663841941270891,
+         1.0
+        ],
+        "f1": [
+         0.9411764705882354,
+         0.9896933515674311
+        ],
+        "f2": [
+         0.9166666666666666,
+         0.9893617021276596
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.019867549668874173
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.03571428571428571
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 90
+       }
+      },
+      "dev": {
+       "tp": 47,
+       "fp": 1,
+       "fn": 3,
+       "fp_preserved": 1,
+       "fp_stage1": 0,
+       "n_letters": 83,
+       "n_complete": 46,
+       "n_omission_letters": 37,
+       "fp_complete": 1,
+       "fp_omission": 0,
+       "n_omitted": 50,
+       "n_omitted_covered": 50,
+       "n_units": 266,
+       "n_flags": 48,
+       "n_preserved_units": 216,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 34,
+       "complete_letters_no_flag": 45,
+       "n_unanswered": 0,
+       "recall": 0.94,
+       "precision": 0.9791666666666666,
+       "f1": 0.9591836734693877,
+       "f2": 0.9475806451612903,
+       "fa_per_letter": 0.012048192771084338,
+       "fa_per_complete_letter": 0.021739130434782608,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.004629629629629629,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.94,
+       "omission_letters_all_caught_rate": 0.918918918918919,
+       "complete_letters_no_flag_rate": 0.9782608695652174,
+       "n_notes": 49,
+       "ci95": {
+        "recall": [
+         0.8703703703703703,
+         1.0
+        ],
+        "precision": [
+         0.9375,
+         1.0
+        ],
+        "f1": [
+         0.92,
+         0.9902912621359222
+        ],
+        "f2": [
+         0.8906813266041816,
+         0.9956732885758309
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.037037037037037035
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.06666666666666667
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 49
+       }
+      },
+      "train": {
+       "tp": 44,
+       "fp": 0,
+       "fn": 2,
+       "fp_preserved": 0,
+       "fp_stage1": 0,
+       "n_letters": 72,
+       "n_complete": 40,
+       "n_omission_letters": 32,
+       "fp_complete": 0,
+       "fp_omission": 0,
+       "n_omitted": 46,
+       "n_omitted_covered": 46,
+       "n_units": 241,
+       "n_flags": 44,
+       "n_preserved_units": 195,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 30,
+       "complete_letters_no_flag": 40,
+       "n_unanswered": 0,
+       "recall": 0.9565217391304348,
+       "precision": 1.0,
+       "f1": 0.9777777777777777,
+       "f2": 0.9649122807017544,
+       "fa_per_letter": 0.0,
+       "fa_per_complete_letter": 0.0,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9565217391304348,
+       "omission_letters_all_caught_rate": 0.9375,
+       "complete_letters_no_flag_rate": 1.0,
+       "n_notes": 41,
+       "ci95": {
+        "recall": [
+         0.8888888888888888,
+         1.0
+        ],
+        "precision": [
+         1.0,
+         1.0
+        ],
+        "f1": [
+         0.9411764705882353,
+         1.0
+        ],
+        "f2": [
+         0.9090909090909091,
+         1.0
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.0
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.0
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 41
+       }
+      },
+      "test_id": {
+       "tp": 35,
+       "fp": 0,
+       "fn": 4,
+       "fp_preserved": 0,
+       "fp_stage1": 0,
+       "n_letters": 67,
+       "n_complete": 39,
+       "n_omission_letters": 28,
+       "fp_complete": 0,
+       "fp_omission": 0,
+       "n_omitted": 39,
+       "n_omitted_covered": 39,
+       "n_units": 219,
+       "n_flags": 35,
+       "n_preserved_units": 180,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 24,
+       "complete_letters_no_flag": 39,
+       "n_unanswered": 0,
+       "recall": 0.8974358974358975,
+       "precision": 1.0,
+       "f1": 0.945945945945946,
+       "f2": 0.9162303664921465,
+       "fa_per_letter": 0.0,
+       "fa_per_complete_letter": 0.0,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.8974358974358975,
+       "omission_letters_all_caught_rate": 0.8571428571428571,
+       "complete_letters_no_flag_rate": 1.0,
+       "n_notes": 39,
+       "ci95": {
+        "recall": [
+         0.8,
+         0.975609756097561
+        ],
+        "precision": [
+         1.0,
+         1.0
+        ],
+        "f1": [
+         0.888888888888889,
+         0.9876543209876543
+        ],
+        "f2": [
+         0.8333333333333334,
+         0.9803921568627451
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.0
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.0
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 39
+       }
+      },
+      "test_ood_generator": {
+       "tp": 41,
+       "fp": 1,
+       "fn": 4,
+       "fp_preserved": 1,
+       "fp_stage1": 0,
+       "n_letters": 71,
+       "n_complete": 37,
+       "n_omission_letters": 34,
+       "fp_complete": 1,
+       "fp_omission": 0,
+       "n_omitted": 45,
+       "n_omitted_covered": 45,
+       "n_units": 244,
+       "n_flags": 42,
+       "n_preserved_units": 199,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 30,
+       "complete_letters_no_flag": 36,
+       "n_unanswered": 0,
+       "recall": 0.9111111111111111,
+       "precision": 0.9761904761904762,
+       "f1": 0.9425287356321839,
+       "f2": 0.9234234234234234,
+       "fa_per_letter": 0.014084507042253521,
+       "fa_per_complete_letter": 0.02702702702702703,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.005025125628140704,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9111111111111111,
+       "omission_letters_all_caught_rate": 0.8823529411764706,
+       "complete_letters_no_flag_rate": 0.972972972972973,
+       "n_notes": 43,
+       "ci95": {
+        "recall": [
+         0.8268749999999999,
+         0.9787344858156027
+        ],
+        "precision": [
+         0.925,
+         1.0
+        ],
+        "f1": [
+         0.8915597171293871,
+         0.986310502283105
+        ],
+        "f2": [
+         0.8531722523132477,
+         0.9808612440191387
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.04413410886742748
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.08571428571428572
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 43
+       }
+      },
+      "test_ood_specialty": {
+       "tp": 32,
+       "fp": 0,
+       "fn": 2,
+       "fp_preserved": 0,
+       "fp_stage1": 0,
+       "n_letters": 66,
+       "n_complete": 40,
+       "n_omission_letters": 26,
+       "fp_complete": 0,
+       "fp_omission": 0,
+       "n_omitted": 34,
+       "n_omitted_covered": 34,
+       "n_units": 216,
+       "n_flags": 32,
+       "n_preserved_units": 182,
+       "n_stage1_fp_units": 0,
+       "omission_letters_all_caught": 24,
+       "complete_letters_no_flag": 40,
+       "n_unanswered": 0,
+       "recall": 0.9411764705882353,
+       "precision": 1.0,
+       "f1": 0.9696969696969697,
+       "f2": 0.9523809523809523,
+       "fa_per_letter": 0.0,
+       "fa_per_complete_letter": 0.0,
+       "fa_per_omission_letter": 0.0,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9411764705882353,
+       "omission_letters_all_caught_rate": 0.9230769230769231,
+       "complete_letters_no_flag_rate": 1.0,
+       "n_notes": 44,
+       "ci95": {
+        "recall": [
+         0.8529411764705882,
+         1.0
+        ],
+        "precision": [
+         1.0,
+         1.0
+        ],
+        "f1": [
+         0.9206349206349206,
+         1.0
+        ],
+        "f2": [
+         0.8787878787878789,
+         1.0
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.0
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.0
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 44
+       }
+      }
      }
     },
     "e2e:bioclinicalbert": {
      "coverage": {
       "letters": 287,
-      "letters_answered": 0,
-      "letters_missing": 287,
-      "complete": false
+      "letters_answered": 287,
+      "letters_missing": 0,
+      "complete": true
+     },
+     "metrics": {
+      "all": {
+       "tp": 155,
+       "fp": 85,
+       "fn": 13,
+       "fp_preserved": 1,
+       "fp_stage1": 84,
+       "n_letters": 287,
+       "n_complete": 162,
+       "n_omission_letters": 125,
+       "fp_complete": 50,
+       "fp_omission": 35,
+       "n_omitted": 168,
+       "n_omitted_covered": 167,
+       "n_units": 1059,
+       "n_flags": 240,
+       "n_preserved_units": 774,
+       "n_stage1_fp_units": 118,
+       "omission_letters_all_caught": 112,
+       "complete_letters_no_flag": 118,
+       "n_unanswered": 0,
+       "recall": 0.9226190476190477,
+       "precision": 0.6458333333333334,
+       "f1": 0.7598039215686275,
+       "f2": 0.8497807017543859,
+       "fa_per_letter": 0.2961672473867596,
+       "fa_per_complete_letter": 0.30864197530864196,
+       "fa_per_omission_letter": 0.28,
+       "fa_rate_preserved_units": 0.0012919896640826874,
+       "stage1_coverage": 0.9940476190476191,
+       "recall_given_stage1": 0.9281437125748503,
+       "omission_letters_all_caught_rate": 0.896,
+       "complete_letters_no_flag_rate": 0.7283950617283951,
+       "n_notes": 175,
+       "ci95": {
+        "recall": [
+         0.8810600420780061,
+         0.96
+        ],
+        "precision": [
+         0.5836649659863946,
+         0.7167400964715713
+        ],
+        "f1": [
+         0.7115747085835393,
+         0.8098860398860398
+        ],
+        "f2": [
+         0.8095729463037779,
+         0.8860843478728265
+        ],
+        "fa_per_letter": [
+         0.2169405861836872,
+         0.37838072447447446
+        ],
+        "fa_per_complete_letter": [
+         0.22291224345364474,
+         0.3950617283950617
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 175
+       }
+      },
+      "test": {
+       "tp": 108,
+       "fp": 66,
+       "fn": 10,
+       "fp_preserved": 1,
+       "fp_stage1": 65,
+       "n_letters": 204,
+       "n_complete": 116,
+       "n_omission_letters": 88,
+       "fp_complete": 39,
+       "fp_omission": 27,
+       "n_omitted": 118,
+       "n_omitted_covered": 117,
+       "n_units": 763,
+       "n_flags": 174,
+       "n_preserved_units": 559,
+       "n_stage1_fp_units": 87,
+       "omission_letters_all_caught": 78,
+       "complete_letters_no_flag": 82,
+       "n_unanswered": 0,
+       "recall": 0.9152542372881356,
+       "precision": 0.6206896551724138,
+       "f1": 0.7397260273972602,
+       "f2": 0.8359133126934984,
+       "fa_per_letter": 0.3235294117647059,
+       "fa_per_complete_letter": 0.33620689655172414,
+       "fa_per_omission_letter": 0.3068181818181818,
+       "fa_rate_preserved_units": 0.0017889087656529517,
+       "stage1_coverage": 0.9915254237288136,
+       "recall_given_stage1": 0.9230769230769231,
+       "omission_letters_all_caught_rate": 0.8863636363636364,
+       "complete_letters_no_flag_rate": 0.7068965517241379,
+       "n_notes": 126,
+       "ci95": {
+        "recall": [
+         0.8606346713650987,
+         0.960945070251938
+        ],
+        "precision": [
+         0.5481885167789804,
+         0.7039473684210527
+        ],
+        "f1": [
+         0.6791138184245661,
+         0.8040575978075978
+        ],
+        "f2": [
+         0.7840205345501956,
+         0.8828250401284108
+        ],
+        "fa_per_letter": [
+         0.2281445256176103,
+         0.42860593512767403
+        ],
+        "fa_per_complete_letter": [
+         0.23727698483496878,
+         0.4444444444444444
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 126
+       }
+      },
+      "dev_train": {
+       "tp": 47,
+       "fp": 19,
+       "fn": 3,
+       "fp_preserved": 0,
+       "fp_stage1": 19,
+       "n_letters": 83,
+       "n_complete": 46,
+       "n_omission_letters": 37,
+       "fp_complete": 11,
+       "fp_omission": 8,
+       "n_omitted": 50,
+       "n_omitted_covered": 50,
+       "n_units": 296,
+       "n_flags": 66,
+       "n_preserved_units": 215,
+       "n_stage1_fp_units": 31,
+       "omission_letters_all_caught": 34,
+       "complete_letters_no_flag": 36,
+       "n_unanswered": 0,
+       "recall": 0.94,
+       "precision": 0.7121212121212122,
+       "f1": 0.810344827586207,
+       "f2": 0.8834586466165413,
+       "fa_per_letter": 0.2289156626506024,
+       "fa_per_complete_letter": 0.2391304347826087,
+       "fa_per_omission_letter": 0.21621621621621623,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.94,
+       "omission_letters_all_caught_rate": 0.918918918918919,
+       "complete_letters_no_flag_rate": 0.782608695652174,
+       "n_notes": 49,
+       "ci95": {
+        "recall": [
+         0.8703703703703703,
+         1.0
+        ],
+        "precision": [
+         0.5972222222222222,
+         0.840052631578947
+        ],
+        "f1": [
+         0.7272390572390572,
+         0.893214211939682
+        ],
+        "f2": [
+         0.8235294117647058,
+         0.9398533834586466
+        ],
+        "fa_per_letter": [
+         0.10588235294117647,
+         0.37977697408077143
+        ],
+        "fa_per_complete_letter": [
+         0.1111111111111111,
+         0.38636363636363635
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 49
+       }
+      },
+      "dev": {
+       "tp": 47,
+       "fp": 19,
+       "fn": 3,
+       "fp_preserved": 0,
+       "fp_stage1": 19,
+       "n_letters": 83,
+       "n_complete": 46,
+       "n_omission_letters": 37,
+       "fp_complete": 11,
+       "fp_omission": 8,
+       "n_omitted": 50,
+       "n_omitted_covered": 50,
+       "n_units": 296,
+       "n_flags": 66,
+       "n_preserved_units": 215,
+       "n_stage1_fp_units": 31,
+       "omission_letters_all_caught": 34,
+       "complete_letters_no_flag": 36,
+       "n_unanswered": 0,
+       "recall": 0.94,
+       "precision": 0.7121212121212122,
+       "f1": 0.810344827586207,
+       "f2": 0.8834586466165413,
+       "fa_per_letter": 0.2289156626506024,
+       "fa_per_complete_letter": 0.2391304347826087,
+       "fa_per_omission_letter": 0.21621621621621623,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.94,
+       "omission_letters_all_caught_rate": 0.918918918918919,
+       "complete_letters_no_flag_rate": 0.782608695652174,
+       "n_notes": 49,
+       "ci95": {
+        "recall": [
+         0.8703703703703703,
+         1.0
+        ],
+        "precision": [
+         0.5972222222222222,
+         0.840052631578947
+        ],
+        "f1": [
+         0.7272390572390572,
+         0.893214211939682
+        ],
+        "f2": [
+         0.8235294117647058,
+         0.9398533834586466
+        ],
+        "fa_per_letter": [
+         0.10588235294117647,
+         0.37977697408077143
+        ],
+        "fa_per_complete_letter": [
+         0.1111111111111111,
+         0.38636363636363635
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 49
+       }
+      },
+      "test_id": {
+       "tp": 36,
+       "fp": 6,
+       "fn": 3,
+       "fp_preserved": 0,
+       "fp_stage1": 6,
+       "n_letters": 67,
+       "n_complete": 39,
+       "n_omission_letters": 28,
+       "fp_complete": 4,
+       "fp_omission": 2,
+       "n_omitted": 39,
+       "n_omitted_covered": 39,
+       "n_units": 232,
+       "n_flags": 42,
+       "n_preserved_units": 180,
+       "n_stage1_fp_units": 13,
+       "omission_letters_all_caught": 25,
+       "complete_letters_no_flag": 36,
+       "n_unanswered": 0,
+       "recall": 0.9230769230769231,
+       "precision": 0.8571428571428571,
+       "f1": 0.888888888888889,
+       "f2": 0.9090909090909092,
+       "fa_per_letter": 0.08955223880597014,
+       "fa_per_complete_letter": 0.10256410256410256,
+       "fa_per_omission_letter": 0.07142857142857142,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9230769230769231,
+       "omission_letters_all_caught_rate": 0.8928571428571429,
+       "complete_letters_no_flag_rate": 0.9230769230769231,
+       "n_notes": 39,
+       "ci95": {
+        "recall": [
+         0.8292682926829268,
+         1.0
+        ],
+        "precision": [
+         0.6818181818181818,
+         1.0
+        ],
+        "f1": [
+         0.7816091954022988,
+         0.9722222222222222
+        ],
+        "f2": [
+         0.8275438731527094,
+         0.972972972972973
+        ],
+        "fa_per_letter": [
+         0.0,
+         0.23529411764705882
+        ],
+        "fa_per_complete_letter": [
+         0.0,
+         0.23076923076923078
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 39
+       }
+      },
+      "test_ood_generator": {
+       "tp": 41,
+       "fp": 25,
+       "fn": 4,
+       "fp_preserved": 1,
+       "fp_stage1": 24,
+       "n_letters": 71,
+       "n_complete": 37,
+       "n_omission_letters": 34,
+       "fp_complete": 13,
+       "fp_omission": 12,
+       "n_omitted": 45,
+       "n_omitted_covered": 45,
+       "n_units": 270,
+       "n_flags": 66,
+       "n_preserved_units": 198,
+       "n_stage1_fp_units": 27,
+       "omission_letters_all_caught": 30,
+       "complete_letters_no_flag": 25,
+       "n_unanswered": 0,
+       "recall": 0.9111111111111111,
+       "precision": 0.6212121212121212,
+       "f1": 0.7387387387387386,
+       "f2": 0.8333333333333334,
+       "fa_per_letter": 0.352112676056338,
+       "fa_per_complete_letter": 0.35135135135135137,
+       "fa_per_omission_letter": 0.35294117647058826,
+       "fa_rate_preserved_units": 0.005050505050505051,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.9111111111111111,
+       "omission_letters_all_caught_rate": 0.8823529411764706,
+       "complete_letters_no_flag_rate": 0.6756756756756757,
+       "n_notes": 43,
+       "ci95": {
+        "recall": [
+         0.8268749999999999,
+         0.9787344858156027
+        ],
+        "precision": [
+         0.517231693142193,
+         0.75
+        ],
+        "f1": [
+         0.648636136136136,
+         0.8318952802359879
+        ],
+        "f2": [
+         0.7539474995018928,
+         0.9049866860324375
+        ],
+        "fa_per_letter": [
+         0.19696969696969696,
+         0.5211267605633803
+        ],
+        "fa_per_complete_letter": [
+         0.1875,
+         0.5263157894736842
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 43
+       }
+      },
+      "test_ood_specialty": {
+       "tp": 31,
+       "fp": 35,
+       "fn": 3,
+       "fp_preserved": 0,
+       "fp_stage1": 35,
+       "n_letters": 66,
+       "n_complete": 40,
+       "n_omission_letters": 26,
+       "fp_complete": 22,
+       "fp_omission": 13,
+       "n_omitted": 34,
+       "n_omitted_covered": 33,
+       "n_units": 261,
+       "n_flags": 66,
+       "n_preserved_units": 181,
+       "n_stage1_fp_units": 47,
+       "omission_letters_all_caught": 23,
+       "complete_letters_no_flag": 21,
+       "n_unanswered": 0,
+       "recall": 0.9117647058823529,
+       "precision": 0.4696969696969697,
+       "f1": 0.6200000000000001,
+       "f2": 0.7673267326732672,
+       "fa_per_letter": 0.5303030303030303,
+       "fa_per_complete_letter": 0.55,
+       "fa_per_omission_letter": 0.5,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 0.9705882352941176,
+       "recall_given_stage1": 0.9393939393939394,
+       "omission_letters_all_caught_rate": 0.8846153846153846,
+       "complete_letters_no_flag_rate": 0.525,
+       "n_notes": 44,
+       "ci95": {
+        "recall": [
+         0.8055555555555556,
+         1.0
+        ],
+        "precision": [
+         0.36707805907172997,
+         0.582120646766169
+        ],
+        "f1": [
+         0.5121809415768577,
+         0.7256702720419534
+        ],
+        "f2": [
+         0.6593205574912891,
+         0.8547149122807016
+        ],
+        "fa_per_letter": [
+         0.3484848484848485,
+         0.7183208626760563
+        ],
+        "fa_per_complete_letter": [
+         0.3657350948509485,
+         0.75
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 44
+       }
+      }
      }
     },
     "e2e:qwen2.5-1.5b_lora": {
      "coverage": {
       "letters": 287,
-      "letters_answered": 0,
-      "letters_missing": 287,
-      "complete": false
+      "letters_answered": 287,
+      "letters_missing": 0,
+      "complete": true
+     },
+     "metrics": {
+      "all": {
+       "tp": 148,
+       "fp": 52,
+       "fn": 20,
+       "fp_preserved": 1,
+       "fp_stage1": 51,
+       "n_letters": 287,
+       "n_complete": 162,
+       "n_omission_letters": 125,
+       "fp_complete": 29,
+       "fp_omission": 23,
+       "n_omitted": 168,
+       "n_omitted_covered": 160,
+       "n_units": 984,
+       "n_flags": 200,
+       "n_preserved_units": 756,
+       "n_stage1_fp_units": 68,
+       "omission_letters_all_caught": 106,
+       "complete_letters_no_flag": 135,
+       "n_unanswered": 0,
+       "recall": 0.8809523809523809,
+       "precision": 0.74,
+       "f1": 0.8043478260869565,
+       "f2": 0.8486238532110092,
+       "fa_per_letter": 0.18118466898954705,
+       "fa_per_complete_letter": 0.17901234567901234,
+       "fa_per_omission_letter": 0.184,
+       "fa_rate_preserved_units": 0.0013227513227513227,
+       "stage1_coverage": 0.9523809523809523,
+       "recall_given_stage1": 0.925,
+       "omission_letters_all_caught_rate": 0.848,
+       "complete_letters_no_flag_rate": 0.8333333333333334,
+       "n_notes": 175,
+       "ci95": {
+        "recall": [
+         0.8292644334671194,
+         0.9285819949281487
+        ],
+        "precision": [
+         0.6694316217937056,
+         0.818193593970796
+        ],
+        "f1": [
+         0.7519430527132877,
+         0.8571623731459797
+        ],
+        "f2": [
+         0.8021940516821062,
+         0.8928571428571428
+        ],
+        "fa_per_letter": [
+         0.11845135442696418,
+         0.25002118644067783
+        ],
+        "fa_per_complete_letter": [
+         0.11654664821188089,
+         0.24691543953592143
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 175
+       }
+      },
+      "test": {
+       "tp": 102,
+       "fp": 33,
+       "fn": 16,
+       "fp_preserved": 0,
+       "fp_stage1": 33,
+       "n_letters": 204,
+       "n_complete": 116,
+       "n_omission_letters": 88,
+       "fp_complete": 18,
+       "fp_omission": 15,
+       "n_omitted": 118,
+       "n_omitted_covered": 111,
+       "n_units": 698,
+       "n_flags": 135,
+       "n_preserved_units": 541,
+       "n_stage1_fp_units": 46,
+       "omission_letters_all_caught": 73,
+       "complete_letters_no_flag": 99,
+       "n_unanswered": 0,
+       "recall": 0.864406779661017,
+       "precision": 0.7555555555555555,
+       "f1": 0.8063241106719368,
+       "f2": 0.8401976935749588,
+       "fa_per_letter": 0.16176470588235295,
+       "fa_per_complete_letter": 0.15517241379310345,
+       "fa_per_omission_letter": 0.17045454545454544,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 0.940677966101695,
+       "recall_given_stage1": 0.918918918918919,
+       "omission_letters_all_caught_rate": 0.8295454545454546,
+       "complete_letters_no_flag_rate": 0.853448275862069,
+       "n_notes": 126,
+       "ci95": {
+        "recall": [
+         0.7983835597057158,
+         0.9230916030534351
+        ],
+        "precision": [
+         0.6758620689655173,
+         0.8403454302074812
+        ],
+        "f1": [
+         0.7424677309782608,
+         0.8627490512333966
+        ],
+        "f2": [
+         0.7779671717171718,
+         0.8908528797528434
+        ],
+        "fa_per_letter": [
+         0.09707565311195535,
+         0.23333756345177664
+        ],
+        "fa_per_complete_letter": [
+         0.09401709401709402,
+         0.22883092525701573
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 126
+       }
+      },
+      "dev_train": {
+       "tp": 46,
+       "fp": 19,
+       "fn": 4,
+       "fp_preserved": 1,
+       "fp_stage1": 18,
+       "n_letters": 83,
+       "n_complete": 46,
+       "n_omission_letters": 37,
+       "fp_complete": 11,
+       "fp_omission": 8,
+       "n_omitted": 50,
+       "n_omitted_covered": 49,
+       "n_units": 286,
+       "n_flags": 65,
+       "n_preserved_units": 215,
+       "n_stage1_fp_units": 22,
+       "omission_letters_all_caught": 33,
+       "complete_letters_no_flag": 36,
+       "n_unanswered": 0,
+       "recall": 0.92,
+       "precision": 0.7076923076923077,
+       "f1": 0.8,
+       "f2": 0.8679245283018869,
+       "fa_per_letter": 0.2289156626506024,
+       "fa_per_complete_letter": 0.2391304347826087,
+       "fa_per_omission_letter": 0.21621621621621623,
+       "fa_rate_preserved_units": 0.004651162790697674,
+       "stage1_coverage": 0.98,
+       "recall_given_stage1": 0.9387755102040817,
+       "omission_letters_all_caught_rate": 0.8918918918918919,
+       "complete_letters_no_flag_rate": 0.782608695652174,
+       "n_notes": 49,
+       "ci95": {
+        "recall": [
+         0.8431372549019608,
+         0.9807692307692307
+        ],
+        "precision": [
+         0.5797101449275363,
+         0.8490801886792452
+        ],
+        "f1": [
+         0.7014809970764735,
+         0.8947368421052632
+        ],
+        "f2": [
+         0.7885287427626138,
+         0.935114503816794
+        ],
+        "fa_per_letter": [
+         0.10221590909090911,
+         0.3793103448275862
+        ],
+        "fa_per_complete_letter": [
+         0.10869565217391304,
+         0.38636363636363635
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 49
+       }
+      },
+      "dev": {
+       "tp": 46,
+       "fp": 19,
+       "fn": 4,
+       "fp_preserved": 1,
+       "fp_stage1": 18,
+       "n_letters": 83,
+       "n_complete": 46,
+       "n_omission_letters": 37,
+       "fp_complete": 11,
+       "fp_omission": 8,
+       "n_omitted": 50,
+       "n_omitted_covered": 49,
+       "n_units": 286,
+       "n_flags": 65,
+       "n_preserved_units": 215,
+       "n_stage1_fp_units": 22,
+       "omission_letters_all_caught": 33,
+       "complete_letters_no_flag": 36,
+       "n_unanswered": 0,
+       "recall": 0.92,
+       "precision": 0.7076923076923077,
+       "f1": 0.8,
+       "f2": 0.8679245283018869,
+       "fa_per_letter": 0.2289156626506024,
+       "fa_per_complete_letter": 0.2391304347826087,
+       "fa_per_omission_letter": 0.21621621621621623,
+       "fa_rate_preserved_units": 0.004651162790697674,
+       "stage1_coverage": 0.98,
+       "recall_given_stage1": 0.9387755102040817,
+       "omission_letters_all_caught_rate": 0.8918918918918919,
+       "complete_letters_no_flag_rate": 0.782608695652174,
+       "n_notes": 49,
+       "ci95": {
+        "recall": [
+         0.8431372549019608,
+         0.9807692307692307
+        ],
+        "precision": [
+         0.5797101449275363,
+         0.8490801886792452
+        ],
+        "f1": [
+         0.7014809970764735,
+         0.8947368421052632
+        ],
+        "f2": [
+         0.7885287427626138,
+         0.935114503816794
+        ],
+        "fa_per_letter": [
+         0.10221590909090911,
+         0.3793103448275862
+        ],
+        "fa_per_complete_letter": [
+         0.10869565217391304,
+         0.38636363636363635
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 49
+       }
+      },
+      "test_id": {
+       "tp": 35,
+       "fp": 8,
+       "fn": 4,
+       "fp_preserved": 0,
+       "fp_stage1": 8,
+       "n_letters": 67,
+       "n_complete": 39,
+       "n_omission_letters": 28,
+       "fp_complete": 4,
+       "fp_omission": 4,
+       "n_omitted": 39,
+       "n_omitted_covered": 39,
+       "n_units": 227,
+       "n_flags": 43,
+       "n_preserved_units": 177,
+       "n_stage1_fp_units": 11,
+       "omission_letters_all_caught": 24,
+       "complete_letters_no_flag": 35,
+       "n_unanswered": 0,
+       "recall": 0.8974358974358975,
+       "precision": 0.813953488372093,
+       "f1": 0.8536585365853658,
+       "f2": 0.8793969849246231,
+       "fa_per_letter": 0.11940298507462686,
+       "fa_per_complete_letter": 0.10256410256410256,
+       "fa_per_omission_letter": 0.14285714285714285,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 1.0,
+       "recall_given_stage1": 0.8974358974358975,
+       "omission_letters_all_caught_rate": 0.8571428571428571,
+       "complete_letters_no_flag_rate": 0.8974358974358975,
+       "n_notes": 39,
+       "ci95": {
+        "recall": [
+         0.8,
+         0.975609756097561
+        ],
+        "precision": [
+         0.68,
+         0.9696969696969697
+        ],
+        "f1": [
+         0.7646893588896232,
+         0.9382996632996631
+        ],
+        "f2": [
+         0.8,
+         0.9500230061349693
+        ],
+        "fa_per_letter": [
+         0.015384615384615385,
+         0.2424350649350649
+        ],
+        "fa_per_complete_letter": [
+         0.02564102564102564,
+         0.20512820512820512
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 39
+       }
+      },
+      "test_ood_generator": {
+       "tp": 40,
+       "fp": 9,
+       "fn": 5,
+       "fp_preserved": 0,
+       "fp_stage1": 9,
+       "n_letters": 71,
+       "n_complete": 37,
+       "n_omission_letters": 34,
+       "fp_complete": 4,
+       "fp_omission": 5,
+       "n_omitted": 45,
+       "n_omitted_covered": 43,
+       "n_units": 249,
+       "n_flags": 49,
+       "n_preserved_units": 196,
+       "n_stage1_fp_units": 10,
+       "omission_letters_all_caught": 29,
+       "complete_letters_no_flag": 33,
+       "n_unanswered": 0,
+       "recall": 0.8888888888888888,
+       "precision": 0.8163265306122449,
+       "f1": 0.851063829787234,
+       "f2": 0.873362445414847,
+       "fa_per_letter": 0.1267605633802817,
+       "fa_per_complete_letter": 0.10810810810810811,
+       "fa_per_omission_letter": 0.14705882352941177,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 0.9555555555555556,
+       "recall_given_stage1": 0.9302325581395349,
+       "omission_letters_all_caught_rate": 0.8529411764705882,
+       "complete_letters_no_flag_rate": 0.8918918918918919,
+       "n_notes": 43,
+       "ci95": {
+        "recall": [
+         0.7954545454545454,
+         0.9729907539118064
+        ],
+        "precision": [
+         0.6884989754098361,
+         0.9487179487179487
+        ],
+        "f1": [
+         0.7578794072560041,
+         0.9333333333333333
+        ],
+        "f2": [
+         0.7875330687830688,
+         0.9449084911683335
+        ],
+        "fa_per_letter": [
+         0.02857142857142857,
+         0.24006060606060572
+        ],
+        "fa_per_complete_letter": [
+         0.02564102564102564,
+         0.2222222222222222
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 43
+       }
+      },
+      "test_ood_specialty": {
+       "tp": 27,
+       "fp": 16,
+       "fn": 7,
+       "fp_preserved": 0,
+       "fp_stage1": 16,
+       "n_letters": 66,
+       "n_complete": 40,
+       "n_omission_letters": 26,
+       "fp_complete": 10,
+       "fp_omission": 6,
+       "n_omitted": 34,
+       "n_omitted_covered": 29,
+       "n_units": 222,
+       "n_flags": 43,
+       "n_preserved_units": 168,
+       "n_stage1_fp_units": 25,
+       "omission_letters_all_caught": 20,
+       "complete_letters_no_flag": 31,
+       "n_unanswered": 0,
+       "recall": 0.7941176470588235,
+       "precision": 0.627906976744186,
+       "f1": 0.7012987012987012,
+       "f2": 0.7541899441340782,
+       "fa_per_letter": 0.24242424242424243,
+       "fa_per_complete_letter": 0.25,
+       "fa_per_omission_letter": 0.23076923076923078,
+       "fa_rate_preserved_units": 0.0,
+       "stage1_coverage": 0.8529411764705882,
+       "recall_given_stage1": 0.9310344827586207,
+       "omission_letters_all_caught_rate": 0.7692307692307693,
+       "complete_letters_no_flag_rate": 0.775,
+       "n_notes": 44,
+       "ci95": {
+        "recall": [
+         0.6333333333333333,
+         0.9333333333333333
+        ],
+        "precision": [
+         0.4814444444444444,
+         0.7948863636363636
+        ],
+        "f1": [
+         0.5609512195121951,
+         0.8333860759493669
+        ],
+        "f2": [
+         0.6097560975609756,
+         0.879832618025751
+        ],
+        "fa_per_letter": [
+         0.1111111111111111,
+         0.38893229166666643
+        ],
+        "fa_per_complete_letter": [
+         0.11627906976744186,
+         0.41025641025641024
+        ]
+       },
+       "bootstrap": {
+        "n": 2000,
+        "seed": 0,
+        "unit": "note",
+        "n_notes": 44
+       }
+      }
      }
     }
    },
-   "complete": false
+   "n_responses_fully_parsed": 516,
+   "generation_seconds_per_prompt": 2.7690077519379845,
+   "mean_output_tokens": 40.957364341085274,
+   "mean_prompt_tokens": 730.1976744186046,
+   "complete": true
   },
   "smoke_v1": {
    "cache": "results/stage2/llm_cache/judge_smoke_v1.jsonl",
@@ -6479,7 +7950,1565 @@
      "n_unanswered": 0
     }
    ]
-  }
+  },
+  "metrics": {
+   "oracle": {
+    "all": {
+     "tp": 199,
+     "fp": 2,
+     "fn": 15,
+     "fp_preserved": 2,
+     "fp_stage1": 0,
+     "n_letters": 359,
+     "n_complete": 202,
+     "n_omission_letters": 157,
+     "fp_complete": 2,
+     "fp_omission": 0,
+     "n_omitted": 214,
+     "n_omitted_covered": 214,
+     "n_units": 1186,
+     "n_flags": 201,
+     "n_preserved_units": 972,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 142,
+     "complete_letters_no_flag": 200,
+     "n_unanswered": 0,
+     "recall": 0.9299065420560748,
+     "precision": 0.9900497512437811,
+     "f1": 0.9590361445783133,
+     "f2": 0.9413434247871334,
+     "fa_per_letter": 0.005571030640668524,
+     "fa_per_complete_letter": 0.009900990099009901,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.00205761316872428,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9299065420560748,
+     "omission_letters_all_caught_rate": 0.9044585987261147,
+     "complete_letters_no_flag_rate": 0.9900990099009901,
+     "n_notes": 216,
+     "ci95": {
+      "recall": [
+       0.8940092165898618,
+       0.9620853080568721
+      ],
+      "precision": [
+       0.9739572010869566,
+       1.0
+      ],
+      "f1": [
+       0.9386643734643735,
+       0.9767495445289893
+      ],
+      "f2": [
+       0.9115281501340483,
+       0.9672908937209411
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.014245014245014245
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.025252525252525252
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 216
+     }
+    },
+    "test": {
+     "tp": 108,
+     "fp": 1,
+     "fn": 10,
+     "fp_preserved": 1,
+     "fp_stage1": 0,
+     "n_letters": 204,
+     "n_complete": 116,
+     "n_omission_letters": 88,
+     "fp_complete": 1,
+     "fp_omission": 0,
+     "n_omitted": 118,
+     "n_omitted_covered": 118,
+     "n_units": 679,
+     "n_flags": 109,
+     "n_preserved_units": 561,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 78,
+     "complete_letters_no_flag": 115,
+     "n_unanswered": 0,
+     "recall": 0.9152542372881356,
+     "precision": 0.9908256880733946,
+     "f1": 0.9515418502202644,
+     "f2": 0.9294320137693631,
+     "fa_per_letter": 0.004901960784313725,
+     "fa_per_complete_letter": 0.008620689655172414,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.0017825311942959,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9152542372881356,
+     "omission_letters_all_caught_rate": 0.8863636363636364,
+     "complete_letters_no_flag_rate": 0.9913793103448276,
+     "n_notes": 126,
+     "ci95": {
+      "recall": [
+       0.8617716802168022,
+       0.963302752293578
+      ],
+      "precision": [
+       0.9716981132075472,
+       1.0
+      ],
+      "f1": [
+       0.9218089103596349,
+       0.9773755656108597
+      ],
+      "f2": [
+       0.8849472430224643,
+       0.9683156888349966
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.01507537688442211
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.02654867256637168
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 126
+     }
+    },
+    "dev_train": {
+     "tp": 91,
+     "fp": 1,
+     "fn": 5,
+     "fp_preserved": 1,
+     "fp_stage1": 0,
+     "n_letters": 155,
+     "n_complete": 86,
+     "n_omission_letters": 69,
+     "fp_complete": 1,
+     "fp_omission": 0,
+     "n_omitted": 96,
+     "n_omitted_covered": 96,
+     "n_units": 507,
+     "n_flags": 92,
+     "n_preserved_units": 411,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 64,
+     "complete_letters_no_flag": 85,
+     "n_unanswered": 0,
+     "recall": 0.9479166666666666,
+     "precision": 0.9891304347826086,
+     "f1": 0.9680851063829786,
+     "f2": 0.9558823529411764,
+     "fa_per_letter": 0.0064516129032258064,
+     "fa_per_complete_letter": 0.011627906976744186,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.0024330900243309003,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9479166666666666,
+     "omission_letters_all_caught_rate": 0.927536231884058,
+     "complete_letters_no_flag_rate": 0.9883720930232558,
+     "n_notes": 90,
+     "ci95": {
+      "recall": [
+       0.9,
+       0.9888888888888889
+      ],
+      "precision": [
+       0.9663841941270891,
+       1.0
+      ],
+      "f1": [
+       0.9411764705882354,
+       0.9896933515674311
+      ],
+      "f2": [
+       0.9166666666666666,
+       0.9893617021276596
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.019867549668874173
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.03571428571428571
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 90
+     }
+    },
+    "dev": {
+     "tp": 47,
+     "fp": 1,
+     "fn": 3,
+     "fp_preserved": 1,
+     "fp_stage1": 0,
+     "n_letters": 83,
+     "n_complete": 46,
+     "n_omission_letters": 37,
+     "fp_complete": 1,
+     "fp_omission": 0,
+     "n_omitted": 50,
+     "n_omitted_covered": 50,
+     "n_units": 266,
+     "n_flags": 48,
+     "n_preserved_units": 216,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 34,
+     "complete_letters_no_flag": 45,
+     "n_unanswered": 0,
+     "recall": 0.94,
+     "precision": 0.9791666666666666,
+     "f1": 0.9591836734693877,
+     "f2": 0.9475806451612903,
+     "fa_per_letter": 0.012048192771084338,
+     "fa_per_complete_letter": 0.021739130434782608,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.004629629629629629,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.94,
+     "omission_letters_all_caught_rate": 0.918918918918919,
+     "complete_letters_no_flag_rate": 0.9782608695652174,
+     "n_notes": 49,
+     "ci95": {
+      "recall": [
+       0.8703703703703703,
+       1.0
+      ],
+      "precision": [
+       0.9375,
+       1.0
+      ],
+      "f1": [
+       0.92,
+       0.9902912621359222
+      ],
+      "f2": [
+       0.8906813266041816,
+       0.9956732885758309
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.037037037037037035
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.06666666666666667
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 49
+     }
+    },
+    "train": {
+     "tp": 44,
+     "fp": 0,
+     "fn": 2,
+     "fp_preserved": 0,
+     "fp_stage1": 0,
+     "n_letters": 72,
+     "n_complete": 40,
+     "n_omission_letters": 32,
+     "fp_complete": 0,
+     "fp_omission": 0,
+     "n_omitted": 46,
+     "n_omitted_covered": 46,
+     "n_units": 241,
+     "n_flags": 44,
+     "n_preserved_units": 195,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 30,
+     "complete_letters_no_flag": 40,
+     "n_unanswered": 0,
+     "recall": 0.9565217391304348,
+     "precision": 1.0,
+     "f1": 0.9777777777777777,
+     "f2": 0.9649122807017544,
+     "fa_per_letter": 0.0,
+     "fa_per_complete_letter": 0.0,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9565217391304348,
+     "omission_letters_all_caught_rate": 0.9375,
+     "complete_letters_no_flag_rate": 1.0,
+     "n_notes": 41,
+     "ci95": {
+      "recall": [
+       0.8888888888888888,
+       1.0
+      ],
+      "precision": [
+       1.0,
+       1.0
+      ],
+      "f1": [
+       0.9411764705882353,
+       1.0
+      ],
+      "f2": [
+       0.9090909090909091,
+       1.0
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.0
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.0
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 41
+     }
+    },
+    "test_id": {
+     "tp": 35,
+     "fp": 0,
+     "fn": 4,
+     "fp_preserved": 0,
+     "fp_stage1": 0,
+     "n_letters": 67,
+     "n_complete": 39,
+     "n_omission_letters": 28,
+     "fp_complete": 0,
+     "fp_omission": 0,
+     "n_omitted": 39,
+     "n_omitted_covered": 39,
+     "n_units": 219,
+     "n_flags": 35,
+     "n_preserved_units": 180,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 24,
+     "complete_letters_no_flag": 39,
+     "n_unanswered": 0,
+     "recall": 0.8974358974358975,
+     "precision": 1.0,
+     "f1": 0.945945945945946,
+     "f2": 0.9162303664921465,
+     "fa_per_letter": 0.0,
+     "fa_per_complete_letter": 0.0,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.8974358974358975,
+     "omission_letters_all_caught_rate": 0.8571428571428571,
+     "complete_letters_no_flag_rate": 1.0,
+     "n_notes": 39,
+     "ci95": {
+      "recall": [
+       0.8,
+       0.975609756097561
+      ],
+      "precision": [
+       1.0,
+       1.0
+      ],
+      "f1": [
+       0.888888888888889,
+       0.9876543209876543
+      ],
+      "f2": [
+       0.8333333333333334,
+       0.9803921568627451
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.0
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.0
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 39
+     }
+    },
+    "test_ood_generator": {
+     "tp": 41,
+     "fp": 1,
+     "fn": 4,
+     "fp_preserved": 1,
+     "fp_stage1": 0,
+     "n_letters": 71,
+     "n_complete": 37,
+     "n_omission_letters": 34,
+     "fp_complete": 1,
+     "fp_omission": 0,
+     "n_omitted": 45,
+     "n_omitted_covered": 45,
+     "n_units": 244,
+     "n_flags": 42,
+     "n_preserved_units": 199,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 30,
+     "complete_letters_no_flag": 36,
+     "n_unanswered": 0,
+     "recall": 0.9111111111111111,
+     "precision": 0.9761904761904762,
+     "f1": 0.9425287356321839,
+     "f2": 0.9234234234234234,
+     "fa_per_letter": 0.014084507042253521,
+     "fa_per_complete_letter": 0.02702702702702703,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.005025125628140704,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9111111111111111,
+     "omission_letters_all_caught_rate": 0.8823529411764706,
+     "complete_letters_no_flag_rate": 0.972972972972973,
+     "n_notes": 43,
+     "ci95": {
+      "recall": [
+       0.8268749999999999,
+       0.9787344858156027
+      ],
+      "precision": [
+       0.925,
+       1.0
+      ],
+      "f1": [
+       0.8915597171293871,
+       0.986310502283105
+      ],
+      "f2": [
+       0.8531722523132477,
+       0.9808612440191387
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.04413410886742748
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.08571428571428572
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 43
+     }
+    },
+    "test_ood_specialty": {
+     "tp": 32,
+     "fp": 0,
+     "fn": 2,
+     "fp_preserved": 0,
+     "fp_stage1": 0,
+     "n_letters": 66,
+     "n_complete": 40,
+     "n_omission_letters": 26,
+     "fp_complete": 0,
+     "fp_omission": 0,
+     "n_omitted": 34,
+     "n_omitted_covered": 34,
+     "n_units": 216,
+     "n_flags": 32,
+     "n_preserved_units": 182,
+     "n_stage1_fp_units": 0,
+     "omission_letters_all_caught": 24,
+     "complete_letters_no_flag": 40,
+     "n_unanswered": 0,
+     "recall": 0.9411764705882353,
+     "precision": 1.0,
+     "f1": 0.9696969696969697,
+     "f2": 0.9523809523809523,
+     "fa_per_letter": 0.0,
+     "fa_per_complete_letter": 0.0,
+     "fa_per_omission_letter": 0.0,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9411764705882353,
+     "omission_letters_all_caught_rate": 0.9230769230769231,
+     "complete_letters_no_flag_rate": 1.0,
+     "n_notes": 44,
+     "ci95": {
+      "recall": [
+       0.8529411764705882,
+       1.0
+      ],
+      "precision": [
+       1.0,
+       1.0
+      ],
+      "f1": [
+       0.9206349206349206,
+       1.0
+      ],
+      "f2": [
+       0.8787878787878789,
+       1.0
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.0
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.0
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 44
+     }
+    }
+   },
+   "e2e:bioclinicalbert": {
+    "all": {
+     "tp": 155,
+     "fp": 85,
+     "fn": 13,
+     "fp_preserved": 1,
+     "fp_stage1": 84,
+     "n_letters": 287,
+     "n_complete": 162,
+     "n_omission_letters": 125,
+     "fp_complete": 50,
+     "fp_omission": 35,
+     "n_omitted": 168,
+     "n_omitted_covered": 167,
+     "n_units": 1059,
+     "n_flags": 240,
+     "n_preserved_units": 774,
+     "n_stage1_fp_units": 118,
+     "omission_letters_all_caught": 112,
+     "complete_letters_no_flag": 118,
+     "n_unanswered": 0,
+     "recall": 0.9226190476190477,
+     "precision": 0.6458333333333334,
+     "f1": 0.7598039215686275,
+     "f2": 0.8497807017543859,
+     "fa_per_letter": 0.2961672473867596,
+     "fa_per_complete_letter": 0.30864197530864196,
+     "fa_per_omission_letter": 0.28,
+     "fa_rate_preserved_units": 0.0012919896640826874,
+     "stage1_coverage": 0.9940476190476191,
+     "recall_given_stage1": 0.9281437125748503,
+     "omission_letters_all_caught_rate": 0.896,
+     "complete_letters_no_flag_rate": 0.7283950617283951,
+     "n_notes": 175,
+     "ci95": {
+      "recall": [
+       0.8810600420780061,
+       0.96
+      ],
+      "precision": [
+       0.5836649659863946,
+       0.7167400964715713
+      ],
+      "f1": [
+       0.7115747085835393,
+       0.8098860398860398
+      ],
+      "f2": [
+       0.8095729463037779,
+       0.8860843478728265
+      ],
+      "fa_per_letter": [
+       0.2169405861836872,
+       0.37838072447447446
+      ],
+      "fa_per_complete_letter": [
+       0.22291224345364474,
+       0.3950617283950617
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 175
+     }
+    },
+    "test": {
+     "tp": 108,
+     "fp": 66,
+     "fn": 10,
+     "fp_preserved": 1,
+     "fp_stage1": 65,
+     "n_letters": 204,
+     "n_complete": 116,
+     "n_omission_letters": 88,
+     "fp_complete": 39,
+     "fp_omission": 27,
+     "n_omitted": 118,
+     "n_omitted_covered": 117,
+     "n_units": 763,
+     "n_flags": 174,
+     "n_preserved_units": 559,
+     "n_stage1_fp_units": 87,
+     "omission_letters_all_caught": 78,
+     "complete_letters_no_flag": 82,
+     "n_unanswered": 0,
+     "recall": 0.9152542372881356,
+     "precision": 0.6206896551724138,
+     "f1": 0.7397260273972602,
+     "f2": 0.8359133126934984,
+     "fa_per_letter": 0.3235294117647059,
+     "fa_per_complete_letter": 0.33620689655172414,
+     "fa_per_omission_letter": 0.3068181818181818,
+     "fa_rate_preserved_units": 0.0017889087656529517,
+     "stage1_coverage": 0.9915254237288136,
+     "recall_given_stage1": 0.9230769230769231,
+     "omission_letters_all_caught_rate": 0.8863636363636364,
+     "complete_letters_no_flag_rate": 0.7068965517241379,
+     "n_notes": 126,
+     "ci95": {
+      "recall": [
+       0.8606346713650987,
+       0.960945070251938
+      ],
+      "precision": [
+       0.5481885167789804,
+       0.7039473684210527
+      ],
+      "f1": [
+       0.6791138184245661,
+       0.8040575978075978
+      ],
+      "f2": [
+       0.7840205345501956,
+       0.8828250401284108
+      ],
+      "fa_per_letter": [
+       0.2281445256176103,
+       0.42860593512767403
+      ],
+      "fa_per_complete_letter": [
+       0.23727698483496878,
+       0.4444444444444444
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 126
+     }
+    },
+    "dev_train": {
+     "tp": 47,
+     "fp": 19,
+     "fn": 3,
+     "fp_preserved": 0,
+     "fp_stage1": 19,
+     "n_letters": 83,
+     "n_complete": 46,
+     "n_omission_letters": 37,
+     "fp_complete": 11,
+     "fp_omission": 8,
+     "n_omitted": 50,
+     "n_omitted_covered": 50,
+     "n_units": 296,
+     "n_flags": 66,
+     "n_preserved_units": 215,
+     "n_stage1_fp_units": 31,
+     "omission_letters_all_caught": 34,
+     "complete_letters_no_flag": 36,
+     "n_unanswered": 0,
+     "recall": 0.94,
+     "precision": 0.7121212121212122,
+     "f1": 0.810344827586207,
+     "f2": 0.8834586466165413,
+     "fa_per_letter": 0.2289156626506024,
+     "fa_per_complete_letter": 0.2391304347826087,
+     "fa_per_omission_letter": 0.21621621621621623,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.94,
+     "omission_letters_all_caught_rate": 0.918918918918919,
+     "complete_letters_no_flag_rate": 0.782608695652174,
+     "n_notes": 49,
+     "ci95": {
+      "recall": [
+       0.8703703703703703,
+       1.0
+      ],
+      "precision": [
+       0.5972222222222222,
+       0.840052631578947
+      ],
+      "f1": [
+       0.7272390572390572,
+       0.893214211939682
+      ],
+      "f2": [
+       0.8235294117647058,
+       0.9398533834586466
+      ],
+      "fa_per_letter": [
+       0.10588235294117647,
+       0.37977697408077143
+      ],
+      "fa_per_complete_letter": [
+       0.1111111111111111,
+       0.38636363636363635
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 49
+     }
+    },
+    "dev": {
+     "tp": 47,
+     "fp": 19,
+     "fn": 3,
+     "fp_preserved": 0,
+     "fp_stage1": 19,
+     "n_letters": 83,
+     "n_complete": 46,
+     "n_omission_letters": 37,
+     "fp_complete": 11,
+     "fp_omission": 8,
+     "n_omitted": 50,
+     "n_omitted_covered": 50,
+     "n_units": 296,
+     "n_flags": 66,
+     "n_preserved_units": 215,
+     "n_stage1_fp_units": 31,
+     "omission_letters_all_caught": 34,
+     "complete_letters_no_flag": 36,
+     "n_unanswered": 0,
+     "recall": 0.94,
+     "precision": 0.7121212121212122,
+     "f1": 0.810344827586207,
+     "f2": 0.8834586466165413,
+     "fa_per_letter": 0.2289156626506024,
+     "fa_per_complete_letter": 0.2391304347826087,
+     "fa_per_omission_letter": 0.21621621621621623,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.94,
+     "omission_letters_all_caught_rate": 0.918918918918919,
+     "complete_letters_no_flag_rate": 0.782608695652174,
+     "n_notes": 49,
+     "ci95": {
+      "recall": [
+       0.8703703703703703,
+       1.0
+      ],
+      "precision": [
+       0.5972222222222222,
+       0.840052631578947
+      ],
+      "f1": [
+       0.7272390572390572,
+       0.893214211939682
+      ],
+      "f2": [
+       0.8235294117647058,
+       0.9398533834586466
+      ],
+      "fa_per_letter": [
+       0.10588235294117647,
+       0.37977697408077143
+      ],
+      "fa_per_complete_letter": [
+       0.1111111111111111,
+       0.38636363636363635
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 49
+     }
+    },
+    "test_id": {
+     "tp": 36,
+     "fp": 6,
+     "fn": 3,
+     "fp_preserved": 0,
+     "fp_stage1": 6,
+     "n_letters": 67,
+     "n_complete": 39,
+     "n_omission_letters": 28,
+     "fp_complete": 4,
+     "fp_omission": 2,
+     "n_omitted": 39,
+     "n_omitted_covered": 39,
+     "n_units": 232,
+     "n_flags": 42,
+     "n_preserved_units": 180,
+     "n_stage1_fp_units": 13,
+     "omission_letters_all_caught": 25,
+     "complete_letters_no_flag": 36,
+     "n_unanswered": 0,
+     "recall": 0.9230769230769231,
+     "precision": 0.8571428571428571,
+     "f1": 0.888888888888889,
+     "f2": 0.9090909090909092,
+     "fa_per_letter": 0.08955223880597014,
+     "fa_per_complete_letter": 0.10256410256410256,
+     "fa_per_omission_letter": 0.07142857142857142,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9230769230769231,
+     "omission_letters_all_caught_rate": 0.8928571428571429,
+     "complete_letters_no_flag_rate": 0.9230769230769231,
+     "n_notes": 39,
+     "ci95": {
+      "recall": [
+       0.8292682926829268,
+       1.0
+      ],
+      "precision": [
+       0.6818181818181818,
+       1.0
+      ],
+      "f1": [
+       0.7816091954022988,
+       0.9722222222222222
+      ],
+      "f2": [
+       0.8275438731527094,
+       0.972972972972973
+      ],
+      "fa_per_letter": [
+       0.0,
+       0.23529411764705882
+      ],
+      "fa_per_complete_letter": [
+       0.0,
+       0.23076923076923078
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 39
+     }
+    },
+    "test_ood_generator": {
+     "tp": 41,
+     "fp": 25,
+     "fn": 4,
+     "fp_preserved": 1,
+     "fp_stage1": 24,
+     "n_letters": 71,
+     "n_complete": 37,
+     "n_omission_letters": 34,
+     "fp_complete": 13,
+     "fp_omission": 12,
+     "n_omitted": 45,
+     "n_omitted_covered": 45,
+     "n_units": 270,
+     "n_flags": 66,
+     "n_preserved_units": 198,
+     "n_stage1_fp_units": 27,
+     "omission_letters_all_caught": 30,
+     "complete_letters_no_flag": 25,
+     "n_unanswered": 0,
+     "recall": 0.9111111111111111,
+     "precision": 0.6212121212121212,
+     "f1": 0.7387387387387386,
+     "f2": 0.8333333333333334,
+     "fa_per_letter": 0.352112676056338,
+     "fa_per_complete_letter": 0.35135135135135137,
+     "fa_per_omission_letter": 0.35294117647058826,
+     "fa_rate_preserved_units": 0.005050505050505051,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.9111111111111111,
+     "omission_letters_all_caught_rate": 0.8823529411764706,
+     "complete_letters_no_flag_rate": 0.6756756756756757,
+     "n_notes": 43,
+     "ci95": {
+      "recall": [
+       0.8268749999999999,
+       0.9787344858156027
+      ],
+      "precision": [
+       0.517231693142193,
+       0.75
+      ],
+      "f1": [
+       0.648636136136136,
+       0.8318952802359879
+      ],
+      "f2": [
+       0.7539474995018928,
+       0.9049866860324375
+      ],
+      "fa_per_letter": [
+       0.19696969696969696,
+       0.5211267605633803
+      ],
+      "fa_per_complete_letter": [
+       0.1875,
+       0.5263157894736842
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 43
+     }
+    },
+    "test_ood_specialty": {
+     "tp": 31,
+     "fp": 35,
+     "fn": 3,
+     "fp_preserved": 0,
+     "fp_stage1": 35,
+     "n_letters": 66,
+     "n_complete": 40,
+     "n_omission_letters": 26,
+     "fp_complete": 22,
+     "fp_omission": 13,
+     "n_omitted": 34,
+     "n_omitted_covered": 33,
+     "n_units": 261,
+     "n_flags": 66,
+     "n_preserved_units": 181,
+     "n_stage1_fp_units": 47,
+     "omission_letters_all_caught": 23,
+     "complete_letters_no_flag": 21,
+     "n_unanswered": 0,
+     "recall": 0.9117647058823529,
+     "precision": 0.4696969696969697,
+     "f1": 0.6200000000000001,
+     "f2": 0.7673267326732672,
+     "fa_per_letter": 0.5303030303030303,
+     "fa_per_complete_letter": 0.55,
+     "fa_per_omission_letter": 0.5,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 0.9705882352941176,
+     "recall_given_stage1": 0.9393939393939394,
+     "omission_letters_all_caught_rate": 0.8846153846153846,
+     "complete_letters_no_flag_rate": 0.525,
+     "n_notes": 44,
+     "ci95": {
+      "recall": [
+       0.8055555555555556,
+       1.0
+      ],
+      "precision": [
+       0.36707805907172997,
+       0.582120646766169
+      ],
+      "f1": [
+       0.5121809415768577,
+       0.7256702720419534
+      ],
+      "f2": [
+       0.6593205574912891,
+       0.8547149122807016
+      ],
+      "fa_per_letter": [
+       0.3484848484848485,
+       0.7183208626760563
+      ],
+      "fa_per_complete_letter": [
+       0.3657350948509485,
+       0.75
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 44
+     }
+    }
+   },
+   "e2e:qwen2.5-1.5b_lora": {
+    "all": {
+     "tp": 148,
+     "fp": 52,
+     "fn": 20,
+     "fp_preserved": 1,
+     "fp_stage1": 51,
+     "n_letters": 287,
+     "n_complete": 162,
+     "n_omission_letters": 125,
+     "fp_complete": 29,
+     "fp_omission": 23,
+     "n_omitted": 168,
+     "n_omitted_covered": 160,
+     "n_units": 984,
+     "n_flags": 200,
+     "n_preserved_units": 756,
+     "n_stage1_fp_units": 68,
+     "omission_letters_all_caught": 106,
+     "complete_letters_no_flag": 135,
+     "n_unanswered": 0,
+     "recall": 0.8809523809523809,
+     "precision": 0.74,
+     "f1": 0.8043478260869565,
+     "f2": 0.8486238532110092,
+     "fa_per_letter": 0.18118466898954705,
+     "fa_per_complete_letter": 0.17901234567901234,
+     "fa_per_omission_letter": 0.184,
+     "fa_rate_preserved_units": 0.0013227513227513227,
+     "stage1_coverage": 0.9523809523809523,
+     "recall_given_stage1": 0.925,
+     "omission_letters_all_caught_rate": 0.848,
+     "complete_letters_no_flag_rate": 0.8333333333333334,
+     "n_notes": 175,
+     "ci95": {
+      "recall": [
+       0.8292644334671194,
+       0.9285819949281487
+      ],
+      "precision": [
+       0.6694316217937056,
+       0.818193593970796
+      ],
+      "f1": [
+       0.7519430527132877,
+       0.8571623731459797
+      ],
+      "f2": [
+       0.8021940516821062,
+       0.8928571428571428
+      ],
+      "fa_per_letter": [
+       0.11845135442696418,
+       0.25002118644067783
+      ],
+      "fa_per_complete_letter": [
+       0.11654664821188089,
+       0.24691543953592143
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 175
+     }
+    },
+    "test": {
+     "tp": 102,
+     "fp": 33,
+     "fn": 16,
+     "fp_preserved": 0,
+     "fp_stage1": 33,
+     "n_letters": 204,
+     "n_complete": 116,
+     "n_omission_letters": 88,
+     "fp_complete": 18,
+     "fp_omission": 15,
+     "n_omitted": 118,
+     "n_omitted_covered": 111,
+     "n_units": 698,
+     "n_flags": 135,
+     "n_preserved_units": 541,
+     "n_stage1_fp_units": 46,
+     "omission_letters_all_caught": 73,
+     "complete_letters_no_flag": 99,
+     "n_unanswered": 0,
+     "recall": 0.864406779661017,
+     "precision": 0.7555555555555555,
+     "f1": 0.8063241106719368,
+     "f2": 0.8401976935749588,
+     "fa_per_letter": 0.16176470588235295,
+     "fa_per_complete_letter": 0.15517241379310345,
+     "fa_per_omission_letter": 0.17045454545454544,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 0.940677966101695,
+     "recall_given_stage1": 0.918918918918919,
+     "omission_letters_all_caught_rate": 0.8295454545454546,
+     "complete_letters_no_flag_rate": 0.853448275862069,
+     "n_notes": 126,
+     "ci95": {
+      "recall": [
+       0.7983835597057158,
+       0.9230916030534351
+      ],
+      "precision": [
+       0.6758620689655173,
+       0.8403454302074812
+      ],
+      "f1": [
+       0.7424677309782608,
+       0.8627490512333966
+      ],
+      "f2": [
+       0.7779671717171718,
+       0.8908528797528434
+      ],
+      "fa_per_letter": [
+       0.09707565311195535,
+       0.23333756345177664
+      ],
+      "fa_per_complete_letter": [
+       0.09401709401709402,
+       0.22883092525701573
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 126
+     }
+    },
+    "dev_train": {
+     "tp": 46,
+     "fp": 19,
+     "fn": 4,
+     "fp_preserved": 1,
+     "fp_stage1": 18,
+     "n_letters": 83,
+     "n_complete": 46,
+     "n_omission_letters": 37,
+     "fp_complete": 11,
+     "fp_omission": 8,
+     "n_omitted": 50,
+     "n_omitted_covered": 49,
+     "n_units": 286,
+     "n_flags": 65,
+     "n_preserved_units": 215,
+     "n_stage1_fp_units": 22,
+     "omission_letters_all_caught": 33,
+     "complete_letters_no_flag": 36,
+     "n_unanswered": 0,
+     "recall": 0.92,
+     "precision": 0.7076923076923077,
+     "f1": 0.8,
+     "f2": 0.8679245283018869,
+     "fa_per_letter": 0.2289156626506024,
+     "fa_per_complete_letter": 0.2391304347826087,
+     "fa_per_omission_letter": 0.21621621621621623,
+     "fa_rate_preserved_units": 0.004651162790697674,
+     "stage1_coverage": 0.98,
+     "recall_given_stage1": 0.9387755102040817,
+     "omission_letters_all_caught_rate": 0.8918918918918919,
+     "complete_letters_no_flag_rate": 0.782608695652174,
+     "n_notes": 49,
+     "ci95": {
+      "recall": [
+       0.8431372549019608,
+       0.9807692307692307
+      ],
+      "precision": [
+       0.5797101449275363,
+       0.8490801886792452
+      ],
+      "f1": [
+       0.7014809970764735,
+       0.8947368421052632
+      ],
+      "f2": [
+       0.7885287427626138,
+       0.935114503816794
+      ],
+      "fa_per_letter": [
+       0.10221590909090911,
+       0.3793103448275862
+      ],
+      "fa_per_complete_letter": [
+       0.10869565217391304,
+       0.38636363636363635
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 49
+     }
+    },
+    "dev": {
+     "tp": 46,
+     "fp": 19,
+     "fn": 4,
+     "fp_preserved": 1,
+     "fp_stage1": 18,
+     "n_letters": 83,
+     "n_complete": 46,
+     "n_omission_letters": 37,
+     "fp_complete": 11,
+     "fp_omission": 8,
+     "n_omitted": 50,
+     "n_omitted_covered": 49,
+     "n_units": 286,
+     "n_flags": 65,
+     "n_preserved_units": 215,
+     "n_stage1_fp_units": 22,
+     "omission_letters_all_caught": 33,
+     "complete_letters_no_flag": 36,
+     "n_unanswered": 0,
+     "recall": 0.92,
+     "precision": 0.7076923076923077,
+     "f1": 0.8,
+     "f2": 0.8679245283018869,
+     "fa_per_letter": 0.2289156626506024,
+     "fa_per_complete_letter": 0.2391304347826087,
+     "fa_per_omission_letter": 0.21621621621621623,
+     "fa_rate_preserved_units": 0.004651162790697674,
+     "stage1_coverage": 0.98,
+     "recall_given_stage1": 0.9387755102040817,
+     "omission_letters_all_caught_rate": 0.8918918918918919,
+     "complete_letters_no_flag_rate": 0.782608695652174,
+     "n_notes": 49,
+     "ci95": {
+      "recall": [
+       0.8431372549019608,
+       0.9807692307692307
+      ],
+      "precision": [
+       0.5797101449275363,
+       0.8490801886792452
+      ],
+      "f1": [
+       0.7014809970764735,
+       0.8947368421052632
+      ],
+      "f2": [
+       0.7885287427626138,
+       0.935114503816794
+      ],
+      "fa_per_letter": [
+       0.10221590909090911,
+       0.3793103448275862
+      ],
+      "fa_per_complete_letter": [
+       0.10869565217391304,
+       0.38636363636363635
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 49
+     }
+    },
+    "test_id": {
+     "tp": 35,
+     "fp": 8,
+     "fn": 4,
+     "fp_preserved": 0,
+     "fp_stage1": 8,
+     "n_letters": 67,
+     "n_complete": 39,
+     "n_omission_letters": 28,
+     "fp_complete": 4,
+     "fp_omission": 4,
+     "n_omitted": 39,
+     "n_omitted_covered": 39,
+     "n_units": 227,
+     "n_flags": 43,
+     "n_preserved_units": 177,
+     "n_stage1_fp_units": 11,
+     "omission_letters_all_caught": 24,
+     "complete_letters_no_flag": 35,
+     "n_unanswered": 0,
+     "recall": 0.8974358974358975,
+     "precision": 0.813953488372093,
+     "f1": 0.8536585365853658,
+     "f2": 0.8793969849246231,
+     "fa_per_letter": 0.11940298507462686,
+     "fa_per_complete_letter": 0.10256410256410256,
+     "fa_per_omission_letter": 0.14285714285714285,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 1.0,
+     "recall_given_stage1": 0.8974358974358975,
+     "omission_letters_all_caught_rate": 0.8571428571428571,
+     "complete_letters_no_flag_rate": 0.8974358974358975,
+     "n_notes": 39,
+     "ci95": {
+      "recall": [
+       0.8,
+       0.975609756097561
+      ],
+      "precision": [
+       0.68,
+       0.9696969696969697
+      ],
+      "f1": [
+       0.7646893588896232,
+       0.9382996632996631
+      ],
+      "f2": [
+       0.8,
+       0.9500230061349693
+      ],
+      "fa_per_letter": [
+       0.015384615384615385,
+       0.2424350649350649
+      ],
+      "fa_per_complete_letter": [
+       0.02564102564102564,
+       0.20512820512820512
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 39
+     }
+    },
+    "test_ood_generator": {
+     "tp": 40,
+     "fp": 9,
+     "fn": 5,
+     "fp_preserved": 0,
+     "fp_stage1": 9,
+     "n_letters": 71,
+     "n_complete": 37,
+     "n_omission_letters": 34,
+     "fp_complete": 4,
+     "fp_omission": 5,
+     "n_omitted": 45,
+     "n_omitted_covered": 43,
+     "n_units": 249,
+     "n_flags": 49,
+     "n_preserved_units": 196,
+     "n_stage1_fp_units": 10,
+     "omission_letters_all_caught": 29,
+     "complete_letters_no_flag": 33,
+     "n_unanswered": 0,
+     "recall": 0.8888888888888888,
+     "precision": 0.8163265306122449,
+     "f1": 0.851063829787234,
+     "f2": 0.873362445414847,
+     "fa_per_letter": 0.1267605633802817,
+     "fa_per_complete_letter": 0.10810810810810811,
+     "fa_per_omission_letter": 0.14705882352941177,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 0.9555555555555556,
+     "recall_given_stage1": 0.9302325581395349,
+     "omission_letters_all_caught_rate": 0.8529411764705882,
+     "complete_letters_no_flag_rate": 0.8918918918918919,
+     "n_notes": 43,
+     "ci95": {
+      "recall": [
+       0.7954545454545454,
+       0.9729907539118064
+      ],
+      "precision": [
+       0.6884989754098361,
+       0.9487179487179487
+      ],
+      "f1": [
+       0.7578794072560041,
+       0.9333333333333333
+      ],
+      "f2": [
+       0.7875330687830688,
+       0.9449084911683335
+      ],
+      "fa_per_letter": [
+       0.02857142857142857,
+       0.24006060606060572
+      ],
+      "fa_per_complete_letter": [
+       0.02564102564102564,
+       0.2222222222222222
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 43
+     }
+    },
+    "test_ood_specialty": {
+     "tp": 27,
+     "fp": 16,
+     "fn": 7,
+     "fp_preserved": 0,
+     "fp_stage1": 16,
+     "n_letters": 66,
+     "n_complete": 40,
+     "n_omission_letters": 26,
+     "fp_complete": 10,
+     "fp_omission": 6,
+     "n_omitted": 34,
+     "n_omitted_covered": 29,
+     "n_units": 222,
+     "n_flags": 43,
+     "n_preserved_units": 168,
+     "n_stage1_fp_units": 25,
+     "omission_letters_all_caught": 20,
+     "complete_letters_no_flag": 31,
+     "n_unanswered": 0,
+     "recall": 0.7941176470588235,
+     "precision": 0.627906976744186,
+     "f1": 0.7012987012987012,
+     "f2": 0.7541899441340782,
+     "fa_per_letter": 0.24242424242424243,
+     "fa_per_complete_letter": 0.25,
+     "fa_per_omission_letter": 0.23076923076923078,
+     "fa_rate_preserved_units": 0.0,
+     "stage1_coverage": 0.8529411764705882,
+     "recall_given_stage1": 0.9310344827586207,
+     "omission_letters_all_caught_rate": 0.7692307692307693,
+     "complete_letters_no_flag_rate": 0.775,
+     "n_notes": 44,
+     "ci95": {
+      "recall": [
+       0.6333333333333333,
+       0.9333333333333333
+      ],
+      "precision": [
+       0.4814444444444444,
+       0.7948863636363636
+      ],
+      "f1": [
+       0.5609512195121951,
+       0.8333860759493669
+      ],
+      "f2": [
+       0.6097560975609756,
+       0.879832618025751
+      ],
+      "fa_per_letter": [
+       0.1111111111111111,
+       0.38893229166666643
+      ],
+      "fa_per_complete_letter": [
+       0.11627906976744186,
+       0.41025641025641024
+      ]
+     },
+     "bootstrap": {
+      "n": 2000,
+      "seed": 0,
+      "unit": "note",
+      "n_notes": 44
+     }
+    }
+   }
+  },
+  "paired": [
+   {
+    "a": "LLM judge, end-to-end bioclinicalbert",
+    "b": "LLM judge, oracle",
+    "subset": "test",
+    "stat": "recall",
+    "value_a": 0.9152542372881356,
+    "value_b": 0.9152542372881356,
+    "delta": 0.0,
+    "ci95": [
+     -0.025423728813559365,
+     0.02459016393442615
+    ],
+    "n_notes": 126,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   {
+    "a": "LLM judge, end-to-end qwen2.5-1.5b_lora",
+    "b": "LLM judge, oracle",
+    "subset": "test",
+    "stat": "recall",
+    "value_a": 0.864406779661017,
+    "value_b": 0.9152542372881356,
+    "delta": -0.05084745762711862,
+    "ci95": [
+     -0.09160464376590335,
+     -0.01666322314049583
+    ],
+    "n_notes": 126,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   {
+    "a": "LLM judge, oracle",
+    "b": "lexical, oracle",
+    "subset": "test",
+    "stat": "recall",
+    "value_a": 0.9152542372881356,
+    "value_b": 0.8813559322033898,
+    "delta": 0.03389830508474578,
+    "ci95": [
+     -0.03418803418803418,
+     0.10171159749099146
+    ],
+    "n_notes": 126,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   {
+    "a": "LLM judge, end-to-end bioclinicalbert",
+    "b": "LLM judge, oracle",
+    "subset": "test",
+    "stat": "fa_per_letter",
+    "value_a": 0.3235294117647059,
+    "value_b": 0.004901960784313725,
+    "delta": 0.3186274509803922,
+    "ci95": [
+     0.22328775353263483,
+     0.42347378606615055
+    ],
+    "n_notes": 126,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   {
+    "a": "LLM judge, end-to-end qwen2.5-1.5b_lora",
+    "b": "LLM judge, oracle",
+    "subset": "test",
+    "stat": "fa_per_letter",
+    "value_a": 0.16176470588235295,
+    "value_b": 0.004901960784313725,
+    "delta": 0.1568627450980392,
+    "ci95": [
+     0.09451566425299246,
+     0.22662316438260208
+    ],
+    "n_notes": 126,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   {
+    "a": "LLM judge, oracle",
+    "b": "lexical, oracle",
+    "subset": "test",
+    "stat": "fa_per_letter",
+    "value_a": 0.004901960784313725,
+    "value_b": 0.03431372549019608,
+    "delta": -0.029411764705882356,
+    "ci95": [
+     -0.06060606060606061,
+     -0.004672897196261683
+    ],
+    "n_notes": 126,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  ]
  },
  "error_analysis": {
   "matcher": "lexical",
@@ -6762,6 +9791,68 @@
     ]
    }
   },
-  "primary_matcher_rule": "chosen as the matcher with the higher F2 on the dev-split letters"
+  "primary_matcher_rule": "chosen as the matcher with the higher F2 on the dev-split letters",
+  "llm_judge": {
+   "n_missed_omissions_test": 10,
+   "n_false_alarms_test": 1,
+   "missed_omissions": [
+    {
+     "id": "llm|oracle|syn-cardiology-00173-omission|d5",
+     "letter_id": "syn-cardiology-00173-omission",
+     "writer": "gemma-4-26b-a4b",
+     "variant": "omission",
+     "recommendation": "Ibuprofen 600 mg every 8 hours started on admission.",
+     "gold": "OMITTED",
+     "cause": null
+    },
+    {
+     "id": "llm|oracle|syn-gastroenterology-00018-omission|c3",
+     "letter_id": "syn-gastroenterology-00018-omission",
+     "writer": "gemma-4-26b-a4b",
+     "variant": "omission",
+     "recommendation": "We recommend avoid all NSAIDs, including over-the-counter naproxen and ibuprofen, indefinitely.",
+     "gold": "OMITTED",
+     "cause": null
+    },
+    {
+     "id": "llm|oracle|syn-infectious_disease-00054-omission|c1",
+     "letter_id": "syn-infectious_disease-00054-omission",
+     "writer": "gpt-oss-120b",
+     "variant": "omission",
+     "recommendation": "The patient should receive no non-essential antibiotics for at least 3 months, and infectious diseases is to be contacted before any further course is started.",
+     "gold": "OMITTED",
+     "cause": null
+    },
+    {
+     "id": "llm|oracle|syn-nephrology-00074-omission|c1",
+     "letter_id": "syn-nephrology-00074-omission",
+     "writer": "gpt-oss-120b",
+     "variant": "omission",
+     "recommendation": "We will stop tramadol; scheduled acetaminophen up to 3 g/day for pain.",
+     "gold": "OMITTED",
+     "cause": null
+    },
+    {
+     "id": "llm|oracle|syn-pulmonology-00237-omission|c2",
+     "letter_id": "syn-pulmonology-00237-omission",
+     "writer": "gemma-4-26b-a4b",
+     "variant": "omission",
+     "recommendation": "Start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks.",
+     "gold": "OMITTED",
+     "cause": null
+    }
+   ],
+   "false_alarms": [
+    {
+     "id": "llm|oracle|syn-cardiology-00190-complete|d1",
+     "letter_id": "syn-cardiology-00190-complete",
+     "writer": "gemma-4-26b-a4b",
+     "variant": "complete",
+     "recommendation": "Ibuprofen 600 mg every 8 hours started on admission.",
+     "gold": "PRESERVED",
+     "cause": null
+    }
+   ]
+  }
  }
 }

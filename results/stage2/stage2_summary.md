@@ -6,9 +6,9 @@
 
 * **Lexical (token-set ratio)** with the gold recommendations: omission recall 0.88 [0.82, 0.94], precision 0.94, 0.03 [0.01, 0.07] false alarms per letter. End-to-end: BERT recall 0.88, 0.32 false alarms per letter; Qwen-LoRA recall 0.83, 0.17 false alarms per letter.
 * **Embedding (mpnet cosine)** with the gold recommendations: omission recall 0.79 [0.71, 0.86], precision 0.76, 0.14 [0.09, 0.20] false alarms per letter. End-to-end: BERT recall 0.78, 0.42 false alarms per letter; Qwen-LoRA recall 0.74, 0.27 false alarms per letter.
+* **LLM judge (Mistral-Small-3.2-24B)** with the gold recommendations: omission recall 0.92 [0.86, 0.96], precision 0.99, 0.00 [0.00, 0.02] false alarms per letter. End-to-end: BERT recall 0.92, 0.32 false alarms per letter; Qwen-LoRA recall 0.86, 0.16 false alarms per letter.
 * Lexical minus embedding matcher (oracle): Δ recall +0.09 [+0.02, +0.17] (paired, exploratory). The kept letters passed a lexical check, which favours lexical matching (section 6).
 * End-to-end cost (lexical matcher, vs gold recommendations): Stage 1 predicts most omitted items CRITICAL on these synthetic notes (coverage BERT 0.99, Qwen-LoRA 0.94), so little recall is lost, but its false-positive statements become false alarms — BERT: Δ recall +0.00 [+0.00, +0.00], Δ false alarms per letter +0.29 [+0.19, +0.40]; Qwen-LoRA: Δ recall -0.05 [-0.09, -0.02], Δ false alarms per letter +0.13 [+0.07, +0.20].
-* LLM judge (Mistral-Small-3.2-24B): smoke test only (5 dev letters, pipeline check, no accuracy estimate); the full run is pending (command in section 7).
 * All of this is on synthetic, LLM-written letters with labels by construction; it says little about real discharge letters (section 9).
 
 ## 1. Data
@@ -38,7 +38,7 @@
 * **(a) Matchers (no LLM):** best similarity between the recommendation (the consult-note statement) and the letter's sentences (Stage-1 segmenter; markdown removed; headers and fragments with < 4 word tokens skipped): rapidfuzz token-set ratio, and cosine similarity of `sentence-transformers/all-mpnet-base-v2` embeddings (CPU). OMITTED if below a threshold chosen on the **dev-split letters only** (oracle recommendations, max F2 for OMITTED; ties → fewer flags); the same thresholds are used end-to-end.
   * Lexical (token-set ratio): threshold **0.652** (dev: 266 pairs, 50 OMITTED; recall 0.94, precision 0.87, F2 0.93 — in-sample).
   * Embedding (mpnet cosine): threshold **0.680** (dev: 266 pairs, 50 OMITTED; recall 0.84, precision 0.74, F2 0.82 — in-sample).
-* **(b) LLM judge:** `mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit` (revision `2a1d5eabfc`, local MLX), prompt `omission_judge_v2` (SHA-256 `e47a67a0e2cafa02…`), greedy decoding, max 400 new tokens. One prompt per letter: the letter + the numbered recommendation list → JSON `{number: "PRESERVED"|"OMITTED"}`; an unparseable answer is not flagged. Status: **smoke test only** (5 letters); full run pending (0/516 prompts cached).
+* **(b) LLM judge:** `mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit` (revision `2a1d5eabfc`, local MLX), prompt `omission_judge_v2` (SHA-256 `e47a67a0e2cafa02…`), greedy decoding, max 400 new tokens. One prompt per letter: the letter + the numbered recommendation list → JSON `{number: "PRESERVED"|"OMITTED"}`; an unparseable answer is not flagged. Status: **full run complete**.
 * **(c) End-to-end:** the same detectors, but the recommendation list is the Stage-1 system's predicted CRITICAL statements (Bio_ClinicalBERT and Qwen2.5-1.5B + LoRA, seed 13, stored `pred`). An omission is caught only if the omitted item was predicted CRITICAL **and** flagged; every other flag is a false alarm (on a PRESERVED item, or on a predicted-CRITICAL statement that is not gold critical). Recall keeps the oracle denominator (all gold OMITTED pairs).
 
 ## 3. Results on the test-split notes (never trained on by Stage 1; thresholds from dev)
@@ -51,6 +51,9 @@
 | Embedding (mpnet cosine) | Oracle (gold recommendations) | 204 | 118 | 0.79 [0.71, 0.86] | 0.76 [0.68, 0.84] | 0.78 | 0.78 [0.71, 0.84] | 0.14 [0.09, 0.20] | 0.16 | 29 / — | — |
 | Embedding (mpnet cosine) | End-to-end, Bio_ClinicalBERT | 204 | 118 | 0.78 [0.70, 0.85] | 0.52 [0.44, 0.60] | 0.62 | 0.71 [0.64, 0.77] | 0.42 [0.31, 0.55] | 0.45 | 29 / 57 | 0.99 |
 | Embedding (mpnet cosine) | End-to-end, Qwen2.5-1.5B + LoRA | 204 | 118 | 0.74 [0.65, 0.82] | 0.61 [0.53, 0.70] | 0.67 | 0.71 [0.63, 0.78] | 0.27 [0.19, 0.35] | 0.28 | 27 / 28 | 0.94 |
+| LLM judge (Mistral-Small-3.2-24B) | Oracle (gold recommendations) | 204 | 118 | 0.92 [0.86, 0.96] | 0.99 [0.97, 1.00] | 0.95 | 0.93 [0.88, 0.97] | 0.00 [0.00, 0.02] | 0.01 | 1 / — | — |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Bio_ClinicalBERT | 204 | 118 | 0.92 [0.86, 0.96] | 0.62 [0.55, 0.70] | 0.74 | 0.84 [0.78, 0.88] | 0.32 [0.23, 0.43] | 0.34 | 1 / 65 | 0.99 |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Qwen2.5-1.5B + LoRA | 204 | 118 | 0.86 [0.80, 0.92] | 0.76 [0.68, 0.84] | 0.81 | 0.84 [0.78, 0.89] | 0.16 [0.10, 0.23] | 0.16 | 0 / 33 | 0.94 |
 
 ![Stage 2 recall and false alarms](figures/stage2_recall_false_alarms.png)
 
@@ -83,6 +86,14 @@ Oracle recommendations. *dev* letters chose the thresholds (in-sample for the ma
 | Embedding (mpnet cosine) | test (unseen archetypes) | 67 | 39 | 0.67 [0.53, 0.81] | 0.63 | 0.66 [0.53, 0.78] | 0.22 [0.10, 0.36] |
 | Embedding (mpnet cosine) | held-out writer | 71 | 45 | 0.87 [0.76, 0.95] | 0.85 | 0.86 [0.77, 0.94] | 0.10 [0.04, 0.17] |
 | Embedding (mpnet cosine) | held-out specialties | 66 | 34 | 0.82 [0.71, 0.94] | 0.80 | 0.82 [0.72, 0.91] | 0.11 [0.03, 0.20] |
+| LLM judge (Mistral-Small-3.2-24B) | all notes | 359 | 214 | 0.93 [0.89, 0.96] | 0.99 | 0.94 [0.91, 0.97] | 0.01 [0.00, 0.01] |
+| LLM judge (Mistral-Small-3.2-24B) | test splits (never trained on) | 204 | 118 | 0.92 [0.86, 0.96] | 0.99 | 0.93 [0.88, 0.97] | 0.00 [0.00, 0.02] |
+| LLM judge (Mistral-Small-3.2-24B) | dev + train | 155 | 96 | 0.95 [0.90, 0.99] | 0.99 | 0.96 [0.92, 0.99] | 0.01 [0.00, 0.02] |
+| LLM judge (Mistral-Small-3.2-24B) | dev | 83 | 50 | 0.94 [0.87, 1.00] | 0.98 | 0.95 [0.89, 1.00] | 0.01 [0.00, 0.04] |
+| LLM judge (Mistral-Small-3.2-24B) | train | 72 | 46 | 0.96 [0.89, 1.00] | 1.00 | 0.96 [0.91, 1.00] | 0.00 [0.00, 0.00] |
+| LLM judge (Mistral-Small-3.2-24B) | test (unseen archetypes) | 67 | 39 | 0.90 [0.80, 0.98] | 1.00 | 0.92 [0.83, 0.98] | 0.00 [0.00, 0.00] |
+| LLM judge (Mistral-Small-3.2-24B) | held-out writer | 71 | 45 | 0.91 [0.83, 0.98] | 0.98 | 0.92 [0.85, 0.98] | 0.01 [0.00, 0.04] |
+| LLM judge (Mistral-Small-3.2-24B) | held-out specialties | 66 | 34 | 0.94 [0.85, 1.00] | 1.00 | 0.95 [0.88, 1.00] | 0.00 [0.00, 0.00] |
 
 End-to-end by split group (train notes have no Stage-1 predictions, so *all* = dev + test notes and *dev + train* = dev; dev is in-sample for the matcher thresholds and for the Stage-1 thresholds):
 
@@ -100,6 +111,12 @@ End-to-end by split group (train notes have no Stage-1 predictions, so *all* = d
 | Embedding (mpnet cosine) | End-to-end, Qwen2.5-1.5B + LoRA | all (dev + test) | 287 | 168 | 0.76 [0.70, 0.83] | 0.60 | 0.72 [0.67, 0.78] | 0.29 [0.21, 0.39] | 0.95 |
 | Embedding (mpnet cosine) | End-to-end, Qwen2.5-1.5B + LoRA | test splits (never trained on) | 204 | 118 | 0.74 [0.65, 0.82] | 0.61 | 0.71 [0.63, 0.78] | 0.27 [0.19, 0.35] | 0.94 |
 | Embedding (mpnet cosine) | End-to-end, Qwen2.5-1.5B + LoRA | dev | 83 | 50 | 0.82 [0.69, 0.93] | 0.59 | 0.76 [0.65, 0.85] | 0.35 [0.18, 0.57] | 0.98 |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Bio_ClinicalBERT | all (dev + test) | 287 | 168 | 0.92 [0.88, 0.96] | 0.65 | 0.85 [0.81, 0.89] | 0.30 [0.22, 0.38] | 0.99 |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Bio_ClinicalBERT | test splits (never trained on) | 204 | 118 | 0.92 [0.86, 0.96] | 0.62 | 0.84 [0.78, 0.88] | 0.32 [0.23, 0.43] | 0.99 |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Bio_ClinicalBERT | dev | 83 | 50 | 0.94 [0.87, 1.00] | 0.71 | 0.88 [0.82, 0.94] | 0.23 [0.11, 0.38] | 1.00 |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Qwen2.5-1.5B + LoRA | all (dev + test) | 287 | 168 | 0.88 [0.83, 0.93] | 0.74 | 0.85 [0.80, 0.89] | 0.18 [0.12, 0.25] | 0.95 |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Qwen2.5-1.5B + LoRA | test splits (never trained on) | 204 | 118 | 0.86 [0.80, 0.92] | 0.76 | 0.84 [0.78, 0.89] | 0.16 [0.10, 0.23] | 0.94 |
+| LLM judge (Mistral-Small-3.2-24B) | End-to-end, Qwen2.5-1.5B + LoRA | dev | 83 | 50 | 0.92 [0.84, 0.98] | 0.71 | 0.87 [0.79, 0.94] | 0.23 [0.10, 0.38] | 0.98 |
 
 ## 5. Paired differences (exploratory, test-split notes, note-level paired bootstrap 95% CI)
 
@@ -116,6 +133,12 @@ End-to-end by split group (train notes have no Stage-1 predictions, so *all* = d
 | lexical, oracle − embedding, oracle | recall | 0.88 | 0.79 | 0.093 [0.017, 0.173] |
 | lexical, oracle − embedding, oracle | false alarms / letter | 0.03 | 0.14 | -0.108 [-0.168, -0.053] |
 | lexical, oracle − embedding, oracle | F2 | 0.89 | 0.78 | 0.109 [0.043, 0.179] |
+| LLM judge, end-to-end bioclinicalbert − LLM judge, oracle | recall | 0.92 | 0.92 | 0.000 [-0.025, 0.025] |
+| LLM judge, end-to-end qwen2.5-1.5b_lora − LLM judge, oracle | recall | 0.86 | 0.92 | -0.051 [-0.092, -0.017] |
+| LLM judge, oracle − lexical, oracle | recall | 0.92 | 0.88 | 0.034 [-0.034, 0.102] |
+| LLM judge, end-to-end bioclinicalbert − LLM judge, oracle | false alarms / letter | 0.32 | 0.00 | 0.319 [0.223, 0.423] |
+| LLM judge, end-to-end qwen2.5-1.5b_lora − LLM judge, oracle | false alarms / letter | 0.16 | 0.00 | 0.157 [0.095, 0.227] |
+| LLM judge, oracle − lexical, oracle | false alarms / letter | 0.00 | 0.03 | -0.029 [-0.061, -0.005] |
 
 ## 6. Sensitivity analyses (exploratory)
 
@@ -217,11 +240,7 @@ transformers warns that this tokenizer's pre-tokenizer regex is incorrect; with 
 
 Smoke-test numbers check the pipeline only; they are not an estimate of accuracy.
 
-**Full run pending** (0 of 516 unique prompts cached). Command (GPU; resumable — a restart skips the cached batches; the command re-evaluates everything at the end):
-
-```bash
-cd ~/ConsultTrace_final && PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PATH=/opt/homebrew/bin:$PATH .venv/bin/python -u -m consulttrace.stage2.run --llm full 2>&1 | tee -a results/stage2/llm_cache/judge_full_run.log
-```
+Full-run results are in the tables above (rows 'LLM judge').
 
 ## 8. Error analysis
 
@@ -260,6 +279,17 @@ Primary matcher for the examples: **Lexical (token-set ratio)** (chosen as the m
   * flag on a Stage-1 false positive (OTHER) — syn-hematology_oncology-00173-omission: "Discuss multidisciplinary tumor board review for potential neoadjuvant therapy." (score 0.45) — Unplanted recommendation-like sentence (tumor-board review, gold OTHER); absent from the letter — a false alarm by the labels, arguably a real omission.
 
 Most end-to-end false alarms come from Stage-1 false positives, mainly gold-OTHER statements. Some of these are unplanted, recommendation-like sentences of the consult note (return precautions, a tumor-board review) that the letter writer never saw: they count as false alarms under the construction labels, but a reader could call them real omissions. The end-to-end false-alarm rate therefore mixes Stage-1 errors with incomplete labels.
+
+**LLM judge** (oracle, test-split notes): 10 missed omissions, 1 false alarms; 5 of each at random (seed 0):
+
+| Error | Letter (writer) | Recommendation (consult note) | Cause |
+|---|---|---|---|
+| missed omission | syn-cardiology-00173-omission (gemma-4-26b-a4b) | Ibuprofen 600 mg every 8 hours started on admission. | (not reviewed) |
+| missed omission | syn-gastroenterology-00018-omission (gemma-4-26b-a4b) | We recommend avoid all NSAIDs, including over-the-counter naproxen and ibuprofen, indefinitely. | (not reviewed) |
+| missed omission | syn-infectious_disease-00054-omission (gpt-oss-120b) | The patient should receive no non-essential antibiotics for at least 3 months, and infectious diseases is to be contacted before any further course is started. | (not reviewed) |
+| missed omission | syn-nephrology-00074-omission (gpt-oss-120b) | We will stop tramadol; scheduled acetaminophen up to 3 g/day for pain. | (not reviewed) |
+| missed omission | syn-pulmonology-00237-omission (gemma-4-26b-a4b) | Start varenicline 0.5 mg daily for 3 days, 0.5 mg twice daily for 4 days, then 1 mg twice daily for 12 weeks. | (not reviewed) |
+| false alarm | syn-cardiology-00190-complete (gemma-4-26b-a4b) | Ibuprofen 600 mg every 8 hours started on admission. | (not reviewed) |
 
 ## 9. Limitations
 
