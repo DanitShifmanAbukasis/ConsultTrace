@@ -27,6 +27,13 @@ https://www.mtsamples.com; republishing them in a public repository is not addre
   | [`../data/real/annotation/adjudicated/adjudication_report_public.md`](../data/real/annotation/adjudicated/adjudication_report_public.md) | `data/real/annotation/adjudicated/adjudication_report.md` |
   | [`../data/real/annotation/guideline_issues_public.md`](../data/real/annotation/guideline_issues_public.md) | `data/real/annotation/{A,B}/batch_{1..4}_guideline_issues.md` |
 
+  *Known hash mismatch.* `SHA256SUMS_withheld` lists `results/error_analysis/error_analysis.md` with the SHA-256 of the
+  copy Danit edited for the midterm v3 package (2026-12-02/03: review identifiers and wording; [`run_log.md`](run_log.md)),
+  from which the committed public version was written (its notice quotes the same hash). The build machine kept the
+  earlier copy of 2026-11-29, so there `shasum -a 256 -c data/real/SHA256SUMS_withheld` fails for this one file (the
+  other eleven match) and `python -m consulttrace.real.public_versions --check` reports this public version and the hash
+  list as out of date. Both files are left as they are; only `public_versions` reads this original (no metric depends on it).
+
 * **Published unchanged, as short illustrations:** a few statements of four real dev notes on slides 7, 10 and 16 of the
   midterm talk (with a source line and link on each of those slides) and in two README figures
   (`visuals/example_real_note_before_after.png`, `visuals/example_input_output.png`), credited to MTSamples in the
@@ -57,8 +64,8 @@ https://www.mtsamples.com; republishing them in a public repository is not addre
   like v1 (synthetic text).
 * **Experiment D.** The unlabelled pool notes and statements, the teacher-labelled statement files and the teacher's raw
   replies hold MTSamples text and stay local. Public: `data/real/distill/pool_manifest.json` (filters, counts, note ids,
-  near-duplicate checks), and, once the teacher has run, `teacher_summary.json` and the teacher's text-free prediction
-  files.
+  near-duplicate checks), `teacher_summary.json` and the teacher's text-free prediction file and configuration
+  (`teacher/llama70b_zero_pool/pool.jsonl`, `config.json`).
 
 Whether the team may publish more of the MTSamples text is an open decision; until it is made, the rule above applies.
 

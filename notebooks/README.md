@@ -21,7 +21,7 @@ AI judge panel validated on 30 synthetic notes with known labels), the 80 real M
 (selection funnel, split, specialty group, setting), the two real label sets (AI-panel labels of real_dev, frozen; silver
 labels of all 80, the midterm reference) with the panel's agreement statistics and its confusion with silver, and the
 real-vs-synthetic comparison: class imbalance and look-alike mix, the EDA realism numbers (C2ST, timing cues, shortcut probe)
-and the data-v2 acceptance criteria (v1 baseline; the v2 verdict is pending). Inputs: `data/synthetic/v1/`,
+and the data-v2 acceptance criteria (v1 baseline and the second pilot; v2 rejected on C5, decision D43). Inputs: `data/synthetic/v1/`,
 `data/processed/synthetic_statements.jsonl`, `data/processed/dataset_summary.json`, `data/synthetic/panel_validation/final/`,
 `data/processed/real80_notes_meta.jsonl`, `data/processed/real_statements_silver_notext.jsonl`, `data/real/labels/`,
 `data/real/panel/dev/final/stats.json`, `data/real/mtsamples_stats.json`, `reports/eda/eda_stats.json`,

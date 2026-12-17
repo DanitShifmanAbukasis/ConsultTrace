@@ -78,7 +78,7 @@ subtitles longer than one line, text under 11 pt and main slides with more than 
 | 17 | 5 | "k of 3 registered hypotheses supported; m assumptions failed" (Hypotheses and assumptions: what held, what did not) | hypotheses supported or not; wrong assumptions; negative results | table: ★1–★3; synthetic → real; notes made real-like (v2: not met); T2 targeting; S; D (and BERT-D vs its teacher); real worked examples for Llama | primary, secondary (S, D, real-dev-shot pairs), variant choice, `acceptance.json`, midterm synthetic F2 |
 | 18 | 6 | research-question answer, e.g. "Answer: training helps, but prompted LLMs stay ahead" (Conclusion and specific future work) | conclusion, limits, lesson, specific future work | what we found / limitations · lesson (incl. "training data stays v1"; "do differently: pilot-test realism before generating the corpus") / future work (human labels on disputed statements, filter + verifier, restyled plans judged by C5, MIMIC-IV letters) | primary decisions, best system, `acceptance.json` |
 
-## Hidden backup slides (16 builders; paginated tables add slides)
+## Hidden backup slides (one builder per row; paginated tables add slides; count: see the build output)
 
 | Title | Content | Source |
 |---|---|---|
@@ -162,7 +162,8 @@ prediction folder is a member of the `lora` / `bert` ensemble (`configs/final_an
 
 Available and read: the showcase file, the panel statistics of the synthetic validation and of real dev, the batch-invariance
 logs, the data-v2 decision with its pilot history, the D pool manifest and the teacher summary, the exemplar leakage check,
-Stage 2 (with the full LLM-judge run), the midterm files. Still PENDING (42 placeholders in `slides/final/ConsultTrace_Final.pptx`):
+Stage 2 (with the full LLM-judge run), the midterm files. Still PENDING (the build lists every placeholder left in
+`slides/final/ConsultTrace_Final.pptx` and prints their number):
 
 1. `results/final/final_analysis.json` from the final run (not the dev dry run): every result slide and backup, the
    registered answer, the final variants, the ★3 model choice and ★3, BERT-D (D) and the real-dev-shot finding, seeds

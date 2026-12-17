@@ -16,7 +16,7 @@ reports/eda/cache/
 # raw MTSamples CSV: re-download (README §7) and check data/raw/mtsamples/SHA256SUMS
 data/raw/mtsamples/mtsamples.csv
 # full de-duplicated MTSamples corpus and the 198 screening candidates: rebuilt from the CSV by
-# `python -m consulttrace.real.mtsamples build --force` (same notes and ids; hashes of the originals: data/real/SHA256SUMS_corpus)
+# `python -m consulttrace.real.mtsamples build --corpus-only` (README §7; same notes and ids; hashes of the originals: data/real/SHA256SUMS_corpus)
 data/real/mtsamples_unique.jsonl
 data/real/candidates.jsonl
 # build outputs: slide renders (PNG per slide + PDF), the visual-abstract PPTX (scripts/render_slides.sh,

@@ -28,8 +28,9 @@ once, in an analysis registered in advance. The reference labels of the real not
 
 <!-- TODO(final): update this status note when the registered final analysis exists (results/final/final_analysis.json). -->
 > **Status (17 December 2026): final milestone in progress.** The data, the models, the registered analysis plan
-> (amendments 1–6) and the AI-panel labels of the 20 real_dev notes are done; tuning, ablation, cross-fit, distillation
-> and data-v2 jobs are still running. The 60 real_test notes receive their AI-panel labels only after every system is
+> (amendments 1–6) and the AI-panel labels of the 20 real_dev notes are done, and data v2 was rejected on its second
+> pilot (D43; v1 stays the training data, [§4.5](#45-synthetic-data-v2-tested-and-rejected)); tuning, ablation, cross-fit
+> and distillation jobs are still running. The 60 real_test notes receive their AI-panel labels only after every system is
 > frozen; the registered final analysis then scores them once. Until then the result blocks of this README show the
 > **DEV DRY RUN** of that analysis (in-sample on real_dev, labelled as such in every block) or a "pending" line that names
 > the command producing the missing result.
@@ -60,7 +61,7 @@ and the output (the action-item list for the discharge letter). Reading guide: [
 | read the registered analysis plan | [`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml) (amendments 1–6), [`logs/preregistration.log`](logs/preregistration.log), [`docs/research_protocol_v2_1.md`](docs/research_protocol_v2_1.md) |
 | see how the reference labels were made | [`docs/panel_protocol.md`](docs/panel_protocol.md), [`prompts/panel/`](prompts/panel/), [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md) (v1.2.1) |
 | run the notebooks | [`notebooks/README.md`](notebooks/README.md): `01_data_exploration`, `02_baseline` (`03_experiments` follows the final analysis) |
-| know why a decision was taken, and what failed | [`docs/decisions_log.md`](docs/decisions_log.md) (D1–D42), [`docs/run_log.md`](docs/run_log.md) |
+| know why a decision was taken, and what failed | [`docs/decisions_log.md`](docs/decisions_log.md) (D1–D44), [`docs/run_log.md`](docs/run_log.md) |
 | see the previous work (14 papers compared) | [`docs/literature_review.md`](docs/literature_review.md), [`docs/literature_table.csv`](docs/literature_table.csv) |
 | find a data file, or rebuild the withheld MTSamples files | [`data/README.md`](data/README.md), [§4.8](#48-access-rebuild-and-folder-map) |
 | read every prompt behind the data, labels and results | [`prompts/README.md`](prompts/README.md) |
@@ -305,11 +306,17 @@ family that wrote the knowledge base, so not independent of the data —
 | AI-panel check (final milestone) | five AI judges labelled 30 synthetic notes blind: CRITICAL recall 0.990, precision 0.915 against the dataset labels ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)) |
 | Human verification | not done: the planned human read was replaced by the AI panel (D37, approved by the instructor, D41) |
 
-**Limitations of the synthetic data.** They are easy to tell from real notes: a TF-IDF classifier separates synthetic from
+**Limitations of the synthetic data.** They are easy to tell from real notes. In the midterm EDA — all 1,779 kept v1 notes
+(every split) against the 80 real notes, or against real dev with silver labels where labels are needed
+([`reports/eda/eda_stats.json`](reports/eda/eda_stats.json), key findings; EDA report:
+[`reports/eda/EDA_report_public.html`](reports/eda/EDA_report_public.html)) — a TF-IDF classifier separates synthetic from
 real notes with AUC 1.00 (plan-section statements 0.96); synthetic notes are shorter (median 361 vs 568 words), have far
-fewer in-hospital plans per action item (0.43 vs 2.11 on real dev) and carry explicit timing cues more often (23% of
-CRITICAL statements vs 11% on real dev) ([`reports/eda/eda_stats.json`](reports/eda/eda_stats.json), key findings; EDA
-report: [`reports/eda/EDA_report_public.html`](reports/eda/EDA_report_public.html)). This gap motivated data v2
+fewer in-hospital plans per action item (0.43, audit retypes included, vs 2.11 on real dev) and carry explicit timing cues
+more often (23% of CRITICAL statements vs 11% on real dev). The data-v2 acceptance check measures the same gaps on another
+basis — v1's kept train + dev notes, planted in-hospital plans only, and real_dev + the unlabelled pool for the lengths —
+so its v1 values differ: 24.8% cues, 0.30 planted in-hospital plans per CRITICAL, median 359 vs 504 words
+([§6.10](#610-improvement-cycles); both bases side by side in
+[`data/synthetic/v2/acceptance_v1_baseline.md`](data/synthetic/v2/acceptance_v1_baseline.md)). This gap motivated data v2
 ([§4.5](#45-synthetic-data-v2-tested-and-rejected)). About 7% of dev/test knowledge-base facts also occur in train (the splits are
 archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 
@@ -340,7 +347,7 @@ archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 | Asset | Licence / terms |
 |---|---|
 | Code in this repository | **MIT** ([`LICENSE`](LICENSE); decided by both members, D40) |
-| Synthetic notes, letters and their labels (`data/synthetic/`, `data/processed/synthetic_statements.jsonl`) | **CC BY-NC 4.0** ([`data/synthetic/LICENSE`](data/synthetic/LICENSE); D44): reuse with attribution, non-commercial. Written by the open-weight models below from a knowledge base drafted by Claude Opus 5.5; Anthropic's terms assign outputs to the user, but its Usage Policy restricts using outputs to train AI models without prior authorization — whether that covers this indirect use is an open question for the team |
+| Synthetic notes, letters and their labels (`data/synthetic/` and the statement files derived from it, `data/processed/synthetic_statements*.jsonl`) | **CC BY-NC 4.0** ([`data/synthetic/LICENSE`](data/synthetic/LICENSE); D44): reuse with attribution, non-commercial. Written by the open-weight models below from a knowledge base drafted by Claude Opus 5.5; Anthropic's terms assign outputs to the user, but its Usage Policy restricts using outputs to train AI models without prior authorization — the non-commercial licence is the cautious choice for this indirect use (D44) |
 | MTSamples (`data/raw/mtsamples/`, `data/real/`) | public sample transcriptions: the site lets users "print, share, or link to these sample reports for educational purposes", with credit and a link to https://www.mtsamples.com (Internet Archive capture of 2026-10-30, checked 2026-12-01). Republishing them, or using them as a dataset, is not addressed, so the note text is **not committed**; text-free ids, labels, hashes and rebuild scripts are. Hugging Face mirror tagged apache-2.0 by its uploader (an uploader's label, not the site's) |
 | AI-panel labels, votes and statistics (`data/real/labels/real80_panel_dev*.jsonl`, `data/real/panel/*/final/`, `data/synthetic/panel_validation/`) | outputs of GitHub Copilot sub-agents running an Anthropic Claude model (amendment 4); the terms of GitHub Copilot and of the underlying model apply; published as ids, labels, votes and statistics only (no MTSamples text) |
 | Gemma-4-26B-A4B (generator, auditor) | apache-2.0 on the model card, which links the Gemma 4 licence |
@@ -356,7 +363,9 @@ archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 file that holds MTSamples text (the 80 notes, their statements, the panel packets, rounds and transcripts of the real
 notes, the data-v2 style-exemplar excerpts and the unlabelled pool), listed with SHA-256 in
 [`data/real/SHA256SUMS_excluded`](data/real/SHA256SUMS_excluded) and [`data/real/SHA256SUMS_withheld`](data/real/SHA256SUMS_withheld).
-Reports that quote real notes are published as public versions with the quotations withheld. Real-note excerpts in this
+Reports that quote real notes are published as public versions with the quotations withheld. One listed hash, of the
+original error analysis, is that of the team's edited copy, not of the build machine's earlier copy
+([`docs/publication_notes.md`](docs/publication_notes.md) §1). Real-note excerpts in this
 README are short, from real_dev notes only, and credited to MTSamples.com.
 
 ### 4.4 Reference labels of the real notes: the AI judge panel
@@ -401,12 +410,11 @@ two-person team, so an **AI judge panel** labels every statement of the 80 real 
 **Deliberation example** (dev statement `mts-4182#79`, assessment and plan; MTSamples.com): round 0: 2 CRITICAL – 3 INPATIENT_PLAN; round 1: 2 CRITICAL – 3 INPATIENT_PLAN; round 2: 3 CRITICAL – 2 INPATIENT_PLAN; round 3: 5 CRITICAL → CRITICAL/FOLLOW_UP_VISIT (panel:consensus_r3). The round-0 majority was INPATIENT_PLAN and the midterm silver label INPATIENT_PLAN: the minority view won by argument. Votes and condensed arguments by role: [`results/final/showcase/panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json).
 <!-- results:panel:end -->
 
-![AI panel on the 30 synthetic validation notes: round-0 agreement, how labels were decided, and CRITICAL recall and precision of the panel and of each judge against the labels known by construction](visuals/result_figures/fig_panel.png)
+![AI panel: round-0 agreement and how the labels were decided (synthetic validation and real_dev), and CRITICAL recall and precision of the panel and of each judge against the labels known by construction of the 30 synthetic notes](visuals/result_figures/fig_panel.png)
 
-*AI panel validation (synthetic notes): round-0 agreement of the five judges, how the final labels were decided, and CRITICAL
-recall and precision against the labels known by construction. Figure: `python -m consulttrace.report.final_figures`.*
-<!-- TODO(final): re-run consulttrace.report.final_figures — fig_panel.png predates the frozen real_dev panel statistics and
-will then show the dev (and test) phases too. -->
+*AI panel: round-0 agreement of the five judges and how the final labels were decided, on the 30 synthetic validation notes
+and the 20 real_dev notes (real_test after the systems freeze), and CRITICAL recall and precision against the labels known
+by construction of the synthetic notes. Figure: `python -m consulttrace.report.final_figures`.*
 
 **Limits of AI-panel labels:** all five judges share one base model, so their errors are correlated and unanimity overstates
 certainty; there is no human ground truth for the real notes; the silver labels came from the same model family, so
@@ -512,7 +520,7 @@ in that note). The action-item list is the set of statements decided `CRITICAL`;
 | Loss | class-weighted cross-entropy (positive weight = negatives / positives) | next-token loss on the yes/no answer | log loss |
 | Stopping and checkpoint selection | fixed 3 epochs; the epoch with the best synthetic-dev PR-AUC | fixed 1 epoch; the final adapter; validation loss on 800 synthetic-dev statements | C by synthetic-dev PR-AUC |
 | Seeds | 13, 14, 15 (the registered systems are their seed ensemble) | 13, 14, 15 (seed ensemble) | — |
-| Hardware, time | Apple M5 Max (128 GB unified memory), PyTorch MPS; 31–60 min per run on the shared GPU (`minutes` in the final-milestone experiment logs) | the same machine, MLX; ≈ 30 min of training (`train_minutes`); scoring every split ≈ 15 min in bf16, ≈ 33 min in float32 (`score_minutes`) | CPU |
+| Hardware, time | Apple M5 Max (128 GB unified memory), PyTorch MPS; 26–60 min per run (training and scoring every split) on the shared GPU: `minutes` in [`results/experiment_logs/`](results/experiment_logs/) of the midterm seeds 14–15 and of the final-milestone runs T1, T2 and L-with (seeds 13–15) and L-without (seed 13); the midterm seed-13 log records no time | the same machine, MLX; ≈ 30 min of training (`train_minutes`); scoring every split ≈ 15 min in bf16, ≈ 33 min in float32 (`score_minutes`) | CPU |
 
 Logs, thresholds and training curves: [`results/experiment_logs/`](results/experiment_logs/) and
 `results/predictions/<system>/config.json`.
@@ -526,7 +534,7 @@ Logs, thresholds and training curves: [`results/experiment_logs/`](results/exper
 | BERT-T2 | loss weight 3 on planted `INPATIENT_PLAN` and `DONE_INPATIENT` look-alikes (the main real-dev error type) | v1 |
 | LoRA-T1 | 2 epochs | v1, 2,002 iterations (seed 13) |
 | LoRA-T2 | planted `INPATIENT_PLAN` and `DONE_INPATIENT` look-alikes oversampled 3× | 20,546 examples, 1,285 iterations (seed 13) |
-| v2 (BERT, LoRA) | data v2 with the v1 configuration — only if v2 is accepted | — |
+| v2 (BERT, LoRA) | data v2 with the v1 configuration — not run: v2 was rejected on its second pilot (D43) | — |
 | L-without / L-with (P3) | *without*: every planted look-alike removed; *with*: as many random non-planted negatives removed (seed 2026), so size and prior match | BERT: 32,276 statements, 3,746 CRITICAL (11.6%) in both arms; LoRA: equal realized examples (10,881, 681 iterations for seed 13) |
 | R1 / R2 | *R1*: without the 288 positives relabelled by rule A1 (D18); *R2*: without 288 random positives, stratified by subtype | 37,121 statements, 3,458 CRITICAL in both |
 | S (cross-fit) | + the real_dev notes of one fold with their panel labels (2 folds of 10 notes); threshold on the other fold | v1 + 603 or 653 real statements |
@@ -633,6 +641,9 @@ export PYTHONPATH=src
   | 2026-12-17 13:12:35 — real_dev panel labels frozen | before any threshold or choice used them |
   | 2026-12-17 13:23:50 — amendment 5 | experiment D (distillation), scope of R and of LoRA scoring |
   | 2026-12-17 15:44:31 — amendment 6 | data-v2 revision 1 (prompt `note_v5`) after the first pilot failed one criterion |
+  | 2026-12-17 16:27:15 — amendment 6 corrected | the pilot-1 numbers now quoted from the committed post-audit acceptance file (the registration had quoted the provisional pre-audit check); decision unchanged |
+  | 2026-12-17 16:27:37 — log correction | the 16:27:15 entry wrongly said "still before any pilot-2 note": 64 of the 96 pilot-2 notes existed (generation from 16:00:38), but no pilot-2 validation, audit or acceptance result |
+  | 2026-12-17 17:09:42 — data-v2 decision (D43) | v2 rejected on its second pilot under the registered pilot rule (C5 failed); v1 enters the systems freeze |
 
 * **Test lock.** `evaluate`, `compare` and the final runner refuse any real_test metric except the midterm verification
   (silver labels, prediction files identical to [`results/midterm_test_manifest.json`](results/midterm_test_manifest.json))
@@ -640,12 +651,14 @@ export PYTHONPATH=src
   ([`src/consulttrace/eval/test_lock.py`](src/consulttrace/eval/test_lock.py)); every allowed read is appended to
   `logs/test_label_reads.jsonl` (created at the first allowed read).
 * **Disclosed reuse of the test notes.** The 60 real_test notes were already scored against silver labels at the midterm
-  (first use, closed at the git tag `midterm-v1`); the final analysis is their second, disclosed use. The labelling
-  conventions (guidelines v1.2, incl. rule A1) were written from the annotators' reports on all 80 notes, test notes
-  included, and carried into the synthetic training labels (D22). No direct train–test record overlap exists (real notes
-  are never trained on; synthetic splits are archetype-disjoint). Since the midterm no real_test label or prediction has
-  been read; the test-note text was used only by the automated near-duplicate checks of the data-v2 exemplar pool and the
-  unlabelled pool (amendment 5). The results are confirmatory only for the three registered primaries.
+  (first use, closed at the git tag `midterm-v1`, which is in the team's local history before the first push, not in
+  this repository: [`docs/publication_notes.md`](docs/publication_notes.md) §4); the final analysis is their second,
+  disclosed use. The labelling conventions (guidelines v1.2, incl. rule A1) were written from the annotators' reports on
+  all 80 notes, test notes included, and carried into the synthetic training labels (D22). No direct train–test record
+  overlap exists (real notes are never trained on; synthetic splits are archetype-disjoint). Since the midterm no real_test
+  label or prediction has been read; the test-note text was used only by the automated near-duplicate checks of the
+  data-v2 exemplar pool and the unlabelled pool (amendment 5). The results are confirmatory only for the three registered
+  primaries.
 
 ## 6. Results, interpretation and improvement
 
@@ -903,8 +916,9 @@ final results):
   shortcut (§4.1); drugs started in hospital but written inside a medication list or a story are missed (rule A1); advice
   told as narrative, hedge or pending result is missed by the untrained twin. Synthetic-dev examples of each, with the
   models' scores: [§6.11](#611-concrete-examples).
-* *What did not work on dev.* The first data-v2 pilot did not make plan sections more realistic (criterion C5,
-  [§6.10](#610-improvement-cycles)).
+* *What did not work on dev.* Neither data-v2 pilot made the plan sections realistic enough (criterion C5: the
+  plan-section classifier's AUC did not fall in pilot 1 and fell by 0.012 in pilot 2, short of the required 0.02), so v2
+  was rejected and v1 stays the training data ([§6.10](#610-improvement-cycles)).
 
 **Hypotheses and assumptions: what held and what did not.**
 <!-- TODO(final): table of P1-P3, synthetic -> real transfer, data v2 (accepted / rejected), targeted tuning (T2), S and D —
@@ -917,8 +931,15 @@ calibrate the AI panel; more real in-hospital-plan look-alikes; class-balanced e
 
 ### 6.10 Improvement cycles
 
-Five cycles of evidence → change → re-measurement, each recorded in the decisions log and, from the final milestone on,
-registered before its data existed.
+Six cycles of evidence → change → re-measurement (the six of slide 9 of the final talk), each recorded in the decisions log
+and, from the final milestone on, registered before its data existed:
+
+1. **Labels:** silver → a validated five-judge AI panel (D37).
+2. **Training data:** v1 → v2, judged by six pre-registered criteria; two pilots, rejected (D42, D43).
+3. **Tuning:** a pre-declared grid aimed at the main error; the final variant chosen on real_dev (amendment 2).
+4. **Scoring bug:** batch-dependent bf16 LoRA scores → float32 re-scoring (registered bug fix 1).
+5. **Ablation design:** the unmatched midterm look-alike ablation → size- and prior-matched arms with three seeds (P3).
+6. **Real-data gap:** distillation D — the prompted Llama-3.3-70B labels unlabelled real consults for a BERT student (D39).
 
 **1. Labels: silver → AI panel.** *Evidence:* the midterm's silver labels came from two runs of one LLM plus an LLM
 adjudicator (κ 0.96, a self-consistency measure), and about 4,150 human labels were not feasible. *Change:* a five-judge
@@ -952,18 +973,26 @@ C5 compares v1 and v2 at the same size (pilot: the pilot's number of notes), so 
 * **Decision (registered pilot rule): REJECTED on pilot 2** — 5 of 6 criteria met, failed C5; generation stopped; v1 enters the systems freeze; v2 is reported as a tested, rejected improvement cycle. No v2 note trains any model ([`data/synthetic/v2/acceptance.json`](data/synthetic/v2/acceptance.json); decisions log D43).
 <!-- results:v2:end -->
 
+*Basis of the table:* the v1 column uses v1's kept train + dev notes (the splits v2 would replace) and, for C3, planted
+in-hospital plans only; the real reference is real_dev (silver labels) for C1–C3 and real_dev + the unlabelled pool for
+C4–C5. The EDA numbers of §4.1 (all 1,779 kept notes, all in-hospital plans, the 80 real notes) therefore differ; C6's
+threshold, 7.7%, is v1's audit disagreement over all splits (7.4% on train + dev). Both bases side by side:
+[`data/synthetic/v2/acceptance_v1_baseline.md`](data/synthetic/v2/acceptance_v1_baseline.md) ("Sanity check against the
+midterm EDA").
+
 The first pilot fixed the cue rates, the in-hospital-plan ratio, the length and the audit disagreement, but not the realism
 of the plan sections (C5). A classifier diagnostic on real_dev and pool plan statements (never real_test) showed why: real
 plans are dictated prose in the first person, with pronouns and complete sentences, while the generators wrote terse
 orders, partly because prompt `note_v4` asked for "terse dictated phrasing" (amendment 6,
-[`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml); D42). Revision 1 (`note_v5`) asks for the
-consultant's dictated voice and changes nothing else; if the second pilot fails any criterion, v2 is rejected and v1 enters
-the freeze.
+[`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml); D42). Revision 1 (`note_v5`) asked for the
+consultant's dictated voice and changed nothing else. The second pilot again met C1–C4 and C6 but not C5 (the AUC fell by
+0.012, short of 0.02), so v2 was rejected under the registered rule and v1 entered the freeze (D43).
 
-![Data v2 acceptance criteria C1–C4: data v1, data v2 and the real reference, with the pre-registered thresholds](visuals/result_figures/fig_v2_cues.png)
+![Data v2 acceptance criteria C1–C4: data v1, the second v2 pilot and the real reference, with the pre-registered thresholds](visuals/result_figures/fig_v2_cues.png)
 
-*Criteria C1–C4 for data v1, data v2 (pending until the full v2 exists) and the real reference (real_dev + unlabelled pool);
-dashed: the pre-registered thresholds. Figure: `python -m consulttrace.report.final_figures`.*
+*Criteria C1–C4 for data v1 (kept train + dev notes), data v2 and the real reference (real_dev, silver labels, for C1–C3;
+real_dev + unlabelled pool for C4); dashed: the pre-registered thresholds. The bars labelled "v2 pilot" are the values of
+the second 96-note pilot (prompt `note_v5`): no full v2 exists. Figure: `python -m consulttrace.report.final_figures`.*
 
 **3. Tuning aimed at the main error.** *Evidence:* in-hospital plans dominate the real-dev false alarms. *Change:* a small,
 pre-declared grid (BERT-T1 label smoothing, BERT-T2 up-weighted in-hospital look-alikes, LoRA-T1 2 epochs, LoRA-T2
@@ -994,10 +1023,18 @@ class-matched (37,409 vs 32,276 training statements; 10.0% vs 11.6% positives) a
 source. *Change:* the registered P3 removes look-alikes against an equal number of random negatives, so both arms have the
 same size and prior, with three seeds each (amendment 2; [§5.1](#51-training)). *Re-measurement:* P3 in [§6.2](#62-the-registered-primary-comparisons).
 
-**Two further experiments on the synthetic-to-real gap** (secondary, exploratory): **S** adds the real_dev notes of one
-fold, with their panel labels, to training and scores the other fold (2-fold cross-fit), and **D** adds the unlabelled real
-consults with Llama-3.3-70B pseudo-labels (§4.6). Both are compared with their v1 version and with Llama-3.3-70B in
+**6. The gap to the prompted LLM: distillation D.** *Evidence:* on real_dev the trained ensembles trail the zero-shot
+Llama-3.3-70B in F2 (dev dry run, [§6.1](#61-every-system-on-the-evaluation-split)), which D39 attributes mainly to the
+synthetic-to-real gap, while unlabelled real consults are available. *Change:* Llama-3.3-70B with the registered zero-shot
+prompt labelled the 5,867 statements of the 113 unlabelled pool notes (67 CRITICAL;
+[`data/real/distill/teacher_summary.json`](data/real/distill/teacher_summary.json)), and a BERT student (v1 configuration,
+seeds 13–15) trains on synthetic v1 + these pseudo-labels (amendment 5, exploratory;
+[§4.6](#46-unlabelled-mtsamples-pool-experiment-d)). *Re-measurement:* BERT-D vs BERT, vs its teacher and vs S in
 [§6.3](#63-secondary-comparisons-final-variants-and-label-agreement).
+
+**A further experiment on the synthetic-to-real gap** (secondary, exploratory): **S** adds the real_dev notes of one fold,
+with their panel labels, to training and scores the other fold (2-fold cross-fit); it is compared with its v1 version and
+with Llama-3.3-70B in [§6.3](#63-secondary-comparisons-final-variants-and-label-agreement).
 
 ### 6.11 Concrete examples
 
@@ -1035,6 +1072,12 @@ once stopped); both models keep them apart. Item `c2` shows generation noise tha
 was written "s-4 weeks", yet `checks.facts_kept` is true for this note. Item `d4`, an in-hospital order without a timing
 word, is the kind of look-alike both models flag, the same confusion that dominates the real-dev false alarms
 ([§6.4](#64-per-class-analysis-false-alarms-and-misses)).
+
+![A synthetic dev note: the scenario fixed by the sampler and where each item landed in the generated note — one drug, furosemide, under four labels](visuals/example_synthetic_note.png)
+
+*Same drug, four labels: synthetic dev note `syn-cardiology-00022` (cardiology, written by Gemma-4-26B-A4B; 308 words, 19
+statements). Left, the scenario: the action item (furosemide increased) and three look-alikes on the same drug (in-hospital
+plan, done in hospital, history); right, the sentences the LLM wrote, with their labels. Midterm figure; synthetic text.*
 
 **Real notes** (MTSamples, https://www.mtsamples.com; shared for educational purposes; real_dev notes only):
 
@@ -1093,7 +1136,8 @@ export PYTHONPATH=src
 
 ```bash
 bash scripts/download_models.sh            # MLX LLMs + Bio_ClinicalBERT (~180 GB); pinned revisions: configs/model_revisions.yaml
-hf download harishnair04/mtsamples --repo-type dataset --local-dir data/raw/mtsamples
+.venv/bin/hf download harishnair04/mtsamples --repo-type dataset --revision 139c3fb2d00cd390766b15ff905f88dd40e0faee \
+    --local-dir data/raw/mtsamples          # the dataset commit whose mtsamples.csv has the SHA-256 in SHA256SUMS
 (cd data/raw/mtsamples && shasum -a 256 -c SHA256SUMS)
 .venv/bin/python -m consulttrace.real.mtsamples build --corpus-only     # the uncommitted corpus files (check data/real/SHA256SUMS_corpus)
 # the 80 annotated notes are frozen (the scripts refuse to overwrite without --force); chain and validation of every step:
@@ -1237,12 +1281,13 @@ Git-ignored and rebuilt on demand: `build/` (renders, smoke runs), `results/chec
 
 | Member | Responsibilities in the completion plan (confirmed for v1 on 2026-11-30; `configs/midterm_plan.yaml`) | Contributions (midterm) |
 |---|---|---|
-| Danit Shifman Abukasis | blind human check of the real labels; ablations; synthetic data v2; Stage 2 (omission detection) | co-author of the approved proposal; requested and reviewed the midterm revision and the publication clean-up (decisions D31–D36) |
-| David Levin | dev gold labels; model fixes (tuning); systems freeze, test gold labels and the registered final analysis; final talk and repository | co-author of the approved proposal; ran the AI-agent pipeline that produced the midterm code, data, experiments and v1 decks; checked the repository before publication |
+| Danit Shifman Abukasis | blind human check of the real labels (superseded by the AI panel, D37); ablations; synthetic data v2; Stage 2 (omission detection) | co-author of the approved proposal; requested and reviewed the midterm revision and the publication clean-up (decisions D31–D36) |
+| David Levin | dev gold labels (superseded by the AI panel, D37); model fixes (tuning); systems freeze, test gold labels (superseded, D37) and the registered final analysis; final talk and repository | co-author of the approved proposal; ran the AI-agent pipeline that produced the midterm code, data, experiments and v1 decks; checked the repository before publication |
 
 The v2 plan (`configs/midterm_plan_v2.yaml`, new items marked †) was confirmed by both members on 2026-12-04.
 
-Both members rate the blind check and label the gold sets; the owner of each task is accountable and the other member reviews.
+Both members were to rate the blind check and label the gold sets (superseded by the AI panel, D37: no human label was
+made); the owner of each task is accountable and the other member reviews.
 
 AI assistance: the pipeline code, knowledge-base drafts, the literature-review draft, silver annotations, QA reviews and slide drafts were produced
 with AI agents under the team's direction; later corrections to the decks and documentation were prepared with an AI

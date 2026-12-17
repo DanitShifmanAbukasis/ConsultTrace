@@ -22,8 +22,9 @@ random numbers as before, so configs/generation_v1.yaml still reproduces data/sy
   style_exemplars             {p_n}: 1..k excerpts of unlabelled real notes per scenario, drawn with a separate random
                               stream from the pool passed in by plan.py (prompts.build_exemplar_pool)
 
-Usage:
-    PYTHONPATH=src .venv/bin/python -m consulttrace.gen.scenario --config configs/generation.yaml --out data/synthetic/v1/scenarios.jsonl
+Usage (a flat config with a seed and a specialties list, as for the generator pilot; the v1 and v2 plans are written by
+consulttrace.gen.plan):
+    PYTHONPATH=src .venv/bin/python -m consulttrace.gen.scenario --config configs/generation_pilot.yaml --out data/synthetic/pilot_v3/scenarios.jsonl
 """
 from __future__ import annotations
 

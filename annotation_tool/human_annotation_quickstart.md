@@ -1,5 +1,12 @@
 # Human annotation quickstart — the pre-midterm exercise
 
+> **Status (final milestone, 2026-12-17): superseded, kept as the record of the midterm plan.** This exercise — the blind
+> check of 10 real_dev notes and the human read of 15 synthetic notes — was not carried out: the human labelling planned
+> at the midterm was replaced by a five-judge **AI panel** that labels every statement of the 80 real notes (decision D37,
+> registered as amendment 2 in `configs/primary_comparisons.yaml`; approved by the course instructor, D41; protocol:
+> `docs/panel_protocol.md`). No human label and no human agreement number exist, and the rule below ("Independent human
+> annotation is pending") no longer applies: the README and the final talk describe the AI-panel labels (README §4.4).
+
 **Status (2026-12-01): pending. No human has labelled anything yet, and no human agreement number exists.** Until the
 two exports below exist, every slide, README line and report must say *"Independent human annotation is pending."*
 
