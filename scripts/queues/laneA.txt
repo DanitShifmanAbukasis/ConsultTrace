@@ -20,3 +20,14 @@ bert_S_f1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --nam
 bert_S_f2_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev
 bert_S_f1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev
 bert_S_f2_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s15 --seed 15 --add-real-fold 2 --real-train-labels panel_dev
+# D (amendment 5): BERT student on synthetic v1 + the teacher-labelled pool statements
+bert_D_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s13 --seed 13 --add-pool-labels llama70b | after=B:distill_labels
+bert_D_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s14 --seed 14 --add-pool-labels llama70b | after=B:distill_labels
+bert_D_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s15 --seed 15 --add-pool-labels llama70b | after=B:distill_labels
+# R (protocol v2.1 §8.2; amendment 5: BERT): without the A1-relabelled positives (R1) / without as many random positives (R2)
+bert_R1_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R1_s13 --seed 13 --train-filter R1
+bert_R1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R1_s14 --seed 14 --train-filter R1
+bert_R1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R1_s15 --seed 15 --train-filter R1
+bert_R2_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R2_s13 --seed 13 --train-filter R2
+bert_R2_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R2_s14 --seed 14 --train-filter R2
+bert_R2_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R2_s15 --seed 15 --train-filter R2

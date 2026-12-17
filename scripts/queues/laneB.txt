@@ -13,6 +13,9 @@ invariance_bf16 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name in
 invariance_fp32 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name invariance_fp32 --adapter-from qwen2.5-1.5b_lora --invariance-check 200 --seed 13 --score-dtype float32
 # Registered system (amendment 1): Llama-3.3-70B with the two registered real_dev notes (+ frozen panel labels) as examples
 llama_realdevshot | .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode realdev_shot --shot-labels data/processed/real_statements_panel_dev.jsonl --data data/processed/real_statements_silver.jsonl --splits real_dev,real_test --name llm_llama70b_realdevshot --batch-size 2
+# D (amendment 5): teacher = Llama-3.3-70B zero-shot (registered prompt) on the 113 pool notes, then pseudo-label conversion
+llama_teacher_pool | .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode zero --data data/processed/pool_statements.jsonl --splits pool --name llama70b_zero_pool --out-root data/real/distill/teacher --batch-size 8
+distill_labels | .venv/bin/python -u -m consulttrace.distill.labels --teacher-dir data/real/distill/teacher/llama70b_zero_pool
 # Stage 2 (exploratory, synthetic letters only): LLM-judge detector, Mistral-Small-3.2-24B
 stage2_llm | .venv/bin/python -u -m consulttrace.stage2.run --llm full
 # L look-alike ablation on data v1 (protocol v2.1 §8.1): primary 3 if v2 is rejected, registered secondary otherwise
@@ -23,16 +26,20 @@ lora_Lwithout_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --na
 lora_Lwithout_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s14 --seed 14 --train-filter L_without
 lora_Lwithout_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s15 --seed 15 --train-filter L_without
 # Tuning grid (amendment 2), LoRA, data v1
-lora_T2os_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s13 --seed 13 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3
-lora_T2os_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s14 --seed 14 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3
-lora_T2os_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s15 --seed 15 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3
-lora_T1ep2_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s13 --seed 13 --epochs 2
-lora_T1ep2_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s14 --seed 14 --epochs 2
-lora_T1ep2_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s15 --seed 15 --epochs 2
+lora_T2os_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s13 --seed 13 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
+lora_T2os_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s14 --seed 14 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
+lora_T2os_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s15 --seed 15 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
+lora_T1ep2_v1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s13 --seed 13 --epochs 2 --score-splits dev,real_dev,real_test
+lora_T1ep2_v1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s14 --seed 14 --epochs 2 --score-splits dev,real_dev,real_test
+lora_T1ep2_v1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s15 --seed 15 --epochs 2 --score-splits dev,real_dev,real_test
 # S cross-fit (amendment 2), LoRA: _f<k> = trained ON real_dev fold k (frozen panel labels), threshold on the other fold
-lora_S_f1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s13 --seed 13 --add-real-fold 1 --real-train-labels panel_dev
-lora_S_f2_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s13 --seed 13 --add-real-fold 2 --real-train-labels panel_dev
-lora_S_f1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s14 --seed 14 --add-real-fold 1 --real-train-labels panel_dev
-lora_S_f2_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev
-lora_S_f1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev
-lora_S_f2_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s15 --seed 15 --add-real-fold 2 --real-train-labels panel_dev
+lora_S_f1_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s13 --seed 13 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+lora_S_f2_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s13 --seed 13 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+lora_S_f1_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s14 --seed 14 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+lora_S_f2_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+lora_S_f1_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+lora_S_f2_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s15 --seed 15 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+# LoRA-D (amendment 5): only if compute allows before the freeze
+lora_D_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s13 --seed 13 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
+lora_D_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s14 --seed 14 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
+lora_D_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s15 --seed 15 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
