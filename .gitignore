@@ -74,3 +74,8 @@ results/error_analysis/error_taxonomy.json
 data/real/annotation/adjudicated/adjudication_report.md
 data/real/annotation/A/batch_*_guideline_issues.md
 data/real/annotation/B/batch_*_guideline_issues.md
+# AI judge panel on the REAL notes (docs/panel_protocol.md): packets, round answers, deliberation packets and transcripts
+# quote MTSamples text, so only the final label files (ids, labels, votes; no text) are public. The synthetic validation
+# (data/synthetic/panel_validation/) is fully public.
+data/real/panel/*/*
+!data/real/panel/*/final/

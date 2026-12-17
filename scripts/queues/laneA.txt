@@ -1,0 +1,8 @@
+# Lane A — PyTorch jobs (Bio_ClinicalBERT on MPS). Re-read before every job; see scripts/run_queue.py.
+# Tuning grid (amendment 2, secondary): label smoothing; hard-negative weighting of planted INPATIENT_PLAN / DONE_INPATIENT
+bert_T1ls_v1_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s13 --seed 13 --label-smoothing 0.1
+bert_T2hn_v1_s13 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s13 --seed 13 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
+bert_T1ls_v1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s14 --seed 14 --label-smoothing 0.1
+bert_T2hn_v1_s14 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s14 --seed 14 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
+bert_T1ls_v1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s15 --seed 15 --label-smoothing 0.1
+bert_T2hn_v1_s15 | .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s15 --seed 15 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT

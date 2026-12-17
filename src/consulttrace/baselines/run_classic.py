@@ -44,11 +44,13 @@ def best_f2_threshold(scores: np.ndarray, gold: np.ndarray) -> float:
 
 
 def write_preds(name: str, rows_by_split: dict, scores_by_split: dict, thr_syn: float, thr_real: float | None,
-                config: dict) -> None:
+                config: dict, pred_root: Path | None = None) -> None:
+    """Writes <pred_root>/<name>/<split>.jsonl (+ the "@realdev" variant) and config.json; pred_root defaults to
+    results/predictions (smoke runs pass their own root)."""
     for variant, thr_r in ((name, thr_syn), (f"{name}@realdev", thr_real)):
         if thr_r is None:
             continue
-        d = PRED / variant
+        d = (PRED if pred_root is None else Path(pred_root)) / variant
         d.mkdir(parents=True, exist_ok=True)
         for sp, rows in rows_by_split.items():
             if variant.endswith("@realdev") and sp not in REAL_SPLITS:

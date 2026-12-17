@@ -1,0 +1,6 @@
+# Lane B — MLX jobs (LoRA, prompted LLMs, data generation). Re-read before every job; see scripts/run_queue.py.
+# Registered bug fix 1 (amendment 2): v1 adapters and the matched zero-shot twin re-scored in float32 (new folders)
+rescore_lora_s13 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora --seed 13
+rescore_lora_s14 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s14 --adapter-from qwen2.5-1.5b_lora_s14 --seed 14
+rescore_lora_s15 | .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s15 --adapter-from qwen2.5-1.5b_lora_s15 --seed 15
+rescore_twin | .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_yesno_zero_fp32 --no-adapter

@@ -1,0 +1,386 @@
+{
+ "what": "ConsultTrace AI judge panel: synthetic validation sample (phase syn). Not shown to the judges.",
+ "created_at": "2026-12-17T11:17:02+02:00",
+ "seed": 20261217,
+ "n_notes": 30,
+ "n_statements": 952,
+ "method": {
+  "share1_core": "the 15 'Share 1 core' notes of the synthetic-read tool, computed by scripts/build_synthetic_read_tool.py (load_sample, load_notes, build_records -> stratified_core, per_member 15; share 1 = odd list numbers of reviews/testing_agents/qa_synthetic_sample.json)",
+  "stratified_extra": "15 more from every other final synthetic note (data/processed/synthetic_statements.jsonl): specialty quotas by water-filling over the 30-note sample, stratum (split x generator) per slot by water-filling within the specialty, note by a seeded draw; random.Random(20261217) used in this order: shuffle(specialties), shuffle(strata), one choice per slot (consulttrace.panel.sample_syn)",
+  "packet_order": "set by consulttrace.panel.packets (sha1 order of the note ids), not by this list"
+ },
+ "share1_core_check": {
+  "tool_file": "annotation_tool/ConsultTrace_synthetic_read_v2.html",
+  "warnings": [],
+  "sha256": "a5c92b4c4184ee60df6c3ef2c6f97b984b00f963db922455ec34f40ce7c7a28a",
+  "built_at": "2026-12-01T16:28:38+02:00",
+  "matches": true,
+  "inputs": {
+   "reviews/testing_agents/qa_synthetic_sample.json": "c2aa603af24c6a4f41fb663be1bf94f682fca41543732e49946a472409f7feb9",
+   "data/synthetic/v1/notes_final.jsonl": "ac50d6d1dbb00d485754a61ea11584a362cdd4f8571aa445cf77905acf56360d",
+   "data/synthetic/v1/scenarios.jsonl": "61eb5028d35162dfb06e34b300ada549b275d0938fd7262c5c1e82f395fbdfa7"
+  },
+  "builder_sha256": "7e26ed0ab72ac03e319892314bc8d1e0d437dd8c28306864d8360cf8506a69f4"
+ },
+ "sources": {
+  "data/processed/synthetic_statements.jsonl": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8"
+ },
+ "note_ids": [
+  "syn-cardiology-00276",
+  "syn-hematology_oncology-00196",
+  "syn-gastroenterology-00276",
+  "syn-hematology_oncology-00145",
+  "syn-gastroenterology-00067",
+  "syn-pulmonology-00165",
+  "syn-neurology-00258",
+  "syn-gastroenterology-00238",
+  "syn-gastroenterology-00299",
+  "syn-gastroenterology-00011",
+  "syn-psychiatry-00054",
+  "syn-psychiatry-00053",
+  "syn-hematology_oncology-00029",
+  "syn-hematology_oncology-00024",
+  "syn-neurology-00293",
+  "syn-psychiatry-00073",
+  "syn-neurology-00265",
+  "syn-pulmonology-00081",
+  "syn-cardiology-00032",
+  "syn-infectious_disease-00014",
+  "syn-nephrology-00188",
+  "syn-psychiatry-00059",
+  "syn-neurology-00107",
+  "syn-pulmonology-00073",
+  "syn-cardiology-00026",
+  "syn-infectious_disease-00038",
+  "syn-nephrology-00078",
+  "syn-pulmonology-00151",
+  "syn-infectious_disease-00049",
+  "syn-nephrology-00079"
+ ],
+ "counts": {
+  "by_chosen_by": {
+   "share1_core": 15,
+   "stratified_extra": 15
+  },
+  "by_specialty": {
+   "cardiology": 3,
+   "gastroenterology": 5,
+   "hematology_oncology": 4,
+   "infectious_disease": 3,
+   "nephrology": 3,
+   "neurology": 4,
+   "psychiatry": 4,
+   "pulmonology": 4
+  },
+  "by_split": {
+   "dev": 6,
+   "test_id": 7,
+   "test_ood_generator": 4,
+   "test_ood_specialty": 7,
+   "train": 6
+  },
+  "by_generator": {
+   "gemma-4-26b-a4b": 12,
+   "gpt-oss-120b": 14,
+   "qwen3.6-35b-a3b": 4
+  },
+  "by_split_generator": {
+   "dev · gemma-4-26b-a4b": 3,
+   "dev · gpt-oss-120b": 3,
+   "test_id · gemma-4-26b-a4b": 3,
+   "test_id · gpt-oss-120b": 4,
+   "test_ood_generator · qwen3.6-35b-a3b": 4,
+   "test_ood_specialty · gemma-4-26b-a4b": 3,
+   "test_ood_specialty · gpt-oss-120b": 4,
+   "train · gemma-4-26b-a4b": 3,
+   "train · gpt-oss-120b": 3
+  }
+ },
+ "notes": [
+  {
+   "note_id": "syn-cardiology-00276",
+   "chosen_by": "share1_core",
+   "read_tool_number": 1,
+   "specialty": "cardiology",
+   "split": "train",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 43
+  },
+  {
+   "note_id": "syn-hematology_oncology-00196",
+   "chosen_by": "share1_core",
+   "read_tool_number": 7,
+   "specialty": "hematology_oncology",
+   "split": "train",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 24
+  },
+  {
+   "note_id": "syn-gastroenterology-00276",
+   "chosen_by": "share1_core",
+   "read_tool_number": 11,
+   "specialty": "gastroenterology",
+   "split": "train",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 22
+  },
+  {
+   "note_id": "syn-hematology_oncology-00145",
+   "chosen_by": "share1_core",
+   "read_tool_number": 13,
+   "specialty": "hematology_oncology",
+   "split": "train",
+   "generator": "gpt-oss-120b",
+   "n_statements": 43
+  },
+  {
+   "note_id": "syn-gastroenterology-00067",
+   "chosen_by": "share1_core",
+   "read_tool_number": 21,
+   "specialty": "gastroenterology",
+   "split": "train",
+   "generator": "gpt-oss-120b",
+   "n_statements": 33
+  },
+  {
+   "note_id": "syn-pulmonology-00165",
+   "chosen_by": "share1_core",
+   "read_tool_number": 23,
+   "specialty": "pulmonology",
+   "split": "train",
+   "generator": "gpt-oss-120b",
+   "n_statements": 33
+  },
+  {
+   "note_id": "syn-neurology-00258",
+   "chosen_by": "share1_core",
+   "read_tool_number": 27,
+   "specialty": "neurology",
+   "split": "dev",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 22
+  },
+  {
+   "note_id": "syn-gastroenterology-00238",
+   "chosen_by": "share1_core",
+   "read_tool_number": 29,
+   "specialty": "gastroenterology",
+   "split": "test_id",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 18
+  },
+  {
+   "note_id": "syn-gastroenterology-00299",
+   "chosen_by": "share1_core",
+   "read_tool_number": 31,
+   "specialty": "gastroenterology",
+   "split": "dev",
+   "generator": "gpt-oss-120b",
+   "n_statements": 58
+  },
+  {
+   "note_id": "syn-gastroenterology-00011",
+   "chosen_by": "share1_core",
+   "read_tool_number": 35,
+   "specialty": "gastroenterology",
+   "split": "test_id",
+   "generator": "gpt-oss-120b",
+   "n_statements": 30
+  },
+  {
+   "note_id": "syn-psychiatry-00054",
+   "chosen_by": "share1_core",
+   "read_tool_number": 37,
+   "specialty": "psychiatry",
+   "split": "test_ood_specialty",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 32
+  },
+  {
+   "note_id": "syn-psychiatry-00053",
+   "chosen_by": "share1_core",
+   "read_tool_number": 47,
+   "specialty": "psychiatry",
+   "split": "test_ood_specialty",
+   "generator": "gpt-oss-120b",
+   "n_statements": 26
+  },
+  {
+   "note_id": "syn-hematology_oncology-00029",
+   "chosen_by": "share1_core",
+   "read_tool_number": 51,
+   "specialty": "hematology_oncology",
+   "split": "test_ood_generator",
+   "generator": "qwen3.6-35b-a3b",
+   "n_statements": 26
+  },
+  {
+   "note_id": "syn-hematology_oncology-00024",
+   "chosen_by": "share1_core",
+   "read_tool_number": 55,
+   "specialty": "hematology_oncology",
+   "split": "test_ood_generator",
+   "generator": "qwen3.6-35b-a3b",
+   "n_statements": 41
+  },
+  {
+   "note_id": "syn-neurology-00293",
+   "chosen_by": "share1_core",
+   "read_tool_number": 59,
+   "specialty": "neurology",
+   "split": "test_ood_generator",
+   "generator": "qwen3.6-35b-a3b",
+   "n_statements": 25
+  },
+  {
+   "note_id": "syn-psychiatry-00073",
+   "chosen_by": "stratified_extra",
+   "draw": 1,
+   "candidates_in_cell": 36,
+   "specialty": "psychiatry",
+   "split": "test_ood_specialty",
+   "generator": "gpt-oss-120b",
+   "n_statements": 26
+  },
+  {
+   "note_id": "syn-neurology-00265",
+   "chosen_by": "stratified_extra",
+   "draw": 2,
+   "candidates_in_cell": 15,
+   "specialty": "neurology",
+   "split": "test_id",
+   "generator": "gpt-oss-120b",
+   "n_statements": 45
+  },
+  {
+   "note_id": "syn-pulmonology-00081",
+   "chosen_by": "stratified_extra",
+   "draw": 3,
+   "candidates_in_cell": 15,
+   "specialty": "pulmonology",
+   "split": "dev",
+   "generator": "gpt-oss-120b",
+   "n_statements": 34
+  },
+  {
+   "note_id": "syn-cardiology-00032",
+   "chosen_by": "stratified_extra",
+   "draw": 4,
+   "candidates_in_cell": 16,
+   "specialty": "cardiology",
+   "split": "dev",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 26
+  },
+  {
+   "note_id": "syn-infectious_disease-00014",
+   "chosen_by": "stratified_extra",
+   "draw": 5,
+   "candidates_in_cell": 35,
+   "specialty": "infectious_disease",
+   "split": "test_ood_specialty",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 31
+  },
+  {
+   "note_id": "syn-nephrology-00188",
+   "chosen_by": "stratified_extra",
+   "draw": 6,
+   "candidates_in_cell": 14,
+   "specialty": "nephrology",
+   "split": "test_id",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 32
+  },
+  {
+   "note_id": "syn-psychiatry-00059",
+   "chosen_by": "stratified_extra",
+   "draw": 7,
+   "candidates_in_cell": 35,
+   "specialty": "psychiatry",
+   "split": "test_ood_specialty",
+   "generator": "gpt-oss-120b",
+   "n_statements": 34
+  },
+  {
+   "note_id": "syn-neurology-00107",
+   "chosen_by": "stratified_extra",
+   "draw": 8,
+   "candidates_in_cell": 14,
+   "specialty": "neurology",
+   "split": "test_id",
+   "generator": "gpt-oss-120b",
+   "n_statements": 30
+  },
+  {
+   "note_id": "syn-pulmonology-00073",
+   "chosen_by": "stratified_extra",
+   "draw": 9,
+   "candidates_in_cell": 14,
+   "specialty": "pulmonology",
+   "split": "dev",
+   "generator": "gpt-oss-120b",
+   "n_statements": 27
+  },
+  {
+   "note_id": "syn-cardiology-00026",
+   "chosen_by": "stratified_extra",
+   "draw": 10,
+   "candidates_in_cell": 15,
+   "specialty": "cardiology",
+   "split": "dev",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 28
+  },
+  {
+   "note_id": "syn-infectious_disease-00038",
+   "chosen_by": "stratified_extra",
+   "draw": 11,
+   "candidates_in_cell": 34,
+   "specialty": "infectious_disease",
+   "split": "test_ood_specialty",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 18
+  },
+  {
+   "note_id": "syn-nephrology-00078",
+   "chosen_by": "stratified_extra",
+   "draw": 12,
+   "candidates_in_cell": 13,
+   "specialty": "nephrology",
+   "split": "test_id",
+   "generator": "gemma-4-26b-a4b",
+   "n_statements": 25
+  },
+  {
+   "note_id": "syn-pulmonology-00151",
+   "chosen_by": "stratified_extra",
+   "draw": 13,
+   "candidates_in_cell": 19,
+   "specialty": "pulmonology",
+   "split": "test_ood_generator",
+   "generator": "qwen3.6-35b-a3b",
+   "n_statements": 48
+  },
+  {
+   "note_id": "syn-infectious_disease-00049",
+   "chosen_by": "stratified_extra",
+   "draw": 14,
+   "candidates_in_cell": 38,
+   "specialty": "infectious_disease",
+   "split": "test_ood_specialty",
+   "generator": "gpt-oss-120b",
+   "n_statements": 31
+  },
+  {
+   "note_id": "syn-nephrology-00079",
+   "chosen_by": "stratified_extra",
+   "draw": 15,
+   "candidates_in_cell": 17,
+   "specialty": "nephrology",
+   "split": "test_id",
+   "generator": "gpt-oss-120b",
+   "n_statements": 41
+  }
+ ]
+}
