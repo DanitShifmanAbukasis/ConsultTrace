@@ -1,0 +1,45 @@
+{
+ "what": "ConsultTrace primary-3 model choice (registered rule, real_dev only)",
+ "created": "2026-12-17T20:26:08+02:00",
+ "rule": "the trained model whose with-look-alikes arm ensemble has the higher real_dev PR-AUC (reference labels; out-of-fold when cross-fitted); tie: lora",
+ "labels": "panel_dev",
+ "candidates": {
+  "lora": {
+   "with": "lora_lookalikes_with",
+   "without": "lora_lookalikes_without",
+   "pr_auc_real_dev": 0.42850345665747497,
+   "cross_fitted": false,
+   "without_available": false,
+   "reason": null
+  },
+  "bert": {
+   "with": "bert_lookalikes_with",
+   "without": "bert_lookalikes_without",
+   "pr_auc_real_dev": 0.4203971273699635,
+   "cross_fitted": false,
+   "without_available": false,
+   "reason": null
+  }
+ },
+ "chosen": "lora",
+ "tie_break": "lora",
+ "tied": false,
+ "record": null,
+ "label_file": {
+  "set": "panel_dev",
+  "path": "data/real/labels/real80_panel_dev.jsonl",
+  "sha256": "4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6"
+ },
+ "config": {
+  "path": "configs/final_analysis.yaml",
+  "sha256": "928836cb85d82357bce7b7aa7621dbf8f2ebc2eddf0102a723021b74b4304bfb"
+ },
+ "prediction_files": {
+  "results/predictions/bert_Lwith_v1_s13@realdev/real_dev.jsonl": "070b2a6f5a3cca8b64676b025c23fa771d48ee96f45a4379b0262467a35cbded",
+  "results/predictions/bert_Lwith_v1_s14@realdev/real_dev.jsonl": "db188b60da47219a4048ae2a1f333e0da523689cfb94813cc602e93617ece796",
+  "results/predictions/bert_Lwith_v1_s15@realdev/real_dev.jsonl": "1960b7d56b54c334f7880e8e916c18cf372b88e4dbf13e954d170109fba0c5b6",
+  "results/predictions/lora_Lwith_v1_s13@realdev/real_dev.jsonl": "66d995deb38a11d8a9c3737d15df908531cdcd1b7764e5f932722c5b34be64de",
+  "results/predictions/lora_Lwith_v1_s14@realdev/real_dev.jsonl": "086cba1fbb77e8cb418ea70fab6631ef75a70412860a918a7650b02e69fc714d",
+  "results/predictions/lora_Lwith_v1_s15@realdev/real_dev.jsonl": "4b9b707badf543e3c516a697502b025625e3b4ba1f23f1ceddc5996b2d6be37a"
+ }
+}
