@@ -1,0 +1,1138 @@
+% ConsultTrace -- the written report (arXiv-style mini-paper).
+%
+% Every measured or computed number is a macro of numbers.tex, generated from the result files by
+%   PYTHONPATH=src .venv/bin/python -m consulttrace.report.paper_numbers
+% (the registered final analysis when it exists, else its in-sample dev dry run, which sets \draftnumberstrue and
+% prints a DRAFT banner). Build: bash scripts/build_paper.sh (see paper/README.md).
+\documentclass[11pt]{article}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[round]{natbib}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!45!black, citecolor=blue!45!black, urlcolor=blue!45!black,
+  pdftitle={ConsultTrace: Finding Post-Discharge Action Items in Specialist Consultation Notes},
+  pdfauthor={Danit Shifman Abukasis, David Levin}}
+\graphicspath{{../visuals/}{../visuals/result_figures/}}
+
+\input{numbers.tex}
+
+% ---------------------------------------------------------------------------------------------------------- helpers
+\newcommand{\rdev}{real\_dev}
+\newcommand{\rtest}{real\_test}
+\newcommand{\lab}[1]{\textsf{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+% A grey box of the size of a figure that does not exist yet.
+\newcommand{\figplaceholder}[3]{%
+  \fcolorbox{black!40}{black!4}{\parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{\centering\small
+    \color{black!65}#3}}}
+% A figure of the registered final analysis (visuals/result_figures/, written by consulttrace.report.final_figures):
+% a placeholder in draft mode (its numbers would not match the dry-run numbers of the text) or while it is missing.
+\newcommand{\resultfigure}[4]{%
+  \ifdraftnumbers
+    \figplaceholder{#2}{#3}{\texttt{\detokenize{#1}}: #4\\[2pt]generated from the registered final analysis
+      (\texttt{python -m consulttrace.report.final\_figures}); not shown in this draft}%
+  \else
+    \IfFileExists{../visuals/result_figures/#1}{\includegraphics[width=#2]{#1}}%
+      {\figplaceholder{#2}{#3}{\texttt{\detokenize{#1}}: #4\\[2pt]not generated yet
+        (\texttt{python -m consulttrace.report.final\_figures})}}%
+  \fi}
+% An existing figure of the repository (a placeholder if it is missing).
+\newcommand{\repofigure}[4]{%
+  \IfFileExists{../visuals/#1}{\includegraphics[width=#2]{#1}}%
+    {\figplaceholder{#2}{#3}{\texttt{\detokenize{#1}}: #4 (missing)}}}
+
+\setlist{itemsep=1pt, topsep=3pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+
+% ------------------------------------------------------------------------------------------------------------ title
+\title{\textbf{ConsultTrace: Finding Post-Discharge Action Items in Specialist Consultation Notes with Models
+Trained on Controlled Synthetic Notes}}
+\author{Danit Shifman Abukasis \qquad David Levin\\[3pt]
+\normalsize Bar-Ilan University\thanks{Course project of the graduate course \emph{Large Language Models and Agentic
+AI} (``LLM \& Its Applications''), Bar-Ilan University, 2026; lecturer A.~Apartsin. Code, data cards and every result file:
+\url{https://github.com/DanitShifmanAbukasis/ConsultTrace}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\ifdraftnumbers
+\begin{center}
+\colorbox{red!80!black}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\centering\color{white}\bfseries\small
+DRAFT --- numbers from the in-sample real\_dev dry run, not the registered real\_test analysis}}
+\end{center}
+\fi
+
+\begin{abstract}
+\noindent Specialist consultation notes mix post-discharge recommendations with statements that only resemble them:
+recurring history, ruled-out diagnoses, treatment already given and orders confined to the hospital stay, and discharge
+letters are known to omit follow-up plans. We cast the task as binary statement classification and ask whether small
+models trained only on synthetic notes with controlled look-alike distractors find the action items of real notes as well
+as prompted large language models (LLMs). A scenario sampler fixes every label, including entity-matched look-alikes,
+before a local LLM writes the note; \SynNotes{} synthetic notes train Bio\_ClinicalBERT and Qwen2.5-1.5B with LoRA.
+Reference labels for 80 real MTSamples consultation notes come from a five-judge LLM panel with clinical roles and
+deliberation, which recovers known synthetic labels with recall \PanelRecallSyn{} at precision \PanelPrecisionSyn. Three
+registered primary comparisons are decided on F2 with Bonferroni-adjusted bootstrap intervals on 60 test notes, scored
+once after the systems were frozen. No model trained on our synthetic notes beat a prompted LLM: the best, Qwen2.5-1.5B
+with LoRA, reached F2 \OursFtwo{} against \LlamaFtwo{} for prompted Llama-3.3-70B and \BestFtwo{} for prompted
+gpt-oss-120b. Training the same Qwen changed F2 by \PoneDeltaFtwo{} \PoneDeltaFtwoCI{} (\PrimaryLevel{} interval; no
+significant difference detected) but made it significantly more precise and a better ranker; between fine-tuned BERT and
+prompted Llama-3.3-70B no significant difference was detected ($\Delta$F2 \PtwoDeltaFtwo{} \PtwoDeltaFtwoCI), BERT raising about
+\PtwoFPNoteRatio{} times as many false alarms; and the matched arm trained without look-alikes was better ($\Delta$F2 with
+$-$ without \PthreeDeltaFtwo{} \PthreeDeltaFtwoCI), as look-alikes made the model more conservative, costing recall notably
+on new drugs. In-hospital
+orders remain the main false alarm of every system. A data redesign rejected by its registered realism criterion and an
+exploratory omission detector for discharge letters are also reported.
+\end{abstract}
+
+% ===================================================================================================================
+\section{Introduction}\label{sec:intro}
+
+A specialist consulted during an admission answers a question of the admitting team in a consultation note. Its
+recommendations mix orders for the rest of the stay with actions that must continue after discharge---start, stop or
+change a drug, repeat a test, see a clinic, monitor a value, avoid an activity---and only the discharge letter carries the
+latter to the primary-care physician (PCP). Discharge communication is known to be incomplete: a systematic review of 55
+observational and 18 intervention studies found discharge summaries lacking pending test results (65\%) and follow-up plans
+(2--43\%) \citep{kripalani2007deficits}. LLM drafting does not remove the problem: rated by 22 attending physicians,
+LLM-written discharge narratives were less comprehensive than physicians' (3.72 vs 4.13) and had more unique errors per
+summary (2.91 vs 1.82) \citep{williams2025physician}, and in 12,999 clinician-annotated sentences of LLM clinical summaries,
+omissions (3.45\%) were more frequent than hallucinations (1.47\%) \citep{asgari2025framework}.
+
+A list of each note's action items would let the letter writer---a clinician or an LLM---check that every one reaches the
+PCP. Producing it is a sentence-level classification task with a specific difficulty: consultation notes are full of
+\emph{look-alikes}, statements that share a drug, a test or the wording of an action item but require nothing after
+discharge. In our 20 \rdev{} notes the reference labels mark \DevPanelInpatientPlan{} statements as in-hospital plans
+against \DevPanelCritical{} action items, and the rule ``flag the plan section'' reached a recall of \RoneRecallDevSilver{}
+at a precision of \RonePrecisionDevSilver{} on these notes in our midterm analysis (silver labels). Action-item extraction
+exists for ICU discharge notes \citep{mullenbach2021clip,dalmia2026systematic} and recommendation detection for radiology
+reports \citep{yetisgen2011automatic,yetisgen2013text}, but we found no dataset of consultation notes, look-alikes are
+handled only implicitly by annotation rules, and clinical training text needs credentialed access. Synthetic notes avoid
+the access barrier and, unlike real notes, allow a look-alike to be planted next to the action item it resembles; whether
+models trained on them transfer to real notes and compete with prompted LLMs is open.
+
+\paragraph{Research question.} Does training on synthetic consultation notes with look-alike distractors improve the
+extraction of post-discharge action items from \emph{real} notes beyond prompted off-the-shelf LLMs? Three registered
+primary comparisons answer it (\S\ref{sec:design}): \textbf{P1}, the same Qwen2.5-1.5B trained with LoRA vs untrained;
+\textbf{P2}, a trained Bio\_ClinicalBERT vs prompted Llama-3.3-70B; \textbf{P3}, training with vs without look-alikes,
+matched in size and class prior.
+
+\paragraph{Contributions.} (1) A task definition and labelling guidelines with five typed non-critical classes
+(\S\ref{sec:task}). (2) A synthetic corpus of \SynNotes{} notes whose labels, including entity-matched look-alikes, are
+fixed before an LLM writes the text (\S\ref{sec:syn}). (3) An 80-note real evaluation set labelled by a five-judge AI
+panel validated on notes with known labels, released without the note text (\S\ref{sec:real}--\ref{sec:panel}). (4) A
+registered, test-locked comparison of fine-tuned small models and prompted LLMs with label-source sensitivity analyses and
+exploratory arms (real-data supervision, LLM distillation, relabelling, tuning), plus two documented side results: a
+synthetic-data redesign rejected by its own acceptance criteria (\S\ref{sec:v2}) and an exploratory omission detector for
+discharge letters (\S\ref{sec:stage2}). Figure~\ref{fig:overview} (Appendix~\ref{app:overview}) gives a one-page overview.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Action items and recommendations in clinical text.} CLIP annotates follow-up action items for the PCP in 718
+MIMIC-III discharge notes at the sentence level; BERT with neighbouring sentences reaches a binary F1 of 0.866 against
+0.783 for TF-IDF with logistic regression \citep{mullenbach2021clip}. On the same data, prompted frontier LLMs reach at most
+0.813 and miss implicit follow-ups written as completed in-hospital events (``warfarin was initiated'' implies INR
+monitoring) \citep{dalmia2026systematic}; in our reading the authors' headline compares a two-class macro-F1 with CLIP's
+seven-label macro-F1, so we quote the binary F1. In radiology, recommendation sentences are detected with timing, modal-verb
+and section features, and hedged or negated recommendations appear among the false positives
+\citep{yetisgen2011automatic,yetisgen2013text}. Assertion classification decides whether a condition is negated,
+historical or hypothetical \citep{chapman2001simple,harkema2009context,uzuner2011i2b2}; rules handle negation (F
+0.86--0.95) better than history (F 0.73--0.84) \citep{harkema2009context}. Our look-alike types are an action-oriented
+analogue. We found no dataset of consultation-note recommendations---absence of evidence from limited searches.
+
+\paragraph{Omissions in discharge communication.} For LLM-written clinical summaries, completeness is the central axis
+and overlap metrics correlate only weakly with reader preference \citep{vanveen2024adapted}, yet the ``Discharge Me!''
+shared task scores generated discharge sections with such metrics \citep{xu2024overview}. Item-level checks test each
+source fact for presence \citep{schumacher2025medomit}; on surgical reports an embedding-based detector reached an F1 of
+0.91 against 0.85 for an LLM self-check, and LLM judges reached near-perfect recall at low precision
+\citep{oukelmoun2025detecting}; a recent general-domain workshop method traces how much a summary depends on a source fact
+\citep{karkehabadi2026coverage}. Our exploratory Stage~2 applies the item-level idea to recommendations known by
+construction.
+
+\paragraph{Synthetic training data and contrastive negatives.} Models trained on LLM-written synthetic notes can transfer
+to real notes with a small gap \citep{kweon2024publicly}; topic- and style-aware prompting improves synthetic data
+\citep{xu2024knowledge}; synthetic sentences help most as augmentation of real data \citep{guevara2024large}; synthetic-only
+training can trail real-data training substantially depending on task and model \citep{litake2024constructing}, as an arXiv
+preprint on biomedical literature also reports \citep{tang2023does}; and simple drift measures correlate moderately with
+out-of-distribution performance \citep{cornelius2026measuring}. Minimal pairs expose and reduce shortcut use
+\citep{gardner2020evaluating,kaushik2020learning}, and annotation artifacts occur even in clinician-written data
+\citep{gururangan2018annotation,herlihy2021mednli}. Our entity-matched look-alikes are contrast pairs planted at generation
+time.
+
+\paragraph{LLMs as annotators, and fine-tuned vs prompted models.} LLMs are useful few-shot clinical extractors whose
+outputs can be distilled into small models, but they tend to give a non-trivial answer when the target is absent
+\citep{agrawal2022large}; as omission judges they agreed with physicians on 80\% of omission decisions
+\citep{schumacher2025medomit}. We did not survey the broader LLM-as-a-judge literature and treat our panel's output as
+machine labels throughout. Fine-tuned BERT/BART models outperform zero- and few-shot LLMs on average across twelve
+biomedical benchmarks \citep{chen2025benchmarking}; Bio\_ClinicalBERT outperforms a prompt-engineered GPT-4 on clinical NER
+in MTSamples \citep{hu2024improving}; and in a vendor's study a LoRA-tuned 8B model outperforms GPT-4o on assertion
+classification \citep{kocaman2025beyond}. We use Bio\_ClinicalBERT \citep{alsentzer2019publicly} and LoRA
+\citep{hu2022lora}; MTSamples is an established public test resource \citep{kweon2024publicly,hu2024improving,
+benabacha2023empirical}.
+
+% ===================================================================================================================
+\section{Task definition}\label{sec:task}
+
+\paragraph{Input and output.} The input is one consultation note, segmented into \emph{statements} (sentences and list
+items, with the same segmenter for synthetic and real notes), each with its section header and its neighbouring
+statements. The output is a binary decision per statement---\lab{CRITICAL} or not---and the \lab{CRITICAL} statements
+form the note's action-item list. Trained scorers also give a score per statement.
+
+\paragraph{Labels.} The labelling guidelines (v1.2.1) ask one question: \emph{if this statement were missing from the
+discharge letter, would the PCP fail to start, stop, change, schedule, monitor or avoid something after discharge that the
+specialist recommended?} A yes is \lab{CRITICAL}, with one of six subtypes (new drug, drug change, follow-up test,
+follow-up visit, monitoring, restriction); a no is one of five non-critical types, the first four of which are the
+\emph{look-alikes} (Table~\ref{tab:labels}). Ordered edge-case rules settle the boundaries: mixed, conditional and hedged
+post-discharge instructions are \lab{CRITICAL}; ``prior to discharge'', ``tonight'' or an IV protocol make an order an
+in-hospital plan; an unchanged home drug is history. Rule A1 makes a drug started during the admission and meant to
+continue after discharge \lab{CRITICAL} wherever it appears. \lab{CRITICAL} is an operational label of this protocol, not
+a clinical severity rating, and a look-alike is excluded only from the action-item list: it may belong elsewhere in the
+letter. The models are binary; the six types drive data generation and error analysis.
+
+\begin{table}[t]
+\centering\small
+\caption{Labels, with one statement of a synthetic development note for each (public synthetic text; the history item
+is entity-matched to the drug change above it).}
+\label{tab:labels}
+\begin{tabular}{@{}L{3.2cm}L{5.1cm}L{7.4cm}@{}}
+\toprule
+Label & Meaning & Synthetic example \\
+\midrule
+\lab{CRITICAL} (drug change) & post-discharge action item (one of six subtypes) & ``Stop aspirin 81 mg as there is no
+coronary indication and to reduce bleeding risk.'' \\
+\lab{HISTORY} & pre-existing condition or medication, incl.\ an unchanged home drug & ``Aspirin 81 mg daily, added by
+another provider years ago.'' \\
+\lab{RULED\_OUT} & excluded diagnosis or negative work-up & ``There was no skull fracture on CT.'' \\
+\lab{DONE\_INPATIENT} & treatment or test already given in this admission & ``Apixaban was reversed with 4-factor
+prothrombin complex concentrate [\dots] in the emergency department [\dots].'' \\
+\lab{INPATIENT\_PLAN} & recommendation confined to the current stay & ``Use compression devices only for DVT prophylaxis;
+no heparin until neurosurgery agrees.'' \\
+\lab{OTHER} & narrative, findings, impressions, headers & ``Currently, she is neurologically stable with a GCS of 15.'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Metric.} The target use is a checklist that assists the letter writer: a missed action item can harm the
+patient, while a false alarm costs a glance. The primary metric is therefore F2 of \lab{CRITICAL} (micro-averaged over
+statements), which weights recall four times as much as precision in the weighted harmonic mean but still penalises
+flagging every statement. The class is rare: \RealDevCriticalPct{} of the \rdev{} statements are \lab{CRITICAL}
+(\SynTrainCriticalPct{} of the synthetic training statements).
+
+% ===================================================================================================================
+\section{Data}\label{sec:data}
+
+We use synthetic consultation notes for training and controlled tests, real MTSamples consultation notes for evaluation
+only, and an unlabelled pool of further MTSamples consultations for the distillation arm (Figure~\ref{fig:pipeline},
+Table~\ref{tab:data}).
+
+\begin{figure}[t]
+\centering
+\repofigure{pipeline.png}{0.8\textwidth}{2.8in}{pipeline}
+\caption{Pipeline. Row 1: synthetic notes, whose labels are fixed before the text exists; data v2 was tested in two pilots
+and rejected (\S\ref{sec:v2}). Row 2: real notes, labelled by the AI panel and never trained on (except the cross-fitted
+arm S). Row 3: unlabelled real consultations labelled by Llama-3.3-70B for the distillation arm D. Row 4: every system
+classifies the same statements; thresholds come from the 20 \rdev{} notes; the systems are frozen before the 60 \rtest{}
+notes are labelled and scored once.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Synthetic consultation notes}\label{sec:syn}
+
+\paragraph{Generation with labels fixed first.} A knowledge base of \KBArchetypes{} clinical archetypes over
+\KBSpecialties{} specialties holds \KBCriticalFacts{} critical and \KBLookalikeFacts{} look-alike facts, drafted by LLM
+agents and audited by an LLM clinical reviewer (\KBRelabelled{} items relabelled, mostly under rule A1). Per note, a
+scenario sampler draws 2--4 critical items and 3--6 look-alikes, at least one \emph{entity-matched} to an action item
+(``stop aspirin'' next to ``aspirin daily for years''), plus the style: format, length, abbreviation density, author role
+and, per item, section, phrasing and an optional explicit timing cue. A local LLM writes each item as one sentence and then
+the note around them (Gemma-4-26B-A4B and gpt-oss-120b for training notes, Qwen3.6-35B-A3B only for test notes); every item
+sentence must be found in the note (similarity $\geq 0.88$) and aligned to one statement. A model of the other family
+audits every note: unplanted recommendations are deleted, unplanted in-hospital orders retyped \lab{INPATIENT\_PLAN}, and
+disagreements with a planted label flagged but kept, since removing them would discard exactly the hard positives without
+a timing cue. Splits are fixed in advance and archetype-disjoint (12/2/2 archetypes per training specialty for
+training/development/test); infectious disease and psychiatry are test-only specialties.
+
+\paragraph{Counts and quality.} Of \GenPlanned{} planned scenarios, \GenKept{} notes were kept (\GenKeptPct); the
+others failed validation (\GenExclValidation), knowledge-base consistency rules (\GenExclPfour{} and \GenExclPeight) or the
+audit (\GenExclUnplanted), which also deleted \GenRepairedSentences{} unplanted recommendation sentences and retyped
+\GenRetyped{} statements. A blind review of \QANotes{} stratified notes (\QAStatements{} statements) by two LLM agents
+estimates \QALabelErrors{} binary label errors (\QALabelErrorRate{} \QALabelErrorCI; \QAPlantedErrors{} among the
+\QAPlantedItems{} planted items), a six-way type error rate of \QATypeErrorRate{} \QATypeErrorCI{} and realism
+\QARealism{}/5; the reviewers belong to the model family that wrote the knowledge base, so the panel's agreement with the
+construction labels (\S\ref{sec:panel}) is a second check. The synthetic notes are easy to tell from real ones: a TF-IDF
+classifier separates them from the 80 real notes with an AUC of \EdaCtwostAUC{} (plan-section statements:
+\EdaCtwostPlanAUC); they are shorter (median \EdaSynMedianWords{} vs \EdaRealMedianWords{} words), have fewer in-hospital
+plans per action item (\EdaSynIPperCrit{} vs \EdaRealDevIPperCrit{} on \rdev) and carry explicit post-discharge timing cues
+more often (\EdaSynCueRate{} of \lab{CRITICAL} statements vs \EdaRealDevCueRate), a potential shortcut. The synthetic data
+are released under CC BY-NC 4.0.
+
+\begin{table}[t]
+\centering\small
+\caption{Data. One statement (sentence or list item) is one example. Real labels come from the AI panel
+(\S\ref{sec:panel}): frozen for \rdev{}, made for \rtest{} only after the systems freeze. The held-out writer is
+Qwen3.6-35B-A3B.}
+\label{tab:data}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Split & Notes & Statements & \lab{CRITICAL} (share) & Used for \\
+\midrule
+\DatasetRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Real consultation notes}\label{sec:real}
+
+The real notes are MTSamples transcription samples (\url{https://www.mtsamples.com}) from a Hugging Face mirror. Of
+\MtsRows{} rows (\MtsUnique{} unique texts), \MtsConsultLike{} were consult-like, \MtsWithPlan{} of them with at least two
+plan statements and \MtsCandidates{} of 150--2,000 words; LLM agents screened each candidate once for an inpatient
+specialist consultation, and the \RealSelected{} notes screened ``yes'' (\RealYes) or ``maybe'' (\RealMaybe) form the
+evaluation set (\RealConsults{} consultations and \RealHP{} admission histories; \RealInpatient{} inpatient;
+\RealCoreSpec{} from the six training specialties, \RealHeldoutSpec{} from the two held-out ones, \RealOtherSpec{} from
+others). MTSamples has no further notes of this kind, so no fresh hold-out exists. The notes were split into 20 \rdev{} and
+60 \rtest{} notes (stratified, fixed at the project's midterm) and segmented into \RealStatements{} statements; they are
+never trained on, except in the cross-fitted arm S. MTSamples' terms allow educational sharing with credit, so we release
+ids, labels, metadata and hashes but not the note text, and this paper paraphrases \rdev{} statements.
+
+\subsection{Reference labels: a five-judge AI panel}\label{sec:panel}
+
+Manual labelling of every real statement was not feasible for the two-person team; with the course instructor's approval
+an AI judge panel replaced it, registered before any panel label existed. We call its output \emph{AI-panel labels}, never
+gold labels.
+
+\paragraph{Protocol.} Five LLM judges with distinct clinical roles---hospitalist, primary-care physician, consulting
+specialist, clinical pharmacist and transitions-of-care nurse---apply the unchanged guidelines; the role shapes how a judge
+reads a note, not the label definitions. Each judge is a fresh GitHub Copilot sub-agent running an Anthropic Claude model
+(the platform default); no evaluated system is a judge. In round~0 each judge labels every statement seeing only the note
+text; a unanimous six-way label is final. Disputed statements get up to three deliberation rounds in which each judge sees
+the others' previous labels and reasons (attributed by role, without tallies) and keeps or changes its label with an
+argument; after round~3 a fixed fallback decides (Appendix~\ref{app:panel}). The prompts were frozen and hashed after a
+validation on 30 synthetic notes with known labels; the 20 \rdev{} notes were then labelled and frozen (SHA-256,
+OpenTimestamps) before any threshold or choice used them; the 60 \rtest{} notes were labelled only after the systems
+freeze, which the packet builder enforced, and frozen in turn before any metric used them.
+
+\paragraph{Validation and agreement.} On the synthetic notes the judges agreed in round~0 with a Fleiss $\kappa$ of
+\PanelKappaSyn{} (six-way) and \PanelKappaBinSyn{} (binary), and the final labels recover the construction labels'
+\lab{CRITICAL} statements with recall \PanelRecallSyn{} at precision \PanelPrecisionSyn{} (Table~\ref{tab:panel};
+Figure~\ref{fig:panel} in Appendix~\ref{app:tables}). On \rdev{}, \PanelUnanimousDev{} of the statements were unanimous in round~0
+(\PanelUnanimousBinDev{} on \lab{CRITICAL} vs not); the \PanelDisputedDev{} disputes were resolved by consensus in rounds 1,
+2 and 3 (\PanelConsOneDev, \PanelConsTwoDev, \PanelConsThreeDev) and \PanelFallbackDev{} by the fallback; deliberation
+changed the round-0 majority label of \PanelChangedDev{} statements, \PanelChangedBinDev{} of them across the \lab{CRITICAL}
+boundary. Against the midterm's silver labels (two blind runs of one LLM and an LLM adjudicator), the panel marks
+\PanelPanelCriticalDev{} \rdev{} statements \lab{CRITICAL} where silver has \PanelRefCriticalDev{} (recall
+\PanelRecallDev, precision \PanelPrecisionDev; six-way $\kappa$ \PanelKappaRefSixDev).
+\ifpaneltest On \rtest{}, labelled after the systems freeze, the round-0 Fleiss $\kappa$ was \PanelKappaTest{} (six-way)
+and \PanelKappaBinTest{} (binary); \PanelUnanimousTest{} of the statements were unanimous in round~0 (\PanelUnanimousBinTest{}
+on \lab{CRITICAL} vs not); the \PanelDisputedTest{} disputes were resolved by consensus in rounds 1, 2 and 3
+(\PanelConsOneTest, \PanelConsTwoTest, \PanelConsThreeTest) and \PanelFallbackTest{} by the fallback; \PanelChangedTest{}
+final labels differ from the round-0 majority; and the panel marks \PanelPanelCriticalTest{} statements \lab{CRITICAL}
+where silver has \PanelRefCriticalTest{} (binary $\kappa$ \PanelKappaRefBinTest).\fi
+
+\begin{table}[t]
+\centering\small
+\caption{AI panel. Top: round-0 agreement of the five judges and how the final labels were decided. Bottom: agreement of the
+final labels with a reference---the construction labels of the synthetic notes and, on the real notes, the midterm silver
+labels (an earlier LLM annotation, not gold).}
+\label{tab:panel}
+\begin{tabular}{@{}L{2.9cm}C{1.9cm}C{2.2cm}C{1.8cm}C{2.45cm}C{1.3cm}C{2.05cm}@{}}
+\toprule
+Phase & Notes / statements & Fleiss $\kappa$ 6-way / binary & Unanimous in round 0 & Disputed $\rightarrow$ consensus
+in round 1 / 2 / 3 & Fallback & Final $\neq$ round-0 majority (binary) \\
+\midrule
+\PanelRoundRows
+\midrule
+Phase & Reference & \lab{CRITICAL} ref.\ / panel & Recall & Precision & $\kappa$ binary & $\kappa$ 6-way \\
+\midrule
+\PanelRefRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{A deliberation.} In one \rdev{} statement an internal-medicine consultant, on the first day after a knee
+replacement, recommends continuing physical and occupational therapy (MTSamples.com). In round~0, \ShowcaseMinority{}
+judges (hospitalist, primary-care physician) called it a post-discharge follow-up and the others an in-hospital plan, as
+the silver annotation had. Over \ShowcaseRounds{} rounds (\lab{CRITICAL} votes per round: \ShowcaseCriticalPerRound;
+Table~\ref{tab:showcase}) the minority's argument---the guidelines' in-house default concerns laboratory orders, and
+nothing confines the therapy to the stay---prevailed: consensus on \lab{CRITICAL} (follow-up visit), overturning both the
+round-0 majority and the silver label.
+
+\paragraph{Limits.} All five judges share one base model, so their errors are correlated and unanimity overstates
+certainty; there is no human ground truth for the real notes; the silver labels came from the same model family, so
+panel--silver agreement is partly an upper bound; and the synthetic validation measures agreement with labels produced by
+our own pipeline.
+
+\subsection{Synthetic data v2: an improvement cycle that failed its acceptance test}\label{sec:v2}
+
+The realism gap of \S\ref{sec:syn} and the dominance of in-hospital plans among the \rdev{} errors (\S\ref{sec:discussion})
+motivated a redesign registered before any v2 note existed (\VtwoPlanned{} training and development notes): explicit timing
+cues with probability 0.10, more planted in-hospital plans, longer notes, and one or two style examples per note from
+unlabelled MTSamples consultations (never an annotated note), with the same generators and audit. v2 would replace v1 only
+if it passed all six registered criteria (Table~\ref{tab:v2} in Appendix~\ref{app:tables}), computed identically for v1
+and v2 against \rdev{} and the unlabelled pool, never \rtest; one revision was allowed after a failed 96-note pilot. The
+first pilot met five criteria but not C5, plan-section realism: the AUC of a classifier separating real from synthetic plan
+statements did not fall (v1 minus v2: \VtwoCfiveDropPilotOne). Real plans are first-person dictated prose, while the
+generators wrote terse orders, partly because the prompt asked for terse phrasing; the revision asked for the
+consultant's dictated voice. The second pilot again met five criteria, but the AUC fell by only \VtwoCfiveDropPilotTwo{}
+(0.02 required), so v2 was rejected; v1 remains the training data.
+
+\subsection{Unlabelled consultations and synthetic discharge letters}\label{sec:pool}
+
+For the distillation arm, \PoolStart{} further consult-like MTSamples notes outside the annotated 80 were filtered to
+\PoolNotes{} notes (\PoolStatements{} statements) with no near-duplicate of an annotated note (maximum word 5-gram Jaccard
+\PoolMaxJaccard) and no human or panel label. For Stage~2, a model of another family than the note's generator wrote
+\StageTwoLetters{} discharge letters for \StageTwoNotes{} synthetic notes, one complete and one omitting one or two critical
+items by construction per note; the \StageTwoKeptLetters{} letters that pass a deterministic number and entity check are
+used.
+
+% ===================================================================================================================
+\section{Systems}\label{sec:systems}
+
+Every system classifies the same statements (overview: Table~\ref{tab:systems} in Appendix~\ref{app:hyper}); all models
+run locally on one Apple-silicon machine, so no note leaves it.
+
+\paragraph{Prompted LLMs.} A prompted LLM receives the note as numbered statements and returns a JSON list of the
+\lab{CRITICAL} ones (greedy decoding; an unparseable answer flags nothing). Llama-3.3-70B-Instruct (4-bit; Llama-70B) is
+the registered off-the-shelf comparator; gpt-oss-120b (MXFP4, low reasoning effort) is a second family, evaluated on real
+notes only because it wrote synthetic training notes. Llama-70B 2-shot adds two \rdev{} notes with their panel labels as
+worked examples---the real-data budget the trained systems use for their thresholds---and is evaluated on \rdev{} without
+those two notes.
+
+\paragraph{Trained models.} \emph{Bio\_ClinicalBERT} (BERT; 110M parameters) reads the section header, the statement and
+its neighbouring statements and is fine-tuned with class-weighted cross-entropy on the synthetic training split.
+\emph{Qwen2.5-1.5B-Instruct with LoRA} (LoRA-Qwen) receives the same context as a yes/no question; its score is the
+probability of ``yes'', and its training set holds every \lab{CRITICAL} statement, every planted look-alike and a seeded
+25\% of the rest. The \emph{untrained twin} is the same Qwen with the same prompt and scoring but no adapter, which
+isolates the effect of training (P1). Each trained system is the ensemble (mean score) of seeds 13--15; hyperparameters are
+in Table~\ref{tab:hyper}.
+
+\paragraph{Operating points.} A trained scorer flags a statement when its score exceeds one threshold, chosen to maximise
+F2 on the 20 \rdev{} notes and applied unchanged to \rtest. The main results are therefore synthetic training \emph{plus}
+limited target-domain calibration, not zero-shot transfer; the F2 at the threshold chosen on synthetic development data
+(no real data) and the threshold-free PR-AUC are reported next to them.
+
+\paragraph{Experiment arms} (three seeds each; one change to the v1 configuration; details in
+Appendix~\ref{app:hyper}). \emph{L (look-alikes; P3):} the \emph{without} arm removes every planted look-alike
+(\PlantedLookalikes{} statements), the \emph{with} arm as many random non-planted negatives, so both arms have equal size
+and class prior; by the registered rule P3 uses the model whose with-arm ensemble has the higher \rdev{} PR-AUC:
+\PthreeModel{} (\PthreeLoraPRAUC{} vs \PthreeBertPRAUC{} for BERT). \emph{T (targeted tuning):} two variants per model
+(label smoothing or up-weighted in-hospital look-alikes for BERT; two epochs or oversampled in-hospital look-alikes for
+LoRA-Qwen); the final variant per model is the candidate with the highest \rdev{} PR-AUC: \BertFinalChoice{} for BERT and \LoraFinalChoice{} for LoRA-Qwen. \emph{S (real-data supervision):} the \rdev{}
+notes of one of two fixed folds, with their panel labels, are added to training and the threshold is chosen on the other
+fold, so \rdev{} is scored out of fold (BERT-S, LoRA-S). \emph{R (relabelling; BERT only):} R1 drops the \RDropped{}
+training positives relabelled by rule A1, R2 as many random positives. \emph{D (distillation):} Llama-70B with the
+registered zero-shot prompt labels the \PoolStatements{} pool statements (\TeacherPositives{} \lab{CRITICAL}), and BERT-D
+and LoRA-D train on synthetic v1 plus these pseudo-labels. The midterm's rule and TF-IDF baselines are documented in the
+repository but are not part of the registered analysis.
+
+\section{Experimental design}\label{sec:design}
+
+\paragraph{Registration and freeze.} The primary comparisons and their decision rule were registered before any result of
+the compared systems existed, and the final analysis and its six amendments before the data each governs; every version is
+hashed in a registration log with third-party OpenTimestamps proofs (Appendix~\ref{app:timeline}). The \rdev{} panel labels
+were frozen before any threshold or choice used them, the dev-only choices (P3 model, final variants) were recorded, and
+all systems were frozen at \RegTimeSystemsFreeze{} (Israel time)---prediction files, thresholds, checkpoints and adapters hashed into a
+manifest---before any \rtest{} panel packet or label existed. The \rtest{} panel labels were frozen at
+\RegTimeTestLabelsFrozen{} and read by the registered analysis at \RegTimeTestRead{} (\TestLabelReads{} logged read).
+
+\paragraph{Metrics and decisions.} The primary metric is F2 of \lab{CRITICAL}, micro-averaged over statements; recall,
+precision, PR-AUC, false alarms per note, false alarms by look-alike type, recall by subtype and complete capture (the share
+of notes in which every action item is found) are reported next to it. Intervals come from a note-level bootstrap
+(\BootN{} resamples, seed \BootSeed); paired comparisons resample the same notes for both systems. The three primaries
+are decided on $\Delta$F2 with \PrimaryLevel{} intervals (Bonferroni over three): ``A better'' only if the interval lies
+above 0, ``B better'' only if below, otherwise ``no significant difference detected''---not evidence of equivalence (no
+equivalence test is run). Every other comparison uses \SecondaryLevel{} intervals without multiplicity correction and is
+exploratory. Registered sensitivity analyses recompute the primaries with the silver labels, with the panel's round-0
+majority labels (thresholds re-chosen and kept), on statements with a unanimous round-0 vote, and on subsets registered at
+the midterm (e.g.\ without labels decided by rule A1); they never change a decision.
+
+\paragraph{Test lock and test-set reuse.} The evaluation code refuses any \rtest{} metric except the midterm verification
+(silver labels, prediction files identical to a midterm manifest) and the final analysis once the freeze manifest and the
+frozen \rtest{} panel labels exist, and logs every allowed read. The 60 \rtest{} notes were scored against silver labels at
+the midterm; the registered final analysis is their second, disclosed use. The labelling conventions (guidelines v1.2,
+including rule A1) were written from the midterm annotators' reports on all 80 notes, test notes included, and carried
+into the synthetic training labels; real notes are never trained on and the synthetic splits are archetype-disjoint, so no
+direct train--test overlap exists. Between the midterm and the registered analysis no \rtest{} label or prediction was read; the
+test-note text was used only by automated near-duplicate checks of the v2 style-example pool and the unlabelled pool. The results are
+confirmatory only for the three registered primaries.
+
+\section{Results}\label{sec:results}
+
+\ifdraftnumbers
+\noindent\textcolor{red!70!black}{\textbf{Draft.} Every number of this section comes from the dev dry run of the registered
+analysis (\texttt{\AnalysisFile}): thresholds, choices and metrics on the same 20 \rdev{} notes, which flatters every
+thresholded system. The registered \rtest{} numbers replace them when the final analysis exists.}
+\par\medskip
+\fi
+
+\subsection{Every headline system}\label{sec:main}
+
+Table~\ref{tab:main} and Figure~\ref{fig:main} report the headline systems on \EvalWhere{} (\EvalStatements{} statements,
+\EvalCritical{} of them \lab{CRITICAL}). The highest F2 is reached by the prompted \BestShort{} (\BestFtwo{} \BestFtwoCI;
+recall \BestRecall, precision \BestPrecision, \BestFPNote{} false alarms per note). The best headline system trained on our
+synthetic notes is \OursName{} (F2 \OursFtwo{} \OursFtwoCI), against \LlamaFtwo{} for the registered comparator
+Llama-3.3-70B. The registered trained systems reach F2 \BertFtwo{} (BERT) and \LoraFtwo{} (LoRA-Qwen) against \TwinFtwo{}
+for the untrained Qwen; at their synthetic-development thresholds the same scores give F2 \BertFtwoSyn{} and
+\LoraFtwoSyn. Variants, ablation arms and single seeds are in Table~\ref{tab:other} (Appendix~\ref{app:tables}).
+
+\begin{table}[t]
+\centering\small
+\caption{Headline systems on \EvalWhere. F2 with its 95\% note-level bootstrap interval; FP/note = non-critical
+statements flagged per note; PR-AUC and the F2 at the synthetic-development threshold exist only for scored systems.
+$^\star$ highest F2; $^\dagger$ registered off-the-shelf comparator; 2-shot = two \rdev{} notes with their panel labels as
+worked examples. Trained scorers use one max-F2 threshold chosen on \rdev.}
+\label{tab:main}
+\begin{tabular}{@{}L{5.25cm}lccccC{1.3cm}@{}}
+\toprule
+System & F2 [95\% CI] & Recall & Precision & FP/note & PR-AUC & F2 (syn.\ thr.) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Prompted LLMs (no training)}}\\
+\MainRowsPrompted
+\midrule
+\multicolumn{7}{@{}l}{\emph{Registered trained systems and their untrained control}}\\
+\MainRowsTrained
+\midrule
+\multicolumn{7}{@{}l}{\emph{Final variant and real-data arms (exploratory)}}\\
+\MainRowsArms
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resultfigure{fig_main_results.png}{\textwidth}{2.4in}{F2, recall and precision of every headline system with 95\%
+note-level bootstrap intervals}
+\caption{Headline systems on \EvalWhere: F2, recall and precision with 95\% note-level bootstrap intervals; the dashed line
+marks the registered comparator, Llama-3.3-70B zero-shot. Generated by \texttt{consulttrace.report.final\_figures}.}
+\label{fig:main}
+\end{figure}
+
+\subsection{The registered primary comparisons}\label{sec:primaries}
+
+Table~\ref{tab:primary} and Figure~\ref{fig:forest} give the three registered answers. Recall and precision differences,
+and the synthetic-development-threshold and PR-AUC results reported next to them (95\%, never the decision), are in
+Table~\ref{tab:next}; the sensitivity analyses are in Table~\ref{tab:sens}.
+
+\paragraph{P1: training the same small model.} Training Qwen2.5-1.5B on our synthetic notes changed F2 from \PoneFtwoB{}
+to \PoneFtwoA{} ($\Delta$F2 \PoneDeltaFtwo{} \PoneDeltaFtwoCI): \emph{\PoneDecision}. Training made the model significantly
+more precise ($\Delta$precision \PoneDeltaPrecision{} \PoneDeltaPrecisionCI) with no significant change in recall
+($\Delta$recall \PoneDeltaRecall{} \PoneDeltaRecallCI), cut the false alarms from \PoneFPNoteB{} to \PoneFPNoteA{} per note
+and improved the threshold-free ranking (PR-AUC \PonePRAUCA{} vs \PonePRAUCB, $\Delta$ \PoneDeltaPRAUC{} \PoneDeltaPRAUCCI{}
+at 95\%). $\Delta$F2 is positive in \SensPoneFtwoPositive{} of the \SensPoneFtwoN{} F2-based sensitivity analyses
+(\SensPoneFtwoMin{} to \SensPoneFtwoMax) and significant at \PrimaryLevel{} in \SensPoneFtwoSignificant{} of them (silver
+labels with re-chosen thresholds, \SensPoneSilverRechosen; without the statements decided by rule A1,
+\SensPoneWithoutAone); the two recall-only D25 subsets are mixed (\SensPoneBothCritical{} and \SensPoneAdjudicated, n.s.).
+At the synthetic-development thresholds the gain disappears ($\Delta$F2 \PoneSynDeltaFtwo, n.s.): what training buys shows
+only once the threshold is set on real notes.
+
+\paragraph{P2: a fine-tuned small model vs a prompted 70B LLM.} BERT reaches F2 \PtwoFtwoA{} against \PtwoFtwoB{} for the
+prompted Llama-3.3-70B ($\Delta$F2 \PtwoDeltaFtwo{} \PtwoDeltaFtwoCI): \emph{\PtwoDecision}, which is not evidence of
+equivalence. The two fail differently: BERT finds more action items (recall \BertRecall{} vs \LlamaRecall, n.s.) and
+captures every action item in \BertCapture{} notes with at least one, against \LlamaCapture, but raises about
+\PtwoFPNoteRatio{} times as many false alarms (\PtwoFPNoteA{} vs \PtwoFPNoteB{} per note; $\Delta$precision
+\PtwoDeltaPrecision{} \PtwoDeltaPrecisionCI). With silver labels Llama-70B is significantly better ($\Delta$F2
+\SensPtwoSilverRechosen{} \SensPtwoSilverRechosenCI); with every other label set the difference stays non-significant.
+
+\paragraph{P3: look-alikes in the training data.} The registered rule chose LoRA-Qwen on \rdev{} (with-arm PR-AUC
+\PthreeLoraPRAUC{} vs \PthreeBertPRAUC{} for BERT). Its matched arms reach F2 \PthreeFtwoA{} with and \PthreeFtwoB{} without
+look-alikes ($\Delta$F2 \PthreeDeltaFtwo{} \PthreeDeltaFtwoCI): the arm \emph{without} look-alikes is better, a negative
+result for our hypothesis, reported as registered. Look-alikes made the model more conservative ($\Delta$recall
+\PthreeDeltaRecall{} \PthreeDeltaRecallCI, $\Delta$precision \PthreeDeltaPrecision{} \PthreeDeltaPrecisionCI;
+\PthreeFPNoteA{} vs \PthreeFPNoteB{} false alarms per note); the threshold-free PR-AUC is \PthreePRAUCA{} vs \PthreePRAUCB{}
+(\PthreeDeltaPRAUC{} \PthreeDeltaPRAUCCI, n.s.). $\Delta$F2 is negative in \SensPthreeFtwoNegative{} of the
+\SensPthreeFtwoN{} F2-based sensitivity analyses and significant in \SensPthreeFtwoSignificant{} (round-0 majority labels,
+both threshold variants, \SensPthreeRzeroRechosen; unanimous statements, \SensPthreeUnanimous), not with silver labels
+(\SensPthreeSilverRechosen, n.s.); at the synthetic-development thresholds the sign reverses (\PthreeSynDeltaFtwo{}
+\PthreeSynDeltaFtwoCI, n.s.). The BERT arms point the same way (F2 \BertWithFtwo{} with vs \BertWithoutFtwo{} without;
+exploratory). Section~\ref{sec:discussion} gives the evidence on why.
+
+\begin{table}[t]
+\centering\small
+\caption{Registered primary comparisons on \EvalWhere: A $-$ B, note-level paired bootstrap, \PrimaryLevel{} intervals
+(Bonferroni over three primaries); decided on F2.}
+\label{tab:primary}
+\begin{tabular}{@{}lL{5.2cm}clL{3.6cm}@{}}
+\toprule
+& Comparison (A $-$ B) & F2 A / B & $\Delta$F2 [\PrimaryLevel{} CI] & Decision \\
+\midrule
+\PrimaryRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resultfigure{fig_primary_forest.png}{\textwidth}{1.5in}{$\Delta$F2 of P1--P3 with their \PrimaryLevel{} intervals}
+\caption{Registered primary comparisons: $\Delta$F2 with \PrimaryLevel{} intervals.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{Secondary comparisons and ablations}\label{sec:secondary}
+
+Table~\ref{tab:allsec} (Appendix~\ref{app:tables}) lists every exploratory comparison (95\%, no multiplicity
+correction). The prompted gpt-oss-120b is significantly above BERT (\SecBertVsGptossDeltaFtwo{}
+\SecBertVsGptossDeltaFtwoCI{} for BERT $-$ gpt-oss-120b) but not above LoRA-Qwen (\SecLoraVsGptossDeltaFtwo, n.s.);
+LoRA-Qwen $-$ Llama-70B is \SecLoraVsLlamaDeltaFtwo{} \SecLoraVsLlamaDeltaFtwoCI{} (n.s.). No attempt to bring real data
+or tuning into training helped significantly: adding the 20 \rdev{} notes (S, cross-fitted) changed F2 by
+\SecBertSVsBertDeltaFtwo{} \SecBertSVsBertDeltaFtwoCI{} for BERT and \SecLoraSVsLoraDeltaFtwo{} for LoRA-Qwen; distillation
+from Llama-70B's labels of \PoolNotes{} unlabelled real notes (D) by \SecBertDVsBertDeltaFtwo{} \SecBertDVsBertDeltaFtwoCI{}
+for BERT, while LoRA-D was worse (\SecLoraDVsLoraDeltaFtwo{} \SecLoraDVsLoraDeltaFtwoCI); the final tuned BERT
+(\BertFinalChoice) by \SecBertFinalVsBertDeltaFtwo. Two real worked examples did not help Llama-70B
+(\SecLlamaShotVsLlamaDeltaFtwo, n.s.) and raised its false alarms from \LlamaFPNote{} to \LlamaShotFPNote{} per note. LoRA
+R1 and R2 were not run before the freeze. The panel and the midterm silver labels agree on \AgreeBinary{} of the evaluated
+statements' binary labels (binary $\kappa$ \AgreeKappaBinary).
+
+\subsection{Errors by type}\label{sec:errors}
+
+Figure~\ref{fig:fp} breaks the false alarms down by the reference type of the flagged statement (counts with misses in
+Table~\ref{tab:fptype}, recall per \lab{CRITICAL} subtype in Table~\ref{tab:subtype}; Appendix~\ref{app:tables}).
+\emph{In-hospital plans are the main false alarm of every system.} Of the \EvalInpatientPlanN{} in-hospital plans,
+LoRA-Qwen flags \LoraFPInpatientPlan{} (\LoraFPInpatientPlanNote{} of its \LoraFPNote{} false alarms per note), BERT
+\BertFPInpatientPlan, the untrained Qwen \TwinFPInpatientPlan, Llama-70B \LlamaFPInpatientPlan{} and gpt-oss-120b
+\GptossFPInpatientPlan{} (of its \GptossFP{} false alarms). Training on synthetic notes more than halved the false alarms
+of the other look-alike types (LoRA-Qwen vs its untrained twin: history \TwinFPHistory{} $\rightarrow$ \LoraFPHistory,
+done in hospital \TwinFPDoneInpatient{} $\rightarrow$ \LoraFPDoneInpatient, other \TwinFPOther{} $\rightarrow$
+\LoraFPOther) but not of the in-hospital plans (\TwinFPInpatientPlan{} $\rightarrow$ \LoraFPInpatientPlan), the look-alike
+our synthetic plan sections did not imitate (data v2 failed criterion C5 on exactly these sections, \S\ref{sec:v2}).
+\emph{Restrictions are the hardest action items} (\LoraSubRestrictionN{} statements; recall LoRA-Qwen
+\LoraSubRestrictionRecall, BERT \BertSubRestrictionRecall, Llama-70B \LlamaSubRestrictionRecall, gpt-oss-120b
+\GptossSubRestrictionRecall). \emph{Calibration does not transfer:} at its synthetic-development threshold LoRA-Qwen's
+recall falls from \LoraRecall{} to \LoraRecallSyn{} (F2 \LoraFtwo{} $\rightarrow$ \LoraFtwoSyn). \emph{Seed variation is as
+large as most differences between systems:} single-seed F2 is \LoraSeedThirteenFtwo, \LoraSeedFourteenFtwo{} and
+\LoraSeedFifteenFtwo{} for LoRA-Qwen and \BertSeedThirteenFtwo, \BertSeedFourteenFtwo{} and \BertSeedFifteenFtwo{} for BERT
+(Figure~\ref{fig:extra}), which is why the registered systems are seed ensembles.
+
+\begin{figure}[t]
+\centering
+\resultfigure{fig_fp_by_type.png}{0.6\textwidth}{2.5in}{false alarms per system by look-alike type}
+\caption{False alarms on \EvalWhere{} by the reference type of the flagged statement (total and per note). Generated by
+\texttt{consulttrace.report.final\_figures}.}
+\label{fig:fp}
+\end{figure}
+
+\subsection{Latency and cost}\label{sec:latency}
+
+All models run locally (\LatencyCost; \LatencyHardware). Timed one note at a time on the \LatencyNotes{} \rdev{} notes
+(after an untimed warm-up note; model loading reported separately), the BERT ensemble needs \LatencyBertNote~s per note
+and \LatencyBertPeakGiB~GiB of memory, the LoRA-Qwen ensemble \LatencyLoraNote~s and \LatencyLoraPeakGiB~GiB, Llama-70B
+\LatencyLlamaNote~s and \LatencyLlamaPeakGiB~GiB, and gpt-oss-120b \LatencyGptossNote~s and \LatencyGptossPeakGiB~GiB
+(Table~\ref{tab:latency} and Figure~\ref{fig:latency} in Appendix~\ref{app:tables}): BERT is more than
+\LatencySpeedupLlamaBert{} times, gpt-oss-120b more than \LatencySpeedupLlamaGptoss{} times and LoRA-Qwen more than
+\LatencySpeedupLlamaLora{} times faster than Llama-70B.
+
+\subsection{Stage 2: omission detection in discharge letters (exploratory)}\label{sec:stage2}
+
+Given a note's critical recommendations and a discharge letter, Stage~2 labels each recommendation \lab{PRESERVED} or
+\lab{OMITTED} with a lexical matcher, an embedding matcher (all-mpnet-base-v2) or an LLM judge (Mistral-Small-3.2-24B),
+given the gold recommendations or, end to end, those flagged by a Stage-1 model. On the \StageTwoTestLetters{} letters of
+test-split notes (\StageTwoTestOmitted{} omissions; Table~\ref{tab:stage2}, Figure~\ref{fig:stage2}), the LLM judge with the
+gold list catches omissions with recall \StageTwoJudgeGoldRecall{} \StageTwoJudgeGoldRecallCI{} at \StageTwoJudgeGoldFA{}
+false alarms per letter. End to end, Stage~1 flags almost all omitted items (coverage \StageTwoLexBertCoverage{} for BERT,
+\StageTwoLexLoraCoverage{} for LoRA-Qwen), but its false positives become false alarms (with the lexical matcher
+\StageTwoBertCostFA{} \StageTwoBertCostFACI{} per letter for BERT). The letters are synthetic and LLM-written, so these
+results say little about real discharge letters.
+
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Answer to the research question.} Not on the registered metric. No model trained on our synthetic notes beat a
+prompted LLM on F2: the best trained headline system, LoRA-Qwen, is close to the prompted Llama-70B
+(\SecLoraVsLlamaDeltaFtwo{} \SecLoraVsLlamaDeltaFtwoCI, n.s.), and its F2 is below that of the prompted gpt-oss-120b, the best
+system overall (\SecLoraVsGptossDeltaFtwo, n.s.).
+Training helped the small model in precision and ranking but not significantly in F2 (P1); the fine-tuned BERT could not
+be distinguished from the prompted Llama-70B, which does not make them equivalent (P2); and the planted look-alikes cost
+more recall than they saved in false alarms (P3). These answers rest on AI-made labels, on 60 notes used for the second
+time and on thresholds calibrated on 20 \rdev{} notes (\S\ref{sec:limitations}).
+
+\paragraph{Why P3 went this way.} \emph{Evidence:} the with-look-alikes arm lost most of its recall on new drugs
+(\LoraWithSubNewDrugTP{} vs \LoraWithoutSubNewDrugTP{} of \LoraWithSubNewDrugN, recall \LoraWithSubNewDrugRecall{} vs
+\LoraWithoutSubNewDrugRecall) and on restrictions (\LoraWithSubRestrictionTP{} vs \LoraWithoutSubRestrictionTP{} of
+\LoraWithSubRestrictionN) while cutting the false alarms of every look-alike type (history \LoraWithoutFPHistory{}
+$\rightarrow$ \LoraWithFPHistory, in-hospital plans \LoraWithoutFPInpatientPlan{} $\rightarrow$ \LoraWithFPInpatientPlan,
+other \LoraWithoutFPOther{} $\rightarrow$ \LoraWithFPOther). \emph{Hypothesis (not tested):} our look-alikes are
+entity-matched---the same drug appears as history, as treatment given and as an action---so the model learned to distrust
+a drug mention without an explicit start or after-discharge cue, while real notes often state new drugs in medication
+lists or narrative without one (rule A1). Under a recall-weighted metric the precision gained did not pay for the recall
+lost.
+
+\paragraph{Did the development findings hold?} Partly. The dev dry run's error profile held: in-hospital plans were
+already the main false alarm on \rdev{} (\DevBertFPInpatientPlan{} of BERT's \DevBertFP), and synthetic-development
+thresholds already transferred poorly (BERT's \rdev{} F2 \DevBertFtwoSyn{} vs \DevBertFtwo). The lead of the prompted
+Llama-70B did not: on \rtest{} gpt-oss-120b leads. The dev-based explanation gains support: in the synthetic training data
+\SectionEvTrainCritInPlanPct{} of the \lab{CRITICAL} statements but only \SectionEvTrainLookInPlanPct{} of the look-alikes
+sit in plan-type sections, a training cue that real ward orders contradict.
+
+\paragraph{Practical meaning.} For the use case---the family doctor must not miss an action item---the small models
+trained on our synthetic notes give high recall on a laptop GPU (LoRA-Qwen \LoraRecall, LoRA-T2 \LoraTtwoRecall) but
+\LoraFPNote{} and \LoraTtwoFPNote{} false alarms per note, mostly in-hospital orders; the prompted gpt-oss-120b gives the
+best balance (F2 \GptossFtwo, \GptossFPNote{} false alarms per note, \LatencyGptossNote~s per note). A practical assistant
+would pair a high-recall small model with a filter for in-hospital plans, or use the large prompted model; all of them run
+locally, so no note leaves the hospital's hardware.
+
+\paragraph{Negative results and lessons.} Two registered tests went against our design: data v2 failed the plan-section
+realism criterion twice and was rejected, and the planted look-alikes lowered F2 (P3). Both point to where synthetic and
+real notes diverge---plan sections written as terse orders, new drugs stated with explicit cues---and that realism should
+have been pilot-tested before the corpus was generated.
+
+% ===================================================================================================================
+\section{Limitations}\label{sec:limitations}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{AI-made reference labels.} The five judges share one base model, so their errors are correlated and there is
+  no human ground truth for the real notes; panel--silver agreement is partly an upper bound because the silver labels came
+  from the same model family; the synthetic validation compares the panel with labels of our own pipeline.
+\item \textbf{Small evaluation set.} 60 \rtest{} notes with \EvalCritical{} action items give wide intervals, and single
+  seeds differ as much as most systems; ``no significant difference detected'' is not equivalence.
+\item \textbf{Test notes reused.} The registered analysis is the second, disclosed use of the 60 test notes, and the labelling
+  conventions were informed by all 80 notes; the results are confirmatory only for the three registered primaries.
+\item \textbf{Limited target-domain calibration.} The main operating points use thresholds fitted on 20 \rdev{} notes, which
+  are in-sample on \rdev{} and may not transfer; the synthetic-development thresholds are reported next to them.
+\item \textbf{Synthetic-to-real gap.} The synthetic notes are easy to tell from real ones; their quality estimates are
+  LLM-based and partly made by the model family that wrote the knowledge base; a few percent of notes carry generation
+  noise.
+\item \textbf{MTSamples is not a hospital sample.} The notes are curated, transcribed sample reports; some specialties are
+  nearly absent; the annotated set is all that exists, so there is no fresh hold-out.
+\item \textbf{Explanations are hypotheses.} The P3 and in-hospital-plan mechanisms are read from error counts, not tested.
+\item \textbf{Scope.} \lab{CRITICAL} is a protocol definition, not a clinical severity rating; the system is a research
+  prototype, not for clinical use; Stage~2 uses only synthetic, LLM-written letters filtered by a lexical check; the LoRA
+  relabelling arm was not run.
+\end{itemize}
+
+% ===================================================================================================================
+\section{Ethics and AI-use statement}\label{sec:ethics}
+
+\paragraph{Data and privacy.} No patient data were used. The real notes are public MTSamples sample transcriptions, whose
+site states that names and dates have been changed or removed; its terms allow educational sharing with credit and a link,
+so the repository publishes ids, labels, votes and hashes but not the note text, and this paper shows \rdev{} statements
+only as short paraphrases (MTSamples.com) and no \rtest{} statement or identifier. All models, including the generators and
+the prompted LLMs, run locally. The synthetic notes are released under CC BY-NC 4.0, the cautious choice because the
+knowledge base behind them was drafted with Claude Opus 5.5, whose usage policy restricts using outputs to train AI models;
+the distilled student weights trained on Llama-3.3-70B outputs are not distributed. The system is not intended for clinical
+use.
+
+\paragraph{Use of AI.} The pipeline code, the knowledge-base drafts, the literature-review draft, the silver annotations,
+the QA reviews and the slide drafts were produced with AI agents under the team's direction; later corrections to the decks
+and the documentation were prepared with an AI assistant (Claude Code). In the final milestone, code, analyses and
+documentation---including this report---were again produced with AI agents under the team's direction, and the reference
+judges are themselves AI agents (\S\ref{sec:panel}). The team owns every decision and claim and is responsible for checking
+them; every number of this report is generated from the result files of the repository.
+
+% ===================================================================================================================
+\section{Conclusion and future work}\label{sec:conclusion}
+
+We defined post-discharge action-item extraction for specialist consultation notes, built a synthetic corpus whose
+look-alikes are planted before the text exists, labelled 80 real notes with a validated five-judge AI panel, and compared
+small fine-tuned models with prompted LLMs in a registered analysis. The answer is negative on F2: no model trained on our
+synthetic notes beat a prompted LLM, and the planted look-alikes cost more recall than they saved; training did make the
+small model more precise and a better ranker. Our strongest results are a controlled synthetic corpus with entity-matched
+look-alikes (\SynNotes{} notes, labels fixed before generation); a validated AI panel with an auditable deliberation trail
+(recall \PanelRecallSyn{} on synthetic notes; round-0 $\kappa$ \PanelKappaDev{} on \rdev{} and \PanelKappaTest{} on \rtest,
+every dispute settled by consensus); a timestamped, pre-registered evaluation reported as registered, including the
+negative P3; a 1.5B model brought by synthetic training to an F2 close to the prompted 70B model (\OursFtwo{} vs
+\LlamaFtwo, n.s.) at more than \LatencySpeedupLlamaLora{} times its speed; and a quantified bottleneck, the in-hospital
+plans, with evidence on why the look-alikes failed.
+
+\paragraph{Future work.} (i) Realistic plan sections (dictated, first-person ward orders without timing cues) and
+real-style medication lists, where our notes and real notes diverge; (ii) the look-alike share as a precision--recall knob
+(e.g.\ 0\%, 25\% or 50\% of the negatives) chosen on real development notes; (iii) human labels for a stratified sample of
+\rtest{} statements (e.g.\ 300, with every \lab{CRITICAL} and in-hospital-plan candidate) to calibrate the AI panel, and
+evaluation per specialty group; (iv) an in-hospital-plan filter behind a high-recall small model; and (v) a fresh,
+credentialed hold-out such as MIMIC-IV-Note \citep{xu2024overview} for a confirmatory re-test without test-set reuse, also
+for Stage~2 on real letters.
+
+% ===================================================================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ===================================================================================================================
+\clearpage
+\appendix
+
+\section{Overview}\label{app:overview}
+
+\begin{figure}[htbp]
+\centering
+\repofigure{visual_abstract.png}{0.92\textwidth}{3.25in}{visual abstract}
+\caption{Overview. A consultation note is classified statement by statement; the \lab{CRITICAL} statements form the
+action-item list for the discharge letter, and the look-alikes (history, ruled-out diagnoses, completed treatment,
+in-hospital orders) are left out of it. The example statements are constructed; the bottom box gives the headline result
+on the 60 \rtest{} notes. Generated by \texttt{consulttrace.report.final\_visuals}.}
+\label{fig:overview}
+\end{figure}
+
+\section{Systems and training details}\label{app:hyper}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Systems. Registered systems of the primaries in bold; everything else is exploratory.}
+\label{tab:systems}
+\begin{tabular}{@{}L{5.6cm}L{4.4cm}L{5.4cm}@{}}
+\toprule
+System (short name) & Type & Role \\
+\midrule
+\textbf{Llama-3.3-70B, zero-shot} (Llama-70B) & prompted LLM & off-the-shelf comparator (P2) \\
+gpt-oss-120b, zero-shot & prompted LLM & second LLM family \\
+Llama-3.3-70B, 2 worked examples (Llama-70B 2-shot) & prompted LLM & same real-data budget as the trained systems \\
+\textbf{Bio\_ClinicalBERT} (BERT) & fine-tuned encoder, 3-seed ensemble & trained on synthetic notes (P2) \\
+\textbf{Qwen2.5-1.5B + LoRA} (LoRA-Qwen) & fine-tuned small LLM, 3-seed ensemble & trained on synthetic notes (P1) \\
+\textbf{Qwen2.5-1.5B, untrained} (untrained Qwen) & zero-shot yes/no scorer & matched control (P1) \\
+\textbf{LoRA-Qwen with / without look-alikes} & matched training arms & look-alike ablation (P3) \\
+BERT-T1/T2, LoRA-T1/T2; final variants & tuned variants & targeted tuning (T) \\
+BERT-S, LoRA-S & + one \rdev{} fold, cross-fitted & real-data supervision (S) \\
+BERT R1/R2 & reduced training positives & relabelling ablation (R) \\
+BERT-D, LoRA-D & + Llama-labelled unlabelled notes & LLM distillation (D) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Training configuration (identical for the three seeds; arms change only what \S\ref{sec:systems} states).}
+\label{tab:hyper}
+\begin{tabular}{@{}L{3.3cm}L{6.1cm}L{6.1cm}@{}}
+\toprule
+& Bio\_ClinicalBERT & Qwen2.5-1.5B-Instruct + LoRA \\
+\midrule
+Initialisation & pre-trained checkpoint + new classification head & frozen base; LoRA rank 8, scale 20, dropout 0, top 16
+layers \\
+Input & ``\texttt{[CLS]} section \texttt{|} statement \texttt{[SEP]} previous \dots{} next \texttt{[SEP]}'', $\leq$ 160 tokens &
+the same context as a yes/no question (chat template); score = P(yes) \\
+Training data & synthetic train: \SynTrainStatements{} statements (\SynTrainCritical{} \lab{CRITICAL}) & every
+\lab{CRITICAL} statement, every planted look-alike, 25\% of the rest (\LoraTrainExamples{} examples for seed 13) \\
+Optimiser, learning rate & AdamW (weight decay 0.01), $2\times10^{-5}$, linear schedule, 10\% warm-up & Adam,
+$1\times10^{-4}$; prompt masked \\
+Batch, epochs & 32, 3 & 16, 1 (\LoraIters{} iterations for seed 13) \\
+Loss & class-weighted cross-entropy (positive weight = negatives / positives) & next-token loss on the yes/no answer \\
+Checkpoint & the epoch with the best synthetic-dev PR-AUC & the final adapter (validation loss on \LoraValid{} synthetic-dev
+statements) \\
+Seeds, ensemble & 13, 14, 15; mean score & 13, 14, 15; mean score (float32 scoring) \\
+Hardware & Apple M5 Max (128 GB unified memory), PyTorch MPS & the same machine, MLX \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Experiment arms in detail.} L: the BERT arms hold \LArmBertN{} statements each (\LArmBertPrior{} positive),
+the LoRA arms \LArmLoraN{} examples for seed 13. T: BERT-T1 uses label smoothing 0.1; BERT-T2 a loss weight of 3 on
+planted \lab{INPATIENT\_PLAN} and \lab{DONE\_INPATIENT} look-alikes; LoRA-T1 trains for two epochs; LoRA-T2 oversamples
+these look-alikes three times (the candidates' \rdev{} PR-AUC is in Table~\ref{tab:variants}). S: the added fold holds
+\SFoldOneReal{} or \SFoldTwoReal{} statements. R: R0 is v1. LoRA scores are computed in float32: in bfloat16 a statement's
+score changed with the composition of its batch (maximum $|\Delta p|$ \InvBfMax{} between batch sizes 16 and 1 on
+\InvStatements{} \rdev{} statements, against \InvFpMax{} in float32), a bug fixed before the freeze.
+
+\section{AI panel: protocol details and the deliberation example}\label{app:panel}
+
+The judges' prompts share one core text (the task, the blindness rules, the output format and the full guidelines) and
+differ only in a role paragraph. Round-0 output per statement is a label (with a subtype for \lab{CRITICAL}), a confidence
+and a reason of at most 20 words; deliberation output is a label, a validated ``changed'' flag and an argument of at most 50
+words addressing the opposing view, and the instructions state that the number of judges on a side is not an argument.
+Packets hold five real notes; notes are ordered by a hash of their id, independently of split. The fallback after round~3
+first takes a label with at least three of five votes; otherwise the binary majority (never tied with five votes) chooses
+the side and the most frequent label on that side wins, ties broken by the precedence \lab{CRITICAL} $>$
+\lab{INPATIENT\_PLAN} $>$ \lab{HISTORY} $>$ \lab{OTHER} $>$ \lab{DONE\_INPATIENT} $>$ \lab{RULED\_OUT}, derived from the
+order of the guidelines' edge-case rules. The subtype of a final \lab{CRITICAL} label is the plurality among the
+\lab{CRITICAL} voters of the deciding round. A round-0 majority label set and a per-statement unanimity flag are kept for
+the sensitivity analyses. Every packet, answer and aggregation is hashed, and a changed input is detected and refused.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Votes per round in the deliberation example of \S\ref{sec:panel} (\rdev; \textsc{crit} = \lab{CRITICAL}
+follow-up visit, \textsc{ip} = \lab{INPATIENT\_PLAN}).}
+\label{tab:showcase}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Judge & Round 0 & Round 1 & Round 2 & Round 3 \\
+\midrule
+\ShowcaseVoteRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Registration timeline}\label{app:timeline}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Registrations and the authorised reads of the \rtest{} labels (\TestLabelReads{} logged; Israel time; from
+\texttt{logs/preregistration.log} and \texttt{logs/test\_label\_reads.jsonl}; SHA-256 manifests and OpenTimestamps proofs
+in \texttt{logs/registration/}).}
+\label{tab:timeline}
+\begin{tabular}{@{}lL{12.2cm}@{}}
+\toprule
+When & What was fixed \\
+\midrule
+\TimelineRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional results}\label{app:tables}
+
+\ifdraftnumbers
+\noindent\textcolor{red!70!black}{\textbf{Draft.} As in \S\ref{sec:results}, the numbers of this appendix are from the
+in-sample dev dry run on the 20 \rdev{} notes.}\par\medskip
+\fi
+
+\begin{table}[htbp]
+\centering\small
+\caption{Every other system on \EvalWhere{} (variants, ablation arms, single seeds; exploratory). Systems with the same
+prediction files as a row of Table~\ref{tab:main} are not repeated (\DuplicateSystems). Not available:
+\UnavailableSystems.}
+\label{tab:other}
+\begin{tabular}{@{}L{4.6cm}lccccc@{}}
+\toprule
+System & F2 [95\% CI] & Recall & Precision & FP/note & PR-AUC & F2 (syn.\ thr.) \\
+\midrule
+\OtherRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Reported next to the primaries: $\Delta$recall and $\Delta$precision (\PrimaryLevel{} intervals) and, at 95\%,
+$\Delta$F2 at the synthetic-development thresholds and the threshold-free $\Delta$PR-AUC.}
+\label{tab:next}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& $\Delta$recall [\PrimaryLevel] & $\Delta$precision [\PrimaryLevel] & $\Delta$F2, syn.\ thr.\ [95\%] & $\Delta$PR-AUC
+[95\%] \\
+\midrule
+\PrimaryNextRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Registered sensitivity analyses of the primaries: $\Delta$ = A $-$ B of the metric with the decision at the
+\PrimaryLevel{} level (A or B better; n.s.\ = no significant difference detected) and its interval. They never change a
+decision.}
+\label{tab:sens}
+\begin{tabular}{@{}L{4.2cm}lL{1.5cm}L{2.75cm}L{2.75cm}L{2.75cm}@{}}
+\toprule
+Analysis & Metric & $n$ (\lab{CRIT.}) & P1 & P2 & P3 \\
+\midrule
+\SensitivityRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Every secondary comparison on \EvalWhere: A $-$ B with 95\% intervals; direction: A or B better, n.s.\ = no
+significant difference detected.}
+\label{tab:allsec}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{3.5cm}clllc@{}}
+\toprule
+Comparison (A $-$ B) & F2 A / B & $\Delta$F2 [95\% CI] & $\Delta$recall [95\% CI] & $\Delta$PR-AUC [95\% CI] & Dir. \\
+\midrule
+\SecondaryRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Recall by \lab{CRITICAL} subtype (found / reference) and complete capture (notes in which every action item is
+found / notes with at least one) on \EvalWhere.}
+\label{tab:subtype}
+\begin{tabular}{@{}lC{1.35cm}C{1.35cm}C{1.35cm}C{1.35cm}C{1.65cm}C{1.65cm}C{1.45cm}@{}}
+\toprule
+System & New drug & Drug change & Follow-up test & Follow-up visit & Monitoring & Restriction & Complete capture \\
+\midrule
+\SubtypeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Final variant per trained model: \rdev{} PR-AUC of each candidate's seed ensemble (registered rule: the highest;
+ties: the earlier, simpler candidate).}
+\label{tab:variants}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & Candidates (\rdev{} PR-AUC) & Chosen \\
+\midrule
+\VariantRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Errors of the final systems on \rdev{} notes, paraphrased by the authors (no span of six or more words of a note;
+MTSamples.com), with each final system's score (its rank among the \RealDevStatements{} \rdev{} statements) at its \rdev{}
+threshold, and our reading of the likely cause, a hypothesis rather than a tested cause.}
+\label{tab:devcases}
+\begin{tabular}{@{}L{4.0cm}L{1.9cm}L{1.8cm}L{1.9cm}L{1.9cm}L{3.3cm}@{}}
+\toprule
+Statement (paraphrase) & Section & AI-panel label & Final BERT & Final LoRA-Qwen & Likely cause \\
+\midrule
+\DevCaseRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{One synthetic development note through the final systems (planted items; score = mean probability of the three
+seeds; flagged at the \rdev{} thresholds, \SynExampleBertThreshold{} for BERT and \SynExampleLoraThreshold{} for LoRA-Qwen;
+\checkmark\ correct, $\times$ wrong). The history item d1 is the entity-matched look-alike of c4; the in-hospital plan d4 is
+the look-alike that both systems flag. Sentences are quoted as generated: c2 shows generation noise that the checks did not
+catch (``s-4 weeks'' for the planned ``3-4 weeks''). The README shows the same note scored by single seed-13 models at their
+synthetic-development thresholds.}
+\label{tab:synexample}
+\begin{tabular}{@{}lL{2.7cm}L{6.8cm}L{2.2cm}L{2.2cm}@{}}
+\toprule
+Item & Planted label & Sentence in the note & Final BERT & Final LoRA-Qwen \\
+\midrule
+\SynExampleRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering\small
+\caption{Latency and memory of the final systems on the \LatencyNotes{} \rdev{} notes (one note at a time; shared GPU;
+weights = size on disk).}
+\label{tab:latency}
+\begin{tabular}{@{}lL{5.4cm}cC{1.8cm}cC{1.4cm}@{}}
+\toprule
+System & Device, precision & s / note & Statements / s & Peak GiB & Weights GiB \\
+\midrule
+\LatencyRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Stage 2 on the letters of synthetic test-split notes (\StageTwoTestLetters{} letters, \StageTwoTestOmitted{}
+omitted recommendations; labels by construction; 95\% note-level bootstrap intervals). Gold: the note's true
+recommendations; Stage 1: the statements a Stage-1 model (seed 13) flagged.}
+\label{tab:stage2}
+\begin{tabular}{@{}L{3.3cm}lcccC{2.6cm}@{}}
+\toprule
+Detector & Recommendations & Recall [95\% CI] & Precision & F2 & False alarms per letter [95\% CI] \\
+\midrule
+\StageTwoRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{../visuals/result_figures/fig_panel.png}{\includegraphics[width=0.62\textwidth]{fig_panel.png}}%
+  {\figplaceholder{0.62\textwidth}{2.4in}{\texttt{fig\_panel.png} (missing)}}
+\caption{AI panel: round-0 agreement and how the final labels were decided (synthetic validation, \rdev{} and \rtest), and
+\lab{CRITICAL} recall and precision of the panel, its round-0 majority and each judge against the construction labels of
+the 30 synthetic notes. Generated by \texttt{consulttrace.report.final\_figures}.}
+\label{fig:panel}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Data-v2 acceptance criteria (all six had to pass). v1: the kept training and development notes of v1; real: \rdev{}
+(silver labels) for C1--C3, \rdev{} and the unlabelled pool for C4. C5 compares v1 and v2 at the pilot's size: the AUC of
+v2, of v1, and the drop v1$-$v2.}
+\label{tab:v2}
+\begin{tabular}{@{}lL{4.1cm}L{1.6cm}llL{2.6cm}L{2.6cm}@{}}
+\toprule
+& Criterion & Threshold & v1 & Real & Pilot 1 & Pilot 2 \\
+\midrule
+\VtwoRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{False alarms by the reference type of the flagged statement (false alarms / statements of that type) and misses
+(missed / reference \lab{CRITICAL}) on \EvalWhere.\ifdraftnumbers{} On \rdev, Llama-70B 2-shot is evaluated without
+its two example notes.\fi}
+\label{tab:fptype}
+\begin{tabular}{@{}lrC{1.7cm}C{1.6cm}C{1.5cm}C{1.6cm}C{1.5cm}C{1.4cm}@{}}
+\toprule
+System & All & In-hospital plan & Other & History & Done in hospital & Ruled out & Misses \\
+\midrule
+\FPTypeRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resultfigure{fig_confusion_best.png}{0.5\textwidth}{2.6in}{the best system's decisions by reference type}
+\caption{The decisions of the best system, \BestShort, on \EvalWhere{} by the reference type of the statement (counts and
+share of the row). Generated by \texttt{consulttrace.report.final\_figures}.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resultfigure{fig_latency_vs_f2.png}{0.55\textwidth}{2.3in}{F2 against seconds per note}
+\caption{Quality against cost: F2 on the evaluation split against seconds per note on \rdev.}
+\label{fig:latency}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resultfigure{fig_recall_by_subtype.png}{0.58\textwidth}{2.2in}{recall by \lab{CRITICAL} subtype}\hfill
+\resultfigure{fig_seed_variation.png}{0.4\textwidth}{2.3in}{F2 of single seeds and ensembles}
+\caption{Recall by \lab{CRITICAL} subtype (left) and variation across seeds (right) on the evaluation split.}
+\label{fig:extra}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{../visuals/result_figures/fig_stage2.png}{\includegraphics[width=0.85\textwidth]{fig_stage2.png}}%
+  {\figplaceholder{0.85\textwidth}{2.8in}{\texttt{fig\_stage2.png} (missing)}}
+\caption{Stage 2 on synthetic test-split letters: omission recall and false alarms per letter per detector and
+recommendation list (95\% intervals). Generated by \texttt{consulttrace.report.final\_figures}.}
+\label{fig:stage2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{../visuals/result_figures/fig_v2_cues.png}{\includegraphics[width=0.6\textwidth]{fig_v2_cues.png}}%
+  {\figplaceholder{0.6\textwidth}{2.9in}{\texttt{fig\_v2\_cues.png} (missing)}}
+\caption{Data-v2 criteria C1--C4 for v1, the second v2 pilot and the real reference (dashed: pre-registered thresholds).}
+\label{fig:v2}
+\end{figure}
+
+\section{Reproducibility}\label{app:repro}
+
+The repository's README documents four levels of reproduction, from recomputing every metric from the stored predictions
+(CPU, minutes, exact) to regenerating the synthetic data and labels (local LLMs and agents; statistically similar, not
+identical). The numbers of this report are written to \texttt{paper/numbers.tex} by
+\texttt{python -m consulttrace.report.paper\_numbers} from the same files as the README's result blocks (\texttt{--check}
+fails when the file is stale), and \texttt{bash scripts/build\_paper.sh} regenerates them and compiles this PDF. The
+analysis behind this build is \texttt{\AnalysisFile} (created \AnalysisCreated).
+
+\end{document}
