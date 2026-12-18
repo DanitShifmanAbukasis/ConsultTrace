@@ -698,6 +698,7 @@ export PYTHONPATH=src
   records the SHA-256 of every version with the state at registration (and discloses that amendment 1 was written after
   the midterm's LoRA seed-14/15 results on silver test labels were visible; it restated the seed-mean rule registered
   two hours earlier), and OpenTimestamps proofs in [`logs/registration/`](logs/registration/) give third-party timestamps from amendment 2 on
+  (all 13 proofs carry Bitcoin block-header attestations; check one with `ots info <file>.ots`, from `pip install opentimestamps-client`)
   (the registrations before 2026-12-17 — the primaries and amendment 1 — are self-attested by the log and the git history;
   the local history was rewritten twice before the first push, as disclosed in the log):
 
