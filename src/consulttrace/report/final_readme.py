@@ -805,9 +805,11 @@ def block_main_table(S: Sources) -> str:
          "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     L += [row(n) for n in heads]
     if others:
-        L += ["", f"**{tag}Every other system on {an.where()}** (variants, ablations, single seeds; exploratory):", "",
+        L += ["", f"<details><summary><b>{tag}Every other system on {an.where()}</b> (variants, ablations, single seeds; "
+              f"exploratory; {len(others)} rows; click to expand)</summary>", "",
               "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
         L += [row(n, marks=False) for n in others]
+        L += ["", "</details>"]
     lab = an.label_set().get("set") or "?"
     L += ["", f"{n_notes} notes, {num(n_st)} statements, {num(n_cr)} CRITICAL by the `{lab}` labels. Trained scorers: one "
           f"max-F2 threshold on the real_dev notes{' (the same notes: in-sample)' if an.dry else ''}; seed ensembles = "
