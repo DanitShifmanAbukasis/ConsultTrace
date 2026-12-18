@@ -4,6 +4,7 @@ paper/numbers.tex from the result files.
     PYTHONPATH=src .venv/bin/python -m consulttrace.report.paper_numbers                # write paper/numbers.tex
     PYTHONPATH=src .venv/bin/python -m consulttrace.report.paper_numbers --check        # exit 1 if numbers.tex is stale
     PYTHONPATH=src .venv/bin/python -m consulttrace.report.paper_numbers --source PATH  # read another final-analysis JSON
+    PYTHONPATH=src .venv/bin/python -m consulttrace.report.paper_numbers --abstract-length   # the abstract's length
 
 The paper types no measured number: it uses the macros of paper/numbers.tex (\\BertFtwo, \\PoneDeltaFtwo, \\PanelKappaDev,
 \\LatencyBertNote, ... and whole table rows such as \\MainRowsPrompted). They are formatted with the helpers of the README's
@@ -23,8 +24,10 @@ as well: it supplies the dev-only evidence (\\Dev... macros) that the discussion
 Other inputs (all public and text-free): the dataset, MTSamples and pool summaries, the synthetic generation and QA summaries,
 the knowledge base, the EDA statistics, the AI-panel statistics of the synthetic check and of real_dev, the deliberation
 showcase, the data-v2 acceptance files, the batch-invariance logs, a few training logs (realized training-set sizes), the
-concrete-example files, the latency benchmark, the Stage-2 results, the registration log and the log of authorised real_test
-label reads (SRC below; the appendix's registration timeline comes from the two logs). The SHA-256 of every input is written
+concrete-example files, the latency benchmark, the Stage-2 results, the registration log, the log of authorised real_test
+label reads (SRC below; the appendix's registration timeline comes from the two logs) and the systems table written with the
+selected analysis (tables/systems.csv next to it: F2 at the real_dev and at the synthetic-dev threshold of every scored
+system, for the threshold-transfer macros). The SHA-256 of every input is written
 into the header of numbers.tex, so --check also fails when a source changed. A missing input gives "---" (or a "pending" table
 row), never an undefined macro.
 
@@ -41,6 +44,7 @@ import re
 import statistics
 import sys
 from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from consulttrace.report import final_figures as F
@@ -91,6 +95,7 @@ SRC = {
     "midterm_summary": "results/metrics/summary.csv",
 }
 KB_GLOB = "configs/kb/*.yaml"
+SYSTEMS_TABLE = "tables/systems.csv"   # next to the selected final-analysis JSON (results/final/tables/systems.csv)
 JSONL = {"real_meta", "kb_corrections", "test_reads"}
 YAML = {"config"}
 TEXT = {"prereg_log"}
@@ -155,13 +160,14 @@ SENSKEY = {("labels:silver", "thresholds_rechosen"): "SilverRechosen", ("labels:
            ("d25:without_uncertain", None): "WithoutUncertain"}
 # The registration timeline (paper appendix): an entry of logs/preregistration.log, found by its text, and its description.
 TIMELINE = (
-    ("D25 sensitivity block added", "the midterm's primary comparisons and decision rule, before any result of the compared "
-                                    "systems; D25 sensitivity subsets"),
+    ("D25 sensitivity block added", "the earlier analysis: its primary comparisons and decision rule, before any result of "
+                                    "the compared systems; D25 sensitivity subsets"),
     ("D30 final_analysis block added", "the final analysis: the same test notes (second, disclosed use), firewall, systems, "
                                        "three primaries, Bonferroni 98.33%"),
     ("final_analysis_amendment_1 added", "amendment 1: seed ensembles as primary systems, P3 model rule, worked-example Llama, "
-                                         "freeze (written after two LoRA seeds' midterm silver test results were visible; it "
-                                         "restated the seed-mean rule registered two hours earlier)"),
+                                         "freeze (written after two LoRA seeds' silver-label test results of the earlier "
+                                         "analysis were visible; it restated the seed-mean rule registered two hours "
+                                         "earlier)"),
     ("amendment 2 registered", "amendment 2: AI panel replaces human labels; L, R, S, tuning; data-v2 criteria; float32 "
                                "scoring; test lock; label-source sensitivity analyses"),
     ("amendment 3 registered", "amendment 3: data-v2 implementation and pilot rule"),
@@ -287,6 +293,7 @@ def load(root=ROOT, source: str | None = None) -> Inputs:
     dry = fa if a_rel == ANALYSIS_DRY else get(ANALYSIS_DRY)
     data = {k: get(p, "jsonl" if k in JSONL else "yaml" if k in YAML else "text" if k in TEXT else "csv" if k in CSV
                    else "json") for k, p in SRC.items()}
+    data["systems_table"] = get((Path(a_rel).parent / SYSTEMS_TABLE).as_posix(), "csv")   # the analysis' own table
     kb = {p: get(p, "yaml") for p in _glob(root, KB_GLOB)}
     inp = Inputs(analysis_rel=a_rel, fa=fa, dry=dry, data=data, kb=kb, hashes=hashes)
     if inp.final:                                     # the test-phase panel statistics: final mode only
@@ -684,6 +691,12 @@ def sec_panel(M: Macros, inp: Inputs) -> None:
         M.num(f"PanelFone{K}", f3(c.get("f1")))
         M.num(f"PanelKappaRefBin{K}", f3(fin.get("kappa_binary")))
         M.num(f"PanelKappaRefSix{K}", f3(fin.get("kappa_6way")))
+        # agreement with the reference on the statements that went to deliberation: final labels vs round-0 majority
+        for which, wk in (("final_on_deliberated", "Final"), ("r0_majority_on_deliberated", "Rzero")):
+            d = dig(s, "reference", which) or {}
+            M.num(f"PanelDelib{wk}Six{K}", pct(d.get("accuracy_6way")))
+            M.num(f"PanelDelib{wk}Bin{K}", F.pct_label(d.get("accuracy_binary")) if d else None)
+        M.num(f"PanelDelibN{K}", num(dig(s, "reference", "final_on_deliberated", "n")))
     # final real_dev label counts (column sums of the panel-vs-silver confusion matrix)
     conf = dig(P.get("dev") or {}, "reference", "final", "confusion") or {}
     counts = {}
@@ -948,7 +961,7 @@ def _main_row(an: FR.A, n: str, best: str | None, base: str) -> str:
     name = tex(pname(an, n)) + (r"$^\dagger$" if n == base else "")
     f2v = texnum(f3(m.get("f2")))
     if n == best:
-        f2v = rf"\textbf{{{f2v}}}$^\star$"
+        f2v = rf"\textbf{{{f2v}}}"
     return row([name, f"{f2v} {texnum(ci(c.get('f2')))}", texnum(f3(m.get("recall"))), texnum(f3(m.get("precision"))),
                 texnum(f2(m.get("fp_per_note"))), texnum(f3(an.pr_auc(n))), texnum(f3((syn or {}).get("f2")) if syn else "—")])
 
@@ -1114,6 +1127,12 @@ def sec_primaries(M: Macros, an: FR.A) -> None:
         M.num(mname(pid) + "FPNoteRatio", f"{fa / fb:.0f}" if fa is not None and fb else None)   # A's per B's, whole
     M.raw("PrimaryRows", "\n".join(rows))
     M.raw("PrimaryNextRows", "\n".join(nxt) if nxt else pending_row(5))
+    # resolution of the primaries: half-widths of the dF2 intervals (what 60 notes can detect)
+    hw = [(c[1] - c[0]) / 2 for c in (FR.delta(an.primary(pid) or {}, "f2")[1] for pid in ("P1", "P2", "P3"))
+          if c and None not in c]
+    M.num("PrimaryHalfWidthMin", d2(min(hw)) if hw else None)
+    M.num("PrimaryHalfWidthMax", d2(max(hw)) if hw else None)
+    M.num("PrimaryHalfWidthApprox", f"{statistics.median(hw):.1f}" if hw else None)
     ch = an.fa.get("primary_3_model_choice") or {}
     cands = ch.get("candidates") or {}
     M.text("PthreeModel", {"lora": "LoRA-Qwen", "bert": "BERT"}.get(ch.get("chosen"), ch.get("chosen")))
@@ -1252,6 +1271,33 @@ def sec_secondary(M: Macros, an: FR.A) -> None:
     M.num("AgreeBinaryDisagree", num(sum(v for *_, v in dis)) if conf else None)
     M.num("AgreeCritPlanDisagree", num(by_type.get("INPATIENT_PLAN", 0)) if conf else None)
     M.text("AgreeTopDisagreeType", FR.TYPE_NAME.get(top) if top else None)
+
+
+def sec_calibration(M: Macros, inp: Inputs) -> None:
+    """Threshold transfer: F2 at the real_dev threshold minus F2 at the synthetic-dev threshold, on the evaluation split, for
+    every scored system of the analysis' systems table (tables/systems.csv next to the analysis JSON); systems with the same
+    prediction files as one counted before (e.g. a final variant that is v1) are counted once."""
+    M.section("threshold transfer: F2 at the real_dev minus the synthetic-dev threshold (<analysis>/tables/systems.csv)")
+    an = view(inp.fa, comparator(inp))
+    ops: dict[str, dict] = {}
+    for r in inp.get("systems_table") or []:
+        if r.get("split") == an.split:
+            ops.setdefault(r.get("system"), {})[r.get("operating_point")] = r
+    gains, seen = [], set()
+    for n, o in ops.items():
+        try:
+            g = float(o["real_dev_threshold"]["f2"]) - float(o["synthetic_dev_threshold"]["f2"])
+        except (KeyError, TypeError, ValueError):
+            continue                                     # a prompted LLM (answers only) or an incomplete row
+        k = an.key(n) if n in an.systems else ("table only", n)
+        if k not in seen:
+            seen.add(k)
+            gains.append(g)
+    M.num("CalibSystemsN", num(len(gains)) if gains else None)
+    M.num("CalibGainMedian", d2(statistics.median(gains), True) if gains else None)
+    M.num("CalibGainMin", s3(min(gains)) if gains else None)
+    M.num("CalibGainMax", s3(max(gains)) if gains else None)
+    M.num("CalibGainPositive", num(sum(g > 0 for g in gains)) if gains else None)
 
 
 def sec_dev(M: Macros, inp: Inputs) -> None:
@@ -1443,7 +1489,8 @@ def sec_stage2(M: Macros, inp: Inputs) -> None:
 
 # ------------------------------------------------------------------------------------------------------------- render
 def sec_midterm(M: Macros, inp: Inputs) -> None:
-    M.section("midterm on the same 60 real_test notes (silver labels, single seeds; first use): results/metrics/")
+    M.section("earlier analysis (midterm) on the same 60 real_test notes (silver labels, single seeds; first use): "
+              "results/metrics/; the final systems on the same silver labels: final_analysis.json sensitivity")
     cmp_ = (inp.get("midterm_cmp") or {}).get("bioclinicalbert@realdev:bioclinicalbert_no_distractors@realdev") or {}
     d = cmp_.get("delta_f2") or {}
     M.num("MidtermAblationDeltaFtwo", s3(d.get("value")))
@@ -1456,6 +1503,33 @@ def sec_midterm(M: Macros, inp: Inputs) -> None:
     M.num("MidtermRuleRecall", f3(val("recall")))
     M.num("MidtermRulePrecision", f3(val("precision")))
     M.num("MidtermRuleFPNote", f2(val("fp_per_note")))
+    tfidf = next((r for r in inp.get("midterm_summary") or [] if r.get("model") == "tfidf_lr@realdev"
+                  and r.get("split") == "real_test"), None)
+    M.num("MidtermTfidfFtwo", f3(float(tfidf["f2"])) if tfidf and tfidf.get("f2") not in (None, "") else None)
+    # the same silver labels: the registered sensitivity analysis scored the final systems on them (thresholds fixed);
+    # final mode only (the dry run's sensitivity analysis is on real_dev, the rule's numbers are on real_test)
+    an = view(inp.fa, comparator(inp))
+    fixed = dig(inp.fa or {}, "sensitivity", "label_sets", "silver", "thresholds_fixed") if inp.final else None
+    silver, n_crit = {}, None
+    for p in fixed or []:
+        r = p.get("result") or {}
+        if p.get("available") is False or not r:
+            continue
+        n_crit = n_crit or r.get("n_critical")
+        for side in ("a", "b"):
+            if p.get(side) and (r.get(side) or {}).get("f2") is not None:
+                silver.setdefault(p[side], r[side]["f2"])
+    floor = val("f2") if an.split == "real_test" else None
+    for n in ("lora", "lora_twin", "bert", "llama"):
+        M.num(f"Silver{syskey(n)}Ftwo", f3(silver.get(n)))
+    M.num("SilverNCritical", num(n_crit))
+    # how far the systems that reach the rule are above it: differences of the displayed (3-decimal) values, rounded half
+    # up to 2 decimals (no interval: the rule is not part of the registered analysis)
+    above = [Decimal(f3(v)) - Decimal(f3(floor)) for n, v in silver.items()
+             if n in ("lora", "lora_twin", "bert", "llama") and floor is not None and Decimal(f3(v)) > Decimal(f3(floor))]
+    q = Decimal("0.01")
+    M.num("FloorMarginMin", str(min(above).quantize(q, ROUND_HALF_UP)) if above else None)
+    M.num("FloorMarginMax", str(max(above).quantize(q, ROUND_HALF_UP)) if above else None)
 
 
 def sec_registration(M: Macros, inp: Inputs) -> None:
@@ -1484,7 +1558,7 @@ def sec_registration(M: Macros, inp: Inputs) -> None:
 
 
 SECTIONS = (sec_mode, sec_datasets, sec_generation, sec_eda, sec_panel, sec_showcase, sec_v2, sec_pool, sec_trainsets,
-            sec_invariance, sec_results, sec_dev, sec_syn_example, sec_latency, sec_stage2, sec_midterm,
+            sec_invariance, sec_results, sec_calibration, sec_dev, sec_syn_example, sec_latency, sec_stage2, sec_midterm,
             sec_registration)
 
 
@@ -1515,6 +1589,28 @@ def check_text(existing: str | None, generated: str) -> list[str]:
                                      lineterm="", n=0))[:20] or ["differs"]
 
 
+PAPER = "paper/ConsultTrace_paper.tex"
+ARXIV_ABSTRACT_LIMIT = 1920        # characters, spaces included: the maximum of arXiv's abstract field
+PLAIN = ((r"\noindent", ""), (r"\textminus{}", "−"), (r"\%", "%"), (r"\_", "_"), (r"\&", "&"), ("---", "—"), ("--", "–"),
+         ("~", " "), (r"\,", " "), ("``", '"'), ("''", '"'), ("{}", ""))
+
+
+def abstract_text(paper: str, numbers_tex: str) -> str:
+    """The paper's abstract as plain text, as it goes into arXiv's abstract field: the generated macros expanded, the few
+    LaTeX constructs it uses spelled out, comments and other commands dropped, white space collapsed."""
+    m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", paper, re.S)
+    if not m:
+        return ""
+    s = "\n".join(re.sub(r"(?<!\\)%.*", "", line) for line in m.group(1).splitlines())
+    defs = {d.group(1): d.group(2) for d in re.finditer(r"^\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}$", numbers_tex, re.M)}
+    for _ in range(3):                                   # macros whose bodies use other macros
+        s = re.sub(r"\\([A-Za-z]+)(?:\{\})?", lambda k: defs.get(k.group(1), k.group(0)), s)
+    for a, b in PLAIN:
+        s = s.replace(a, b)
+    s = re.sub(r"\\[A-Za-z]+\*?", "", s).replace("{", "").replace("}", "")
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(ROOT), help="repository root the inputs are read from (default: this repository)")
@@ -1523,6 +1619,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=OUT, help=f"output file (default: {OUT}, relative to --root)")
     ap.add_argument("--check", action="store_true", help="do not write; exit 1 if the output is missing or stale")
     ap.add_argument("--print", dest="print_only", action="store_true", help="print the generated file and exit")
+    ap.add_argument("--abstract-length", action="store_true",
+                    help=f"print the length of the paper's abstract with the generated numbers (plain text, as arXiv's "
+                         f"abstract field takes it) and exit; exit 1 above {ARXIV_ABSTRACT_LIMIT:,} characters")
     a = ap.parse_args(argv)
     root = Path(a.root)
     if a.source and not _exists(Path(a.source) if Path(a.source).is_absolute() else root / a.source):
@@ -1536,6 +1635,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.print_only:
         sys.stdout.write(text)
         return 0
+    if a.abstract_length:
+        abstract = abstract_text(read_text(root / PAPER) or "", text)
+        print(f"abstract: {len(abstract):,} characters including spaces (arXiv limit {ARXIV_ABSTRACT_LIMIT:,}), "
+              f"{len(abstract.split())} words")
+        return 0 if 0 < len(abstract) <= ARXIV_ABSTRACT_LIMIT else 1
     out = Path(a.out) if Path(a.out).is_absolute() else root / a.out
     what = (f"{inp.analysis_rel} (mode {(inp.fa or {}).get('mode', 'missing')}; "
             f"{'DRAFT numbers' if inp.draft else 'final numbers'})")

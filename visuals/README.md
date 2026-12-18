@@ -1,8 +1,9 @@
-# visuals/ — figures of the README, the final talk and the paper
+# visuals/ — figures of the README and the final talk
 
 Every figure is drawn from the committed result files by a script (no number is typed by hand); regenerate them with the
-commands in the last column. Real-note content appears only as paraphrases of real_dev statements (credited
-MTSamples.com) or synthetic examples; no real_test text is shown anywhere.
+commands in the last column. Real-note content appears only as paraphrases of real_dev statements or cut to fewer than
+six words (credited MTSamples.com), or as synthetic examples; no real_test text is shown anywhere. The paper draws its own
+figures at its text width ([`paper/figures/`](../paper/figures/), `consulttrace.report.paper_figures`).
 
 ## Overview figures
 

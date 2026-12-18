@@ -25,7 +25,7 @@
 %   16d7e791e59879c3  data/synthetic/v2/acceptance.json
 %   c47d66630ff8cd89  data/synthetic/v2/acceptance_pilot.json
 %   95da38f9ed885c93  data/synthetic/v2_pilot1/acceptance_pilot.json
-%   1b2e15a49a2f4ca1  logs/preregistration.log
+%   a7d8441f6674598e  logs/preregistration.log
 %   8b299476dd7ec2e6  logs/test_label_reads.jsonl
 %   a93814f984f00750  reports/eda/eda_stats.json
 %   0b3f0df335110f23  results/experiment_logs/bert_D_s13.json
@@ -45,7 +45,8 @@
 %   3028ccf0dc2fbae7  results/final/examples/syn_example.json
 %   d8ddb82bb1010a91  results/final/final_analysis.json
 %   b3f4d5923ffc5b9d  results/final/latency.json
-%   cfac03e7834a9944  results/final/showcase/panel_deliberation_showcase.json
+%   2ecd2367f2120a5e  results/final/showcase/panel_deliberation_showcase.json
+%   6435ab80bd906628  results/final/tables/systems.csv
 %   0558f51090f0547e  results/metrics/comparisons_real_test.json
 %   9db5b9c36556f54a  results/metrics/summary.csv
 %   d31005a2de5b7a6d  results/stage2/stage2_results.json
@@ -211,6 +212,11 @@
 \newcommand{\PanelFoneSyn}{0.951}
 \newcommand{\PanelKappaRefBinSyn}{0.945}
 \newcommand{\PanelKappaRefSixSyn}{0.849}
+\newcommand{\PanelDelibFinalSixSyn}{40.0\%}
+\newcommand{\PanelDelibFinalBinSyn}{100\%}
+\newcommand{\PanelDelibRzeroSixSyn}{46.7\%}
+\newcommand{\PanelDelibRzeroBinSyn}{100\%}
+\newcommand{\PanelDelibNSyn}{15}
 \newcommand{\PanelNotesDev}{20}
 \newcommand{\PanelStatementsDev}{1,256}
 \newcommand{\PanelKappaDev}{0.979}
@@ -233,6 +239,11 @@
 \newcommand{\PanelFoneDev}{0.960}
 \newcommand{\PanelKappaRefBinDev}{0.959}
 \newcommand{\PanelKappaRefSixDev}{0.955}
+\newcommand{\PanelDelibFinalSixDev}{48.1\%}
+\newcommand{\PanelDelibFinalBinDev}{89\%}
+\newcommand{\PanelDelibRzeroSixDev}{48.1\%}
+\newcommand{\PanelDelibRzeroBinDev}{96.3\%}
+\newcommand{\PanelDelibNDev}{27}
 \newcommand{\PanelNotesTest}{60}
 \newcommand{\PanelStatementsTest}{3,336}
 \newcommand{\PanelKappaTest}{0.960}
@@ -255,6 +266,11 @@
 \newcommand{\PanelFoneTest}{0.922}
 \newcommand{\PanelKappaRefBinTest}{0.920}
 \newcommand{\PanelKappaRefSixTest}{0.955}
+\newcommand{\PanelDelibFinalSixTest}{69.8\%}
+\newcommand{\PanelDelibFinalBinTest}{93\%}
+\newcommand{\PanelDelibRzeroSixTest}{69.8\%}
+\newcommand{\PanelDelibRzeroBinTest}{93\%}
+\newcommand{\PanelDelibNTest}{149}
 \newcommand{\DevPanelCritical}{39}
 \newcommand{\DevPanelInpatientPlan}{79}
 \newcommand{\DevPanelHistory}{236}
@@ -2082,7 +2098,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 
 % --- main table rows (headline systems, grouped, sorted by F2 within a group)
 \newcommand{\MainRowsPrompted}{%
-gpt-oss-120b, zero-shot & \textbf{0.645}$^\star$ [0.546, 0.730] & 0.638 & 0.675 & 0.67 & --- & --- \\
+gpt-oss-120b, zero-shot & \textbf{0.645} [0.546, 0.730] & 0.638 & 0.675 & 0.67 & --- & --- \\
 Llama-3.3-70B, zero-shot$^\dagger$ & 0.569 [0.456, 0.670] & 0.554 & 0.637 & 0.68 & --- & --- \\
 Llama-3.3-70B, 2-shot & 0.534 [0.433, 0.627] & 0.646 & 0.316 & 3.03 & --- & --- \\}
 \newcommand{\MainRowsTrained}{%
@@ -2216,6 +2232,9 @@ P3 & LoRA-Qwen with $-$ without look-alikes & 0.474 / 0.580 & \textminus{}0.105 
 P1 & \textminus{}0.015 [\textminus{}0.126, +0.104] & +0.099 [+0.041, +0.174] & \textminus{}0.025 [\textminus{}0.128, +0.079] & +0.165 [+0.059, +0.266] \\
 P2 & +0.092 [\textminus{}0.047, +0.235] & \textminus{}0.344 [\textminus{}0.460, \textminus{}0.235] & \textminus{}0.086 [\textminus{}0.179, +0.005] & --- \\
 P3 & \textminus{}0.254 [\textminus{}0.375, \textminus{}0.144] & +0.173 [+0.078, +0.277] & +0.062 [\textminus{}0.008, +0.128] & +0.041 [\textminus{}0.029, +0.112] \\}
+\newcommand{\PrimaryHalfWidthMin}{0.09}
+\newcommand{\PrimaryHalfWidthMax}{0.12}
+\newcommand{\PrimaryHalfWidthApprox}{0.1}
 \newcommand{\PthreeModel}{LoRA-Qwen}
 \newcommand{\PthreeLoraPRAUC}{0.429}
 \newcommand{\PthreeBertPRAUC}{0.420}
@@ -2682,6 +2701,13 @@ LoRA-Qwen, final variant & v1 0.543; T1 0.499; T2 0.470 & v1 \\}
 \newcommand{\AgreeCritPlanDisagree}{8}
 \newcommand{\AgreeTopDisagreeType}{in-hospital plan}
 
+% --- threshold transfer: F2 at the real_dev minus the synthetic-dev threshold (<analysis>/tables/systems.csv)
+\newcommand{\CalibSystemsN}{23}
+\newcommand{\CalibGainMedian}{+0.04}
+\newcommand{\CalibGainMin}{\textminus{}0.005}
+\newcommand{\CalibGainMax}{+0.228}
+\newcommand{\CalibGainPositive}{22}
+
 % --- dev evidence (the dev dry run; results/final/examples/dev_cases.json)
 \newcommand{\DevLoraFtwo}{0.628}
 \newcommand{\DevLoraFtwoSyn}{0.528}
@@ -2951,7 +2977,7 @@ LLM judge (Mistral-Small-3.2-24B) & gold (oracle) & 0.92 [0.86, 0.96] & 0.99 & 0
 \newcommand{\StageTwoLoraCostFA}{+0.13}
 \newcommand{\StageTwoLoraCostFACI}{[+0.07, +0.20]}
 
-% --- midterm on the same 60 real_test notes (silver labels, single seeds; first use): results/metrics/
+% --- earlier analysis (midterm) on the same 60 real_test notes (silver labels, single seeds; first use): results/metrics/; the final systems on the same silver labels: final_analysis.json sensitivity
 \newcommand{\MidtermAblationDeltaFtwo}{\textminus{}0.087}
 \newcommand{\MidtermAblationDeltaFtwoCI}{[\textminus{}0.141, \textminus{}0.036]}
 \newcommand{\MidtermAblationNCritical}{115}
@@ -2959,12 +2985,20 @@ LLM judge (Mistral-Small-3.2-24B) & gold (oracle) & 0.92 [0.86, 0.96] & 0.99 & 0
 \newcommand{\MidtermRuleRecall}{0.817}
 \newcommand{\MidtermRulePrecision}{0.209}
 \newcommand{\MidtermRuleFPNote}{5.93}
+\newcommand{\MidtermTfidfFtwo}{0.483}
+\newcommand{\SilverLoraFtwo}{0.589}
+\newcommand{\SilverTwinFtwo}{0.508}
+\newcommand{\SilverBertFtwo}{0.495}
+\newcommand{\SilverLlamaFtwo}{0.611}
+\newcommand{\SilverNCritical}{115}
+\newcommand{\FloorMarginMin}{0.07}
+\newcommand{\FloorMarginMax}{0.10}
 
 % --- registration timeline (logs/preregistration.log; logs/test_label_reads.jsonl: authorised real_test reads)
 \newcommand{\TimelineRows}{%
-2026-11-28 21:50:46 & the midterm's primary comparisons and decision rule, before any result of the compared systems; D25 sensitivity subsets \\
+2026-11-28 21:50:46 & the earlier analysis: its primary comparisons and decision rule, before any result of the compared systems; D25 sensitivity subsets \\
 2026-11-29 03:46:56 & the final analysis: the same test notes (second, disclosed use), firewall, systems, three primaries, Bonferroni 98.33\% \\
-2026-11-29 05:52:58 & amendment 1: seed ensembles as primary systems, P3 model rule, worked-example Llama, freeze (written after two LoRA seeds' midterm silver test results were visible; it restated the seed-mean rule registered two hours earlier) \\
+2026-11-29 05:52:58 & amendment 1: seed ensembles as primary systems, P3 model rule, worked-example Llama, freeze (written after two LoRA seeds' silver-label test results of the earlier analysis were visible; it restated the seed-mean rule registered two hours earlier) \\
 2026-12-17 10:59:00 & amendment 2: AI panel replaces human labels; L, R, S, tuning; data-v2 criteria; float32 scoring; test lock; label-source sensitivity analyses \\
 2026-12-17 11:53:03 & amendment 3: data-v2 implementation and pilot rule \\
 2026-12-17 12:16:27 & amendment 4: panel prompts frozen after the check on synthetic notes \\

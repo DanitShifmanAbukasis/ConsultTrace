@@ -153,5 +153,65 @@ def test_the_paper_uses_only_macros_that_are_always_defined():
     own = set(re.findall(r"\\(?:re)?newcommand\*?\{?\\([A-Za-z]+)", source))
     used = set(re.findall(r"\\([A-Za-z]+)", source))
     generated_style = {u for u in used if re.match(r"[A-Z][a-z]+[A-Z]", u) and u not in own}
-    latex_names = {"IfFileExists", "GenericWarning", "LaTeX", "TeX"}
+    latex_names = {"IfFileExists", "GenericWarning", "LaTeX", "TeX", "FloatBarrier"}   # FloatBarrier: package placeins
     assert not sorted(generated_style - defined - latex_names)
+
+
+def systems_table(rows) -> bytes:
+    """A tables/systems.csv with the columns the threshold-transfer macros read."""
+    head = "system,split,operating_point,f2\n"
+    return (head + "".join(f"{s},real_test,{op},{f2}\n" for s, op, f2 in rows)).encode()
+
+
+def test_threshold_transfer_counts_each_prediction_file_set_once(repo):
+    fa = json.loads(analysis("final"))
+    fa["systems"] = {n: {"available": True, "kind": "ensemble", "prediction_dirs": [d]}
+                     for n, d in (("lora", "lora_s13"), ("lora_best", "lora_s13"), ("bert", "bert_s13"),
+                                  ("lora_twin", "twin"))}
+    repo.files[PN.ANALYSIS_FINAL] = json.dumps(fa).encode()
+    repo.files["results/final/tables/systems.csv"] = systems_table([
+        ("lora", "real_dev_threshold", 0.576), ("lora", "synthetic_dev_threshold", 0.463),
+        ("lora_best", "real_dev_threshold", 0.576), ("lora_best", "synthetic_dev_threshold", 0.463),   # = lora
+        ("bert", "real_dev_threshold", 0.520), ("bert", "synthetic_dev_threshold", 0.483),
+        ("lora_twin", "real_dev_threshold", 0.487), ("lora_twin", "synthetic_dev_threshold", 0.493),
+        ("llama", "answers", 0.569)])                                                                # no threshold
+    assert run() == 0
+    text = numbers(repo)
+    assert macro(text, "CalibSystemsN") == "3"
+    assert macro(text, "CalibGainMedian") == "+0.04"                   # median of +0.113, +0.037, -0.006
+    assert macro(text, "CalibGainMin") == r"\textminus{}0.006" and macro(text, "CalibGainMax") == "+0.113"
+    assert macro(text, "CalibGainPositive") == "2"
+
+
+def test_deliberation_accuracy_and_floors_on_the_same_silver_labels(repo):
+    repo.files["data/synthetic/panel_validation/final/stats.json"] = json.dumps({"reference": {
+        "final_on_deliberated": {"n": 15, "accuracy_6way": 0.4, "accuracy_binary": 1.0},
+        "r0_majority_on_deliberated": {"n": 15, "accuracy_6way": 7 / 15, "accuracy_binary": 1.0}}}).encode()
+    repo.files["results/metrics/summary.csv"] = (b"model,split,f2,recall,precision,fp_per_note\n"
+                                                 b"rules_section,real_test,0.5165,0.8174,0.2089,5.933\n"
+                                                 b"tfidf_lr@realdev,real_test,0.4828,0.6087,0.2642,3.25\n")
+    assert run() == 0                                                    # dry run: no floor comparison
+    assert macro(numbers(repo), "PanelDelibFinalSixSyn") == r"40.0\%"
+    assert macro(numbers(repo), "PanelDelibRzeroSixSyn") == r"46.7\%"
+    assert macro(numbers(repo), "FloorMarginMin") == "---" and macro(numbers(repo), "SilverLoraFtwo") == "---"
+    fa = json.loads(analysis("final"))
+    fa["sensitivity"] = {"label_sets": {"silver": {"thresholds_fixed": [
+        {"id": "P1", "available": True, "a": "lora", "b": "lora_twin",
+         "result": {"n_critical": 115, "a": {"f2": 0.5894}, "b": {"f2": 0.5081}}},
+        {"id": "P2", "available": True, "a": "bert", "b": "llama",
+         "result": {"n_critical": 115, "a": {"f2": 0.4953}, "b": {"f2": 0.6108}}}]}}}
+    repo.files[PN.ANALYSIS_FINAL] = json.dumps(fa).encode()
+    assert run() == 0
+    text = numbers(repo)
+    assert (macro(text, "SilverLoraFtwo"), macro(text, "SilverLlamaFtwo"), macro(text, "SilverNCritical")) == \
+        ("0.589", "0.611", "115")
+    assert macro(text, "MidtermRuleFtwo") == "0.516" and macro(text, "MidtermTfidfFtwo") == "0.483"
+    assert (macro(text, "FloorMarginMin"), macro(text, "FloorMarginMax")) == ("0.07", "0.10")   # BERT, twin: below
+
+
+def test_abstract_length_expands_the_generated_numbers():
+    paper = (r"\begin{abstract}" "\n" r"\noindent The highest F2 (\BestFtwo) had 72\% of the---cases. % a comment"
+             "\n" r"\end{abstract}")
+    numbers_tex = "\\newcommand{\\BestFtwo}{0.645}\n"
+    assert PN.abstract_text(paper, numbers_tex) == "The highest F2 (0.645) had 72% of the—cases."
+    assert len(PN.abstract_text(PAPER.read_text(), PN.build(PN.Inputs(fa=None)))) <= PN.ARXIV_ABSTRACT_LIMIT

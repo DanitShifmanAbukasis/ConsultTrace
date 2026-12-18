@@ -1,6 +1,7 @@
 % References of the ConsultTrace report. Every entry and every field is taken from docs/literature_review.md, section 7
 % ("Bibliography (with verification notes)"); a field the review does not give is omitted (journal names stay abbreviated
 % as the review gives them; "and others" stands for the review's "et al."). Numbers [n] = the review's reference numbers.
+% Exception: the four LLM-as-a-judge entries at the end, verified directly on their arXiv and proceedings pages.
 
 % [1]
 @inproceedings{mullenbach2021clip,
@@ -333,4 +334,47 @@
   pages   = {354--362},
   year    = {2013},
   doi     = {10.1016/j.jbi.2012.12.005}
+}
+
+% ---------------------------------------------------------------------------------------------------------------------
+% LLM-as-a-judge (added for the reviewers' request; not in docs/literature_review.md). Title, authors, venue and year of
+% each entry were checked on 2026-12-18 against the arXiv abstract page and the proceedings page given in its comment.
+
+% https://arxiv.org/abs/2306.05685 ; https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html
+@inproceedings{zheng2023judging,
+  author    = {Zheng, L. and Chiang, W.-L. and Sheng, Y. and Zhuang, S. and Wu, Z. and Zhuang, Y. and Lin, Z. and Li, Z. and Li, D. and Xing, E. P. and Zhang, H. and Gonzalez, J. E. and Stoica, I.},
+  title     = {Judging {LLM}-as-a-Judge with {MT-Bench} and {Chatbot Arena}},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track},
+  year      = {2023},
+  doi       = {10.52202/075280-2020},
+  note      = {arXiv:2306.05685}
+}
+
+% https://arxiv.org/abs/2404.18796 (preprint; no peer-reviewed venue given on the abstract page)
+@misc{verga2024replacing,
+  author = {Verga, P. and Hofstatter, S. and Althammer, S. and Su, Y. and Piktus, A. and Arkhangorodsky, A. and Xu, M. and White, N. and Lewis, P.},
+  title  = {Replacing Judges with Juries: Evaluating {LLM} Generations with a Panel of Diverse Models},
+  year   = {2024},
+  note   = {arXiv:2404.18796}
+}
+
+% https://arxiv.org/abs/2308.07201 ; https://proceedings.iclr.cc/paper_files/paper/2024/hash/25cc3adf8c85f7c70989cb8a97a691a7-Abstract-Conference.html
+@inproceedings{chan2024chateval,
+  author    = {Chan, C.-M. and Chen, W. and Su, Y. and Yu, J. and Xue, W. and Zhang, S. and Fu, J. and Liu, Z.},
+  title     = {{ChatEval}: Towards Better {LLM}-based Evaluators through Multi-Agent Debate},
+  booktitle = {ICLR 2024},
+  year      = {2024},
+  note      = {arXiv:2308.07201}
+}
+
+% https://arxiv.org/abs/2305.14325 ; https://proceedings.mlr.press/v235/du24e.html
+@inproceedings{du2024improving,
+  author    = {Du, Y. and Li, S. and Torralba, A. and Tenenbaum, J. B. and Mordatch, I.},
+  title     = {Improving Factuality and Reasoning in Language Models through Multiagent Debate},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML 2024)},
+  series    = {PMLR},
+  volume    = {235},
+  pages     = {11733--11763},
+  year      = {2024},
+  note      = {arXiv:2305.14325}
 }
