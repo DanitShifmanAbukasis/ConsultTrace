@@ -17,12 +17,12 @@ bert_S,"BERT + real_dev notes (S), 2-fold cross-fit",crossfit,True,,"{""1"": 0.0
 lora_S,"LoRA + real_dev notes (S), 2-fold cross-fit",crossfit,True,,"{""1"": 0.31379671146472293, ""2"": 0.26971862620363635}",,0.46780560522650677,,,
 bert_R0,BERT R0 (full training set = v1 seeds),ensemble,True,0.0001291952818670931,,,0.0027560898840116956,,,
 bert_R1,BERT R1 (without the A1-relabelled positives),ensemble,True,0.007766764455785354,,,0.0037606271410671375,,,
-bert_R2,BERT R2 (without random positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']"
+bert_R2,BERT R2 (without random positives),ensemble,True,0.00022357902829147255,,,0.0006674137645556281,,,
 lora_R0,"LoRA R0 (full training set = v1 adapters, float32 scores)",ensemble,True,0.058910331300770245,,,0.37776117952307686,,,
 lora_R1,LoRA R1 (without the A1-relabelled positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_R1_s13@realdev', 'lora_R1_s14@realdev', 'lora_R1_s15@realdev']"
 lora_R2,LoRA R2 (without random positives),ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_R2_s13@realdev', 'lora_R2_s14@realdev', 'lora_R2_s15@realdev']"
 bert_D,"BERT + Llama-labelled unlabelled real consults (D), seed ensemble",ensemble,True,0.0007314036386863639,,,0.0027219081918398538,,,
-lora_D,"LoRA + Llama-labelled unlabelled real consults (D), seed ensemble",ensemble,False,,,,,,,"prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']"
+lora_D,"LoRA + Llama-labelled unlabelled real consults (D), seed ensemble",ensemble,True,0.27423090596372884,,,0.37112284700075787,,,
 bert_s13,"BERT v1, seed 13",scored,True,0.00012080804299330339,,,0.0005508827161975205,0.0005508827161975205,,
 bert_s14,"BERT v1, seed 14",scored,True,6.224738172022626e-05,,,0.0006456031114794314,0.0006456031114794314,,
 bert_s15,"BERT v1, seed 15",scored,True,9.589315595803782e-05,,,0.0006787856691516936,0.0006787856691516936,,

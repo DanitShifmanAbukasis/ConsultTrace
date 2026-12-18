@@ -665,53 +665,55 @@ export PYTHONPATH=src
 ### 6.1 Every system on the evaluation split
 
 <!-- results:main_table:start -->
-> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T07:29:08+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T09:02:37+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
 
 **DEV DRY RUN — Headline systems on real_dev (20 notes, in-sample)**, sorted by F2 (the primary metric):
 
-| System | Role | F2 [95% CI] | Recall [95% CI] | Precision | False alarms / note | PR-AUC | F2 at synthetic-dev threshold |
-|---|---|---|---|---|---|---|---|
-| Llama-3.3-70B zero-shot **(★ best F2, baseline)** | prompted LLM (P2) | **0.721** [0.514, 0.842] | 0.769 [0.552, 0.909] | 0.577 | 1.10 | — | — |
-| BERT + Llama-labelled unlabelled real consults (D), seed ensemble **(our best trained)** | + Llama-labelled unlabelled real consults (D) | 0.688 [0.543, 0.782] | 0.846 [0.744, 0.947] | 0.393 | 2.55 | 0.527 | 0.591 |
-| LoRA + real_dev notes (S), 2-fold cross-fit | + real_dev notes, cross-fitted (S) | 0.682 [0.455, 0.818] | 0.769 [0.567, 0.896] | 0.469 | 1.70 | 0.576 | 0.489 |
-| gpt-oss-120B zero-shot | prompted LLM | 0.660 [0.409, 0.808] | 0.667 [0.410, 0.833] | 0.634 | 0.75 | — | — |
-| BERT + real_dev notes (S), 2-fold cross-fit | + real_dev notes, cross-fitted (S) | 0.655 [0.430, 0.785] | 0.846 [0.667, 0.944] | 0.344 | 3.15 | 0.465 | 0.537 |
-| Bio_ClinicalBERT (v1), seed ensemble 13-15 | trained on our synthetic notes (P2) | 0.640 [0.474, 0.754] | 0.795 [0.667, 0.912] | 0.360 | 2.75 | 0.430 | 0.542 |
-| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | trained on our synthetic notes (P1) | 0.628 [0.463, 0.730] | 0.795 [0.674, 0.889] | 0.341 | 3.00 | 0.543 | 0.528 |
-| BERT, final variant (= bert_T1) | final tuned variant | 0.607 [0.366, 0.764] | 0.744 [0.500, 0.909] | 0.349 | 2.70 | 0.444 | 0.534 |
-| Llama-3.3-70B, 2 real_dev notes as worked examples | prompted LLM + 2 real_dev notes as worked examples | 0.535 [0.347, 0.688] | 0.742 [0.536, 0.913] | 0.253 | 3.78 | — | — |
-| Qwen2.5-1.5B zero-shot yes/no (matched twin) | control: the same Qwen, untrained (P1) | 0.442 [0.231, 0.615] | 0.667 [0.425, 0.865] | 0.188 | 5.60 | 0.281 | 0.357 |
+| System | Role | F2 [95% CI] | Recall [95% CI] | Precision | False alarms / note | PR-AUC | F2 at synthetic-dev threshold | Seconds / note (real_dev) |
+|---|---|---|---|---|---|---|---|---|
+| Llama-3.3-70B zero-shot **(★ best F2, baseline)** | prompted LLM (P2) | **0.721** [0.514, 0.842] | 0.769 [0.552, 0.909] | 0.577 | 1.10 | — | — | 9.237 |
+| BERT + Llama-labelled unlabelled real consults (D), seed ensemble **(our best trained)** | + Llama-labelled unlabelled real consults (D) | 0.688 [0.543, 0.782] | 0.846 [0.744, 0.947] | 0.393 | 2.55 | 0.527 | 0.591 | — |
+| LoRA + real_dev notes (S), 2-fold cross-fit | + real_dev notes, cross-fitted (S) | 0.682 [0.455, 0.818] | 0.769 [0.567, 0.896] | 0.469 | 1.70 | 0.576 | 0.489 | — |
+| gpt-oss-120B zero-shot | prompted LLM | 0.660 [0.409, 0.808] | 0.667 [0.410, 0.833] | 0.634 | 0.75 | — | — | 2.796 |
+| BERT + real_dev notes (S), 2-fold cross-fit | + real_dev notes, cross-fitted (S) | 0.655 [0.430, 0.785] | 0.846 [0.667, 0.944] | 0.344 | 3.15 | 0.465 | 0.537 | — |
+| LoRA + Llama-labelled unlabelled real consults (D), seed ensemble | + Llama-labelled unlabelled real consults (D) | 0.643 [0.419, 0.783] | 0.692 [0.461, 0.850] | 0.500 | 1.35 | 0.567 | 0.635 | — |
+| Bio_ClinicalBERT (v1), seed ensemble 13-15 | trained on our synthetic notes (P2) | 0.640 [0.474, 0.754] | 0.795 [0.667, 0.912] | 0.360 | 2.75 | 0.430 | 0.542 | 0.495 |
+| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | trained on our synthetic notes (P1) | 0.628 [0.463, 0.730] | 0.795 [0.674, 0.889] | 0.341 | 3.00 | 0.543 | 0.528 | 4.088 |
+| BERT, final variant (= bert_T1) | final tuned variant | 0.607 [0.366, 0.764] | 0.744 [0.500, 0.909] | 0.349 | 2.70 | 0.444 | 0.534 | — |
+| Llama-3.3-70B, 2 real_dev notes as worked examples | prompted LLM + 2 real_dev notes as worked examples | 0.535 [0.347, 0.688] | 0.742 [0.536, 0.913] | 0.253 | 3.78 | — | — | 12.437 |
+| Qwen2.5-1.5B zero-shot yes/no (matched twin) | control: the same Qwen, untrained (P1) | 0.442 [0.231, 0.615] | 0.667 [0.425, 0.865] | 0.188 | 5.60 | 0.281 | 0.357 | 1.193 |
 
 **DEV DRY RUN — Every other system on real_dev (20 notes, in-sample)** (variants, ablations, single seeds; exploratory):
 
-| System | Role | F2 [95% CI] | Recall [95% CI] | Precision | False alarms / note | PR-AUC | F2 at synthetic-dev threshold |
-|---|---|---|---|---|---|---|---|
-| LoRA-T1 (2 epochs), seed ensemble | tuning candidate | 0.610 [0.376, 0.762] | 0.667 [0.421, 0.830] | 0.456 | 1.55 | 0.499 | 0.440 |
-| LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble | tuning candidate | 0.634 [0.440, 0.754] | 0.897 [0.780, 0.972] | 0.292 | 4.25 | 0.470 | 0.452 |
-| BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble | tuning candidate | 0.653 [0.444, 0.781] | 0.744 [0.543, 0.894] | 0.439 | 1.85 | 0.426 | 0.553 |
-| LoRA, with look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.580 [0.336, 0.760] | 0.615 [0.368, 0.793] | 0.471 | 1.35 | 0.429 | 0.580 |
-| LoRA, without look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.594 [0.407, 0.719] | 0.795 [0.650, 0.900] | 0.295 | 3.70 | 0.504 | 0.464 |
-| BERT, with look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.642 [0.414, 0.779] | 0.718 [0.500, 0.875] | 0.452 | 1.70 | 0.420 | 0.526 |
-| BERT, without look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.601 [0.412, 0.741] | 0.795 [0.643, 0.929] | 0.304 | 3.55 | 0.370 | 0.357 |
-| BERT R1 (without the A1-relabelled positives) | relabelling ablation R | 0.674 [0.486, 0.802] | 0.744 [0.553, 0.895] | 0.492 | 1.50 | 0.438 | 0.659 |
-| BERT v1, seed 13 | single seed | 0.615 [0.429, 0.737] | 0.795 [0.611, 0.933] | 0.323 | 3.25 | 0.396 | 0.537 |
-| BERT v1, seed 14 | single seed | 0.620 [0.446, 0.736] | 0.795 [0.667, 0.895] | 0.330 | 3.15 | 0.426 | 0.539 |
-| BERT v1, seed 15 | single seed | 0.678 [0.523, 0.785] | 0.821 [0.690, 0.939] | 0.400 | 2.40 | 0.426 | 0.564 |
-| LoRA v1, seed 13 (float32 scores) | single seed | 0.651 [0.481, 0.758] | 0.872 [0.763, 0.964] | 0.324 | 3.55 | 0.456 | 0.525 |
-| LoRA v1, seed 14 (float32 scores) | single seed | 0.630 [0.472, 0.731] | 0.846 [0.722, 0.943] | 0.311 | 3.65 | 0.462 | 0.440 |
-| LoRA v1, seed 15 (float32 scores) | single seed | 0.602 [0.435, 0.714] | 0.744 [0.615, 0.844] | 0.341 | 2.80 | 0.529 | 0.466 |
+| System | Role | F2 [95% CI] | Recall [95% CI] | Precision | False alarms / note | PR-AUC | F2 at synthetic-dev threshold | Seconds / note (real_dev) |
+|---|---|---|---|---|---|---|---|---|
+| LoRA-T1 (2 epochs), seed ensemble | tuning candidate | 0.610 [0.376, 0.762] | 0.667 [0.421, 0.830] | 0.456 | 1.55 | 0.499 | 0.440 | — |
+| LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble | tuning candidate | 0.634 [0.440, 0.754] | 0.897 [0.780, 0.972] | 0.292 | 4.25 | 0.470 | 0.452 | — |
+| BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble | tuning candidate | 0.653 [0.444, 0.781] | 0.744 [0.543, 0.894] | 0.439 | 1.85 | 0.426 | 0.553 | — |
+| LoRA, with look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.580 [0.336, 0.760] | 0.615 [0.368, 0.793] | 0.471 | 1.35 | 0.429 | 0.580 | — |
+| LoRA, without look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.594 [0.407, 0.719] | 0.795 [0.650, 0.900] | 0.295 | 3.70 | 0.504 | 0.464 | — |
+| BERT, with look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.642 [0.414, 0.779] | 0.718 [0.500, 0.875] | 0.452 | 1.70 | 0.420 | 0.526 | — |
+| BERT, without look-alikes (matched arm), seed ensemble | look-alike ablation (P3) | 0.601 [0.412, 0.741] | 0.795 [0.643, 0.929] | 0.304 | 3.55 | 0.370 | 0.357 | — |
+| BERT R1 (without the A1-relabelled positives) | relabelling ablation R | 0.674 [0.486, 0.802] | 0.744 [0.553, 0.895] | 0.492 | 1.50 | 0.438 | 0.659 | — |
+| BERT R2 (without random positives) | relabelling ablation R | 0.656 [0.424, 0.785] | 0.744 [0.517, 0.889] | 0.446 | 1.80 | 0.433 | 0.587 | — |
+| BERT v1, seed 13 | single seed | 0.615 [0.429, 0.737] | 0.795 [0.611, 0.933] | 0.323 | 3.25 | 0.396 | 0.537 | — |
+| BERT v1, seed 14 | single seed | 0.620 [0.446, 0.736] | 0.795 [0.667, 0.895] | 0.330 | 3.15 | 0.426 | 0.539 | — |
+| BERT v1, seed 15 | single seed | 0.678 [0.523, 0.785] | 0.821 [0.690, 0.939] | 0.400 | 2.40 | 0.426 | 0.564 | — |
+| LoRA v1, seed 13 (float32 scores) | single seed | 0.651 [0.481, 0.758] | 0.872 [0.763, 0.964] | 0.324 | 3.55 | 0.456 | 0.525 | — |
+| LoRA v1, seed 14 (float32 scores) | single seed | 0.630 [0.472, 0.731] | 0.846 [0.722, 0.943] | 0.311 | 3.65 | 0.462 | 0.440 | — |
+| LoRA v1, seed 15 (float32 scores) | single seed | 0.602 [0.435, 0.714] | 0.744 [0.615, 0.844] | 0.341 | 2.80 | 0.529 | 0.466 | — |
 
-20 notes, 1,256 statements, 39 CRITICAL by the `panel_dev` labels. Trained scorers: one max-F2 threshold on the real_dev notes (the same notes: in-sample); seed ensembles = mean score of seeds 13–15; prompted LLMs: their answers (no threshold, no PR-AUC). [95% CI] = note-level bootstrap (2,000 resamples, seed 0). False alarms / note = statements wrongly flagged CRITICAL per note. PR-AUC = area under the precision–recall curve of the scores (threshold-free). ★ = highest F2 among the headline systems (the deck's rule); baseline = Llama-3.3-70B zero-shot (the registered off-the-shelf comparator). Thresholds: [`results/final/dev_dry_run/tables/thresholds.csv`](results/final/dev_dry_run/tables/thresholds.csv); every metric of every system: [`results/final/dev_dry_run/tables/systems.csv`](results/final/dev_dry_run/tables/systems.csv). Latency: see below (pending).
+20 notes, 1,256 statements, 39 CRITICAL by the `panel_dev` labels. Trained scorers: one max-F2 threshold on the real_dev notes (the same notes: in-sample); seed ensembles = mean score of seeds 13–15; prompted LLMs: their answers (no threshold, no PR-AUC). [95% CI] = note-level bootstrap (2,000 resamples, seed 0). False alarms / note = statements wrongly flagged CRITICAL per note. PR-AUC = area under the precision–recall curve of the scores (threshold-free). ★ = highest F2 among the headline systems (the deck's rule); baseline = Llama-3.3-70B zero-shot (the registered off-the-shelf comparator). Thresholds: [`results/final/dev_dry_run/tables/thresholds.csv`](results/final/dev_dry_run/tables/thresholds.csv); every metric of every system: [`results/final/dev_dry_run/tables/systems.csv`](results/final/dev_dry_run/tables/systems.csv). Seconds / note: [`results/final/latency.json`](results/final/latency.json) (real_dev notes, local hardware).
 
 Not repeated (same prediction files as a row above): LoRA, final variant (= lora) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT-T1 (label smoothing 0.1), seed ensemble = BERT, final variant (= bert_T1); LoRA R0 (full training set = v1 adapters, float32 scores) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT R0 (full training set = v1 seeds) = Bio_ClinicalBERT (v1), seed ensemble 13-15.
 
-Not available in this analysis — prediction folder(s) not found: LoRA-D, LoRA R1, LoRA R2, BERT R2.
+Not available in this analysis — prediction folder(s) not found: LoRA R1, LoRA R2.
 <!-- results:main_table:end -->
 
 ### 6.2 The registered primary comparisons
 
 <!-- results:primaries:start -->
-> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T07:29:08+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T09:02:37+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
 
 **DEV DRY RUN — Registered primary comparisons** on real_dev (20 notes, in-sample): A − B, note-level paired bootstrap, 98.33% intervals (Bonferroni over 3 primaries); decided on F2: 'better' only when the interval excludes 0.
 
@@ -750,7 +752,7 @@ Same decision as the registered primary (F2-based analyses): P1 7 of 8; P2 8 of 
 ### 6.3 Secondary comparisons, final variants and label agreement
 
 <!-- results:secondary:start -->
-> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T07:29:08+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T09:02:37+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
 
 **DEV DRY RUN — Secondary comparisons** on real_dev (20 notes, in-sample) (95% note-level paired bootstrap; exploratory: no multiplicity correction, never a registered decision):
 
@@ -769,12 +771,15 @@ Same decision as the registered primary (F2-based analyses): P1 7 of 8; P2 8 of 
 | LoRA + real_dev notes (S), 2-fold cross-fit − Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 0.682 | 0.628 | +0.054 [-0.048, +0.133] | -0.026 [-0.188, +0.080] | +0.033 [-0.092, +0.150] | no significant difference detected |
 | BERT + real_dev notes (S), 2-fold cross-fit − Llama-3.3-70B zero-shot | 0.655 | 0.721 | -0.066 [-0.219, +0.049] | +0.077 [-0.091, +0.216] | — | no significant difference detected |
 | LoRA + real_dev notes (S), 2-fold cross-fit − Llama-3.3-70B zero-shot | 0.682 | 0.721 | -0.039 [-0.203, +0.095] | +0.000 [-0.191, +0.147] | — | no significant difference detected |
+| BERT R1 (without the A1-relabelled positives) − BERT R2 (without random positives) | 0.674 | 0.656 | +0.018 [-0.047, +0.125] | +0.000 [-0.086, +0.143] | +0.005 [-0.054, +0.060] | no significant difference detected |
 | BERT R1 (without the A1-relabelled positives) − BERT R0 (full training set = v1 seeds) | 0.674 | 0.640 | +0.034 [-0.030, +0.093] | -0.051 [-0.136, +0.000] | +0.008 [-0.040, +0.062] | no significant difference detected |
 | BERT + Llama-labelled unlabelled real consults (D), seed ensemble − Bio_ClinicalBERT (v1), seed ensemble 13-15 | 0.688 | 0.640 | +0.047 [-0.017, +0.123] | +0.051 [+0.000, +0.143] | +0.097 [-0.002, +0.158] | no significant difference detected |
 | BERT + Llama-labelled unlabelled real consults (D), seed ensemble − Llama-3.3-70B zero-shot | 0.688 | 0.721 | -0.034 [-0.151, +0.114] | +0.077 [-0.063, +0.270] | — | no significant difference detected |
 | BERT + Llama-labelled unlabelled real consults (D), seed ensemble − BERT + real_dev notes (S), 2-fold cross-fit | 0.688 | 0.655 | +0.033 [-0.063, +0.154] | +0.000 [-0.105, +0.160] | +0.063 [-0.003, +0.121] | no significant difference detected |
+| LoRA + Llama-labelled unlabelled real consults (D), seed ensemble − Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 0.643 | 0.628 | +0.015 [-0.095, +0.103] | -0.103 [-0.241, +0.000] | +0.024 [-0.096, +0.142] | no significant difference detected |
+| LoRA + Llama-labelled unlabelled real consults (D), seed ensemble − Llama-3.3-70B zero-shot | 0.643 | 0.721 | -0.078 [-0.230, +0.070] | -0.077 [-0.250, +0.103] | — | no significant difference detected |
 
-Not available in this analysis — the same system on both sides (the v1 version is the final variant): final LoRA − LoRA-Qwen; prediction folders not found yet: BERT R1 − BERT R2, LoRA R1 − LoRA R2, LoRA R1 − LoRA R0, LoRA-D − LoRA-Qwen, LoRA-D − Llama-70B.
+Not available in this analysis — the same system on both sides (the v1 version is the final variant): final LoRA − LoRA-Qwen; prediction folders not found yet: LoRA R1 − LoRA R2, LoRA R1 − LoRA R0.
 
 **DEV DRY RUN — Final variant per trained model** (registered tuning rule: the candidate seed ensemble with the highest real_dev PR-AUC; ties: the earlier, simpler candidate):
 
@@ -793,7 +798,7 @@ Not available in this analysis — the same system on both sides (the v1 version
 ### 6.4 Per-class analysis: false alarms and misses
 
 <!-- results:error_profile:start -->
-> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T07:29:08+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
+> **DEV DRY RUN — not the final result.** Every number in this block is in-sample on the 20 real_dev notes (1,256 statements, 39 CRITICAL by the `panel_dev` labels): thresholds and choices were made on the same notes, which flatters every thresholded system. No real_test file or label was read. Source: [`results/final/dev_dry_run/final_analysis.json`](results/final/dev_dry_run/final_analysis.json) (created 2026-12-18T09:02:37+02:00); the final numbers replace these after the registered final analysis (`PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis`).
 
 **DEV DRY RUN — False alarms by the reference type of the flagged statement** (real_dev (20 notes, in-sample); cell = false alarms / statements of that type):
 
@@ -804,6 +809,7 @@ Not available in this analysis — the same system on both sides (the v1 version
 | LoRA + real_dev notes (S), 2-fold cross-fit | 34 | 26 / 79 | 2 / 837 | 4 / 236 | 2 / 53 | 0 / 12 | 9 of 39 |
 | gpt-oss-120B zero-shot | 15 | 15 / 79 | 0 / 837 | 0 / 236 | 0 / 53 | 0 / 12 | 13 of 39 |
 | BERT + real_dev notes (S), 2-fold cross-fit | 63 | 32 / 79 | 15 / 837 | 10 / 236 | 4 / 53 | 2 / 12 | 6 of 39 |
+| LoRA + Llama-labelled unlabelled real consults (D), seed ensemble | 27 | 26 / 79 | 0 / 837 | 0 / 236 | 1 / 53 | 0 / 12 | 12 of 39 |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 | 55 | 31 / 79 | 17 / 837 | 5 / 236 | 1 / 53 | 1 / 12 | 8 of 39 |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 60 | 40 / 79 | 12 / 837 | 5 / 236 | 3 / 53 | 0 / 12 | 8 of 39 |
 | BERT, final variant (= bert_T1) | 54 | 38 / 79 | 12 / 837 | 3 / 236 | 0 / 53 | 1 / 12 | 10 of 39 |
@@ -821,6 +827,7 @@ In-hospital plans are 79 of the 1,256 statements.
 | LoRA + real_dev notes (S), 2-fold cross-fit | 14 / 19 | 3 / 3 | 2 / 4 | 8 / 9 | 0 / 0 | 3 / 4 | 6 / 13 notes |
 | gpt-oss-120B zero-shot | 13 / 19 | 3 / 3 | 2 / 4 | 6 / 9 | 0 / 0 | 2 / 4 | 5 / 13 notes |
 | BERT + real_dev notes (S), 2-fold cross-fit | 16 / 19 | 3 / 3 | 3 / 4 | 7 / 9 | 0 / 0 | 4 / 4 | 7 / 13 notes |
+| LoRA + Llama-labelled unlabelled real consults (D), seed ensemble | 9 / 19 | 3 / 3 | 3 / 4 | 8 / 9 | 0 / 0 | 4 / 4 | 5 / 13 notes |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 | 13 / 19 | 3 / 3 | 3 / 4 | 8 / 9 | 0 / 0 | 4 / 4 | 7 / 13 notes |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 13 / 19 | 3 / 3 | 3 / 4 | 8 / 9 | 0 / 0 | 4 / 4 | 6 / 13 notes |
 | BERT, final variant (= bert_T1) | 13 / 19 | 3 / 3 | 2 / 4 | 7 / 9 | 0 / 0 | 4 / 4 | 7 / 13 notes |
@@ -836,7 +843,18 @@ Every model runs locally (no API cost); the benchmark times each final system on
 ([`src/consulttrace/eval/latency.py`](src/consulttrace/eval/latency.py)).
 
 <!-- results:latency:start -->
-*Pending — latency and cost of the final systems on the real_dev notes: produced by `PYTHONPATH=src .venv/bin/python -m consulttrace.eval.latency --notes real_dev --systems bioclinicalbert bioclinicalbert_ens qwen2.5-1.5b_lora qwen2.5-1.5b_lora_ens qwen2.5-1.5b_yesno_zero llm_llama70b_zero llm_gptoss120b_zero llm_llama70b_realdevshot --shot-labels data/processed/real_statements_panel_dev.jsonl`.*
+*Generated from [`results/final/latency.json`](results/final/latency.json) (created 2026-12-18T09:14:00+02:00).* Hardware: Apple M5 Max, 40-core GPU, 128 GiB unified memory, macOS 27.2.1. Cost: local hardware, $0 API. Protocol: 20 real_dev notes (1,256 statements), 1 untimed warm-up note, every other note timed on its own; model load and one-off setup reported separately; shared GPU.
+
+| System | What | Device, precision | Seconds / note | Statements / s | Peak memory (GiB) | Weights on disk (GiB) | Load (s) |
+|---|---|---|---|---|---|---|---|
+| BERT (1 seed) | Bio_ClinicalBERT fine-tuned on synthetic notes, seed 13 | mps, float32 | 0.181 | 353.8 | 2.01 | 0.40 | 3.0 |
+| BERT (3 seeds) | Bio_ClinicalBERT seed ensemble 13-15 (registered final system) | mps, float32 | 0.495 | 129.1 | 2.23 | 1.21 | 3.2 |
+| LoRA-Qwen (1 seed) | Qwen2.5-1.5B + LoRA, yes/no score, seed 13 | mps (MLX), float32 scoring, batch 16 | 1.339 | 47.7 | 7.48 | 2.90 | 2.8 |
+| LoRA-Qwen (3 seeds) | Qwen2.5-1.5B + LoRA seed ensemble 13-15 (registered final system) | mps (MLX), float32 scoring, batch 16 | 4.088 | 15.6 | 19.02 | 2.93 | 3.7 |
+| untrained Qwen | the same Qwen2.5-1.5B yes/no score without training (matched zero-shot twin) | mps (MLX), float32 scoring, batch 16 | 1.193 | 53.5 | 7.40 | 2.88 | 2.8 |
+| Llama-70B | Llama-3.3-70B prompted zero-shot | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 9.237 | 6.9 | 38.90 | 36.96 | 6.1 |
+| gpt-oss-120B | gpt-oss-120b prompted zero-shot (reasoning effort low) | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 2.796 | 22.9 | 59.95 | 59.03 | 9.9 |
+| Llama-70B 2-shot | Llama-3.3-70B with two real_dev notes as worked examples | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 12.437 | 5.1 | 42.63 | 36.96 | 6.8 |
 <!-- results:latency:end -->
 
 ### 6.6 Stage 2: omission detection (exploratory)

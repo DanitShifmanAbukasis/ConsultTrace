@@ -2,7 +2,7 @@
  "schema_version": 1,
  "what": "ConsultTrace final analysis — DEV DRY RUN (in-sample, real_dev only)",
  "mode": "dev_dry_run",
- "created": "2026-12-18T07:29:08+02:00",
+ "created": "2026-12-18T09:02:37+02:00",
  "registered": "configs/primary_comparisons.yaml: final_analysis + final_analysis_amendment_1 (reference labels: 5-judge AI panel)",
  "evaluation_split": "real_dev",
  "in_sample": true,
@@ -29,7 +29,7 @@
    "path": "configs/final_analysis.yaml",
    "sha256": "928836cb85d82357bce7b7aa7621dbf8f2ebc2eddf0102a723021b74b4304bfb"
   },
-  "git_head": "c3e6bb406d8b0235ece132f7ea691ac8648962d6",
+  "git_head": "f9e314bc2223bd98c1f2d6284eabb419dcb1a71d",
   "labels": {
    "dev": {
     "set": "panel_dev",
@@ -113,6 +113,12 @@
    "results/predictions/bert_R1_s14@realdev/real_dev.jsonl": "8d953c830045cb42e68d38adc89175805c790290d3501d4ebcf8308772e82d67",
    "results/predictions/bert_R1_s15/dev.jsonl": "128ba484115a86d48e16a7a92da7b15d588317e6cad654201953bccc2da24496",
    "results/predictions/bert_R1_s15@realdev/real_dev.jsonl": "3aeddfb7f9e1281ed9470583dc1e42ecab7da9d1ebfcb8c06aa0905724af464c",
+   "results/predictions/bert_R2_s13/dev.jsonl": "887edf56c7c2e96697706a2c8e302f14c7fa2d0dcadb17dfac0ff383f21606c1",
+   "results/predictions/bert_R2_s13@realdev/real_dev.jsonl": "047c7da2b0f3de4ea9a125964a7e09dbdd844f3bd3371f771cb0d71050d976d2",
+   "results/predictions/bert_R2_s14/dev.jsonl": "64e74820009fd3b26589a414afad95d1dda0ca7271b2e283173b1b759cbbcd1f",
+   "results/predictions/bert_R2_s14@realdev/real_dev.jsonl": "1811bcd6179d752eb5970c107268b47737915c079b453fbb9bfb2329ce6f3da1",
+   "results/predictions/bert_R2_s15/dev.jsonl": "1d9763c327c3cbdbfc8a973810985cd17122eb47fc9271028119ca555d123d81",
+   "results/predictions/bert_R2_s15@realdev/real_dev.jsonl": "6a83ef85ae6441dd93b39934a2b8d8901edb50228e22f05382b8fbc3d643c460",
    "results/predictions/bert_S_f1_s13/dev.jsonl": "9c756b51cae04c337b57f2448f10b7f2a572842e07365b97f2c72ee8caccde03",
    "results/predictions/bert_S_f1_s13@realdev/real_dev.jsonl": "3ed5760c0762e843d6b655af837257dc72434ab6c195cbe349b6858d244464a6",
    "results/predictions/bert_S_f1_s14/dev.jsonl": "1f5fadd71189e9accd6ecbee9457482988aa27a81e22e512ddb67c84ed3f71be",
@@ -146,6 +152,12 @@
    "results/predictions/llm_gptoss120b_zero/real_dev.jsonl": "589a4e801d7de0257a154355c6cc65fb9b73370f2397c13d8ec5d289b96f2d19",
    "results/predictions/llm_llama70b_realdevshot/real_dev.jsonl": "e0e00cff76a13b65d210b8abd0ab69614b5912fa62e3d7c22dfd32bcc8ac6f15",
    "results/predictions/llm_llama70b_zero/real_dev.jsonl": "62ce43c229b715ea7b7ec8e31e3194f4c8cc646243199fb4a59d385f9ac5275c",
+   "results/predictions/lora_D_s13/dev.jsonl": "06d51b7083dba922dea31c6503fea0510f64e35e6b686a01cc9f0e59aadb17f7",
+   "results/predictions/lora_D_s13@realdev/real_dev.jsonl": "7d0da04447730af9073cdac0fd9a34a7f35d12cf01eddcf97fd1094ad7b45ab7",
+   "results/predictions/lora_D_s14/dev.jsonl": "c1739f5d6c5a6f190887556ad0af6cea7f35ad25a5b96ac2b380100b8e6257ac",
+   "results/predictions/lora_D_s14@realdev/real_dev.jsonl": "f9cac56ce0dff6645030d06594776dd8c6f6f940e70f418dc61b3492827f2019",
+   "results/predictions/lora_D_s15/dev.jsonl": "6f66127e957c2a025a422648cd76a9b8f3f27b64d9d2ff118ad20df9d280a64e",
+   "results/predictions/lora_D_s15@realdev/real_dev.jsonl": "2c61454f0cd52e0885522ac4896386f4a42a886a19f64ae19598c8eb2b96aa7f",
    "results/predictions/lora_Lwith_v1_s13/dev.jsonl": "a8bfa4c515af6ad593e806559481e766e3501b5e40a3f997017b8bcf51068886",
    "results/predictions/lora_Lwith_v1_s13@realdev/real_dev.jsonl": "66d995deb38a11d8a9c3737d15df908531cdcd1b7764e5f932722c5b34be64de",
    "results/predictions/lora_Lwith_v1_s14/dev.jsonl": "b9c0bd696fa11b8f2f07cc463ab41f822c5fb51460015f5a1edcd77a1b238d1e",
@@ -6472,13 +6484,372 @@
     "results/predictions/bert_R2_s14@realdev",
     "results/predictions/bert_R2_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.00022357902829147255,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.0006674137645556281,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.43273725648149663,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 65,
+       "tp": 29,
+       "fp": 36,
+       "fn": 10,
+       "precision": 0.4461538461538462,
+       "recall": 0.7435897435897436,
+       "f1": 0.5576923076923078,
+       "f2": 0.6561085972850679,
+       "pr_auc": 0.43273725648149663,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 2,
+         "n": 236,
+         "rate": 0.00847457627118644,
+         "ci95": [
+          0.002327119282062513,
+          0.030367223547035055
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 22,
+         "n": 79,
+         "rate": 0.27848101265822783,
+         "ci95": [
+          0.19168173502716948,
+          0.38582449829313337
+         ]
+        },
+        "OTHER": {
+         "fp": 12,
+         "n": 837,
+         "rate": 0.014336917562724014,
+         "ci95": [
+          0.008220037864100275,
+          0.02489138711051727
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.46153846153846156,
+       "fp_per_note": 1.8,
+       "ci95": {
+        "recall": [
+         0.5172135706340378,
+         0.8889393939393936
+        ],
+        "precision": [
+         0.22807017543859648,
+         0.6111458333333332
+        ],
+        "f1": [
+         0.3249831081081081,
+         0.6935707885304657
+        ],
+        "f2": [
+         0.423728813559322,
+         0.7847591025268216
+        ]
+       },
+       "f3": 0.6971153846153846,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 6,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 13,
+         "recall": 0.6842105263157895,
+         "ci95": [
+          0.46010407504696654,
+          0.8463562100152995
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 7,
+         "recall": 0.7777777777777778,
+         "ci95": [
+          0.4525889666922117,
+          0.9367748934594303
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 29,
+         "pred_not_critical": 10
+        },
+        "HISTORY": {
+         "pred_critical": 2,
+         "pred_not_critical": 234
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 22,
+         "pred_not_critical": 57
+        },
+        "OTHER": {
+         "pred_critical": 12,
+         "pred_not_critical": 825
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 57,
+       "tp": 25,
+       "fp": 32,
+       "fn": 14,
+       "precision": 0.43859649122807015,
+       "recall": 0.6410256410256411,
+       "f1": 0.5208333333333334,
+       "f2": 0.5868544600938966,
+       "pr_auc": 0.43273725648149663,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 2,
+         "n": 236,
+         "rate": 0.00847457627118644,
+         "ci95": [
+          0.002327119282062513,
+          0.030367223547035055
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 21,
+         "n": 79,
+         "rate": 0.26582278481012656,
+         "ci95": [
+          0.18093337637511664,
+          0.37243035599206065
+         ]
+        },
+        "OTHER": {
+         "fp": 9,
+         "n": 837,
+         "rate": 0.010752688172043012,
+         "ci95": [
+          0.005667176764598753,
+          0.02030853916924107
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.38461538461538464,
+       "fp_per_note": 1.6,
+       "ci95": {
+        "recall": [
+         0.3957859848484848,
+         0.8076923076923077
+        ],
+        "precision": [
+         0.21052631578947367,
+         0.6170369211514393
+        ],
+        "f1": [
+         0.28205128205128205,
+         0.6718781249999999
+        ],
+        "f2": [
+         0.34777823352474707,
+         0.7307806324110672
+        ]
+       },
+       "f3": 0.6127450980392157,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 5,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 11,
+         "recall": 0.5789473684210527,
+         "ci95": [
+          0.362759033831258,
+          0.7685810883382846
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 6,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.35420213352505864,
+          0.8794161825659264
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 25,
+         "pred_not_critical": 14
+        },
+        "HISTORY": {
+         "pred_critical": 2,
+         "pred_not_critical": 234
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 21,
+         "pred_not_critical": 58
+        },
+        "OTHER": {
+         "pred_critical": 9,
+         "pred_not_critical": 828
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "lora_R0": {
    "label": "LoRA R0 (full training set = v1 adapters, float32 scores)",
@@ -7270,13 +7641,372 @@
     "results/predictions/lora_D_s14@realdev",
     "results/predictions/lora_D_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.27423090596372884,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.37112284700075787,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.5673088149097603,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 54,
+       "tp": 27,
+       "fp": 27,
+       "fn": 12,
+       "precision": 0.5,
+       "recall": 0.6923076923076923,
+       "f1": 0.5806451612903226,
+       "f2": 0.6428571428571428,
+       "pr_auc": 0.5673088149097603,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 1,
+         "n": 53,
+         "rate": 0.018867924528301886,
+         "ci95": [
+          0.003338453351346228,
+          0.09942912151851982
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 26,
+         "n": 79,
+         "rate": 0.3291139240506329,
+         "ci95": [
+          0.23554200316906546,
+          0.4385342339637395
+         ]
+        },
+        "OTHER": {
+         "fp": 0,
+         "n": 837,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.0045685888115066286
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.38461538461538464,
+       "fp_per_note": 1.35,
+       "ci95": {
+        "recall": [
+         0.4614864864864865,
+         0.85
+        ],
+        "precision": [
+         0.2608695652173913,
+         0.7
+        ],
+        "f1": [
+         0.34775112443778117,
+         0.7311827956989247
+        ],
+        "f2": [
+         0.4192876344086022,
+         0.782840909090909
+        ]
+       },
+       "f3": 0.6666666666666666,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 5,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 9,
+         "recall": 0.47368421052631576,
+         "ci95": [
+          0.27329805032541393,
+          0.6829219089514051
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 27,
+         "pred_not_critical": 12
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 1,
+         "pred_not_critical": 52
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 26,
+         "pred_not_critical": 53
+        },
+        "OTHER": {
+         "pred_critical": 0,
+         "pred_not_critical": 837
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 41,
+       "tp": 25,
+       "fp": 16,
+       "fn": 14,
+       "precision": 0.6097560975609756,
+       "recall": 0.6410256410256411,
+       "f1": 0.625,
+       "f2": 0.6345177664974619,
+       "pr_auc": 0.5673088149097603,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 16,
+         "n": 79,
+         "rate": 0.20253164556962025,
+         "ci95": [
+          0.12869110223905722,
+          0.30396012536249223
+         ]
+        },
+        "OTHER": {
+         "fp": 0,
+         "n": 837,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.0045685888115066286
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.3076923076923077,
+       "fp_per_note": 0.8,
+       "ci95": {
+        "recall": [
+         0.391304347826087,
+         0.8077127659574467
+        ],
+        "precision": [
+         0.2962418300653595,
+         0.881021594684385
+        ],
+        "f1": [
+         0.35711839530332684,
+         0.8041293142088748
+        ],
+        "f2": [
+         0.38703473945409433,
+         0.7971269646866704
+        ]
+       },
+       "f3": 0.6377551020408163,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 4,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 9,
+         "recall": 0.47368421052631576,
+         "ci95": [
+          0.27329805032541393,
+          0.6829219089514051
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 25,
+         "pred_not_critical": 14
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 16,
+         "pred_not_critical": 63
+        },
+        "OTHER": {
+         "pred_critical": 0,
+         "pred_not_critical": 837
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "bert_s13": {
    "label": "BERT v1, seed 13",
@@ -11693,11 +12423,73 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "bert_R2: prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
-   "result": null,
-   "direction": null,
-   "pr_auc": null
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.7435897435897436,
+     "precision": 0.4915254237288136,
+     "f1": 0.5918367346938775,
+     "f2": 0.6744186046511628
+    },
+    "b": {
+     "recall": 0.7435897435897436,
+     "precision": 0.4461538461538462,
+     "f1": 0.5576923076923078,
+     "f2": 0.6561085972850679
+    },
+    "delta": {
+     "recall": {
+      "value": 0.0,
+      "ci95": [
+       -0.08622563718140935,
+       0.1428571428571428
+      ],
+      "p_a_not_better": 0.586
+     },
+     "precision": {
+      "value": 0.0453715775749674,
+      "ci95": [
+       -0.004948076140529378,
+       0.11653328252032527
+      ],
+      "p_a_not_better": 0.0455
+     },
+     "f1": {
+      "value": 0.03414442700156972,
+      "ci95": [
+       -0.01841829518391478,
+       0.11442289705057059
+      ],
+      "p_a_not_better": 0.116
+     },
+     "f2": {
+      "value": 0.018310007366094894,
+      "ci95": [
+       -0.04676321169313781,
+       0.12540637867898424
+      ],
+      "p_a_not_better": 0.3185
+     }
+    }
+   },
+   "direction": "no_significant_difference",
+   "pr_auc": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "a_pr_auc": 0.43820647772335786,
+    "b_pr_auc": 0.43273725648149663,
+    "delta_pr_auc": {
+     "value": 0.005469221241861222,
+     "ci95": [
+      -0.053506580289873075,
+      0.060312185957373095
+     ]
+    }
+   }
   },
   {
    "a": "bert_R1",
@@ -12034,11 +12826,73 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "lora_D: prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']",
-   "result": null,
-   "direction": null,
-   "pr_auc": null
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.6923076923076923,
+     "precision": 0.5,
+     "f1": 0.5806451612903226,
+     "f2": 0.6428571428571428
+    },
+    "b": {
+     "recall": 0.7948717948717948,
+     "precision": 0.34065934065934067,
+     "f1": 0.47692307692307695,
+     "f2": 0.6275303643724697
+    },
+    "delta": {
+     "recall": {
+      "value": -0.10256410256410253,
+      "ci95": [
+       -0.24140543364681294,
+       0.0
+      ],
+      "p_a_not_better": 1.0
+     },
+     "precision": {
+      "value": 0.15934065934065933,
+      "ci95": [
+       0.05298273657289003,
+       0.24894859201292752
+      ],
+      "p_a_not_better": 0.001
+     },
+     "f1": {
+      "value": 0.10372208436724567,
+      "ci95": [
+       0.001540597643204307,
+       0.1752966630017183
+      ],
+      "p_a_not_better": 0.024
+     },
+     "f2": {
+      "value": 0.01532677848467312,
+      "ci95": [
+       -0.0952957887700535,
+       0.10334265530925002
+      ],
+      "p_a_not_better": 0.363
+     }
+    }
+   },
+   "direction": "no_significant_difference",
+   "pr_auc": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "a_pr_auc": 0.5673088149097603,
+    "b_pr_auc": 0.5430940866375934,
+    "delta_pr_auc": {
+     "value": 0.024214728272166863,
+     "ci95": [
+      -0.09643368233732162,
+      0.14222403812425838
+     ]
+    }
+   }
   },
   {
    "a": "lora_D",
@@ -12049,10 +12903,60 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "lora_D: prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']",
-   "result": null,
-   "direction": null,
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.6923076923076923,
+     "precision": 0.5,
+     "f1": 0.5806451612903226,
+     "f2": 0.6428571428571428
+    },
+    "b": {
+     "recall": 0.7692307692307693,
+     "precision": 0.5769230769230769,
+     "f1": 0.6593406593406593,
+     "f2": 0.721153846153846
+    },
+    "delta": {
+     "recall": {
+      "value": -0.07692307692307698,
+      "ci95": [
+       -0.25,
+       0.10258620689655168
+      ],
+      "p_a_not_better": 0.8465
+     },
+     "precision": {
+      "value": -0.07692307692307687,
+      "ci95": [
+       -0.23469774273345706,
+       0.07495061607855523
+      ],
+      "p_a_not_better": 0.826
+     },
+     "f1": {
+      "value": -0.07869549805033671,
+      "ci95": [
+       -0.22405032467532468,
+       0.060143428668709226
+      ],
+      "p_a_not_better": 0.857
+     },
+     "f2": {
+      "value": -0.07829670329670324,
+      "ci95": [
+       -0.22988860036951356,
+       0.0702939921787935
+      ],
+      "p_a_not_better": 0.852
+     }
+    }
+   },
+   "direction": "no_significant_difference",
    "pr_auc": null
   }
  ],
@@ -14783,9 +15687,7 @@
  },
  "dev_label_consistency": null,
  "warnings": [
-  "system bert_R2 unavailable: prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
   "system lora_R1 unavailable: prediction folder(s) not found: ['lora_R1_s13@realdev', 'lora_R1_s14@realdev', 'lora_R1_s15@realdev']",
-  "system lora_R2 unavailable: prediction folder(s) not found: ['lora_R2_s13@realdev', 'lora_R2_s14@realdev', 'lora_R2_s15@realdev']",
-  "system lora_D unavailable: prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']"
+  "system lora_R2 unavailable: prediction folder(s) not found: ['lora_R2_s13@realdev', 'lora_R2_s14@realdev', 'lora_R2_s15@realdev']"
  ]
 }
