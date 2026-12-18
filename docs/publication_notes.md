@@ -73,8 +73,8 @@ Whether the team may publish more of the MTSamples text is an open decision; unt
 
 > **Status (final milestone, 2026-12-17): superseded.** The human checks described below were replaced by a five-judge
 > AI panel that labels every real statement (decision D37, registered as amendment 2; approved by the course instructor,
-> D41; [`panel_protocol.md`](panel_protocol.md)); the real_test notes are labelled by the panel only after the systems
-> freeze. The public versions of §1 stay as they are: they keep withholding the ids of the 60 test notes and of the 10
+> D41; [`panel_protocol.md`](panel_protocol.md)); the real_test notes were labelled by the panel after the systems
+> freeze (packets built 2026-12-18 09:14:56, labels frozen 10:52:36, `logs/registration/test_panel_labels.sha256`). The public versions of §1 stay as they are: they keep withholding the ids of the 60 test notes and of the 10
 > former blind-check notes. The rest of this section is the record of the midterm plan.
 
 Two human checks are still to come (`annotation_tool/human_annotation_quickstart.md`): the blind check of 10 real dev

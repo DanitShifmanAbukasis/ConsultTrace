@@ -67,7 +67,7 @@ and the output (the action-item list for the discharge letter). Reading guide: [
 | read the registered analysis plan | [`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml) (amendments 1–6), [`logs/preregistration.log`](logs/preregistration.log), [`docs/research_protocol_v2_1.md`](docs/research_protocol_v2_1.md) |
 | see how the reference labels were made | [`docs/panel_protocol.md`](docs/panel_protocol.md), [`prompts/panel/`](prompts/panel/), [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md) (v1.2.1) |
 | run the notebooks | [`notebooks/README.md`](notebooks/README.md): `01_data_exploration`, `02_baseline`, `03_experiments` (the registered final analysis) |
-| know why a decision was taken, and what failed | [`docs/decisions_log.md`](docs/decisions_log.md) (D1–D44), [`docs/run_log.md`](docs/run_log.md) |
+| know why a decision was taken, and what failed | [`docs/decisions_log.md`](docs/decisions_log.md) (D1–D46), [`docs/run_log.md`](docs/run_log.md) |
 | see the previous work (14 papers compared) | [`docs/literature_review.md`](docs/literature_review.md), [`docs/literature_table.csv`](docs/literature_table.csv) |
 | find a data file, or rebuild the withheld MTSamples files | [`data/README.md`](data/README.md), [§4.8](#48-access-rebuild-and-folder-map) |
 | read every prompt behind the data, labels and results | [`prompts/README.md`](prompts/README.md) |
