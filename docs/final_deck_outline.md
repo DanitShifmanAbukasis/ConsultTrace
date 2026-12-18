@@ -9,21 +9,36 @@ is read from a result file at build time; a missing input renders as an amber **
 builds at every stage, and `--final` refuses to build while any placeholder remains (also for mock inputs and for a dev dry
 run of the final analysis). Titles are result-driven once the results exist: the formula is given below as *title rule*, the
 fallback title as *pending title*. Every slide and speaker note follows the agreed interpretation of the registered final
-analysis (v2, after the methodology review): the registered decisions are on F2 only (★1–★3, 98.33%); precision, recall,
+analysis (v2, after the methodology review): the registered decisions are on F2 only (P1–P3, 98.33%); precision, recall,
 PR-AUC, false alarms, per-type counts, secondaries (95%) and sensitivity analyses are labelled exploratory; "no significant
-difference detected" is never equivalence, and a non-significant point difference is never stated as a direction; ★3 always
-carries its context (look-alike-rich arm, operating point, robustness, reuse of the test notes); mechanisms are labelled
-"Hypothesis (not tested)"; the AI-panel labels are "checked", not "validated"; the test notes are "scored once by the frozen
-final systems, the second use of the test notes" (`final_deck.TEST_USE`).
+difference detected" is never equivalence, and a non-significant point difference is never stated as a direction; P3 always
+carries its context (look-alike-rich arm, operating point; robustness and reuse of the test notes in the speaker notes and on
+the hidden backup "P3 in full context"); mechanisms are labelled "Hypothesis (not tested)"; the AI-panel labels are
+"checked", not "validated"; the test notes are "scored once by the frozen final systems, the second use of the test notes"
+(`final_deck.TEST_USE`); "action items", not "recommendations"; gpt-oss-120b spelled one way in all slide text (figure
+labels stay as drawn).
+
+**After two lecturer reviews (talk length and density)** the talk has 16 main slides of about one minute each and every
+"Exploratory: …" sentence, secondary interval and detail lives in the speaker notes of the presenter copy (`DETAILS:` after
+the talk script and the sources) or on the hidden backups. The main slides follow checked type rules
+(`final_deck.MIN_PT_ROLE`, `style_warnings`): body text ≥ 18 pt, table cells ≥ 14 pt, chips ≥ 14 pt, teal small headers
+14 pt bold, captions, subtitles and the footer ≥ 12 pt in `#4A5568` (7.5:1 on white; the proposal's grey `#7D8A94` and
+slate `#64748B` are not used there), at most 70 words of slide text (`final_deck.MAX_WORDS`: everything but the running
+footer and page number; text inside the figures does not count). No internal codes on main slides (no §, D-numbers,
+amendments, A1, T1/T2: said in words). Every text box is named after its role (`ct-body`, `ct-caption`, …) so the checker
+can find it. `--final` also refuses a slide or speaker note that shows a real_test note or statement id (the ids come from
+the tracked, label-free `data/processed/real80_notes_meta.jsonl`).
 
 ## Build
 
 ```bash
 export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 PATH=/opt/homebrew/bin:$PATH
-# the submitted talk, with speaker notes (fails while any PENDING remains; also refreshes the two README figures):
-.venv/bin/python -m consulttrace.report.final_deck --final --render --with-notes --out slides/final/ConsultTrace_Final.pptx
-.venv/bin/python -m consulttrace.report.final_deck --render                # without notes → slides/final/ConsultTrace_Final.{pptx,pdf}
-.venv/bin/python -m consulttrace.report.final_deck --with-notes --render   # presenter copy → build/slides/ (speaker notes)
+# the repository deck, WITHOUT speaker notes (the midterm convention, D33; fails while any PENDING or real_test id
+# remains; also refreshes the two README figures) → slides/final/ConsultTrace_Final.{pptx,pdf}:
+.venv/bin/python -m consulttrace.report.final_deck --render --final
+# the presenter copy WITH speaker notes (talk script, sources, details) → build/slides/ConsultTrace_Final_with_notes.{pptx,pdf}
+# (git-ignored; handed to the presenters):
+.venv/bin/python -m consulttrace.report.final_deck --with-notes --render --final --no-visuals
 .venv/bin/python -m consulttrace.report.final_figures                      # figures only → visuals/result_figures/
 .venv/bin/python -m consulttrace.report.final_examples                     # concrete examples → results/final/examples/ (--check: compare)
 .venv/bin/python -m consulttrace.report.final_visuals                      # README figures only → visuals/{visual_abstract,pipeline}.png
@@ -42,11 +57,14 @@ LibreOffice + PyMuPDF, exactly like `scripts/render_slides.sh`, except that its 
 temporary files live under `build/lo_final/` instead of `/tmp`. For the repository's own inputs (not mock, not a dry run)
 `--render` also refreshes `visuals/visual_abstract.png` and `visuals/pipeline.png` (`--no-visuals` skips that). The builder
 prints a WARNING for text that does not fit its box (wrapped with the real Aptos metrics), tables that reach the footer,
-subtitles longer than one line, text under 11 pt and main slides with more than 150 words. Three figures exist only in the
-deck and are drawn by `final_deck` itself in the style of `final_figures` (into `build/final_deck_figures/`, embedded in the
-PPTX): `fig_deck_lookalikes` (★3 arms: recall per action type, false alarms per look-alike type), `fig_deck_calibration`
-(recall, precision, F2 at the synthetic-dev and real-dev thresholds) and `fig_deck_cycles` (each improvement cycle's ΔF2,
-Δrecall, Δprecision on test, 95%).
+subtitles longer than one line, main slides with more than 70 words and any breach of the talk's type rules above. Four
+figures exist only in the deck and are drawn by `final_deck` itself in the style of `final_figures` (into
+`build/final_deck_figures/`, embedded in the PPTX): `fig_deck_moves` (what moves F2 besides the model: F2 per training seed,
+F2 at the real-dev vs the synthetic-dev threshold, P1–P3 with AI-panel vs silver labels), `fig_deck_lookalikes` (P3 arms:
+recall per action type, false alarms per look-alike type), `fig_deck_calibration` (recall, precision, F2 at the
+synthetic-dev and real-dev thresholds) and `fig_deck_cycles` (each improvement cycle's ΔF2, Δrecall, Δprecision on test,
+95%). The title slide gets a QR code of the repository only when the optional `qrcode` package is installed (it is not a
+dependency; without it the URL alone is shown).
 
 ## Inputs (paths relative to the repository root)
 
@@ -61,7 +79,7 @@ PPTX): `fig_deck_lookalikes` (★3 arms: recall per action type, false alarms pe
 | pool / teacher | `data/real/distill/pool_manifest.json`, `data/real/distill/teacher_summary.json` (text-free) | `consulttrace.distill.pool`, `consulttrace.distill.labels` |
 | qa_exemplars | `results/qa/v2_exemplar_pool_vs_real_test.json` | leakage check (amendment 5) |
 | stage2 | `results/stage2/stage2_results.json` | `consulttrace.stage2.run` |
-| variant_record / p3_record | `results/final/variant_choice.json` (`details`), `results/final/ablation_model_choice.json`: the registered dev-only choices (final variants, ★3 model), used until the final analysis carries them (its `variant_choice`, `primary_3_model_choice` win) | `eval.final_analysis --choose-variants`, `--choose-ablation-model` |
+| variant_record / p3_record | `results/final/variant_choice.json` (`details`), `results/final/ablation_model_choice.json`: the registered dev-only choices (final variants, P3 model), used until the final analysis carries them (its `variant_choice`, `primary_3_model_choice` win) | `eval.final_analysis --choose-variants`, `--choose-ablation-model` |
 | ex_syn / ex_dev | `results/final/examples/syn_example.json`, `dev_cases.json` (schema below) | `consulttrace.report.final_examples` |
 | invariance logs | `results/experiment_logs/*.json` whose `what` starts "batch-invariance check" | `models.lora_qwen --invariance-check 200` |
 | run log | `docs/run_log.md`, table of section "Final milestone … failures": the out-of-memory incidents (rows mentioning memory) | the team |
@@ -70,59 +88,69 @@ PPTX): `fig_deck_lookalikes` (★3 arms: recall per action type, false alarms pe
 | registration | `logs/preregistration.log`, `logs/registration/*.ots`, `logs/test_label_reads.jsonl` | the team / `eval.test_lock` |
 | design | `configs/final_analysis.yaml` (baseline = `secondary.comparator`), `configs/generation_v2.yaml`, `docs/literature_review.md` | — |
 
-## Main slides (20) — in the order the talk answers the course guide
+## Main slides (16) — in the order the talk answers the course guide
 
-Problem → data → models and methodology → results → interpretation and error analysis → improvement cycles → achievements
-vs future work → conclusion. Every main slide stays at ≤ 150 words (checked); details are in the hidden backups.
+Problem → data → labels → method → results → interpretation and error analysis → improvement cycles → achievements and
+future work → the answer: about one minute per slide, ≤ 70 words of slide text each (checked); every exploratory number,
+secondary interval and caveat that left a slide is in its speaker notes (`DETAILS:`) or on a hidden backup.
 
 | # | Part | Title rule (pending title) | Message | Content | Data source |
 |---|---|---|---|---|---|
-| 1 | Problem | ConsultTrace | — | title, course, team, lecturer, month | — |
-| 2 | Problem | The task: find the post-discharge actions, not look-alikes | input → model → output; users; why it matters; metric; scope | constructed example statements with label chips; output box; 4 cards (users, motivation, objective/metric F2, scope) | Kripalani range from `docs/literature_review.md` |
-| 3 | Data | Data: train on synthetic notes, evaluate on real ones | synthetic generator with entity-matched look-alikes (labels fixed first); real MTSamples notes; AI judges; D pool; registered evaluation | `draw_pipeline` (compact; data v2 box red: "2 pilots → rejected"; test box "scored once"); subtitle with `TEST_USE`; caption: entity-matched look-alikes | `dataset_summary.json`, `mtsamples_stats.json`, KB loader, `acceptance.json`, `pool_manifest.json` |
-| 4 | Data | Reference labels: five AI judges, checked on known labels | how the AI-panel labels are made and checked (no acceptance threshold registered); AI-made labels; instructor approval (D41) | judges; round 0 / deliberation / fallback; `fig_panel` with an axis/units kicker; line: check on the synthetic notes (recall, precision), round-0 Fleiss κ dev / test, how the test disputes were resolved | panel stats (syn, dev, test) |
-| 5 | Data | "A k-of-n minority convinced the AI panel in r rounds" (One deliberation: a disputed statement, round by round) | the showcase deliberation | as before: excerpt, votes by role per round, arguments that changed minds, outcome; MTSamples credit | showcase file |
-| 6 | Models | Systems: two trained models, a distilled student, prompted LLMs | what is compared and why | system table; "why these" + final variants by name (dev rule) | experiment logs, pool manifest, `final_analysis.yaml`, variant record |
-| 7 | Method | Method: F2, dev-only thresholds, registration, then a freeze | F2 and why (recall weighs twice: a missed action can harm a patient); dev-only thresholds and choices; three primaries (98.33%); timeline register → freeze → test labels → scored once; second use of the test notes | metric, thresholds, primaries cards; timeline from the registration log, the freeze manifest, the test panel stats and the analysis time | `preregistration.log`, `.ots` count, `results/final_freeze_manifest.json`, test panel stats `created_at`, `final_analysis.json` `created`, read ledger, near-duplicate checks (notes) |
-| 8 | Results | "No trained model was significantly better than a prompted LLM on F2" when the highest F2 is a prompted LLM's and no trained-vs-prompted comparison is significant (else "&lt;best&gt; has the highest F2 …") | ranking with CIs, ★ highest F2, our best, baseline | `fig_main_results`; reading line: best trained vs baseline (secondary, 95%: verdict), highest F2; exploratory: the recall difference if significant at 95%, false alarms per note | `final_analysis.json` systems, secondary |
-| 9 | Results | "★1, ★2: no significant difference; ★3: look-alike-rich arm lower F2" (from the decisions) | the three registered comparisons, decided on F2 only | 3 cards (F2 pair, ΔF2 [98.33%], decision; exploratory: false alarms per note and PR-AUC; ★3: share of look-alikes among its negatives vs v1); `fig_primary_forest` | primary, `reported_next_to_it`, experiment logs (composition) |
-| 10 | Results | "Seed choice moves F2 by up to x, as much as most system gaps" | seed variation; registered sensitivity analyses (exploratory, not independent) | `fig_seed_variation` + caption (intervals hold seeds and dev thresholds fixed; per-seed ★1 ΔF2); table ★1–★3 × label sources; summary: sign and significance across the F2 sensitivity analyses; "under silver labels every registered decision changes" | per-seed systems, sensitivity, label sets |
-| 11 | Results | "Cost: &lt;fastest&gt; needs x s per note, k× faster than &lt;baseline&gt;" | latency/cost next to quality | `fig_latency_vs_f2`; table s/note, peak GiB, disk GiB; BERT vs Llama-70B (speed, memory, F2 n.s.); highest-F2 system's memory | `latency.json` + F2, ★2 |
-| 12 | Interpretation | "In-hospital plans are the largest source of false alarms of every system" | exploratory error analysis: false alarms by type; recall by action type; what training changed; why it is consistent with, but does not single out, a synthetic shortcut | `fig_fp_by_type`, `fig_recall_by_subtype_key`; hardest action type; highest-F2 system's misses vs false alarms; untrained twin → trained false alarms per type; panel–silver disagreement on in-hospital plans | fp_by_type, recall_by_subtype, label_agreement confusion |
-| 13 | Interpretation | "★3 in context: lower F2 at the chosen threshold; ranking no worse" | ★3 with its necessary context; the mechanism as a labelled hypothesis | `fig_deck_lookalikes`; context box: composition (72% vs v1 42%, v1 scored like the without-arm), operating point (tied on dev, PR-AUC n.s., sign reversal at synthetic-dev thresholds), robustness (3 of 8 F2 analyses; n.s. with silver labels), reused notes (midterm unmatched BERT ablation, silver labels); "Hypothesis (not tested)" box | primary P3, arms' real_test/real_dev metrics, sensitivity, experiment logs, `results/metrics/comparisons_real_test.json` |
-| 14 | Interpretation | "Thresholds set on synthetic notes do not transfer to real ones" | calibration transfer (exploratory) | `fig_deck_calibration`; LoRA recall at real-dev vs synthetic-dev threshold; synthetic vs real F2; primaries at synthetic-dev thresholds; in-sample dev F2 vs test F2 | operating points, `reported_next_to_it`, midterm synthetic metrics |
-| 15 | Interpretation | "Input → output: both final models flag the &lt;look-alike type&gt;" | concrete examples: a synthetic note through the final systems; real-dev failure cases, paraphrased, each cause labelled "Hypothesis (not tested)" | as before (no real_test text or id) | `results/final/examples/` |
-| 16 | Cycles | Six improvement cycles: evidence → fix → decision | the cycles and what was decided before any test label | table: labels, training data (v2), tuning, scoring bug, ablation design, real-data gap (S, D); DEBUGGING line | silver agreement, panel syn stats, `acceptance.json`, error taxonomy, variant and ★3 records, invariance logs, dev dry run, run log |
-| 17 | Cycles | "Data v2: k of 6 criteria twice, &lt;failed&gt; missed → rejected" | the data-v2 cycle, a negative result | C1–C6 table; pilot / diagnostic / revision / decision boxes | `acceptance.json` |
-| 18 | Cycles | "No improvement cycle raised test F2 significantly (exploratory)" | what T1/T2, S, D and real worked examples did on test; v2 never trained | `fig_deck_cycles`; tuning box (dev choice; LoRA-T2 for information only); data-v2 box | secondary pairs, variant choice, systems |
-| 19 | Achievements | Achievements and specific future work | the design first, then exploratory results, each with its evidence; future work kept apart | design (synthetic data, AI panel checked on known labels, registered frozen single-read analysis), exploratory (★1 precision / PR-AUC, BERT speed and memory at F2 n.s., the in-hospital-plan bottleneck); future work (real-like plans and medication lists, look-alike share as a knob, human labels, fresh test set, per-specialty results, an in-hospital-plan filter) | dataset summary, panel stats, freeze manifest, read ledger, primaries, latency |
-| 20 | Conclusion | research-question answer, e.g. "Answer: no trained model was significantly better on F2" | the registered answer, what it means in practice (exploratory), limits, next step | three columns + take-home banner | primaries, secondaries, systems, sensitivity, latency |
+| 1 | Problem | ConsultTrace | — | title, course, team, the repository URL (linked; a QR code only if the optional `qrcode` package is installed), lecturer, month | — |
+| 2 | Problem | The task: post-discharge action items, not look-alikes | the per-statement question; the research question; prior work in one line and what is new | question banner; research question; "prior work" (CLIP, Mullenbach et al. 2021, and Dalmia et al. 2026: ICU discharge notes, look-alikes only by annotation rules) and "new here" cards | `docs/literature_review.md` ([1], [2]); Kripalani range in the notes |
+| 3 | Data | Data: synthetic to train, real to evaluate | synthetic notes with labels planted first; real MTSamples notes (dev / test); the core idea "one drug, four labels"; distillation as a footnote | two number cards; four label chips with abridged sentences of one synthetic dev note (`ONE_DRUG`, each fragment checked against the note's planted statements at build time); footnote: BERT-D | `dataset_summary.json`, `mtsamples_stats.json`, `synthetic_statements.jsonl`, `pool_manifest.json` |
+| 4 | Data | Reference labels: five AI judges, checked on known labels | one model (Claude Opus 5.5, the family of the silver and synthetic labels) in five roles; the known-label check (no acceptance threshold registered); round-0 κ; deliberation settles disputes but did not improve accuracy on the synthetic check | judge-model card; known-label card (CRITICAL recall, precision); κ card (dev, test); deliberation line (six-way accuracy of the deliberated statements: final vs round-0 majority) | panel stats (syn: `reference.final`, `final_on_deliberated`, `r0_majority_on_deliberated`; dev; test) |
+| 5 | Models | Systems: trained small models vs prompted LLMs | what is compared | five-row table (system, kind, compared with); one line on seed ensembles and dev thresholds; footnote on the exploratory variants; key settings → backup | experiment logs, `final_analysis.yaml`, variant record |
+| 6 | Method | Method: F2, dev-only thresholds, P1–P3, a freeze | F2 (recall weighs more), PR-AUC (area under the precision–recall curve; threshold-free ranking quality), dev-only thresholds; P1–P3 decide on ΔF2 (98.33%), everything else exploratory; the timeline on one line | three definition cards; P1–P3 card; timeline registered → frozen → test labels → scored once | `preregistration.log`, `results/final_freeze_manifest.json`, test panel stats `created_at`, `final_analysis.json` `created` |
+| 7 | Results | "No trained model was significantly better than a prompted LLM on F2" (else "&lt;best&gt; has the highest F2 …") | every system with 95% intervals | `fig_main_results` (its "· our main" tag is the best trained system, picked on test); one line: "Best trained (picked on test): …" | `final_analysis.json` systems, secondary |
+| 8 | Results | "P1, P2: no significant difference; P3: look-alike-rich arm lower F2" (from the decisions) | the three registered comparisons, decided on F2 only | `fig_primary_forest` (P1–P3 labels) + one decision line each (P3 with its minimal context: share of look-alikes among the arm's negatives, dev-chosen threshold, ranking no worse) | primary, `reported_next_to_it`, experiment logs (composition) |
+| 9 | Results | What moves F2 besides the model: seed, threshold source, label source | (a) single-seed F2 spread; (b) "Synthetic-dev thresholds cost LoRA over a third of its recall (0.71→0.45); BERT loses little F2"; (c) P1–P3 under AI-panel vs silver labels | three headed columns; `fig_deck_moves`; banner "With silver labels every registered decision changes." | per-seed systems, both operating points, `sensitivity.label_sets.silver` |
+| 10 | Results | "Cost: &lt;fastest&gt; needs x s per note, k× faster than &lt;baseline&gt;" | latency next to quality | `fig_latency_vs_f2`; four-row table (BERT, gpt-oss-120b, LoRA-Qwen, Llama-70B: s / note, peak GiB); BERT vs Llama-70B (F2 n.s., memory); every system → backup | `latency.json` + F2, P2 |
+| 11 | Interpretation | "In-hospital plans are the largest source of false alarms of every system" | exploratory error analysis; why the best system leads (precision, not recall) with its labelled hypothesis; what training changed | `fig_fp_by_type`; "why the best system leads" card; "Hypothesis (not tested): it reads the whole numbered note"; training line (untrained → trained in-hospital-plan false alarms) | fp_by_type, recall, fp_per_note |
+| 12 | Interpretation | "No registered hypothesis was supported on F2" (from the decisions) | the hypotheses with the README §6.9 verdicts | five-row table: P1 (not supported on F2), P2 (not supported), P3 (not supported at the registered operating point), threshold transfer (partly), AI-panel labels (plausible, not independently validated) | primary, operating points, panel stats |
+| 13 | Interpretation | "Input → output: both final models flag the &lt;look-alike type&gt;" | one synthetic dev note through the final systems; one real-dev failure, paraphrased (no quotation marks), MTSamples credit | label chips, statements (shortened when over ten words), score badges ✓/✗; the real-dev row; thresholds and causes in the notes | `results/final/examples/` |
+| 14 | Cycles | "Six improvement cycles; none raised test F2 significantly" (else "… and their effect on test F2") | each cycle's change, decided before the test, with its test ΔF2 (exploratory) | table: cycle · evidence, change, test ΔF2 (tuning: final variant vs v1; real-data gap: S, D, worked examples — range and verdict); evidence in full, data v2 and the per-cycle forest plot → backups | secondary pairs, variant choice, `acceptance.json` |
+| 15 | Achievements | Achievements and specific future work | achievements: task + typed look-alike taxonomy; 80-note benchmark with public AI-panel labels and votes; a pre-registered negative result; the in-hospital-plan diagnosis. Future work, each with size, method and metric | two columns; the future-work lines in full in the notes (`FUTURE`) | dataset summary, panel stats, primaries |
+| 16 | Conclusion | research-question answer, e.g. "Answer: no trained model was significantly better on F2" | the registered answer (≤ 60 words), its main limit, Stage 2's one-line result, the repository URL | answer banner; limit box (silver labels change every decision); Stage 2 line (exploratory, synthetic letters); repository link | primaries, secondaries, sensitivity, `stage2_results.json` |
 
 ## Hidden backup slides (one builder per row; paginated tables add slides; count: see the build output)
 
 | Title | Content | Source |
 |---|---|---|
-| Every system on the real test notes | F2 [95% CI], recall, precision, FP/note, PR-AUC, all-found share, threshold of every system (13 per page); unavailable systems say why in a few words ("not run (no predictions)") | `final_analysis.json` systems |
-| Every paired comparison | primaries (98.33%) + every secondary (95%), incl. the D pairs: ΔF2, Δrecall, Δprecision, result (13 per page) | primary, secondary |
-| Sensitivity analyses of the three primaries | silver and round-0-majority labels (thresholds re-chosen and fixed), unanimous statements, D25 subsets | sensitivity |
-| ★3 in full context | composition of the arms and of v1, F2/recall/precision on test, dev F2 and recall, thresholds, PR-AUC, ΔF2 at synthetic-dev thresholds, BERT arms, ★3 model choice; sensitivity and the midterm evidence on the same notes | primary P3, arms, sensitivity, experiment logs, `comparisons_real_test.json` |
-| Recall per action type and false-alarm rate per look-alike | `fig_recall_by_subtype` (all headline systems) + FP-rate table | recall_by_subtype, fp_by_type |
-| False alarms by type, and the best system's confusion matrix | counts per look-alike type for every headline system; `fig_confusion_best` | fp_by_type, confusion |
-| Why the system with the highest F2 gets there (formerly a main slide) | exploratory cards; mechanisms labelled as hypotheses | final analysis, `dev_cases.json` |
-| Hypotheses and assumptions (formerly a main slide) | table of the registered hypotheses and design assumptions with their evidence | primary, secondary, variant choice, `acceptance.json` |
-| Concrete examples in full (2 slides) | the example note: every planted item (scenario item → sentence → both final systems' scores, ✓/✗) and a whole-note line (flags, false alarms); every real-dev failure case: id and section, error and AI-panel label, paraphrase, scores with their rank among the 1,256 dev statements, the likely cause in full, the contrast statement, the training-data evidence and the totals of all dev errors | `syn_example.json`, `dev_cases.json` |
+| The pipeline in one diagram (formerly main slide 3) | `draw_pipeline` (compact; data v2 box red: "2 pilots → rejected"; test box "scored once"); subtitle with `TEST_USE` | `dataset_summary.json`, `mtsamples_stats.json`, KB loader, `acceptance.json`, `pool_manifest.json` |
+| "A k-of-n minority convinced the AI panel in r rounds" (formerly main slide 5) | the showcase deliberation: the statement as a paraphrase (italic, "(paraphrase; MTSamples.com)", never in quotation marks), votes by role per round, arguments that changed minds, outcome; MTSamples credit | showcase file |
 | AI panel statistics per phase | κ (three decimals: 0.998 is not 1.00), unanimity (one decimal near 100%), resolution, "final label ≠ round-0 majority (of which CRITICAL ↔ not)" = `changed_by_deliberation (binary_changed)` as in the README panel table (dev: 6 (2)), "… won by a round-0 minority / by a label absent in round 0" = `minority_view_won / label_absent_in_round0`, agreement with the reference | panel stats |
 | The five judges | each judge's recall/precision vs known labels, κ vs final per phase, changes of mind | panel stats |
-| Ablations: look-alikes (L) and relabelling (R) | matched look-alike arms (★3), relabelling R1/R2/R0; ★3 model choice | primary P3, secondary, primary_3_model_choice |
+| Systems and key settings (formerly main slide 6) | the system table with training data, key settings and role; why these systems; final variants by name | experiment logs, pool manifest, `final_analysis.yaml`, variant record |
+| Every system on the real test notes | F2 [95% CI], recall, precision, FP/note, PR-AUC, all-found share, threshold (scientific notation below 0.001, e.g. 1.3e-4) of every system (13 per page); unavailable systems say why in a few words | `final_analysis.json` systems |
+| Every paired comparison | primaries (98.33%) + every secondary (95%), incl. the D pairs: ΔF2, Δrecall, Δprecision, result (13 per page) | primary, secondary |
+| "Seed choice moves F2 by up to x, as much as most system gaps" (formerly a main slide) | `fig_seed_variation` (per-seed P1 ΔF2 in the caption); P1–P3 × label sources; sign and significance across the F2 sensitivity analyses | per-seed systems, sensitivity |
+| Sensitivity analyses of the three primaries | silver and round-0-majority labels (thresholds re-chosen and fixed), unanimous statements, D25 subsets | sensitivity |
+| Threshold source: synthetic-dev vs real-dev thresholds (formerly a main slide) | `fig_deck_calibration`; LoRA recall at both thresholds; synthetic vs real F2; primaries at synthetic-dev thresholds; in-sample dev F2 vs test F2 | operating points, `reported_next_to_it`, midterm synthetic metrics |
+| Latency, memory and weights | every measured system incl. single seeds, load and setup times | `latency.json` |
+| "P3 in context: lower F2 at the chosen threshold; ranking no worse" (formerly a main slide) | `fig_deck_lookalikes`; context box: composition (72% vs v1 42%, v1 scored like the without-arm), operating point (tied on dev, PR-AUC n.s., sign reversal at synthetic-dev thresholds), robustness (3 of 8 F2 analyses; n.s. with silver labels), reused notes (midterm unmatched BERT ablation, silver labels); "Hypothesis (not tested)" box | primary P3, arms' real_test/real_dev metrics, sensitivity, experiment logs, `results/metrics/comparisons_real_test.json` |
+| P3 in full context | composition of the arms and of v1, F2/recall/precision on test, dev F2 and recall, thresholds, PR-AUC, ΔF2 at synthetic-dev thresholds, BERT arms, P3 model choice; sensitivity and the midterm evidence on the same notes | primary P3, arms, sensitivity, experiment logs, `comparisons_real_test.json` |
+| Recall per action type and false-alarm rate per look-alike | `fig_recall_by_subtype` (all headline systems) + FP-rate table | recall_by_subtype, fp_by_type |
+| False alarms by type, and the best system's confusion matrix | counts per look-alike type for every headline system; `fig_confusion_best` | fp_by_type, confusion |
+| Why the system with the highest F2 gets there | exploratory cards; mechanisms labelled as hypotheses | final analysis, `dev_cases.json` |
+| Hypotheses and assumptions, in full | every registered hypothesis and design assumption with its evidence (P1–P3 at 98.33%, the rest 95%) | primary, secondary, variant choice, `acceptance.json` |
+| Concrete examples in full (2 slides) | the example note: every planted item (scenario item → sentence → both final systems' scores, ✓/✗) and a whole-note line (flags, false alarms); every real-dev failure case: id and section, error and AI-panel label, paraphrase, scores with their rank among the 1,256 dev statements, the likely cause in full, the contrast statement, the training-data evidence and the totals of all dev errors | `syn_example.json`, `dev_cases.json` |
+| "A hand-written note: exactly its four action items flagged" (only when `examples/README.md` exists) | the inference example `python -m consulttrace.predict examples/demo_consult_note.txt`: the action items and look-alikes with every frozen system's score and threshold, the closest call (an in-hospital plan just below a threshold), and the caveat: a plainly worded hand-written note, easier than the real notes, not an evaluation | `examples/README.md` (recorded output, intended labels; parsed, never re-run), thresholds from `final_analysis.json` |
+| Six improvement cycles: evidence → fix → decision (formerly a main slide) | table: labels, training data (v2), tuning, scoring bug, ablation design, real-data gap (S, D); DEBUGGING line | silver agreement, panel syn stats, `acceptance.json`, `results/error_analysis/error_taxonomy_public.json`, variant and P3 records, invariance logs, dev dry run, run log |
+| What each improvement cycle did on test (formerly a main slide) | `fig_deck_cycles`; tuning box (dev choice; LoRA-T2 for information only); data-v2 box | secondary pairs, variant choice, systems |
+| "Data v2: k of 6 criteria twice, &lt;failed&gt; missed → rejected" (formerly a main slide) | C1–C6 table; pilot / diagnostic / revision / decision boxes | `acceptance.json` |
+| Data v2 acceptance check, in full | C1–C6: registered text, threshold, v1, pilot 1 and pilot 2 (prompt versions), real reference; decision, rule and notes from the file | `acceptance.json`, pilot files |
+| Ablations: look-alikes (L) and relabelling (R) | matched look-alike arms (P3), relabelling R1/R2/R0; P3 model choice | primary P3, secondary, primary_3_model_choice |
 | Real data: worked examples, cross-fit (S), distillation (D) | Llama-70B 2-shot vs zero-shot and vs the trained models; S vs v1 and Llama; D vs BERT, vs its teacher, vs S; LoRA-D (not run unless it ran); D pool and teacher line (notes, statements, near-duplicate maximum, teacher's CRITICAL rate) | secondary, `pool_manifest.json`, `teacher_summary.json` |
 | Tuning grid and the final variant | candidates' real-dev PR-AUC, test F2 (information only), choice; final variant vs v1 and vs Llama (before the final analysis: the record's PR-AUC and choice, test columns pending) | variant_choice (or the variant record), secondary |
-| Data v2 acceptance check, in full | C1–C6: registered text, threshold, v1, pilot 1 and pilot 2 (prompt versions), real reference; decision, rule and notes from the file | `acceptance.json`, pilot files |
 | Stage 2 (exploratory) | `fig_stage2` (recall, false alarms per letter; gold vs Stage-1 lists; lexical, embedding, LLM judge) + data/limits | `stage2_results.json` |
 | Synthetic test splits | midterm models on the common 60-note subset of each synthetic test split (the seeded sample the prompted LLMs saw; notes and CRITICAL counts in the header); the source cited on the slide | `results/metrics/<system>.json` → `splits.<split>@llm60` (`consulttrace.eval.evaluate`) |
 | Debugging: the scoring bug fix and the memory crashes | max \|Δp\| batch 16 vs 1 for bf16 / float32 TF32 / float32 TF32-off; speed; why it matters; the out-of-memory incidents (when, run, what happened, fix) | invariance logs, `docs/run_log.md` |
-| Latency, memory and weights | every measured system incl. single seeds, load and setup times | `latency.json` |
 | Limitations, in full | labels (instructor-approved panel), validation, test reuse, training data stays v1, data, synthetic labels, distillation, Stage 2 | protocol, panel protocol, `acceptance.json` |
 | Previous work | the slide-version table of the literature review | `docs/literature_review.md` §6 |
+
+The registration timeline in full (protocol v2.1, amendments, timestamp proofs, the test-label read ledger, the
+near-duplicate checks of D) is in the speaker notes of the method slide (main slide 6).
 
 ## Figures (`visuals/result_figures/`, `final_figures.py`)
 
@@ -142,9 +170,9 @@ prediction folder is a member of the `lora` / `bert` ensemble (`configs/final_an
   notes) and, only when `results/final/final_analysis.json` exists in final mode, the headline result
   (`final_visuals.headline`): when no trained-vs-prompted comparison is significant, "no model trained on our synthetic
   notes was significantly better than a prompted LLM on F2" with the highest F2 and the best trained system vs the baseline
-  (n.s.), then, labelled exploratory, what training did besides F2 (★1's precision and PR-AUC); every number from the JSON.
+  (n.s.), then, labelled exploratory, what training did besides F2 (P1's precision and PR-AUC); every number from the JSON.
   Before the final analysis: the research question, without numbers.
-* `visuals/pipeline.png` — the detailed version of slide 3's diagram (`draw_pipeline(detail=True)`): synthetic notes with
+* `visuals/pipeline.png` — the detailed version of the backup pipeline diagram (`draw_pipeline(detail=True)`): synthetic notes with
   data v2 tested and rejected, real notes with the five AI judges, the distillation pool and teacher, the registered
   evaluation (the test box: "60 notes, scored once by the frozen systems"; the subtitle has the full `TEST_USE` phrase) and
   Stage 2.
@@ -161,7 +189,9 @@ prediction folder is a member of the `lora` / `bert` ensemble (`configs/final_an
   "note_id": "mts-1234",
   "statement_id": "mts-1234#57",
   "section": "RECOMMENDATIONS",
-  "excerpt": "≤ 25 words of the statement",
+  "excerpt": "≤ 25 words: for a real (mts-) note, a paraphrase in the authors' words, or under six words",
+  "excerpt_kind": "paraphrase (required for a real-note excerpt of six or more words)",
+  "credit": "MTSamples.com (optional: the credit shown after a paraphrase)",
   "rounds": [
     {"round": 0, "votes": {"hospitalist": "CRITICAL/MED_START", "pcp": "INPATIENT_PLAN", "consultant": "...",
                            "pharmacist": "...", "toc_nurse": "..."},
@@ -184,8 +214,11 @@ prediction folder is a member of the `lora` / `bert` ensemble (`configs/final_an
   judges whose first label was not the final one; at most two, ≤ 22 words each).
 * Only a real_dev or synthetic statement is shown (D35 withholds real-test statement text and ids): `phase` `test`, or a
   real (`mts-`) note without `phase` `dev`, renders the PENDING box instead. A real note gets the MTSamples source line
-  automatically. The excerpt must be ≤ 25 words (checked). The title states the deliberation's outcome when the final label
-  was a round-0 minority ("A 2-of-5 minority convinced the AI panel in 3 rounds"), computed from the votes.
+  automatically. The excerpt must be ≤ 25 words (checked); a real-note excerpt of six or more words must be a paraphrase
+  (`excerpt_kind` starting with "paraphrase", checked: the publication rule shows real_dev text only paraphrased or under six
+  words). A paraphrase is shown in italics followed by "(paraphrase; MTSamples.com)", never in quotation marks as if
+  verbatim. The title states the deliberation's outcome when the final label was a round-0 minority ("A 2-of-5 minority
+  convinced the AI panel in 3 rounds"), computed from the votes. The slide is a hidden backup.
 * Candidates: `<phase dir>/transcripts/showcase_candidates.md` (`consulttrace.panel.transcripts`).
 
 ## Concrete examples (`results/final/examples/`, `final_examples.py`)

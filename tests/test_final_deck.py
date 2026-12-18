@@ -4,8 +4,9 @@ tree that follows the documented result schemas (final_figures.write_mock), a ro
 missing), PENDING placeholders and --final, MOCK watermarking, a dev dry run, hidden backup slides, speaker notes, the
 showcase schema, the data-v2 decision with its pilot history, the distillation (D) and real-dev-shot rows, the concrete
 examples (consulttrace.report.final_examples: schema checks and the six-word rule), the registered dev-only choice records,
-the test-use wording, percentages near 100% and the layout checker. No real result file is read and nothing is written to
-slides/ or visuals/."""
+the test-use wording, percentages near 100%, the layout checker and the talk's type rules (sizes, caption contrast, word
+limit), the real_test-id guard, the paraphrased showcase statement, P1-P3 labels and scientific-notation thresholds. No real
+result file is read and nothing is written to slides/ or visuals/."""
 from __future__ import annotations
 
 import json
@@ -14,6 +15,7 @@ import re
 import pytest
 from pptx import Presentation
 
+from consulttrace.report import deck_lib as D
 from consulttrace.report import final_deck as FD
 from consulttrace.report import final_examples as E
 from consulttrace.report import final_figures as F
@@ -117,7 +119,8 @@ def test_derived_quantities_follow_the_schema(mock_root):
     assert [r["system"] for r in F.latency_rows(inp)][:2] == ["bert", "lora"]
     c = FD.Ctx(inp, {}, FD.FinalDeck())
     assert FD.rq_answer(c)[0] == "Answer: training helps, but prompted LLMs stay ahead"
-    assert FD.verdict(c.prim("P2")) == "contradicted" and FD.verdict(c.prim("P3")) == "not supported"
+    assert FD.verdict(c.prim("P2")) == "not supported at the registered operating point"   # never "contradicted"
+    assert FD.verdict(c.prim("P3")) == "not supported" and FD.verdict(c.prim("P1"), "P1") == "supported"
     rows, agree, total = FD._label_checks(c)
     assert (agree, total) == (9, 9) and rows[1][1] == (-0.1, "b_better")
 
@@ -165,12 +168,14 @@ def test_data_v2_decision_and_pilot_history(mock_root, mock_build, tmp_path):
                                                                                             (2, 5, ["C5"], "mock_v2")]
     prs = Presentation(str(mock_build["pptx"]))
     v2 = _slide_texts(prs, "s_v2")
-    assert v2[0] == "Data v2: 5 of 6 criteria twice, realism missed → rejected"
+    assert v2[0] == "Backup — Data v2: 5 of 6 criteria twice, realism missed → rejected"
     assert {"Pilot 1", "Pilot 2", "-0.010 ✗", "+0.010 ✗"} <= set(v2)          # C5 per pilot: the AUC drop, failed
     assert any(t.startswith("Rejected: v1 enters the freeze") for t in v2)
-    cycles = _slide_texts(prs, "s_cycles")
+    cycles = _slide_texts(prs, "s_bk_cycles")
     assert "2 pilots: 5/6, realism missed → rejected" in cycles
     assert any(t.startswith("DEBUGGING") and "out-of-memory" in t for t in cycles)   # docs/run_log.md incidents
+    main = _slide_texts(prs, "s_cycles")                                            # the merged main slide
+    assert "data v2 → rejected" in main and "never trained" in main and "Test ΔF2 (exploratory)" in main
     pilot_only = {**json.loads((mock_root / F.REL["v2"]).read_text()), "decision": None}
     (tmp_path / F.REL["v2"]).parent.mkdir(parents=True)
     (tmp_path / F.REL["v2"]).write_text(json.dumps(pilot_only))
@@ -250,8 +255,8 @@ def test_examples_slide_from_the_example_files(mock_root, mock_build, tmp_path):
     prs = Presentation(str(mock_build["pptx"]))
     ex = _slide_texts(prs, "s_examples")
     assert ex[0] == "Input → output: both final models flag the in-hospital plan"     # the look-alike both models flag
-    assert {"BERT-T2", "LoRA-T1", "FALSE ALARM", "MISSED ACTION", "“MOCK paraphrase of mock-0001#5.”"} <= {
-        x.split("\n")[0] for x in ex}
+    assert {"final BERT", "final LoRA", "REAL DEV NOTE · PARAPHRASED · MTSAMPLES.COM"} <= set(ex)   # no variant codes
+    assert not any("“" in t for t in ex[1:])                        # paraphrases are not quoted as if verbatim
     assert FD.NUM["s_results_main"] < FD.NUM["s_examples"] < FD.NUM["s_cycles"]      # results, then examples, then cycles
     assert (f"Exploratory · causes from dev errors (cases: slide {FD.NUM['s_examples']}); test errors only counted · "
             "mechanisms are hypotheses") in _slide_texts(prs, "s_interpret")
@@ -290,8 +295,8 @@ def test_registered_choice_records_fill_the_choices_before_the_final_analysis(tm
     assert FD.variant_names(c) == "BERT-T1 (label smoothing), LoRA v1"
     r = FD.build(root=tmp_path, out=tmp_path / "deck.pptx")
     assert not any("variant choice" in x for x in r["pending"])                    # the record fills it; the rest stays pending
-    cycles = _slide_texts(Presentation(str(r["pptx"])), "s_cycles")
-    assert "dev PR-AUC → BERT-T1, LoRA v1" in cycles and "★3 registered, on LoRA (dev PR-AUC)" in cycles
+    cycles = _slide_texts(Presentation(str(r["pptx"])), "s_bk_cycles")
+    assert "dev PR-AUC → BERT-T1, LoRA v1" in cycles and "P3 registered, on LoRA (dev PR-AUC)" in cycles
 
 
 def test_percentages_near_100_keep_a_decimal_and_panel_notation(mock_root, mock_build):
@@ -318,7 +323,7 @@ def test_interpretation_shows_s_and_d_from_the_analysis(mock_root):
 
 
 def test_answer_without_a_significant_trained_win_is_worded_as_registered(tmp_path):
-    """No trained-vs-prompted comparison significant and ★1 n.s.: never 'beat'; exploratory support labelled as such."""
+    """No trained-vs-prompted comparison significant and P1 n.s.: never 'beat'; exploratory support labelled as such."""
     root = F.write_mock(tmp_path / "ns", marker=False)
     fa = json.loads((root / F.REL["final"]).read_text())
     prompted = {n for n, s in fa["systems"].items() if s.get("kind") == "pred_only"}
@@ -345,3 +350,39 @@ def test_lookalike_slide_carries_the_training_set_composition_and_a_labelled_hyp
     texts = _slide_texts(Presentation(str(FD.build(root=root, out=root / "deck.pptx")["pptx"])), "s_lookalikes")
     assert any("72% of the with-arm's negatives are look-alikes; v1 LoRA has 30%" in t for t in texts)
     assert "HYPOTHESIS (NOT TESTED)" in texts
+
+
+def test_talk_rules_on_the_main_slides(mock_build):
+    """The main slides follow the lecturers' rules (body >= 18 pt, table cells >= 14 pt, captions >= 12 pt in #4A5568 or
+    darker, <= 70 words, P1-P3 instead of stars) and the backups stay hidden; the checker fires on a breach."""
+    prs = Presentation(str(mock_build["pptx"]))
+    main = [s for s in prs.slides if s._element.get("show") != "0"]
+    assert len(main) == len(FD.MAIN) and FD.style_warnings(prs) == []
+    assert all(FD.slide_words(s) <= FD.MAX_WORDS for s in main)
+    assert not any("★" in t for s in prs.slides for t in FD._texts(s))
+    d = FD.FinalDeck(talk=True)
+    s = d.content_slide("Title")
+    d.body(s, 1, 2, 6, 1, "word " * 80, size=12)
+    d.text(s, 1, 4, 6, 0.4, "a grey caption", size=10, color=D.GREY, role="caption")
+    warns = FD.layout_warnings(d.prs)
+    assert any(w.endswith(f"words (> {FD.MAX_WORDS})") for w in warns) and any("12 pt body" in w for w in warns)
+    assert any("10 pt caption" in w for w in warns) and any("low-contrast grey caption" in w for w in warns)
+
+
+def test_real_test_ids_are_refused_and_thresholds_use_scientific_notation(tmp_path):
+    (tmp_path / "data" / "processed").mkdir(parents=True)
+    (tmp_path / FD.TEST_META).write_text('{"id": "mts-11", "split": "real_test"}\n{"id": "mts-12", "split": "real_dev"}\n')
+    d = FD.FinalDeck(talk=True)
+    s = d.content_slide("Title")
+    d.body(s, 1, 2, 6, 1, "dev case mts-12#4 and test statement mts-11#7")
+    assert FD.shown_test_ids(d.prs, FD.real_test_ids(tmp_path)) == ["slide 1: a real_test id is shown (mts-11#7)"]
+    assert [FD.thr(x) for x in (0.0001292, 0.000352, 0.338143, 0.05891, None)] == ["1.3e-4", "3.5e-4", "0.338", "0.059", "—"]
+
+
+def test_showcase_paraphrase_is_never_quoted_as_verbatim():
+    good = {**F._mock_showcase(), "note_id": "mts-1", "phase": "dev", "excerpt": "Keep up the physical and occupational therapy."}
+    assert any("paraphrase" in p for p in FD.showcase_problems(good))          # six words of a real note: not verbatim
+    para = {**good, "excerpt_kind": "paraphrase (publication rule)", "credit": "MTSamples.com (real note)"}
+    assert FD.showcase_problems(para) == []
+    runs = FD.excerpt_runs(para)
+    assert "“" not in "".join(r["t"] for r in runs) and runs[-1]["t"].strip() == "(paraphrase; MTSamples.com)"
