@@ -740,7 +740,8 @@ def _not_available(an: A, names) -> str:
     groups = collections.defaultdict(list)
     for n in names:
         reason = an.sysd(n).get("reason") or "unavailable"
-        groups[reason.split(":")[0]].append(_list_name(an, n))
+        key = "registered but not run (no prediction folders)" if "not found" in reason else reason.split(":")[0]
+        groups[key].append(_list_name(an, n))
     return "; ".join(f"{r}: {', '.join(v)}" for r, v in groups.items())
 
 
@@ -972,7 +973,7 @@ def block_secondary(S: Sources) -> str:
             reason = (r.get("reason") or "unavailable")
             short = ("the same system on both sides (the v1 version is the final variant)"
                      if reason.startswith("the same system") else
-                     "prediction folders not found yet" if "not found" in reason else reason)
+                     "registered but not run (no prediction folders)" if "not found" in reason else reason)
             groups[short].append(f"{_list_name(an, r.get('a'))} − {_list_name(an, r.get('b'))}")
         L += ["", "Not available in this analysis — " + "; ".join(f"{k}: {', '.join(v)}" for k, v in groups.items()) + "."]
     vc = an.fa.get("variant_choice") or {}

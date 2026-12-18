@@ -8,6 +8,57 @@
 Repository: [github.com/DanitShifmanAbukasis/ConsultTrace](https://github.com/DanitShifmanAbukasis/ConsultTrace). Code
 licence: MIT ([`LICENSE`](LICENSE)).*
 
+![Visual abstract: a consultation note's statements → classifier trained on synthetic notes → the post-discharge action-item list](visuals/visual_abstract.png)
+
+*Visual abstract: input (a consultation note, statement by statement), the classifier and how it was trained and tested,
+and the output (the action-item list for the discharge letter). Reading guide: [§3](#3-visual-abstract).*
+
+### Headline results
+
+<!-- results:at_a_glance:start -->
+*generated from [`results/final/final_analysis.json`](results/final/final_analysis.json) by `consulttrace.report.final_readme`.*
+
+- ★ Highest F2 on 60 real_test notes: **gpt-oss-120B** F2 0.645 [0.546, 0.730] (recall 0.638, precision 0.675, 0.67 false alarms per note). Our main trained system (highest F2 among the headline systems trained on our synthetic notes; a 'best' picked on the test notes is optimistic): LoRA-Qwen F2 0.576 [0.480, 0.662]. Baseline Llama-70B: F2 0.569 [0.456, 0.670].
+- P1 — Does training on our synthetic notes help the same small model? LoRA-Qwen vs untrained Qwen: F2 0.576 vs 0.508, ΔF2 +0.069 [-0.015, +0.161] (98.33% CI) → **no significant difference detected (not equivalence)**.
+- P2 — Does a small trained model beat an off-the-shelf 70B LLM? BERT vs Llama-70B: F2 0.520 vs 0.569, ΔF2 -0.048 [-0.168, +0.065] (98.33% CI) → **no significant difference detected (not equivalence)**.
+- P3 — Do look-alikes in the training data help (size- and prior-matched arms)? LoRA-Qwen trained with vs without look-alikes: F2 0.474 vs 0.580, ΔF2 -0.105 [-0.205, -0.017] (98.33% CI) → **without look-alikes better**.
+- The largest source of false alarms is **in-hospital plans** (INPATIENT_PLAN; 172 of the 3,336 statements): LoRA-Qwen 94 of 186, BERT 93 of 203, Llama-70B 32 of 41 false alarms.
+<!-- results:at_a_glance:end -->
+
+**Start here:** [overview in two minutes](#overview) · [the answer, interpretation and error analysis](#69-interpretation-and-error-analysis) · [written report (paper)](paper/ConsultTrace_paper.pdf) · [final talk](slides/final/ConsultTrace_Final.pdf) · [reproduce](#7-reproducibility) · [every link](#quick-links)
+
+## Contents
+
+0. [Overview](#overview) — what, why, how, status, the answer in short, findings worth a look, quick links
+1. [Motivation](#1-motivation)
+2. [Problem statement](#2-problem-statement)
+3. [Visual abstract](#3-visual-abstract)
+4. [Datasets and data generation](#4-datasets-and-data-generation) —
+   [synthetic notes and how they are generated](#41-synthetic-consultation-notes-v1-and-how-they-are-generated) ·
+   [real notes](#42-real-notes-mtsamples) · [licences](#43-licences) ·
+   [AI-panel reference labels](#44-reference-labels-of-the-real-notes-the-ai-judge-panel) ·
+   [data v2](#45-synthetic-data-v2-tested-and-rejected) · [unlabelled pool](#46-unlabelled-mtsamples-pool-experiment-d) ·
+   [Stage-2 letters](#47-stage-2-discharge-letters-synthetic) · [access and rebuild](#48-access-rebuild-and-folder-map)
+5. [Models and pipeline](#5-models-and-pipeline) — [training](#51-training) ·
+   [evaluation and metrics](#52-evaluation-and-metrics) ·
+   [registration, test lock and test-set reuse](#53-registration-test-lock-and-test-set-reuse)
+6. [Results, interpretation and improvement](#6-results-interpretation-and-improvement) —
+   [every system](#61-every-system-on-the-evaluation-split) · [registered comparisons](#62-the-registered-primary-comparisons) ·
+   [secondary comparisons](#63-secondary-comparisons-final-variants-and-label-agreement) ·
+   [per-class analysis](#64-per-class-analysis-false-alarms-and-misses) · [latency and cost](#65-latency-and-cost) ·
+   [Stage 2](#66-stage-2-omission-detection-exploratory) · [result files](#67-result-files-predictions-logs-and-figures) ·
+   [midterm results](#68-midterm-results-silver-labels) ·
+   [interpretation and error analysis](#69-interpretation-and-error-analysis) ·
+   [improvement cycles](#610-improvement-cycles) · [concrete examples](#611-concrete-examples)
+7. [Reproducibility](#7-reproducibility)
+8. [Code and repository structure](#8-code-and-repository-structure)
+9. [Team and contributions](#9-team-and-contributions)
+10. [Limitations](#10-limitations)
+11. [Acknowledgements and citation](#11-acknowledgements-and-citation)
+12. [Course submission checklist](#12-course-submission-checklist)
+
+## Overview
+
 **What.** During an admission, specialists (cardiology, nephrology, …) write consultation notes whose recommendations reach
 the primary-care physician (PCP) only through the discharge letter. ConsultTrace reads a consultation note statement by
 statement (a statement is a sentence or a list item) and returns the **post-discharge action items** — a new or changed
@@ -33,18 +84,6 @@ five-judge **AI panel** (LLM judges with clinical roles), checked first on synth
 > final analysis scored them once (10:53). Every result block of this README is generated from
 > [`results/final/final_analysis.json`](results/final/final_analysis.json); the written report (an arXiv-style paper) is
 > [`paper/ConsultTrace_paper.pdf`](paper/ConsultTrace_paper.pdf).
-
-### Headline results
-
-<!-- results:at_a_glance:start -->
-*generated from [`results/final/final_analysis.json`](results/final/final_analysis.json) by `consulttrace.report.final_readme`.*
-
-- ★ Highest F2 on 60 real_test notes: **gpt-oss-120B** F2 0.645 [0.546, 0.730] (recall 0.638, precision 0.675, 0.67 false alarms per note). Our main trained system (highest F2 among the headline systems trained on our synthetic notes; a 'best' picked on the test notes is optimistic): LoRA-Qwen F2 0.576 [0.480, 0.662]. Baseline Llama-70B: F2 0.569 [0.456, 0.670].
-- P1 — Does training on our synthetic notes help the same small model? LoRA-Qwen vs untrained Qwen: F2 0.576 vs 0.508, ΔF2 +0.069 [-0.015, +0.161] (98.33% CI) → **no significant difference detected (not equivalence)**.
-- P2 — Does a small trained model beat an off-the-shelf 70B LLM? BERT vs Llama-70B: F2 0.520 vs 0.569, ΔF2 -0.048 [-0.168, +0.065] (98.33% CI) → **no significant difference detected (not equivalence)**.
-- P3 — Do look-alikes in the training data help (size- and prior-matched arms)? LoRA-Qwen trained with vs without look-alikes: F2 0.474 vs 0.580, ΔF2 -0.105 [-0.205, -0.017] (98.33% CI) → **without look-alikes better**.
-- The largest source of false alarms is **in-hospital plans** (INPATIENT_PLAN; 172 of the 3,336 statements): LoRA-Qwen 94 of 186, BERT 93 of 203, Llama-70B 32 of 41 false alarms.
-<!-- results:at_a_glance:end -->
 
 **In short.** No model trained on our synthetic notes was significantly better than a prompted LLM on F2; the prompted
 gpt-oss-120b had the highest F2 (0.645). P1 and P2: no significant difference detected (98.33%; not equivalence). P3: at
@@ -75,11 +114,6 @@ In-hospital orders that read like discharge orders are the largest source of fal
    they happened, with every exception disclosed ([`logs/preregistration.log`](logs/preregistration.log),
    [§5.3](#53-registration-test-lock-and-test-set-reuse)).
 
-![Visual abstract: a consultation note's statements → classifier trained on synthetic notes → the post-discharge action-item list](visuals/visual_abstract.png)
-
-*Visual abstract: input (a consultation note, statement by statement), the classifier and how it was trained and tested,
-and the output (the action-item list for the discharge letter). Reading guide: [§3](#3-visual-abstract).*
-
 ### Quick links
 
 | To … | open |
@@ -96,35 +130,6 @@ and the output (the action-item list for the discharge letter). Reading guide: [
 | read every prompt behind the data, labels and results | [`prompts/README.md`](prompts/README.md) |
 | see what this public repository leaves out, and why | [`docs/publication_notes.md`](docs/publication_notes.md) |
 | reproduce the numbers | [§7](#7-reproducibility) |
-
-## Contents
-
-1. [Motivation](#1-motivation)
-2. [Problem statement](#2-problem-statement)
-3. [Visual abstract](#3-visual-abstract)
-4. [Datasets and data generation](#4-datasets-and-data-generation) —
-   [synthetic notes and how they are generated](#41-synthetic-consultation-notes-v1-and-how-they-are-generated) ·
-   [real notes](#42-real-notes-mtsamples) · [licences](#43-licences) ·
-   [AI-panel reference labels](#44-reference-labels-of-the-real-notes-the-ai-judge-panel) ·
-   [data v2](#45-synthetic-data-v2-tested-and-rejected) · [unlabelled pool](#46-unlabelled-mtsamples-pool-experiment-d) ·
-   [Stage-2 letters](#47-stage-2-discharge-letters-synthetic) · [access and rebuild](#48-access-rebuild-and-folder-map)
-5. [Models and pipeline](#5-models-and-pipeline) — [training](#51-training) ·
-   [evaluation and metrics](#52-evaluation-and-metrics) ·
-   [registration, test lock and test-set reuse](#53-registration-test-lock-and-test-set-reuse)
-6. [Results, interpretation and improvement](#6-results-interpretation-and-improvement) —
-   [every system](#61-every-system-on-the-evaluation-split) · [registered comparisons](#62-the-registered-primary-comparisons) ·
-   [secondary comparisons](#63-secondary-comparisons-final-variants-and-label-agreement) ·
-   [per-class analysis](#64-per-class-analysis-false-alarms-and-misses) · [latency and cost](#65-latency-and-cost) ·
-   [Stage 2](#66-stage-2-omission-detection-exploratory) · [result files](#67-result-files-predictions-logs-and-figures) ·
-   [midterm results](#68-midterm-results-silver-labels) ·
-   [interpretation and error analysis](#69-interpretation-and-error-analysis) ·
-   [improvement cycles](#610-improvement-cycles) · [concrete examples](#611-concrete-examples)
-7. [Reproducibility](#7-reproducibility)
-8. [Code and repository structure](#8-code-and-repository-structure)
-9. [Team and contributions](#9-team-and-contributions)
-10. [Limitations](#10-limitations)
-11. [Acknowledgements and citation](#11-acknowledgements-and-citation)
-12. [Course submission checklist](#12-course-submission-checklist)
 
 ## 1. Motivation
 
@@ -375,6 +380,10 @@ archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 
 ### 4.3 Licences
 
+Code: **MIT**; synthetic data: **CC BY-NC 4.0**; MTSamples: educational use, text not committed; every model's licence below.
+
+<details><summary><b>Licence of every asset</b> (click to expand)</summary>
+
 | Asset | Licence / terms |
 |---|---|
 | Code in this repository | **MIT** ([`LICENSE`](LICENSE); decided by both members, D40) |
@@ -389,6 +398,8 @@ archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 | all-mpnet-base-v2 (EDA embeddings, Stage-2 matcher) · Mistral-Small-3.2-24B (Stage-2 LLM judge) | apache-2.0 |
 | Claude Opus 5.5 (knowledge base, QA, silver labels, error categories) | Anthropic terms: outputs are assigned to the user; the Usage Policy needs prior authorization to "use outputs to train an AI model" — see the synthetic-data row |
 | Pilot only: Nemotron-3.5 (other / OpenMDW-1.1), GLM-4.7-Flash (MIT) | — |
+
+</details>
 
 **What the public repository withholds** ([`docs/publication_notes.md`](docs/publication_notes.md), decisions D35/D36): every
 file that holds MTSamples text (the 80 notes, their statements, the panel packets, rounds and transcripts of the real
@@ -771,7 +782,7 @@ export PYTHONPATH=src
 
 Not repeated (same prediction files as a row above): LoRA, final variant (= lora) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT-T1 (label smoothing 0.1), seed ensemble = BERT, final variant (= bert_T1); LoRA R0 (full training set = v1 adapters, float32 scores) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT R0 (full training set = v1 seeds) = Bio_ClinicalBERT (v1), seed ensemble 13-15.
 
-Not available in this analysis — prediction folder(s) not found: LoRA R1, LoRA R2.
+Not available in this analysis — registered but not run (no prediction folders): LoRA R1, LoRA R2.
 <!-- results:main_table:end -->
 
 ![Main results on the 60 real_test notes: F2, recall and precision with 95% intervals for every headline system; the best system, our best trained system and the baseline are marked](visuals/result_figures/fig_main_results.png)
@@ -840,6 +851,14 @@ Same decision as the registered primary (F2-based analyses): P1 6 of 8; P2 6 of 
 
 ### 6.3 Secondary comparisons, final variants and label agreement
 
+In short (exploratory, 95%, uncorrected): no improvement cycle raised test F2 significantly — adding the 20 real dev notes
+(S), distillation from Llama labels (D), the tuned variants and two worked examples for Llama were all non-significant,
+except that LoRA-D was borderline worse; gpt-oss-120b was significantly above BERT. The final variants were chosen on
+real_dev (BERT: label smoothing; LoRA: v1). The AI-panel labels agree with the silver labels at κ 0.959 (real_dev) and
+0.920 (real_test), binary.
+
+<details><summary><b>Secondary comparisons (exploratory, 95%), final variants and label agreement — tables</b> (click to expand)</summary>
+
 <!-- results:secondary:start -->
 > **Registered final analysis** on the 60 real_test notes (3,336 statements, 130 CRITICAL by the `panel` labels); every threshold and choice was made on the 20 real_dev notes. Source: [`results/final/final_analysis.json`](results/final/final_analysis.json) (created 2026-12-18T10:53:23+02:00).
 
@@ -868,7 +887,7 @@ Same decision as the registered primary (F2-based analyses): P1 6 of 8; P2 6 of 
 | LoRA + Llama-labelled unlabelled real consults (D), seed ensemble − Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 0.497 | 0.576 | -0.079 [-0.165, -0.000] | -0.208 [-0.293, -0.126] | -0.002 [-0.058, +0.055] | LoRA-Qwen better |
 | LoRA + Llama-labelled unlabelled real consults (D), seed ensemble − Llama-3.3-70B zero-shot | 0.497 | 0.569 | -0.072 [-0.171, +0.024] | -0.054 [-0.170, +0.060] | — | no significant difference detected |
 
-Not available in this analysis — the same system on both sides (the v1 version is the final variant): final LoRA − LoRA-Qwen; prediction folders not found yet: LoRA R1 − LoRA R2, LoRA R1 − LoRA R0.
+Not available in this analysis — the same system on both sides (the v1 version is the final variant): final LoRA − LoRA-Qwen; registered but not run (no prediction folders): LoRA R1 − LoRA R2, LoRA R1 − LoRA R0.
 
 **Final variant per trained model** (registered tuning rule: the candidate seed ensemble with the highest real_dev PR-AUC; ties: the earlier, simpler candidate):
 
@@ -884,6 +903,8 @@ Not available in this analysis — the same system on both sides (the v1 version
 | real_dev | 1,256 | 0.998 | 0.959 | 0.977 | 0.955 | 39 / 36 |
 | real_test | 3,336 | 0.994 | 0.920 | 0.975 | 0.955 | 130 / 115 |
 <!-- results:secondary:end -->
+
+</details>
 
 ### 6.4 Per-class analysis: false alarms and misses
 
@@ -977,6 +998,12 @@ lexical matcher (token-set ratio), an embedding matcher (all-mpnet-base-v2 cosin
 (Mistral-Small-3.2-24B), each with the gold recommendations ("oracle") and end to end with Stage 1's predicted list.
 Thresholds come from the dev-split letters ([`src/consulttrace/stage2/`](src/consulttrace/stage2/)).
 
+In short (exploratory, synthetic letters only): with the gold recommendation list, the LLM judge finds 92% of the omitted
+recommendations with almost no false alarm (0.00 per letter); end to end, Stage 1's false positives become false alarms
+(LLM judge: 0.16–0.32 per letter). It says little about real discharge letters.
+
+<details><summary><b>Stage 2 results in full — tables</b> (click to expand)</summary>
+
 <!-- results:stage2:start -->
 *Exploratory (synthetic letters only, labels by construction). Copied from [`results/stage2/stage2_summary.md`](results/stage2/stage2_summary.md), written by `PYTHONPATH=src .venv/bin/python -m consulttrace.stage2.run` from [`results/stage2/stage2_results.json`](results/stage2/stage2_results.json) (created 2026-12-17T17:59:21); nothing recomputed.*
 
@@ -1003,6 +1030,8 @@ Results on the test-split notes, never trained on by Stage 1 (thresholds from th
 | LLM judge (Mistral-Small-3.2-24B) | End-to-end, Bio_ClinicalBERT | 204 | 118 | 0.92 [0.86, 0.96] | 0.62 [0.55, 0.70] | 0.74 | 0.84 [0.78, 0.88] | 0.32 [0.23, 0.43] | 0.34 | 1 / 65 | 0.99 |
 | LLM judge (Mistral-Small-3.2-24B) | End-to-end, Qwen2.5-1.5B + LoRA | 204 | 118 | 0.86 [0.80, 0.92] | 0.76 [0.68, 0.84] | 0.81 | 0.84 [0.78, 0.89] | 0.16 [0.10, 0.23] | 0.16 | 0 / 33 | 0.94 |
 <!-- results:stage2:end -->
+
+</details>
 
 ![Stage 2: omission recall and false alarms per letter, per detector and recommendation list](visuals/result_figures/fig_stage2.png)
 
