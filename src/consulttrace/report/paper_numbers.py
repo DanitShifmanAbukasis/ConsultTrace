@@ -21,7 +21,7 @@ prediction or label file is ever read (every real_test number comes from the fin
 as well: it supplies the dev-only evidence (\\Dev... macros) that the discussion cites in both modes.
 
 Other inputs (all public and text-free): the dataset, MTSamples and pool summaries, the synthetic generation and QA summaries,
-the knowledge base, the EDA statistics, the AI-panel statistics of the synthetic validation and of real_dev, the deliberation
+the knowledge base, the EDA statistics, the AI-panel statistics of the synthetic check and of real_dev, the deliberation
 showcase, the data-v2 acceptance files, the batch-invariance logs, a few training logs (realized training-set sizes), the
 concrete-example files, the latency benchmark, the Stage-2 results, the registration log and the log of authorised real_test
 label reads (SRC below; the appendix's registration timeline comes from the two logs). The SHA-256 of every input is written
@@ -38,6 +38,7 @@ import difflib
 import hashlib
 import json
 import re
+import statistics
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -86,11 +87,14 @@ SRC = {
     "config": "configs/final_analysis.yaml",
     "prereg_log": "logs/preregistration.log",
     "test_reads": "logs/test_label_reads.jsonl",
+    "midterm_cmp": "results/metrics/comparisons_real_test.json",
+    "midterm_summary": "results/metrics/summary.csv",
 }
 KB_GLOB = "configs/kb/*.yaml"
 JSONL = {"real_meta", "kb_corrections", "test_reads"}
 YAML = {"config"}
 TEXT = {"prereg_log"}
+CSV = {"midterm_summary"}
 
 # Macro-name stem of every system of configs/final_analysis.yaml (letters only: TeX control words cannot hold digits).
 SYSKEY = {
@@ -161,7 +165,7 @@ TIMELINE = (
     ("amendment 2 registered", "amendment 2: AI panel replaces human labels; L, R, S, tuning; data-v2 criteria; float32 "
                                "scoring; test lock; label-source sensitivity analyses"),
     ("amendment 3 registered", "amendment 3: data-v2 implementation and pilot rule"),
-    ("amendment 4 registered", "amendment 4: panel prompts frozen after the synthetic validation"),
+    ("amendment 4 registered", "amendment 4: panel prompts frozen after the check on synthetic notes"),
     ("real_dev AI-panel labels frozen", "real_dev panel labels frozen, before any threshold or choice used them"),
     ("amendment 5 registered", "amendment 5: distillation arm D; scope of R and of LoRA scoring"),
     ("amendment 6 registered", "amendment 6: data-v2 revision 1 after the first pilot"),
@@ -176,7 +180,9 @@ TIMELINE = (
     ("real_test AI-panel labels frozen", "real_test panel labels frozen (logs/registration/test_panel_labels.sha256 and "
                                          ".ots); no real_test metric computed with them"),
 )
-TIMELINE_KEY = {"primary-3 model choice": "PthreeChoice", "final-variant choice": "VariantChoice",
+TIMELINE_KEY = {"D25 sensitivity block added": "Midterm", "D30 final_analysis block added": "FinalAnalysis",
+                "final_analysis_amendment_1 added": "AmendmentOne", "amendment 2 registered": "AmendmentTwo",
+                "primary-3 model choice": "PthreeChoice", "final-variant choice": "VariantChoice",
                 "SYSTEMS FREEZE": "SystemsFreeze", "real_dev AI-panel labels frozen": "DevLabelsFrozen",
                 "real_test AI-panel labels frozen": "TestLabelsFrozen"}
 
@@ -214,6 +220,10 @@ def _parse(raw: bytes | None, kind: str):
         text = raw.decode("utf-8")
         if kind == "text":
             return text
+        if kind == "csv":
+            import csv
+            import io
+            return list(csv.DictReader(io.StringIO(text)))
         if kind == "jsonl":
             return [json.loads(line) for line in text.splitlines() if line.strip()]
         if kind == "yaml":
@@ -275,8 +285,8 @@ def load(root=ROOT, source: str | None = None) -> Inputs:
     if not source and a_rel != ANALYSIS_FINAL:
         hashes[ANALYSIS_FINAL] = None                 # absent (else selected): --check notices when it appears
     dry = fa if a_rel == ANALYSIS_DRY else get(ANALYSIS_DRY)
-    data = {k: get(p, "jsonl" if k in JSONL else "yaml" if k in YAML else "text" if k in TEXT else "json")
-            for k, p in SRC.items()}
+    data = {k: get(p, "jsonl" if k in JSONL else "yaml" if k in YAML else "text" if k in TEXT else "csv" if k in CSV
+                   else "json") for k, p in SRC.items()}
     kb = {p: get(p, "yaml") for p in _glob(root, KB_GLOB)}
     inp = Inputs(analysis_rel=a_rel, fa=fa, dry=dry, data=data, kb=kb, hashes=hashes)
     if inp.final:                                     # the test-phase panel statistics: final mode only
@@ -684,7 +694,7 @@ def sec_panel(M: Macros, inp: Inputs) -> None:
                    ("DONE_INPATIENT", "DoneInpatient"), ("RULED_OUT", "RuledOut"), ("OTHER", "Other")):
         M.num(f"DevPanel{k}", num(counts.get(lab)) if counts else None)
     # table rows: round-0 agreement and resolution; agreement with the reference labels
-    phase = {"syn": "Synthetic validation", "dev": "real\\_dev (frozen)", "test": "real\\_test"}
+    phase = {"syn": "Synthetic check", "dev": "real\\_dev (frozen)", "test": "real\\_test"}
     rows, refrows = [], []
     for k, K in PHASES:
         s = P.get(k)
@@ -831,6 +841,13 @@ def sec_trainsets(M: Macros, inp: Inputs) -> None:
     M.num("LArmBertPrior", pct(pr) if pr is not None else None)
     M.num("PlantedLookalikes", num(dig(g("log_bert_lwith"), "train_set", "final", "n_planted_lookalike")))
     M.num("LArmLoraN", num(dig(g("log_lora_lwith"), "n_train_examples")))
+    planted = dig(g("log_lora_lwith"), "train_set", "examples", "n_planted_lookalike")
+    for k, log in (("LArmLora", "log_lora_lwith"), ("LoraTrain", "log_lora")):    # v1 LoRA keeps every planted look-alike
+        n, pos = dig(g(log), "n_train_examples"), dig(g(log), "n_pos")
+        neg = n - pos if n is not None and pos is not None else None
+        M.num(k + "Neg", num(neg))
+        M.num(k + "LookalikeShare", pct(planted / neg, 0) if planted is not None and neg else None)
+    M.num("LArmLoraLookalikes", num(planted))
     M.num("LArmLoraIters", num(dig(g("log_lora_lwith"), "iters")))
     M.num("RArmN", num(dig(g("log_bert_r1"), "n_train")))
     M.num("RArmPos", num(dig(g("log_bert_r1"), "n_pos")))
@@ -894,8 +911,10 @@ def _sys_macros(M: Macros, an: FR.A, prefix: str, n: str) -> None:
         M.num(f"{k}Sub{sk}TP", num(r.get("tp")))
         M.num(f"{k}Sub{sk}N", num(r.get("n")))
         M.num(f"{k}Sub{sk}Recall", f2(r["tp"] / r["n"]) if r.get("n") else None)
-    thr = (an.sysd(n).get("thresholds") or {}).get("real_dev") if avail else None
-    M.num(k + "Threshold", FR.score(thr) if thr is not None else None)
+    for suffix, which in (("Threshold", "real_dev"), ("ThresholdSyn", "synthetic_dev")):   # as results/final/summary.md
+        thr = (an.sysd(n).get("thresholds") or {}).get(which) if avail else None
+        M.num(k + suffix, f"{thr:.4g}" if isinstance(thr, float) else None)
+    M.num(k + "MissPct", pct(m["fn"] / m["n_critical"], 0) if m.get("n_critical") else None)
 
 
 def _fp_rows(an: FR.A, names) -> str:
@@ -992,6 +1011,25 @@ def sec_results(M: Macros, inp: Inputs) -> None:
         M.num(k + "Precision", f3(m.get("precision")))
         M.num(k + "FPNote", f2(m.get("fp_per_note")))
     M.raw("BestIsBaseline", "1" if best and best == base else "0")
+    M.section("in-sample real_dev numbers of the final analysis (thresholds chosen on these notes) and their gap to real_test")
+    dv = view({**an.fa, "evaluation_split": "real_dev"}, base)
+    for n in ("lora_lookalikes_with", "lora_lookalikes_without", "bert_lookalikes_with", "bert_lookalikes_without"):
+        m = (dv.op(n) or {}) if dv.available(n) else {}
+        M.num(f"Rdev{syskey(n)}Ftwo", f3(m.get("f2")))
+        M.num(f"Rdev{syskey(n)}Recall", f3(m.get("recall")))
+    gaps = {n: dv.op(n)["f2"] - an.op(n)["f2"] for n in an.systems if an.available(n) and dv.available(n)
+            and (dv.op(n) or {}).get("f2") is not None and (an.op(n) or {}).get("f2") is not None}
+    below = [n for n, g in gaps.items() if g <= 0]
+    M.num("DevGapN", num(len(gaps)) if gaps else None)
+    M.num("DevGapAbove", num(len(gaps) - len(below)) if gaps else None)
+    M.text("DevGapExceptions", ", ".join(listname(an, n) for n in below) if gaps else None)
+    M.num("DevGapMedian", d2(statistics.median(gaps.values()), True) if gaps else None)
+    # per-seed P1: each LoRA seed minus the untrained twin, from the displayed (3-decimal) F2 values of the tables
+    twin = (an.op("lora_twin") or {}).get("f2") if an.available("lora_twin") else None
+    for sd, w in (("13", "Thirteen"), ("14", "Fourteen"), ("15", "Fifteen")):
+        m = (an.op(f"lora_s{sd}") or {}) if an.available(f"lora_s{sd}") else {}
+        ok = m.get("f2") is not None and twin is not None
+        M.num(f"PoneSeed{w}DeltaFtwo", s3(float(f3(m["f2"])) - float(f3(twin))) if ok else None)
     M.section("main table rows (headline systems, grouped, sorted by F2 within a group)")
     heads = sorted(an.headline(), key=lambda n: -an.op(n)["f2"])
     groups = {"Prompted": [n for n in heads if an.family(n) == "prompted"],
@@ -1017,9 +1055,9 @@ def sec_results(M: Macros, inp: Inputs) -> None:
         t0 = tops[shown[0]]
         n_t0 = (an.op(shown[0])["fp_by_type"].get(t0) or {}).get("n")
         joined = ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1]
-        sent = (f"Most false alarms are {FR.TYPE_NAME[t0]}s ({num(n_t0)} of the {num(an.counts()[1])} statements): "
-                f"{joined} false alarms." if same else f"The largest false-alarm type differs by system: {joined} "
-                                                       f"false alarms.")
+        sent = (f"The largest source of false alarms is {FR.TYPE_NAME[t0]}s ({num(n_t0)} of the {num(an.counts()[1])} "
+                f"statements): {joined} false alarms." if same else f"The largest false-alarm type differs by system: "
+                                                                    f"{joined} false alarms.")
         M.raw("FPSummarySentence", tex(sent))
         M.text("TopFPType", FR.TYPE_NAME[t0] + "s" if same else "mixed")
     else:
@@ -1204,6 +1242,16 @@ def sec_secondary(M: Macros, an: FR.A) -> None:
     M.num("AgreeKappaSix", f3(la.get("kappa_six_way")))
     M.num("AgreeRefCritical", num(la.get("n_critical_reference")))
     M.num("AgreeSilverCritical", num(la.get("n_critical_silver")))
+    conf = la.get("confusion") or {}                                 # rows: reference (panel) label, columns: silver
+    cells = [(r, c, v) for r, row_ in conf.items() for c, v in (row_ or {}).items()]
+    dis = [(r, c, v) for r, c, v in cells if (r == "CRITICAL") != (c == "CRITICAL")]
+    by_type = collections.Counter()
+    for r, c, v in dis:
+        by_type[c if r == "CRITICAL" else r] += v
+    top = max(by_type, key=by_type.get) if by_type else None
+    M.num("AgreeBinaryDisagree", num(sum(v for *_, v in dis)) if conf else None)
+    M.num("AgreeCritPlanDisagree", num(by_type.get("INPATIENT_PLAN", 0)) if conf else None)
+    M.text("AgreeTopDisagreeType", FR.TYPE_NAME.get(top) if top else None)
 
 
 def sec_dev(M: Macros, inp: Inputs) -> None:
@@ -1320,6 +1368,10 @@ def sec_latency(M: Macros, inp: Inputs) -> None:
                          f"{t.get('seconds_per_note', 0):.3f}", f"{t.get('statements_per_second', 0):.1f}",
                          f"{pk / gib:.2f}" if pk else DASH, f"{(dk / gib) if dk else 0:.2f}"]))
     M.raw("LatencyRows", "\n".join(rows) if rows else pending_row(6))
+    a, b = secs.get("Llama"), secs.get("Bert")
+    M.num("LatencyRatioLlamaBert", f"{a / b:.1f}" if a and b else None)
+    mem = {k: dig(by.get(s) or {}, "memory", "peak_bytes") for s, k in key.items()}
+    M.num("LatencyMemRatioLlamaBert", str(int(mem["Llama"] / mem["Bert"])) if mem.get("Llama") and mem.get("Bert") else None)
     for slow, fast in (("Llama", "Bert"), ("Llama", "Lora"), ("Llama", "Gptoss")):
         a, b = secs.get(slow), secs.get(fast)       # whole times faster, rounded down: "more than N times faster"
         M.num(f"LatencySpeedup{slow}{fast}", str(int(a / b)) if a and b else None)
@@ -1390,6 +1442,22 @@ def sec_stage2(M: Macros, inp: Inputs) -> None:
 
 
 # ------------------------------------------------------------------------------------------------------------- render
+def sec_midterm(M: Macros, inp: Inputs) -> None:
+    M.section("midterm on the same 60 real_test notes (silver labels, single seeds; first use): results/metrics/")
+    cmp_ = (inp.get("midterm_cmp") or {}).get("bioclinicalbert@realdev:bioclinicalbert_no_distractors@realdev") or {}
+    d = cmp_.get("delta_f2") or {}
+    M.num("MidtermAblationDeltaFtwo", s3(d.get("value")))
+    M.num("MidtermAblationDeltaFtwoCI", ci(d.get("ci95"), True) or None)
+    M.num("MidtermAblationNCritical", num(cmp_.get("n_critical")))
+    rule = next((r for r in inp.get("midterm_summary") or [] if r.get("model") == "rules_section"
+                 and r.get("split") == "real_test"), None)
+    val = (lambda k: float(rule[k]) if rule and rule.get(k) not in (None, "") else None)
+    M.num("MidtermRuleFtwo", f3(val("f2")))
+    M.num("MidtermRuleRecall", f3(val("recall")))
+    M.num("MidtermRulePrecision", f3(val("precision")))
+    M.num("MidtermRuleFPNote", f2(val("fp_per_note")))
+
+
 def sec_registration(M: Macros, inp: Inputs) -> None:
     M.section("registration timeline (logs/preregistration.log; logs/test_label_reads.jsonl: authorised real_test reads)")
     stamp = re.compile(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) IST (.*)$")
@@ -1410,12 +1478,14 @@ def sec_registration(M: Macros, inp: Inputs) -> None:
     M.raw("TimelineRows", "\n".join(rows) if rows else pending_row(2))
     for pattern, key in TIMELINE_KEY.items():
         M.text(f"RegTime{key}", times.get(pattern))
+        M.text(f"RegDate{key}", (times.get(pattern) or "")[:10] or None)
     M.text("RegTimeTestRead", str(reads[0].get("time_ist") or "")[:19].replace("T", " ") if reads else None)
     M.num("TestLabelReads", num(len(reads)) if inp.get("test_reads") is not None else None)
 
 
 SECTIONS = (sec_mode, sec_datasets, sec_generation, sec_eda, sec_panel, sec_showcase, sec_v2, sec_pool, sec_trainsets,
-            sec_invariance, sec_results, sec_dev, sec_syn_example, sec_latency, sec_stage2, sec_registration)
+            sec_invariance, sec_results, sec_dev, sec_syn_example, sec_latency, sec_stage2, sec_midterm,
+            sec_registration)
 
 
 def build(inp: Inputs) -> str:

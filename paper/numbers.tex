@@ -25,7 +25,7 @@
 %   16d7e791e59879c3  data/synthetic/v2/acceptance.json
 %   c47d66630ff8cd89  data/synthetic/v2/acceptance_pilot.json
 %   95da38f9ed885c93  data/synthetic/v2_pilot1/acceptance_pilot.json
-%   351cde091f76607e  logs/preregistration.log
+%   1b2e15a49a2f4ca1  logs/preregistration.log
 %   8b299476dd7ec2e6  logs/test_label_reads.jsonl
 %   a93814f984f00750  reports/eda/eda_stats.json
 %   0b3f0df335110f23  results/experiment_logs/bert_D_s13.json
@@ -46,6 +46,8 @@
 %   d8ddb82bb1010a91  results/final/final_analysis.json
 %   b3f4d5923ffc5b9d  results/final/latency.json
 %   cfac03e7834a9944  results/final/showcase/panel_deliberation_showcase.json
+%   0558f51090f0547e  results/metrics/comparisons_real_test.json
+%   9db5b9c36556f54a  results/metrics/summary.csv
 %   d31005a2de5b7a6d  results/stage2/stage2_results.json
 %   350b1fd3c984a507  reviews/testing_agents/qa_synthetic_review_summary.json
 
@@ -260,11 +262,11 @@
 \newcommand{\DevPanelRuledOut}{12}
 \newcommand{\DevPanelOther}{837}
 \newcommand{\PanelRoundRows}{%
-Synthetic validation & 30 / 952 & 0.987 / 0.998 & 98.4\% & 15 $\rightarrow$ 13 / 1 / 1 & 0 & 3 (0) \\
+Synthetic check & 30 / 952 & 0.987 / 0.998 & 98.4\% & 15 $\rightarrow$ 13 / 1 / 1 & 0 & 3 (0) \\
 real\_dev (frozen) & 20 / 1,256 & 0.979 / 0.981 & 97.9\% & 27 $\rightarrow$ 19 / 7 / 1 & 0 & 6 (2) \\
 real\_test & 60 / 3,336 & 0.960 / 0.956 & 95.5\% & 149 $\rightarrow$ 129 / 15 / 5 & 0 & 19 (5) \\}
 \newcommand{\PanelRefRows}{%
-Synthetic validation & construction labels & 98 / 106 & 0.990 & 0.915 & 0.945 & 0.849 \\
+Synthetic check & construction labels & 98 / 106 & 0.990 & 0.915 & 0.945 & 0.849 \\
 real\_dev (frozen) & silver (LLM, not gold) & 36 / 39 & 1.000 & 0.923 & 0.959 & 0.955 \\
 real\_test & silver (LLM, not gold) & 115 / 130 & 0.983 & 0.869 & 0.920 & 0.955 \\}
 
@@ -347,6 +349,11 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LArmBertPrior}{11.6\%}
 \newcommand{\PlantedLookalikes}{5,133}
 \newcommand{\LArmLoraN}{10,881}
+\newcommand{\LArmLoraNeg}{7,135}
+\newcommand{\LArmLoraLookalikeShare}{72\%}
+\newcommand{\LoraTrainNeg}{12,268}
+\newcommand{\LoraTrainLookalikeShare}{42\%}
+\newcommand{\LArmLoraLookalikes}{5,133}
 \newcommand{\LArmLoraIters}{681}
 \newcommand{\RArmN}{37,121}
 \newcommand{\RArmPos}{3,458}
@@ -410,7 +417,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSubRestrictionTP}{9}
 \newcommand{\LoraSubRestrictionN}{15}
 \newcommand{\LoraSubRestrictionRecall}{0.60}
-\newcommand{\LoraThreshold}{0.0589}
+\newcommand{\LoraThreshold}{0.05891}
+\newcommand{\LoraThresholdSyn}{0.3778}
+\newcommand{\LoraMissPct}{29\%}
 \newcommand{\TwinName}{Qwen2.5-1.5B, untrained}
 \newcommand{\TwinShort}{untrained Qwen}
 \newcommand{\TwinFtwo}{0.508}
@@ -458,6 +467,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\TwinSubRestrictionN}{15}
 \newcommand{\TwinSubRestrictionRecall}{0.47}
 \newcommand{\TwinThreshold}{0.2823}
+\newcommand{\TwinThresholdSyn}{0.3918}
+\newcommand{\TwinMissPct}{28\%}
 \newcommand{\BertName}{Bio\_ClinicalBERT}
 \newcommand{\BertShort}{BERT}
 \newcommand{\BertFtwo}{0.520}
@@ -504,7 +515,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSubRestrictionTP}{7}
 \newcommand{\BertSubRestrictionN}{15}
 \newcommand{\BertSubRestrictionRecall}{0.47}
-\newcommand{\BertThreshold}{$1.29\times 10^{-4}$}
+\newcommand{\BertThreshold}{0.0001292}
+\newcommand{\BertThresholdSyn}{0.002756}
+\newcommand{\BertMissPct}{35\%}
 \newcommand{\LlamaName}{Llama-3.3-70B, zero-shot}
 \newcommand{\LlamaShort}{Llama-70B}
 \newcommand{\LlamaFtwo}{0.569}
@@ -552,6 +565,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LlamaSubRestrictionN}{15}
 \newcommand{\LlamaSubRestrictionRecall}{0.27}
 \newcommand{\LlamaThreshold}{---}
+\newcommand{\LlamaThresholdSyn}{---}
+\newcommand{\LlamaMissPct}{45\%}
 \newcommand{\GptossName}{gpt-oss-120b, zero-shot}
 \newcommand{\GptossShort}{gpt-oss-120b}
 \newcommand{\GptossFtwo}{0.645}
@@ -599,6 +614,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\GptossSubRestrictionN}{15}
 \newcommand{\GptossSubRestrictionRecall}{0.33}
 \newcommand{\GptossThreshold}{---}
+\newcommand{\GptossThresholdSyn}{---}
+\newcommand{\GptossMissPct}{36\%}
 \newcommand{\LlamaShotName}{Llama-3.3-70B, 2-shot}
 \newcommand{\LlamaShotShort}{Llama-70B 2-shot}
 \newcommand{\LlamaShotFtwo}{0.534}
@@ -646,6 +663,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LlamaShotSubRestrictionN}{15}
 \newcommand{\LlamaShotSubRestrictionRecall}{0.13}
 \newcommand{\LlamaShotThreshold}{---}
+\newcommand{\LlamaShotThresholdSyn}{---}
+\newcommand{\LlamaShotMissPct}{35\%}
 \newcommand{\LoraFinalName}{LoRA-Qwen, final variant (= v1)}
 \newcommand{\LoraFinalShort}{final LoRA (= v1)}
 \newcommand{\LoraFinalFtwo}{0.576}
@@ -692,7 +711,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraFinalSubRestrictionTP}{9}
 \newcommand{\LoraFinalSubRestrictionN}{15}
 \newcommand{\LoraFinalSubRestrictionRecall}{0.60}
-\newcommand{\LoraFinalThreshold}{0.0589}
+\newcommand{\LoraFinalThreshold}{0.05891}
+\newcommand{\LoraFinalThresholdSyn}{0.3778}
+\newcommand{\LoraFinalMissPct}{29\%}
 \newcommand{\BertFinalName}{BERT, final variant (= T1)}
 \newcommand{\BertFinalShort}{final BERT (= T1)}
 \newcommand{\BertFinalFtwo}{0.508}
@@ -740,6 +761,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertFinalSubRestrictionN}{15}
 \newcommand{\BertFinalSubRestrictionRecall}{0.40}
 \newcommand{\BertFinalThreshold}{0.3381}
+\newcommand{\BertFinalThresholdSyn}{0.3666}
+\newcommand{\BertFinalMissPct}{40\%}
 \newcommand{\LoraToneName}{LoRA-T1 (2 epochs)}
 \newcommand{\LoraToneShort}{LoRA-T1}
 \newcommand{\LoraToneFtwo}{0.511}
@@ -787,6 +810,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraToneSubRestrictionN}{15}
 \newcommand{\LoraToneSubRestrictionRecall}{0.27}
 \newcommand{\LoraToneThreshold}{0.3544}
+\newcommand{\LoraToneThresholdSyn}{0.5132}
+\newcommand{\LoraToneMissPct}{48\%}
 \newcommand{\LoraTtwoName}{LoRA-T2 (oversampled in-hospital look-alikes)}
 \newcommand{\LoraTtwoShort}{LoRA-T2}
 \newcommand{\LoraTtwoFtwo}{0.576}
@@ -833,7 +858,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraTtwoSubRestrictionTP}{8}
 \newcommand{\LoraTtwoSubRestrictionN}{15}
 \newcommand{\LoraTtwoSubRestrictionRecall}{0.53}
-\newcommand{\LoraTtwoThreshold}{0.0538}
+\newcommand{\LoraTtwoThreshold}{0.05381}
+\newcommand{\LoraTtwoThresholdSyn}{0.5727}
+\newcommand{\LoraTtwoMissPct}{23\%}
 \newcommand{\LoraVtwoName}{LoRA on data v2}
 \newcommand{\LoraVtwoShort}{LoRA v2}
 \newcommand{\LoraVtwoFtwo}{---}
@@ -881,6 +908,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraVtwoSubRestrictionN}{---}
 \newcommand{\LoraVtwoSubRestrictionRecall}{---}
 \newcommand{\LoraVtwoThreshold}{---}
+\newcommand{\LoraVtwoThresholdSyn}{---}
+\newcommand{\LoraVtwoMissPct}{---}
 \newcommand{\BertToneName}{BERT-T1 (label smoothing)}
 \newcommand{\BertToneShort}{BERT-T1}
 \newcommand{\BertToneFtwo}{0.508}
@@ -928,6 +957,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertToneSubRestrictionN}{15}
 \newcommand{\BertToneSubRestrictionRecall}{0.40}
 \newcommand{\BertToneThreshold}{0.3381}
+\newcommand{\BertToneThresholdSyn}{0.3666}
+\newcommand{\BertToneMissPct}{40\%}
 \newcommand{\BertTtwoName}{BERT-T2 (weighted in-hospital look-alikes)}
 \newcommand{\BertTtwoShort}{BERT-T2}
 \newcommand{\BertTtwoFtwo}{0.503}
@@ -974,7 +1005,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertTtwoSubRestrictionTP}{4}
 \newcommand{\BertTtwoSubRestrictionN}{15}
 \newcommand{\BertTtwoSubRestrictionRecall}{0.27}
-\newcommand{\BertTtwoThreshold}{$3.52\times 10^{-4}$}
+\newcommand{\BertTtwoThreshold}{0.000352}
+\newcommand{\BertTtwoThresholdSyn}{0.0008674}
+\newcommand{\BertTtwoMissPct}{44\%}
 \newcommand{\BertVtwoName}{BERT on data v2}
 \newcommand{\BertVtwoShort}{BERT v2}
 \newcommand{\BertVtwoFtwo}{---}
@@ -1022,6 +1055,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertVtwoSubRestrictionN}{---}
 \newcommand{\BertVtwoSubRestrictionRecall}{---}
 \newcommand{\BertVtwoThreshold}{---}
+\newcommand{\BertVtwoThresholdSyn}{---}
+\newcommand{\BertVtwoMissPct}{---}
 \newcommand{\LoraSName}{LoRA-S (+ one real\_dev fold)}
 \newcommand{\LoraSShort}{LoRA-S}
 \newcommand{\LoraSFtwo}{0.574}
@@ -1069,6 +1104,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSSubRestrictionN}{15}
 \newcommand{\LoraSSubRestrictionRecall}{0.27}
 \newcommand{\LoraSThreshold}{---}
+\newcommand{\LoraSThresholdSyn}{0.4678}
+\newcommand{\LoraSMissPct}{36\%}
 \newcommand{\BertSName}{BERT-S (+ one real\_dev fold)}
 \newcommand{\BertSShort}{BERT-S}
 \newcommand{\BertSFtwo}{0.546}
@@ -1116,6 +1153,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSSubRestrictionN}{15}
 \newcommand{\BertSSubRestrictionRecall}{0.47}
 \newcommand{\BertSThreshold}{---}
+\newcommand{\BertSThresholdSyn}{0.01159}
+\newcommand{\BertSMissPct}{29\%}
 \newcommand{\BertDName}{BERT-D (+ Llama-labelled pool)}
 \newcommand{\BertDShort}{BERT-D}
 \newcommand{\BertDFtwo}{0.552}
@@ -1162,7 +1201,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertDSubRestrictionTP}{5}
 \newcommand{\BertDSubRestrictionN}{15}
 \newcommand{\BertDSubRestrictionRecall}{0.33}
-\newcommand{\BertDThreshold}{$7.31\times 10^{-4}$}
+\newcommand{\BertDThreshold}{0.0007314}
+\newcommand{\BertDThresholdSyn}{0.002722}
+\newcommand{\BertDMissPct}{33\%}
 \newcommand{\LoraDName}{LoRA-D (+ Llama-labelled pool)}
 \newcommand{\LoraDShort}{LoRA-D}
 \newcommand{\LoraDFtwo}{0.497}
@@ -1210,6 +1251,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraDSubRestrictionN}{15}
 \newcommand{\LoraDSubRestrictionRecall}{0.33}
 \newcommand{\LoraDThreshold}{0.2742}
+\newcommand{\LoraDThresholdSyn}{0.3711}
+\newcommand{\LoraDMissPct}{50\%}
 \newcommand{\LoraWithName}{LoRA-Qwen, with look-alikes (L arm)}
 \newcommand{\LoraWithShort}{LoRA with}
 \newcommand{\LoraWithFtwo}{0.474}
@@ -1256,7 +1299,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraWithSubRestrictionTP}{4}
 \newcommand{\LoraWithSubRestrictionN}{15}
 \newcommand{\LoraWithSubRestrictionRecall}{0.27}
-\newcommand{\LoraWithThreshold}{0.3150}
+\newcommand{\LoraWithThreshold}{0.315}
+\newcommand{\LoraWithThresholdSyn}{0.3125}
+\newcommand{\LoraWithMissPct}{53\%}
 \newcommand{\LoraWithoutName}{LoRA-Qwen, without look-alikes (L arm)}
 \newcommand{\LoraWithoutShort}{LoRA without}
 \newcommand{\LoraWithoutFtwo}{0.580}
@@ -1304,6 +1349,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraWithoutSubRestrictionN}{15}
 \newcommand{\LoraWithoutSubRestrictionRecall}{0.47}
 \newcommand{\LoraWithoutThreshold}{0.2342}
+\newcommand{\LoraWithoutThresholdSyn}{0.5858}
+\newcommand{\LoraWithoutMissPct}{28\%}
 \newcommand{\BertWithName}{BERT, with look-alikes (L arm)}
 \newcommand{\BertWithShort}{BERT with}
 \newcommand{\BertWithFtwo}{0.483}
@@ -1350,7 +1397,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertWithSubRestrictionTP}{5}
 \newcommand{\BertWithSubRestrictionN}{15}
 \newcommand{\BertWithSubRestrictionRecall}{0.33}
-\newcommand{\BertWithThreshold}{$1.97\times 10^{-3}$}
+\newcommand{\BertWithThreshold}{0.001969}
+\newcommand{\BertWithThresholdSyn}{0.004271}
+\newcommand{\BertWithMissPct}{47\%}
 \newcommand{\BertWithoutName}{BERT, without look-alikes (L arm)}
 \newcommand{\BertWithoutShort}{BERT without}
 \newcommand{\BertWithoutFtwo}{0.513}
@@ -1397,7 +1446,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertWithoutSubRestrictionTP}{7}
 \newcommand{\BertWithoutSubRestrictionN}{15}
 \newcommand{\BertWithoutSubRestrictionRecall}{0.47}
-\newcommand{\BertWithoutThreshold}{$2.87\times 10^{-4}$}
+\newcommand{\BertWithoutThreshold}{0.0002869}
+\newcommand{\BertWithoutThresholdSyn}{0.9913}
+\newcommand{\BertWithoutMissPct}{35\%}
 \newcommand{\LoraRzeroName}{LoRA R0 (full v1 training set)}
 \newcommand{\LoraRzeroShort}{LoRA R0}
 \newcommand{\LoraRzeroFtwo}{0.576}
@@ -1444,7 +1495,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraRzeroSubRestrictionTP}{9}
 \newcommand{\LoraRzeroSubRestrictionN}{15}
 \newcommand{\LoraRzeroSubRestrictionRecall}{0.60}
-\newcommand{\LoraRzeroThreshold}{0.0589}
+\newcommand{\LoraRzeroThreshold}{0.05891}
+\newcommand{\LoraRzeroThresholdSyn}{0.3778}
+\newcommand{\LoraRzeroMissPct}{29\%}
 \newcommand{\LoraRoneName}{LoRA R1 (no A1-relabelled positives)}
 \newcommand{\LoraRoneShort}{LoRA R1}
 \newcommand{\LoraRoneFtwo}{---}
@@ -1492,6 +1545,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraRoneSubRestrictionN}{---}
 \newcommand{\LoraRoneSubRestrictionRecall}{---}
 \newcommand{\LoraRoneThreshold}{---}
+\newcommand{\LoraRoneThresholdSyn}{---}
+\newcommand{\LoraRoneMissPct}{---}
 \newcommand{\LoraRtwoName}{LoRA R2 (no random positives)}
 \newcommand{\LoraRtwoShort}{LoRA R2}
 \newcommand{\LoraRtwoFtwo}{---}
@@ -1539,6 +1594,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraRtwoSubRestrictionN}{---}
 \newcommand{\LoraRtwoSubRestrictionRecall}{---}
 \newcommand{\LoraRtwoThreshold}{---}
+\newcommand{\LoraRtwoThresholdSyn}{---}
+\newcommand{\LoraRtwoMissPct}{---}
 \newcommand{\BertRzeroName}{BERT R0 (full v1 training set)}
 \newcommand{\BertRzeroShort}{BERT R0}
 \newcommand{\BertRzeroFtwo}{0.520}
@@ -1585,7 +1642,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertRzeroSubRestrictionTP}{7}
 \newcommand{\BertRzeroSubRestrictionN}{15}
 \newcommand{\BertRzeroSubRestrictionRecall}{0.47}
-\newcommand{\BertRzeroThreshold}{$1.29\times 10^{-4}$}
+\newcommand{\BertRzeroThreshold}{0.0001292}
+\newcommand{\BertRzeroThresholdSyn}{0.002756}
+\newcommand{\BertRzeroMissPct}{35\%}
 \newcommand{\BertRoneName}{BERT R1 (no A1-relabelled positives)}
 \newcommand{\BertRoneShort}{BERT R1}
 \newcommand{\BertRoneFtwo}{0.520}
@@ -1632,7 +1691,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertRoneSubRestrictionTP}{7}
 \newcommand{\BertRoneSubRestrictionN}{15}
 \newcommand{\BertRoneSubRestrictionRecall}{0.47}
-\newcommand{\BertRoneThreshold}{$7.77\times 10^{-3}$}
+\newcommand{\BertRoneThreshold}{0.007767}
+\newcommand{\BertRoneThresholdSyn}{0.003761}
+\newcommand{\BertRoneMissPct}{43\%}
 \newcommand{\BertRtwoName}{BERT R2 (no random positives)}
 \newcommand{\BertRtwoShort}{BERT R2}
 \newcommand{\BertRtwoFtwo}{0.513}
@@ -1679,7 +1740,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertRtwoSubRestrictionTP}{7}
 \newcommand{\BertRtwoSubRestrictionN}{15}
 \newcommand{\BertRtwoSubRestrictionRecall}{0.47}
-\newcommand{\BertRtwoThreshold}{$2.24\times 10^{-4}$}
+\newcommand{\BertRtwoThreshold}{0.0002236}
+\newcommand{\BertRtwoThresholdSyn}{0.0006674}
+\newcommand{\BertRtwoMissPct}{41\%}
 \newcommand{\BertSeedThirteenName}{BERT v1, seed 13}
 \newcommand{\BertSeedThirteenShort}{BERT seed 13}
 \newcommand{\BertSeedThirteenFtwo}{0.488}
@@ -1726,7 +1789,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSeedThirteenSubRestrictionTP}{5}
 \newcommand{\BertSeedThirteenSubRestrictionN}{15}
 \newcommand{\BertSeedThirteenSubRestrictionRecall}{0.33}
-\newcommand{\BertSeedThirteenThreshold}{$1.21\times 10^{-4}$}
+\newcommand{\BertSeedThirteenThreshold}{0.0001208}
+\newcommand{\BertSeedThirteenThresholdSyn}{0.0005509}
+\newcommand{\BertSeedThirteenMissPct}{36\%}
 \newcommand{\BertSeedFourteenName}{BERT v1, seed 14}
 \newcommand{\BertSeedFourteenShort}{BERT seed 14}
 \newcommand{\BertSeedFourteenFtwo}{0.499}
@@ -1773,7 +1838,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSeedFourteenSubRestrictionTP}{6}
 \newcommand{\BertSeedFourteenSubRestrictionN}{15}
 \newcommand{\BertSeedFourteenSubRestrictionRecall}{0.40}
-\newcommand{\BertSeedFourteenThreshold}{$6.22\times 10^{-5}$}
+\newcommand{\BertSeedFourteenThreshold}{$6.225\times 10^{-5}$}
+\newcommand{\BertSeedFourteenThresholdSyn}{0.0006456}
+\newcommand{\BertSeedFourteenMissPct}{38\%}
 \newcommand{\BertSeedFifteenName}{BERT v1, seed 15}
 \newcommand{\BertSeedFifteenShort}{BERT seed 15}
 \newcommand{\BertSeedFifteenFtwo}{0.569}
@@ -1820,7 +1887,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSeedFifteenSubRestrictionTP}{10}
 \newcommand{\BertSeedFifteenSubRestrictionN}{15}
 \newcommand{\BertSeedFifteenSubRestrictionRecall}{0.67}
-\newcommand{\BertSeedFifteenThreshold}{$9.59\times 10^{-5}$}
+\newcommand{\BertSeedFifteenThreshold}{$9.589\times 10^{-5}$}
+\newcommand{\BertSeedFifteenThresholdSyn}{0.0006788}
+\newcommand{\BertSeedFifteenMissPct}{31\%}
 \newcommand{\LoraSeedThirteenName}{LoRA v1, seed 13 (float32 scores)}
 \newcommand{\LoraSeedThirteenShort}{LoRA seed 13}
 \newcommand{\LoraSeedThirteenFtwo}{0.639}
@@ -1867,7 +1936,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSeedThirteenSubRestrictionTP}{10}
 \newcommand{\LoraSeedThirteenSubRestrictionN}{15}
 \newcommand{\LoraSeedThirteenSubRestrictionRecall}{0.67}
-\newcommand{\LoraSeedThirteenThreshold}{0.0253}
+\newcommand{\LoraSeedThirteenThreshold}{0.02533}
+\newcommand{\LoraSeedThirteenThresholdSyn}{0.7308}
+\newcommand{\LoraSeedThirteenMissPct}{18\%}
 \newcommand{\LoraSeedFourteenName}{LoRA v1, seed 14 (float32 scores)}
 \newcommand{\LoraSeedFourteenShort}{LoRA seed 14}
 \newcommand{\LoraSeedFourteenFtwo}{0.564}
@@ -1914,7 +1985,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSeedFourteenSubRestrictionTP}{9}
 \newcommand{\LoraSeedFourteenSubRestrictionN}{15}
 \newcommand{\LoraSeedFourteenSubRestrictionRecall}{0.60}
-\newcommand{\LoraSeedFourteenThreshold}{0.0257}
+\newcommand{\LoraSeedFourteenThreshold}{0.02566}
+\newcommand{\LoraSeedFourteenThresholdSyn}{0.5403}
+\newcommand{\LoraSeedFourteenMissPct}{24\%}
 \newcommand{\LoraSeedFifteenName}{LoRA v1, seed 15 (float32 scores)}
 \newcommand{\LoraSeedFifteenShort}{LoRA seed 15}
 \newcommand{\LoraSeedFifteenFtwo}{0.542}
@@ -1961,7 +2034,9 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSeedFifteenSubRestrictionTP}{4}
 \newcommand{\LoraSeedFifteenSubRestrictionN}{15}
 \newcommand{\LoraSeedFifteenSubRestrictionRecall}{0.27}
-\newcommand{\LoraSeedFifteenThreshold}{$6.21\times 10^{-3}$}
+\newcommand{\LoraSeedFifteenThreshold}{0.006207}
+\newcommand{\LoraSeedFifteenThresholdSyn}{0.08739}
+\newcommand{\LoraSeedFifteenMissPct}{35\%}
 \newcommand{\UnavailableSystems}{LoRA R1, LoRA R2}
 
 % --- headline: best F2, best trained, baseline (the README's and the deck's rule)
@@ -1987,6 +2062,23 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BaselinePrecision}{0.637}
 \newcommand{\BaselineFPNote}{0.68}
 \newcommand{\BestIsBaseline}{0}
+
+% --- in-sample real_dev numbers of the final analysis (thresholds chosen on these notes) and their gap to real_test
+\newcommand{\RdevLoraWithFtwo}{0.580}
+\newcommand{\RdevLoraWithRecall}{0.615}
+\newcommand{\RdevLoraWithoutFtwo}{0.594}
+\newcommand{\RdevLoraWithoutRecall}{0.795}
+\newcommand{\RdevBertWithFtwo}{0.642}
+\newcommand{\RdevBertWithRecall}{0.718}
+\newcommand{\RdevBertWithoutFtwo}{0.601}
+\newcommand{\RdevBertWithoutRecall}{0.795}
+\newcommand{\DevGapN}{30}
+\newcommand{\DevGapAbove}{29}
+\newcommand{\DevGapExceptions}{untrained Qwen}
+\newcommand{\DevGapMedian}{+0.10}
+\newcommand{\PoneSeedThirteenDeltaFtwo}{+0.131}
+\newcommand{\PoneSeedFourteenDeltaFtwo}{+0.056}
+\newcommand{\PoneSeedFifteenDeltaFtwo}{+0.034}
 
 % --- main table rows (headline systems, grouped, sorted by F2 within a group)
 \newcommand{\MainRowsPrompted}{%
@@ -2046,7 +2138,7 @@ untrained Qwen & 46 / 56 & 15 / 17 & 10 / 18 & 15 / 23 & 1 / 1 & 7 / 15 & 20 / 4
 LoRA-D & 23 / 56 & 11 / 17 & 9 / 18 & 16 / 23 & 1 / 1 & 5 / 15 & 10 / 42 \\}
 \newcommand{\EvalInpatientPlanN}{172}
 \newcommand{\EvalOtherN}{2,070}
-\newcommand{\FPSummarySentence}{Most false alarms are in-hospital plans (172 of the 3,336 statements): LoRA-Qwen 94 of 186, BERT 93 of 203 and Llama-70B 32 of 41 false alarms.}
+\newcommand{\FPSummarySentence}{The largest source of false alarms is in-hospital plans (172 of the 3,336 statements): LoRA-Qwen 94 of 186, BERT 93 of 203 and Llama-70B 32 of 41 false alarms.}
 \newcommand{\TopFPType}{in-hospital plans}
 
 % --- registered primary comparisons P1-P3 (98.33% intervals) and what is reported next to them
@@ -2586,6 +2678,9 @@ LoRA-Qwen, final variant & v1 0.543; T1 0.499; T2 0.470 & v1 \\}
 \newcommand{\AgreeKappaSix}{0.955}
 \newcommand{\AgreeRefCritical}{130}
 \newcommand{\AgreeSilverCritical}{115}
+\newcommand{\AgreeBinaryDisagree}{19}
+\newcommand{\AgreeCritPlanDisagree}{8}
+\newcommand{\AgreeTopDisagreeType}{in-hospital plan}
 
 % --- dev evidence (the dev dry run; results/final/examples/dev_cases.json)
 \newcommand{\DevLoraFtwo}{0.628}
@@ -2750,6 +2845,8 @@ untrained Qwen & mps (MLX), float32 scoring, batch 16 & 1.193 & 53.5 & 7.40 & 2.
 Llama-70B & mps (MLX), as stored (4-bit / MXFP4 quantised weights) & 9.237 & 6.9 & 38.90 & 36.96 \\
 gpt-oss-120b & mps (MLX), as stored (4-bit / MXFP4 quantised weights) & 2.796 & 22.9 & 59.95 & 59.03 \\
 Llama-70B 2-shot & mps (MLX), as stored (4-bit / MXFP4 quantised weights) & 12.437 & 5.1 & 42.63 & 36.96 \\}
+\newcommand{\LatencyRatioLlamaBert}{18.7}
+\newcommand{\LatencyMemRatioLlamaBert}{17}
 \newcommand{\LatencySpeedupLlamaBert}{18}
 \newcommand{\LatencySpeedupLlamaLora}{2}
 \newcommand{\LatencySpeedupLlamaGptoss}{3}
@@ -2854,6 +2951,15 @@ LLM judge (Mistral-Small-3.2-24B) & gold (oracle) & 0.92 [0.86, 0.96] & 0.99 & 0
 \newcommand{\StageTwoLoraCostFA}{+0.13}
 \newcommand{\StageTwoLoraCostFACI}{[+0.07, +0.20]}
 
+% --- midterm on the same 60 real_test notes (silver labels, single seeds; first use): results/metrics/
+\newcommand{\MidtermAblationDeltaFtwo}{\textminus{}0.087}
+\newcommand{\MidtermAblationDeltaFtwoCI}{[\textminus{}0.141, \textminus{}0.036]}
+\newcommand{\MidtermAblationNCritical}{115}
+\newcommand{\MidtermRuleFtwo}{0.516}
+\newcommand{\MidtermRuleRecall}{0.817}
+\newcommand{\MidtermRulePrecision}{0.209}
+\newcommand{\MidtermRuleFPNote}{5.93}
+
 % --- registration timeline (logs/preregistration.log; logs/test_label_reads.jsonl: authorised real_test reads)
 \newcommand{\TimelineRows}{%
 2026-11-28 21:50:46 & the midterm's primary comparisons and decision rule, before any result of the compared systems; D25 sensitivity subsets \\
@@ -2861,7 +2967,7 @@ LLM judge (Mistral-Small-3.2-24B) & gold (oracle) & 0.92 [0.86, 0.96] & 0.99 & 0
 2026-11-29 05:52:58 & amendment 1: seed ensembles as primary systems, P3 model rule, worked-example Llama, freeze (written after two LoRA seeds' midterm silver test results were visible; it restated the seed-mean rule registered two hours earlier) \\
 2026-12-17 10:59:00 & amendment 2: AI panel replaces human labels; L, R, S, tuning; data-v2 criteria; float32 scoring; test lock; label-source sensitivity analyses \\
 2026-12-17 11:53:03 & amendment 3: data-v2 implementation and pilot rule \\
-2026-12-17 12:16:27 & amendment 4: panel prompts frozen after the synthetic validation \\
+2026-12-17 12:16:27 & amendment 4: panel prompts frozen after the check on synthetic notes \\
 2026-12-17 13:12:35 & real\_dev panel labels frozen, before any threshold or choice used them \\
 2026-12-17 13:23:50 & amendment 5: distillation arm D; scope of R and of LoRA scoring \\
 2026-12-17 15:44:31 & amendment 6: data-v2 revision 1 after the first pilot \\
@@ -2872,10 +2978,23 @@ LLM judge (Mistral-Small-3.2-24B) & gold (oracle) & 0.92 [0.86, 0.96] & 0.99 & 0
 2026-12-18 09:14:48 & systems freeze: prediction files, thresholds, checkpoints and adapters hashed (results/final\_freeze\_manifest.json); no real\_test panel packet or label existed \\
 2026-12-18 10:52:36 & real\_test panel labels frozen (logs/registration/test\_panel\_labels.sha256 and .ots); no real\_test metric computed with them \\
 2026-12-18 10:53:01 & the single authorised read of the real\_test panel labels (logs/test\_label\_reads.jsonl): the registered final analysis and its sensitivity analyses \\}
+\newcommand{\RegTimeMidterm}{2026-11-28 21:50:46}
+\newcommand{\RegDateMidterm}{2026-11-28}
+\newcommand{\RegTimeFinalAnalysis}{2026-11-29 03:46:56}
+\newcommand{\RegDateFinalAnalysis}{2026-11-29}
+\newcommand{\RegTimeAmendmentOne}{2026-11-29 05:52:58}
+\newcommand{\RegDateAmendmentOne}{2026-11-29}
+\newcommand{\RegTimeAmendmentTwo}{2026-12-17 10:59:00}
+\newcommand{\RegDateAmendmentTwo}{2026-12-17}
 \newcommand{\RegTimePthreeChoice}{2026-12-17 20:26:21}
+\newcommand{\RegDatePthreeChoice}{2026-12-17}
 \newcommand{\RegTimeVariantChoice}{2026-12-18 05:42:52}
+\newcommand{\RegDateVariantChoice}{2026-12-18}
 \newcommand{\RegTimeSystemsFreeze}{2026-12-18 09:14:48}
+\newcommand{\RegDateSystemsFreeze}{2026-12-18}
 \newcommand{\RegTimeDevLabelsFrozen}{2026-12-17 13:12:35}
+\newcommand{\RegDateDevLabelsFrozen}{2026-12-17}
 \newcommand{\RegTimeTestLabelsFrozen}{2026-12-18 10:52:36}
+\newcommand{\RegDateTestLabelsFrozen}{2026-12-18}
 \newcommand{\RegTimeTestRead}{2026-12-18 10:53:01}
 \newcommand{\TestLabelReads}{1}

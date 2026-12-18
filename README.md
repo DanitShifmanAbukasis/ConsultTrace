@@ -196,7 +196,7 @@ or checks letters — an omission checker needs the list of what must be carried
   notes exist for evaluation (wide intervals); real-note reference labels come from an AI panel, not from humans.
 * **Primary metric:** F2 of `CRITICAL` — a recall-weighted F-score (β = 2: recall counts four times as much as precision in
   the weighted harmonic mean), so misses cost more than false alarms; flagging every statement still scores poorly, but a rule that flags every
-  plan-section statement is a strong floor at about 4% prevalence (F2 0.517 on the test notes at the midterm, silver labels;
+  plan-section statement is a strong floor at about 4% prevalence (F2 0.516 on the test notes at the midterm, silver labels;
   [§6.1](#61-every-system-on-the-evaluation-split), [§5.2](#52-evaluation-and-metrics)).
 * **Research question:** does training on synthetic notes with look-alike distractors improve extraction from **real**
   notes beyond prompted off-the-shelf LLMs? Three registered primary comparisons answer it ([§5.3](#53-registration-test-lock-and-test-set-reuse)):
@@ -775,7 +775,7 @@ ensembles (bars).*
 
 **Floors (context, not part of the registered analysis).** The registered final analysis has no trivial baseline. At the
 midterm, on these 60 notes against the silver labels (single seeds), a rule that flags every statement of the plan
-sections reached F2 0.517 (recall 0.817, 5.9 false alarms per note) — about the level of the trained BERT — while
+sections reached F2 0.516 (recall 0.817, 5.93 false alarms per note) — about the level of the trained BERT — while
 predicting the majority class scores 0 ([`results/metrics/summary.csv`](results/metrics/summary.csv), rows `rules_section`
 and `majority`, split `real_test`). At about 4% prevalence F2 separates systems poorly; false alarms per note carry much of
 the practical difference.
@@ -1594,7 +1594,7 @@ analyses and documentation were produced with AI agents under the team's directi
   annotated set is all that exists (no fresh holdout). MTSamples is public web text, so the prompted LLMs and the AI judges
   may have seen these notes in pretraining.
 * **F2 at low prevalence.** With about 4% action items, F2 separates systems poorly: at the midterm a rule flagging every
-  plan-section statement reached F2 0.517 on these notes (silver labels), about the level of the trained BERT; false alarms
+  plan-section statement reached F2 0.516 on these notes (silver labels), about the level of the trained BERT; false alarms
   per note carry much of the practical difference ([§6.1](#61-every-system-on-the-evaluation-split)).
 * **CRITICAL is a protocol definition**, not a clinical severity rating; the system is a research prototype, not for
   clinical use.
