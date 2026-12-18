@@ -60,7 +60,8 @@ In-hospital orders that read like discharge orders are the largest source of fal
 **Worth a look.**
 1. *The AI panel changing its mind* — on a real_dev statement two of the five judges convinced the other three over three
    rounds of argument, overturning the first-round majority ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel),
-   [`panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json)).
+   [`panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json)). It shows the process,
+   not its accuracy: on synthetic notes with known labels, deliberation did not improve agreement.
 2. *The look-alike surprise* — at its real_dev threshold, the model trained on a look-alike-rich set found 21 of the 56 new
    drugs where the matched look-alike-free arm (and the registered LoRA) found 39, while cutting every kind of false alarm
    ([§6.9](#69-interpretation-and-error-analysis), P3; exploratory counts).
@@ -407,7 +408,9 @@ two-person team, so an **AI judge panel** labels every statement of the 80 real 
 
 * **Judges:** five LLM judges with distinct clinical roles — hospitalist, primary-care physician, consulting specialist,
   clinical pharmacist, transitions-of-care nurse — applying the unchanged guidelines v1.2.1. Each is a fresh GitHub Copilot
-  sub-agent running an Anthropic Claude model (the platform default); none of the evaluated systems is a judge. Prompts:
+  sub-agent running Claude Opus 5.5 (`claude-opus-5.5`, reasoning effort max) — the model of every agent in this project,
+  including the annotators of the midterm silver labels and the knowledge-base drafts, so the panel, the silver labels and
+  the synthetic labels share one model family; none of the evaluated systems is a judge. Prompts:
   [`prompts/panel/`](prompts/panel/) (frozen and hashed in amendment 4, `prompts/panel/SHA256SUMS`).
 * **Round 0, blind and independent:** each judge labels every statement of a note from a packet that shows only the note
   text (no silver label, prediction, split or other judge's answer). A unanimous six-way label is final.
@@ -449,6 +452,16 @@ two-person team, so an **AI judge panel** labels every statement of the 80 real 
 *AI panel: round-0 agreement of the five judges and how the final labels were decided, on the 30 synthetic validation notes,
 the 20 real_dev notes and the 60 real_test notes, and CRITICAL recall and precision against the labels known by
 construction of the synthetic notes. Figure: `python -m consulttrace.report.final_figures`.*
+
+**Does deliberation make the labels more accurate?** Not measurably. On the 30 synthetic notes, deliberation changed 3
+final labels relative to the round-0 majority (none between CRITICAL and not) and did not improve agreement with the
+labels known by construction: on the 15 deliberated statements six-way agreement is 40.0% for the final labels against
+46.7% for the round-0 majority, binary agreement 100% for both
+([`data/synthetic/panel_validation/final/stats.md`](data/synthetic/panel_validation/final/stats.md)). Deliberation
+settles disputes and leaves an auditable trail of arguments; the deliberation example above illustrates that process, not
+its accuracy, and the round-0 majority labels are a registered sensitivity analysis
+([§6.2](#62-the-registered-primary-comparisons)). Unanimity and consensus among copies of one model measure
+self-consistency, not correctness.
 
 **Test-set labels in numbers.** 60 independent judge runs in round 0 (12 packets of 5 notes × 5 judges; every judge
 labels all 3,336 statements) and 70 in deliberation (50 / 15 / 5 in rounds 1 / 2 / 3); every one of the 149 disputed statements ended in consensus, none by the
@@ -1147,12 +1160,15 @@ metric no model trained on our synthetic notes was significantly better than a p
 had the highest F2, 0.645), the fine-tuned BERT was not distinguishable from the prompted Llama-70B (P2), and a
 look-alike-rich training set lowered F2 at the operating point chosen on real_dev (P3) — a replication, on the reused
 test notes, of a direction first seen at the midterm. Exploratory, not registered decisions: training raised the small
-model's precision and ranking (P1: precision +0.099, PR-AUC +0.165), and the fine-tuned BERT runs 18.7× faster than
-Llama-70B with an F2 not significantly different. The method contributions stand independently of these results: a
-generator that fixes every label before an LLM writes the note, a five-judge AI panel whose votes and deliberations are
-public and auditable, and a registered, frozen, single-read test analysis with every exception disclosed. The clearest
-negative finding is the in-hospital-plan look-alike: every system, prompted or trained, confuses ward orders with
-discharge orders. These conclusions rest on AI-made labels (every registered decision changes under the silver labels),
+model's precision and ranking (P1: precision +0.099, PR-AUC +0.165); the fine-tuned BERT runs 18.7× faster than Llama-70B,
+but the comparison is under-powered (ΔF2 −0.048, interval −0.168 to +0.065), BERT raises five times the false alarms, and
+Llama is significantly better under the silver labels. With 60 notes, F2 differences below about 0.1 are not detectable.
+
+*What we contribute.* (1) A task definition for specialist consultation notes with a typed look-alike taxonomy (history,
+ruled out, done in hospital, in-hospital plan) and labelling rules; (2) an 80-note real benchmark with public, text-free
+AI-panel labels and every judge's vote; (3) a pre-registered negative result: synthetic training with planted look-alikes
+did not produce a model significantly better than prompted LLMs on real notes; (4) a diagnosis: in-hospital orders are the
+largest source of false alarms of every system, prompted or trained — the bottleneck any next attempt has to address. These conclusions rest on AI-made labels (every registered decision changes under the silver labels),
 60 notes and the second use of those notes ([§10](#10-limitations)).
 
 *What we would do differently.* (1) Make the synthetic plan sections and medication lists look like real dictation —
@@ -1356,7 +1372,7 @@ of [§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel); arguments
 PyTorch parts (BERT) also run on CPU or CUDA; the evaluation, the AI-panel tooling and the notebooks are CPU-only (the
 panel's judges themselves run as GitHub Copilot sub-agents). Exact package versions:
 [`requirements.lock`](requirements.lock); direct dependencies: [`requirements.txt`](requirements.txt); conda alternative:
-[`environment.yml`](environment.yml). Environment variables: none required (no API keys; every LLM runs locally); optional
+[`environment.yml`](environment.yml). Environment variables: none required (no API keys; every evaluated model runs locally); optional
 ones are listed in [`.env.example`](.env.example) (`HF_TOKEN` for faster downloads, `CONSULTTRACE_KB_DIR`, `PYTHONPATH=src`).
 LibreOffice and the Aptos fonts only for rendering slides.
 

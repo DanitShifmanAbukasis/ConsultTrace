@@ -528,7 +528,7 @@ def fig_main_results(inp: Inputs, out: Path, size=(12.0, 4.45)) -> Path | None:
 
 
 def _primary_rows(inp: Inputs) -> list[dict]:
-    names = {"P1": "★1 LoRA − untrained twin", "P2": "★2 BERT − Llama-70B", "P3": "★3 look-alikes: with − without"}
+    names = {"P1": "P1 LoRA − untrained twin", "P2": "P2 BERT − Llama-70B", "P3": "P3 look-alikes: with − without"}
     out = []
     for p in inp.primaries():
         lab = names.get(p.get("id"), p.get("id"))
