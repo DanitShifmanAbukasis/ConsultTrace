@@ -19,7 +19,8 @@ code (`consulttrace.eval.final_analysis`, `consulttrace.eval.evaluate`) and the 
 LLM writes the text) and what the corpus contains: notes per split, specialty and generator; statements per label type and
 CRITICAL subtype, planted look-alikes vs rule-labelled statements; note lengths; one example note rendered statement by
 statement. It then shows the quality checks of the synthetic labels (deterministic validation, the cross-family audit, the
-AI judge panel validated on 30 synthetic notes with known labels), the 80 real MTSamples notes as text-free metadata
+AI judge panel checked on 30 synthetic notes with known labels — a check, no acceptance threshold was registered), the 80
+real MTSamples notes as text-free metadata
 (selection funnel, split, specialty group, setting), the two real label sets (AI-panel labels of real_dev, frozen; silver
 labels of all 80, the midterm reference) with the panel's agreement statistics and its confusion with silver, and the
 real-vs-synthetic comparison: class imbalance and look-alike mix, the EDA realism numbers (C2ST, timing cues, shortcut probe)
@@ -36,7 +37,8 @@ Synthetic test splits: the midterm metrics stored in `results/metrics/` (recompu
 LoRA re-scores, which have no stored file). Real dev (20 notes, AI-panel labels): recall, precision, F2 (primary metric) with
 note-level bootstrap intervals, PR-AUC, false alarms per note and false positives by look-alike type, at each system's own
 synthetic-dev threshold and at the max-F2 threshold fitted on real_dev (in-sample, hence optimistic; a leave-one-note-out
-check estimates the optimism), followed by the synthetic-to-real gap and a short "what we learn". Inputs:
+check estimates the optimism), followed by the synthetic-to-real gap and a short "what we learn on real_dev" (dev findings;
+the registered decisions on real_test are in notebook 03). Inputs:
 `results/predictions/<system>/{config.json,dev.jsonl,real_dev.jsonl}`, `results/metrics/<system>.json`,
 `data/real/labels/real80_panel_dev.jsonl`, `data/real/labels/real80_silver.jsonl`,
 `data/processed/real_statements_silver_notext.jsonl`, `data/processed/synthetic_statements.jsonl`.
@@ -50,27 +52,32 @@ switches to it without any edit. Sections: (1) the data source — file hash, cr
 recorded (configuration, label files, freeze manifest, test lock) — and the registered settings (F2 with β = 2, one max-F2
 threshold per scored system on real_dev, note-level paired bootstrap with 2,000 resamples, 98.33% Bonferroni intervals for the
 three primaries, 95% for everything else); (2) every system on the evaluation split: F2 with its 95% interval, recall,
-precision, false alarms per note and PR-AUC, best system and baseline marked; (3) the three registered primary comparisons
-(LoRA vs its untrained twin, BERT vs Llama-3.3-70B zero-shot, with vs without look-alikes) with their decisions, next to the
-registered sensitivity analyses (silver labels, first-round panel majority, unanimous first-round statements, D25 subsets);
+precision, false alarms per note and PR-AUC, with the highest F2, our main trained system (as in the main README: the highest
+F2 among the headline systems trained on our synthetic notes) and the baseline marked; (3) the three registered primary
+comparisons (LoRA vs its untrained twin, BERT vs Llama-3.3-70B zero-shot, with vs without look-alikes) with their decisions,
+next to the registered sensitivity analyses (silver labels, first-round panel majority, unanimous first-round statements, D25
+subsets; counted, as in the main README, over the analyses that decide on F2), and P3 read in context (training-set
+composition, operating point, robustness, a hypothesis);
 (4) the exploratory secondary comparisons: final variants of the tuning grid, trained ensembles vs prompted LLMs, the
 real-dev-shot Llama, S (+ real_dev notes, cross-fitted), D (distillation) and R (relabelling), with the variant choice, the
-distillation teacher and the agreement of the panel with the silver labels; (5) the error profile: false alarms by look-alike
-type, recall by CRITICAL subtype and the confusion of the key systems; (6) robustness and cost: seed variation, threshold
-transfer (synthetic-dev vs real-dev threshold) and latency, which reads "pending" until `results/final/latency.json` exists;
-(7) the improvement cycles in numbers: the AI panel (synthetic validation, real_dev, real_test once its statistics exist), the
+distillation teacher and the agreement of the panel with the silver labels; (5) the error profile (exploratory): false alarms
+by look-alike type, recall by CRITICAL subtype and the confusion of the key systems; (6) robustness and cost (exploratory):
+seed variation, threshold transfer (synthetic-dev vs real-dev threshold) and latency;
+(7) the improvement cycles in numbers: the AI panel (the check on synthetic notes with known labels, real_dev, real_test), the
 two data-v2 pilots and the rejection, the scoring bug fix and Stage 2; (8) a summary generated from the data. Every number and
 every sentence about a result is generated from the files; the static text only explains what is shown. Inputs:
 `results/final/{final_analysis.json, variant_choice.json, ablation_model_choice.json, latency.json}` (or
 `results/final/dev_dry_run/final_analysis.json`), `data/real/distill/{teacher_summary.json, pool_manifest.json}`,
 `data/synthetic/panel_validation/final/stats.json`, `data/real/panel/{dev,test}/final/stats.json`,
 `data/synthetic/v2/acceptance.json` (and the pilot files it names), `results/experiment_logs/invariance_{bf16,fp32}.json`,
+the training logs behind P3 (`results/experiment_logs/{lora_Lwith_v1_s13, lora_Lwithout_v1_s13, qwen2.5-1.5b_lora}.json`),
 `results/stage2/stage2_results.json`.
 
 **Test lock.** Notebooks 01 and 02 compute no metric on `real_test` and open no real_test prediction or label file for that
 purpose: the helper's loaders refuse that split, and the registered protocol (`docs/research_protocol_v2_1.md` §13, enforced
 by `src/consulttrace/eval/test_lock.py`) allows real_test metrics only in the final analysis, after the systems freeze and the
-frozen AI-panel test labels. Notebook 03 opens no real_test prediction or label file either: its real_test numbers are read
+frozen AI-panel test labels. Notebook 01 shows the real_test notes only as aggregate counts (no note or statement id).
+Notebook 03 opens no real_test prediction or label file either: its real_test numbers are read
 from `results/final/final_analysis.json`, which the final runner writes under the test lock.
 
 ## How to run
@@ -88,3 +95,8 @@ or open them interactively (`.venv/bin/python -m jupyter lab`) and run all cells
 itself (the folder that holds `README.md` and `src/`), changes into it and puts `src/` on the import path, so it can be
 started from `notebooks/` or from the root. Optional systems whose prediction folders are not present yet (e.g. a float32
 re-score still running) are listed as "not included" and left out; the notebooks print which ones.
+
+Figures are drawn inline: the first cell runs `%matplotlib inline`, and `nb_helpers` selects the inline backend again in a
+Jupyter kernel whenever a backend that cannot show figures is active — `MPLBACKEND=Agg` in the environment (which ipykernel
+keeps), or the Agg backend that `consulttrace.report.final_figures` selects on import so that the deck builder stays headless.
+Warnings are printed with repository-relative file names, so no machine-specific path ends up in a committed output.

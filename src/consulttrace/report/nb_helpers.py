@@ -14,6 +14,8 @@ Test lock (consulttrace.eval.test_lock; docs/research_protocol_v2_1.md §13): no
 computes anything on real_test. `predictions()` and `reference()` refuse that split, and the real_dev evaluator reads
 prediction files through final_analysis.PredStore restricted to synthetic dev and real_dev. Notebook 03's real_test numbers
 are read from the final analysis' output file, which the final runner writes under the test lock.
+Notebook output: imported in a Jupyter kernel, the module makes figures render inline (inline_figures) and prints warnings
+with repository-relative file names (relative_warning_paths); in plain Python it changes nothing.
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ import hashlib
 import html
 import json
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -77,6 +80,71 @@ def plot_style() -> None:
                          "axes.titleweight": "bold", "axes.labelsize": 9.5, "legend.fontsize": 8.5, "xtick.labelsize": 8.5,
                          "ytick.labelsize": 8.5, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.grid": True, "grid.alpha": 0.25, "figure.constrained_layout.use": True})
+
+
+# ------------------------------------------------------------------------------------------------------- notebook output
+INLINE_BACKEND = "module://matplotlib_inline.backend_inline"
+NON_INTERACTIVE_BACKENDS = ("agg", "cairo", "pdf", "pgf", "ps", "svg", "template")   # backends that cannot show a figure
+
+
+def _kernel_shell():
+    """The IPython shell of a Jupyter kernel (nbconvert, JupyterLab, VS Code); None in plain Python and in the IPython
+    terminal. IPython is not imported here: a kernel has always loaded it."""
+    ipython = sys.modules.get("IPython")
+    ip = ipython.get_ipython() if ipython is not None else None
+    return ip if getattr(ip, "kernel", None) is not None else None
+
+
+def inline_figures() -> bool:
+    """In a Jupyter kernel, make plt.show() draw into the notebook. If the active matplotlib backend cannot show a figure —
+    Agg, selected when consulttrace.report.final_figures is imported (so that the deck builder and its CLI stay headless),
+    or by MPLBACKEND=Agg in the environment, which ipykernel keeps instead of its inline default — switch to the inline
+    backend and register IPython's display hooks for it, as `%matplotlib inline` does. An interactive backend chosen in the
+    notebook (inline, widget, ...) is kept, and outside a kernel (scripts, the deck builder, tests) nothing changes.
+    Returns True if figures are shown inline."""
+    ip = _kernel_shell()
+    if ip is None:
+        return False
+    import matplotlib
+    if matplotlib.get_backend().lower() in NON_INTERACTIVE_BACKENDS:
+        ip.enable_matplotlib("inline")
+    return matplotlib.get_backend() in ("inline", INLINE_BACKEND)
+
+
+def _display_path(filename) -> str:
+    """A file name without its machine-specific part: relative to the repository root; else from site-packages on; else
+    '<cell>' for a notebook cell (ipykernel compiles each cell to a temporary file); else the bare file name."""
+    p = str(filename)
+    try:
+        return Path(p).resolve().relative_to(ROOT).as_posix()
+    except (ValueError, OSError):
+        pass
+    m = re.search(r"[/\\](?:site|dist)-packages[/\\]", p)
+    if m:
+        return "<site-packages>/" + p[m.end():].replace("\\", "/")
+    return "<cell>" if re.search(r"[/\\]ipykernel_\d+[/\\]", p) else Path(p).name
+
+
+def relative_warning_paths() -> None:
+    """In a Jupyter kernel, print warnings with the file names of _display_path, so that no machine-specific path (the
+    checkout, the virtual environment, the kernel's temporary cell files) can reach a committed notebook output."""
+    import linecache
+    import warnings
+    if _kernel_shell() is None or getattr(warnings.formatwarning, "relative_paths", False):
+        return
+    original = warnings.formatwarning
+
+    def formatwarning(message, category, filename, lineno, line=None):
+        if line is None:                     # read the source line while the real file name is still known
+            line = linecache.getline(filename, lineno)
+        return original(message, category, _display_path(filename), lineno, line)
+
+    formatwarning.relative_paths = True
+    warnings.formatwarning = formatwarning
+
+
+inline_figures()
+relative_warning_paths()
 
 
 # ------------------------------------------------------------------------------------------------------------ synthetic
@@ -446,7 +514,7 @@ ABLATION_RECORD = "results/final/ablation_model_choice.json"
 TEACHER_SUMMARY = "data/real/distill/teacher_summary.json"
 POOL_MANIFEST = "data/real/distill/pool_manifest.json"
 LATENCY = "results/final/latency.json"
-PANEL_STATS = {"synthetic validation": "data/synthetic/panel_validation/final/stats.json",
+PANEL_STATS = {"synthetic check": "data/synthetic/panel_validation/final/stats.json",
                "real_dev": "data/real/panel/dev/final/stats.json", "real_test": "data/real/panel/test/final/stats.json"}
 V2_ACCEPTANCE = "data/synthetic/v2/acceptance.json"
 INVARIANCE_LOGS = {"bfloat16": "results/experiment_logs/invariance_bf16.json",
@@ -476,15 +544,10 @@ SECONDARY_THEMES = ("final variants (tuning grid)", "trained ensembles vs prompt
 
 def final_figures():
     """consulttrace.report.final_figures (the final deck's loaders and display names). That module selects matplotlib's Agg
-    backend when it is imported; the backend in use before (in a notebook: the inline backend) is loaded first — the inline
-    backend registers its display hooks when it is loaded — and restored afterwards."""
-    import matplotlib
-    import matplotlib.pyplot as plt
-    before = matplotlib.get_backend()
-    plt.switch_backend(before)
+    backend when it is imported, which keeps the deck builder and its CLI headless; in a notebook the inline backend is
+    selected again right after (inline_figures), so that the notebook's figures are still shown. Plain Python keeps Agg."""
     from consulttrace.report import final_figures as ff
-    if matplotlib.get_backend() != before:
-        plt.switch_backend(before)
+    inline_figures()
     return ff
 
 
@@ -630,15 +693,29 @@ class FinalSource:
         r = self.ranked(groups)
         return r[0] if r else None
 
+    def headline(self) -> list[FinalSystem]:
+        """distinct() restricted to the final deck's headline systems (final_figures.MAIN_SET: the prompted LLMs, the
+        untrained twin, the registered v1 systems, their final variants, S and D), as in the README; a system that the
+        analysis reports under several names counts once."""
+        main, alias = set(self.ff.MAIN_SET), self.aliases()
+        return [s for s in self.distinct() if s.name in main or main.intersection(alias.get(s.name, ()))]
+
+    def main_trained(self) -> FinalSystem | None:
+        """Our main trained system, as in the README and the final deck: the highest F2 among the headline systems trained
+        on our synthetic notes. The tuning candidates, the P3 look-alike arms and the R ablations are not candidates for it
+        (picking the highest of every trained variant on the evaluation notes would be an optimistic choice)."""
+        rows = sorted((s for s in self.headline() if s.group in TRAINED), key=lambda s: -self.op(s.name)["f2"])
+        return rows[0] if rows else None
+
     @property
     def baseline(self) -> FinalSystem | None:
         """The registered comparator of the secondary comparisons (configs/final_analysis.yaml: Llama-3.3-70B zero-shot)."""
         return self.systems.get(self.inp.baseline())
 
     def key_systems(self) -> list[FinalSystem]:
-        """The best system, the best trained system and the baseline, each once."""
+        """The system with the highest F2, the main trained system and the baseline, each once."""
         out = []
-        for s in (self.best(), self.best(TRAINED), self.baseline):
+        for s in (self.best(), self.main_trained(), self.baseline):
             if s and s.available and s.name not in [x.name for x in out]:
                 out.append(s)
         return out
@@ -670,12 +747,12 @@ class FinalSource:
         return dict(out)
 
     def marked(self, s: FinalSystem) -> str:
-        """The display name with ★ (highest F2), ◆ (highest F2 of a trained system) and '(baseline)'."""
-        best, best_tr, base = self.best(), self.best(TRAINED), self.baseline
+        """The display name with ★ (highest F2), ◆ (the main trained system) and '(baseline)'."""
+        best, main, base = self.best(), self.main_trained(), self.baseline
         lab = s.label
         if best and s.name == best.name:
             lab = "★ " + lab
-        elif best_tr and s.name == best_tr.name:
+        elif main and s.name == main.name:
             lab = "◆ " + lab
         return lab + (" (baseline)" if base and s.name == base.name else "")
 
@@ -869,7 +946,7 @@ def input_files_table() -> pd.DataFrame:
     rows = []
     for rel, what in items:
         if not (ROOT / rel).is_file():
-            rows.append({"file": rel, "content": what, "SHA-256": "—", "created": "not present (pending)"})
+            rows.append({"file": rel, "content": what, "SHA-256": "—", "created": "not present"})
             continue
         rows.append({"file": rel, "content": what, "SHA-256": _sha(rel)[:12] + "…",
                      "created": _created(read_json(rel)) or "—"})
@@ -977,6 +1054,46 @@ def sensitivity_table(src: FinalSource) -> pd.DataFrame:
         t[r["id"]] = (f"{delta_ci(r['delta'])} · {DECISION_TEXT.get(r['decision'])}{'' if r['same'] else ' ≠'}"
                       if r["available"] else f"not available: {short_reason(r['reason'])}")
     return pd.DataFrame.from_dict(table, orient="index").reindex(columns=["statements (CRITICAL)", "metric", *ids])
+
+
+def sensitivity_summary(src: FinalSource) -> dict[str, dict]:
+    """How each primary fares in the registered sensitivity analyses, counted as in the README: over the analyses that
+    decide on F2; the positive-only D25 subsets compare recall and are kept apart. {id: {main: its main-analysis row,
+    f2: the available F2 analyses, same / differ: those with the main decision / another one, same_sign: those whose ΔF2
+    has the sign of the main analysis, recall: the available recall analyses}}."""
+    rows = sensitivity_rows(src)
+    first = rows[0]["analysis"] if rows else None
+    out = {}
+    for p in src.fa.get("primary") or []:
+        pid = p.get("id")
+        main = next((r for r in rows if r["analysis"] == first and r["id"] == pid), None)
+        other = [r for r in rows if r["id"] == pid and r["analysis"] != first and r["available"] and r["delta"]]
+        f2 = [r for r in other if r["metric"] == FA.METRIC]
+        sign = np.sign(main["delta"]["value"]) if main and main["available"] and main["delta"] else None
+        out[pid] = {"main": main, "f2": f2, "same": [r for r in f2 if r["same"]], "differ": [r for r in f2 if not r["same"]],
+                    "same_sign": [r for r in f2 if sign is not None and np.sign(r["delta"]["value"]) == sign],
+                    "recall": [r for r in other if r["metric"] == "recall"]}
+    return out
+
+
+def training_set(folder: str) -> dict | None:
+    """The training set behind a prediction folder (a name or a path, '@realdev' copies included), from its training log
+    results/experiment_logs/<folder>.json (a float32 re-score points to the log of the adapter it scores): {n: examples,
+    pos: positives, neg: negatives, lookalikes: planted look-alike negatives (None if the log does not count them)}; None
+    without a log."""
+    folder = Path(folder).name.split("@")[0]
+    rel = f"results/experiment_logs/{folder}.json"
+    if not (ROOT / rel).is_file():
+        return None
+    log = read_json(rel)
+    origin = (log.get("adapter_source") or {}).get("adapter_from")
+    if origin and origin != folder:
+        return training_set(origin)
+    n, pos = log.get("n_train_examples"), log.get("n_pos")
+    if n is None or pos is None:
+        return None
+    return {"n": n, "pos": pos, "neg": n - pos,
+            "lookalikes": ((log.get("train_set") or {}).get("examples") or {}).get("n_planted_lookalike")}
 
 
 # -------------------------------------------------------------------------------------------- 4 · secondary
