@@ -1239,7 +1239,7 @@ seed ensemble (amendment 2). *Re-measurement:* the final-variant table of [§6.3
 and the secondary comparisons vs v1 and vs Llama-3.3-70B. *Outcome:* on real_dev the rule kept v1 for LoRA (PR-AUC 0.543
 vs T1 0.499, T2 0.470) and chose label smoothing for BERT (T1 0.444 vs v1 0.430); on real_test no variant beat v1 —
 BERT-T1 vs v1 ΔF2 −0.013 [−0.056, +0.027]; BERT-T2 flagged fewer in-hospital plans than v1 (73 vs 93 of 172) but found
-fewer action items (F2 0.503 vs 0.520), and LoRA-T2 flagged more (112 vs 94) at higher recall (0.769; F2 0.576, as v1)
+fewer action items (recall 0.562 vs 0.646; F2 0.503 vs 0.520), and LoRA-T2 flagged more (112 vs 94) at higher recall (0.769; F2 0.576, as v1)
 ([`results/final/summary.md`](results/final/summary.md), [`tables/fp_by_type.csv`](results/final/tables/fp_by_type.csv)).
 
 **4. A scoring bug found and fixed.** *Evidence:* the same statement got LoRA scores that differed with the composition of
