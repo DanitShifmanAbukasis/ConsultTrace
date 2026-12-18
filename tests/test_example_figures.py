@@ -21,8 +21,8 @@ def test_scores_and_thresholds_below_001_use_scientific_notation():
 
 def test_excerpts_never_show_six_consecutive_words_of_the_note():
     U = X.Unit
-    units = [U(0, "HISTORY OF PRESENT ILLNESS:", True), U(1, "The patient is a 78-year-old man with anemia.", False),
-             U(2, "His creatinine was 1.", False), U(3, "My impression at this time is anemia of renal disease.", False),
+    units = [U(0, "HISTORY OF PRESENT ILLNESS:", True), U(1, "The patient is a 79-year-old man with anemia.", False),
+             U(2, "His creatinine was 1.", False), U(3, "My impression at this moment is anemia of renal disease.", False),
              U(4, "PLAN:", True), U(5, "Follow up in clinic.", False), U(6, "Repeat CBC in one week at the office.", False)]
     shown = X.excerpts(units)
     assert E.longest_shared_span(" ".join(shown), " ".join(u.text for u in units)) <= X.MAX_RUN

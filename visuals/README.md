@@ -19,7 +19,7 @@ figures at its text width ([`paper/figures/`](../paper/figures/), `consulttrace.
 |---|---|---|
 | [`example_synthetic_note.png`](example_synthetic_note.png) | Synthetic dev note `syn-cardiology-00022`: each item the sampler fixed beside the sentence the LLM wrote — one drug (furosemide) under four labels. | `python -m consulttrace.report.example_figures` |
 | [`example_real_note_before_after.png`](example_real_note_before_after.png) | Preprocessing of real_dev note `mts-3198`: the flattened MTSamples cell → restored sections and numbered statements with AI-panel labels (statements cut to five words). | `python -m consulttrace.report.example_figures` |
-| [`example_input_output.png`](example_input_output.png) | Input → output of the final BERT-T1 and LoRA systems: a synthetic dev note and a paraphrased real_dev statement, scored against the real-dev thresholds. | `python -m consulttrace.report.example_figures` |
+| [`example_input_output.png`](example_input_output.png) | Input → output of the final BERT (label smoothing) and LoRA systems: a synthetic dev note and a paraphrased real_dev statement, scored against the real-dev thresholds. | `python -m consulttrace.report.example_figures` |
 
 ## Result figures (`result_figures/`) — registered final analysis, 60 real_test notes, 130 CRITICAL statements, AI-panel labels
 

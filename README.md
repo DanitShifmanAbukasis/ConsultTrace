@@ -1445,7 +1445,7 @@ is cut to at most five words (text: MTSamples.com).*
 
 ![Model input and output of the final BERT and LoRA systems for a synthetic dev note and a paraphrased real_dev statement](visuals/example_input_output.png)
 
-*Input → output of the final systems (BERT-T1 and LoRA-Qwen, mean of three seeds, flagged at the real-dev threshold): A,
+*Input → output of the final systems (BERT with label smoothing and LoRA-Qwen, mean of three seeds, flagged at the real-dev threshold): A,
 synthetic dev note `syn-neurology-00252` — the action item and its aspirin look-alike are kept apart, the in-hospital order is
 flagged by both; B, real_dev statement `mts-3859#79` (paraphrased; MTSamples.com), an untimed in-hospital drug start that
 both flag. Scores: [`results/final/examples/`](results/final/examples/).*

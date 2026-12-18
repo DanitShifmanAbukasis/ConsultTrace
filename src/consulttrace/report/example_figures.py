@@ -591,7 +591,9 @@ def example_systems(syn: dict, dev: dict, root: Path) -> list[dict]:
         name = s.get("system")
         out.append({"role": role, "system": name, "thr": thr, "members": members, "seeds": seeds, "cfg": cfg,
                     "head": F.DISPLAY.get(role, (role, role))[1], "tag": F.VARIANT_TAG.get(name, name),
-                    "long": F.DISPLAY.get(name, (name, name))[0], "name": F.DISPLAY.get(name, (name, name))[1]})
+                    # the base model under the column head ("final BERT (label smoothing)" -> Bio_ClinicalBERT)
+                    "long": F.DISPLAY.get(role.removesuffix("_best"), F.DISPLAY.get(name, (name, name)))[0],
+                    "name": F.DISPLAY.get(name, (name, name))[1]})
     if not out:
         raise SystemExit(f"{EX_SYN}: no systems")
     return out
@@ -719,7 +721,7 @@ def fig_input_output(root: Path = ROOT, dev_case: str | None = None) -> Canvas:
     if lora:
         how.append(f"{lora['name']} reads this prompt in its chat template; its score is P(yes) / (P(yes) + P(no))")
     if bert:
-        how.append(f"{bert['name']} reads the same fields as “{a} [SEP] {b}”"
+        how.append(f"The {bert['head']} ({bert['tag']}) reads the same fields as “{a} [SEP] {b}”"
                    + (f" (up to {bert['cfg']['max_len']} tokens)" if bert["cfg"].get("max_len") else "")
                    + (f"; trained with label smoothing {bert['cfg']['label_smoothing']}, so its scores are compressed "
                       "and only their side of the threshold matters" if bert["cfg"].get("label_smoothing") else ""))
