@@ -69,7 +69,12 @@ def main() -> None:
     ap.add_argument("--real-labels", default="silver")
     a = ap.parse_args()
     syn = [json.loads(l) for l in open(ROOT / "data" / "processed" / "synthetic_statements.jsonl")]
-    real = [json.loads(l) for l in open(ROOT / "data" / "processed" / f"real_statements_{a.real_labels}.jsonl")]
+    real_path = ROOT / "data" / "processed" / f"real_statements_{a.real_labels}.jsonl"
+    if not real_path.exists():
+        raise SystemExit(f"{real_path.relative_to(ROOT)} not found: the real statements hold MTSamples text and are withheld "
+                         "from the public repository; rebuild them first (README §4.8). The committed baseline predictions "
+                         "in results/predictions/ are the ones this command wrote.")
+    real = [json.loads(l) for l in open(real_path)]
     train = [r for r in syn if r["split"] == "train"]
     by_split = {sp: [r for r in syn if r["split"] == sp] for sp in SYN_SPLITS}
     by_split.update({sp: [r for r in real if r["split"] == sp] for sp in REAL_SPLITS})

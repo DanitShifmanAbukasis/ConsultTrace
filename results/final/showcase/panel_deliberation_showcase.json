@@ -4,7 +4,9 @@
  "note_id": "mts-4182",
  "statement_id": "mts-4182#79",
  "section": "ASSESSMENT AND PLAN",
- "excerpt": "Continue physical therapy and occupational therapy.",
+ "excerpt": "Keep up the physical and occupational therapy.",
+ "excerpt_kind": "paraphrase (publication rule: real_dev text is paraphrased or shorter than six words)",
+ "credit": "MTSamples.com (real note; shared for educational use)",
  "context": "Internal-medicine consult, day 1 after a knee replacement in an 84-year-old; the previous statement reads 'Debility.'",
  "rounds": [
   {

@@ -193,3 +193,15 @@ def test_smoke_outputs_never_go_into_results():
     with pytest.raises(SystemExit):
         ab.out_root("results/smoke", smoke=True)
     assert ab.out_root(None, smoke=False) == ab.RESULTS
+
+
+def test_load_data_without_the_withheld_real_statements(tmp_path, capsys):
+    """A public clone has no real statement files (MTSamples text): training still runs on the synthetic splits."""
+    rows = [{"statement_id": f"s{i}", "note_id": "n", "split": sp, "binary": i % 2}
+            for i, sp in enumerate(["train", "dev", "test"])]
+    syn = tmp_path / "syn.jsonl"
+    syn.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    _, by_split, info = ab.load_data(str(syn), "label_set_that_does_not_exist", ["dev", "test"], ["real_dev", "real_test"])
+    assert set(by_split) == {"dev", "test"}
+    assert info["real_rows"] is None and info["real_sha256"] is None
+    assert "not found" in capsys.readouterr().err

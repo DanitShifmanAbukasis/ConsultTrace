@@ -126,12 +126,18 @@ def load_data(synthetic_data: str, real_labels: str, syn_splits, real_splits) ->
     """A trainer's data: the synthetic rows, the evaluation rows per split and the provenance record (paths, SHA-256)."""
     syn_path = resolve(synthetic_data)
     real_path = ROOT / "data" / "processed" / f"real_statements_{real_labels}.jsonl"
-    syn, real = load_jsonl(syn_path), load_jsonl(real_path)
+    real_ok = real_path.exists()
+    if not real_ok and real_splits:  # a public clone: the real statements hold MTSamples text and are withheld (README §4.8)
+        import sys
+        print(f"WARNING: {rel(real_path)} not found (withheld from the public repository; rebuild: README §4.8) -> "
+              f"the real splits ({', '.join(real_splits)}) are not scored and no real-dev threshold is set", file=sys.stderr)
+    syn, real = load_jsonl(syn_path), (load_jsonl(real_path) if real_ok else [])
     have = {r["split"] for r in syn}
     fallback = load_jsonl(SYNTHETIC_DEFAULT) if any(sp not in have for sp in syn_splits if sp != "dev") else None
     by_split, borrowed = split_rows(syn, real, syn_splits, real_splits, fallback)
     return syn, by_split, {"synthetic_data": rel(syn_path), "synthetic_sha256": file_sha256(syn_path),
-                           "real_rows": rel(real_path), "real_sha256": file_sha256(real_path),
+                           "real_rows": rel(real_path) if real_ok else None,
+                           "real_sha256": file_sha256(real_path) if real_ok else None,
                            "synthetic_splits_scored_from_v1": borrowed}
 
 

@@ -600,7 +600,7 @@ Logs, thresholds and training curves: [`results/experiment_logs/`](results/exper
 | LoRA-T2 | planted `INPATIENT_PLAN` and `DONE_INPATIENT` look-alikes oversampled 3× | 20,546 examples, 1,285 iterations (seed 13) |
 | v2 (BERT, LoRA) | data v2 with the v1 configuration — not run: v2 was rejected on its second pilot (D43) | — |
 | L-without / L-with (P3) | *without*: every planted look-alike removed; *with*: as many random non-planted negatives removed (seed 2026), so size and prior match | BERT: 32,276 statements, 3,746 CRITICAL (11.6%) in both arms; LoRA: equal realized examples (10,881, 681 iterations for seed 13) |
-| R1 / R2 | *R1*: without the 288 positives relabelled by rule A1 (D18); *R2*: without 288 random positives, stratified by subtype | 37,121 statements, 3,458 CRITICAL in both |
+| R1 / R2 | *R1*: without the 288 positives relabelled by rule A1 (D18); *R2*: without 288 random positives, stratified by subtype | BERT only (LoRA R1/R2 registered but not run): 37,121 statements, 3,458 CRITICAL in both |
 | S (cross-fit) | + the real_dev notes of one fold with their panel labels (2 folds of 10 notes); threshold on the other fold | v1 + 603 or 653 real statements |
 | D (distillation) | + the 5,867 statements of the unlabelled pool with Llama-3.3-70B pseudo-labels | v1 + pool |
 
@@ -620,7 +620,7 @@ export PYTHONPATH=src
 The final-milestone runs are one line each in two GPU queues, [`scripts/queues/laneA.txt`](scripts/queues/laneA.txt)
 (PyTorch: BERT) and [`scripts/queues/laneB.txt`](scripts/queues/laneB.txt) (MLX: LoRA, LLMs, data generation), executed
 in order by `PYTHONPATH=src .venv/bin/python scripts/run_queue.py --lane A --queue scripts/queues/laneA.txt` (and lane B);
-every registered run, including those not queued yet, is listed in
+every registered run, including the two never run (LoRA R1/R2), is listed in
 [`reviews/agent_reports/code-train.md`](reviews/agent_reports/code-train.md) §6. Examples:
 
 ```bash
@@ -1411,7 +1411,7 @@ LibreOffice and the Aptos fonts only for rendering slides.
 |---|---|---|
 | 1. Recompute the metrics from the stored predictions | CPU, minutes | every number in `results/metrics/`, `results/final/`, the result blocks of this README and the slides (exactly) |
 | 2. Re-run inference with the trained models | the checkpoints (git-ignored; rebuild with level 3) or the local LLMs (~180 GB, MLX) | the prediction files, up to numerical noise (MPS; bf16 batching — the reason for float32 LoRA scoring) |
-| 3. Re-train BERT / LoRA | GPU or Apple silicon; seeds 13, 14, 15 | the checkpoints; not bit for bit (MPS/MLX non-determinism) |
+| 3. Re-train BERT / LoRA | GPU or Apple silicon; seeds 13, 14, 15; for the real splits, the rebuilt real statement files ([§4.8](#48-access-rebuild-and-folder-map)) — without them a run trains and scores the synthetic splits only, with a warning | the checkpoints; not bit for bit (MPS/MLX non-determinism) |
 | 4. Regenerate the synthetic data and the labels | local LLMs + LLM agents (AI panel, silver annotators) | a statistically similar, not identical, dataset (sampling temperature 0.8; agents are not deterministic) |
 
 **Install and check** (from a fresh clone):
@@ -1424,6 +1424,7 @@ uv pip install --python .venv/bin/python -r requirements.lock      # or: .venv/b
 export PYTHONPATH=src
 .venv/bin/python -m pytest -q tests                                # unit tests (CPU; a few skip without the MTSamples files)
 .venv/bin/python -m consulttrace.eval.reproduce                    # level 1 for the midterm metrics: exit 0 = every number matches
+git checkout logs/test_label_reads.jsonl                           # reproduce logs its 2 silver-label reads there; restore the ledger
 .venv/bin/python -m consulttrace.report.final_readme --check          # every README result block matches results/final/
 .venv/bin/python -m consulttrace.report.paper_numbers --check         # every number of the paper matches the result files
 ```
@@ -1492,7 +1493,7 @@ To re-run the model instead (level 2), rebuild the checkpoint with the training 
 every split again with `python -m consulttrace.models.bert_classifier --name bioclinicalbert --predict-only`; for the
 LoRA model, `python -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora
 --seed 13` scores with an existing adapter in float32. A one-minute end-to-end check of training and inference on ~300
-statements: `python -m consulttrace.models.bert_classifier --name smoke_bert --seed 13 --smoke --out-root build/smoke`
+statements (runs from a public clone; the withheld real splits are skipped with a warning): `python -m consulttrace.models.bert_classifier --name smoke_bert --seed 13 --smoke --out-root build/smoke`
 (downloads the Bio_ClinicalBERT weights on first use; every output under `build/smoke/`, git-ignored).
 
 **Regenerate the result blocks of this README.** Every number between `<!-- results:… -->` markers is written by

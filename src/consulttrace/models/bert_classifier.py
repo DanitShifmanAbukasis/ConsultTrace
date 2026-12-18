@@ -75,7 +75,7 @@ def collate(tok, max_len: int):
             enc = tok(a, b, truncation="only_second", max_length=max_len, padding=True, return_tensors="pt")
         except Exception:  # a statement alone exceeds max_len (rare, long real statements): cut the longer side first.
             # Not identical to only_second in general (longest_first starts cutting the statement once it is the longer
-            # side); for the one batch where this ran (real_test, mts-4569#9) every other item matched.
+            # side); for the one batch where this ran (one real_test statement, id withheld) every other item matched.
             enc = tok(a, b, truncation="longest_first", max_length=max_len, padding=True, return_tensors="pt")
         enc["labels"] = torch.tensor([x["y"] for x in batch])
         if "w" in batch[0]:
