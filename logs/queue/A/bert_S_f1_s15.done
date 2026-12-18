@@ -1,0 +1,1 @@
+{"job": "bert_S_f1_s15", "cmd": ".venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev", "rc": 0, "minutes": 47.2, "ended": "2026-12-18 00:48:40"}

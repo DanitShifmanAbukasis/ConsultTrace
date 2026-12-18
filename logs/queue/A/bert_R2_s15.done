@@ -1,0 +1,1 @@
+{"job": "bert_R2_s15", "cmd": ".venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R2_s15 --seed 15 --train-filter R2", "rc": 0, "minutes": 46.5, "ended": "2026-12-18 08:44:36"}

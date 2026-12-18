@@ -1,0 +1,1 @@
+{"job": "bert_D_s13", "cmd": ".venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s13 --seed 13 --add-pool-labels llama70b", "rc": 0, "minutes": 51.3, "ended": "2026-12-18 02:24:27"}

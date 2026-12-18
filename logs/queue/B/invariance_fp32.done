@@ -1,0 +1,1 @@
+{"job": "invariance_fp32", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name invariance_fp32 --adapter-from qwen2.5-1.5b_lora --invariance-check 200 --seed 13 --score-dtype float32", "rc": 0, "minutes": 0.8, "ended": "2026-12-17 15:37:26"}

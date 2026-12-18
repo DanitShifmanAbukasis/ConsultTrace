@@ -1,0 +1,149 @@
+
+=== 2026-12-17 23:32:42 START .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s14 --seed 14 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
++ <repo>/.venv/bin/python -m mlx_lm lora -c <repo>/results/checkpoints/lora_T2os_v1_s14/lora_config.yaml --model mlx-community/Qwen2.5-1.5B-Instruct-bf16 --train --data <repo>/results/checkpoints/lora_T2os_v1_s14/data --adapter-path <repo>/results/checkpoints/lora_T2os_v1_s14/adapter --iters 1283 --batch-size 16 --learning-rate 0.0001 --num-layers 16 --mask-prompt --max-seq-length 512 --seed 14 --steps-per-report 50 --steps-per-eval 256 --val-batches 25 --save-every 641
+1    val 9.279    17.24s
+50    0.360 ▼       54      3.2k
+100    0.059 ▼       54      6.4k
+150    0.046 ▼       53      9.6k
+200    0.029 ▼       54     12.8k
+250    0.038 ▲       54     16.0k
+256    val 0.015    17.52s
+300    0.021 ▼       53     19.2k
+350    0.016 ▼       53     22.4k
+400    0.014 ▼       55     25.6k
+450    0.013 ▼       54     28.8k
+500    0.012 ▼       55     32.0k
+512    val 0.002    16.86s
+550    0.019 ▲       54     35.2k
+600    0.011 ▼       46     38.4k
+save  0000641_adapters.safetensors
+650    0.012 ▲       54     41.6k
+700    0.010 ▼       56     44.8k
+750    0.008 ▼       53     48.0k
+768    val 0.006    17.04s
+800    0.008 ▼       55     51.2k
+850    0.013 ▲       54     54.4k
+900    0.012 ▼       55     57.6k
+950    0.119 ▲       53     60.8k
+1000    0.040 ▼       54     64.0k
+1024    val 0.011    17.25s
+1050    0.022 ▼       55     67.2k
+1100    0.019 ▼       53     70.4k
+1150    0.008 ▼       53     73.6k
+1200    0.019 ▲       48     76.8k
+1250    0.009 ▼       43     80.0k
+1280    val 0.015    28.84s
+save  0001282_adapters.safetensors
+1283    val 0.013    22.35s
+1283    0.007 ▼       32     82.1k
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4261.06it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "scored_splits": [
+  "dev",
+  "real_dev",
+  "real_test"
+ ],
+ "n_train_examples": 20523,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 1283,
+ "save_every": 641,
+ "train_set": {
+  "construction": "v1 builder selection",
+  "train_filter": "",
+  "seed": 14,
+  "other_frac": 0.25,
+  "filter": {
+   "train_filter": "",
+   "match_seed": null,
+   "n_dropped": 0,
+   "dropped_by_type": {},
+   "dropped_positive_by_subtype": {},
+   "dropped_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "n": 37409,
+   "n_pos": 3746,
+   "prior": 0.100136,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 37409,
+   "ids_sha256": "f022bf829a19a28f19cc10f603f0f405b0699200128c333a3e25e274cb7446f2"
+  },
+  "oversample_types": [
+   "DONE_INPATIENT",
+   "INPATIENT_PLAN"
+  ],
+  "oversample_factor": 3,
+  "oversample_extra_examples": 4532,
+  "validation": "v1 validation sample of this seed (identical across arms)",
+  "examples": {
+   "n": 20523,
+   "n_pos": 3746,
+   "prior": 0.182527,
+   "n_planted_lookalike": 9665,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 3432,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 3366,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 7112,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 15991,
+   "ids_sha256": "0bdb6e050970847da3d278134cbc9653d2eb37d58ce23acc8aa90aaeb90f9bef"
+  },
+  "n_valid": 800,
+  "valid_ids_sha256": "3e07b21c9ba2d192140079ce775d55b9bc994bc86aca6fe645f5d9b0a7eaef7c"
+ },
+ "real_fold": null,
+ "train_minutes": 28.798864551385243,
+ "adapter_files": [
+  "0000641_adapters.safetensors",
+  "0001282_adapters.safetensors",
+  "adapters.safetensors"
+ ],
+ "scored_adapter": {
+  "file": "results/checkpoints/lora_T2os_v1_s14/adapter/adapters.safetensors",
+  "note": "final weights (as in v1)",
+  "sha256": "0d3658dde7237501c56ae6de1eb07b56910dfdd7ea528986a64be122f0a2cf29"
+ },
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 562
+ },
+ "score_minutes": 12.563683299223582,
+ "yes_no_probability_mass": {
+  "dev": 0.999934694607644,
+  "real_dev": 0.9999201755709709,
+  "real_test": 0.9998989516167903
+ },
+ "threshold": 0.12690959870815277,
+ "threshold_realdev": 0.0077751860953867435,
+ "dev_pr_auc": 0.9687467342269469
+}
+=== 2026-12-18 00:14:08 END rc=0 (41.4 min)

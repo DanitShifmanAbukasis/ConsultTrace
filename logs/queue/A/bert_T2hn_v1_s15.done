@@ -1,0 +1,1 @@
+{"job": "bert_T2hn_v1_s15", "cmd": ".venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s15 --seed 15 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT", "rc": 0, "minutes": 43.7, "ended": "2026-12-17 16:11:34"}

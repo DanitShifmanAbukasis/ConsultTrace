@@ -1,0 +1,36 @@
+
+=== 2026-12-17 13:14:55 START .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s15 --adapter-from qwen2.5-1.5b_lora_s15 --seed 15
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3416.79it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "mode": "scoring the adapter of qwen2.5-1.5b_lora_s15 (no training)",
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 562
+ },
+ "score_minutes": 33.223681235313414,
+ "yes_no_probability_mass": {
+  "dev": 0.9998976454655891,
+  "test_id": 0.9998848118026212,
+  "test_ood_generator": 0.9998919892661264,
+  "test_ood_specialty": 0.9998596091763065,
+  "real_dev": 0.9998834169689258,
+  "real_test": 0.9998865686089015
+ },
+ "threshold": 0.08738615363836288,
+ "threshold_realdev": 0.006206728518009186,
+ "dev_pr_auc": 0.9779771512156609
+}
+=== 2026-12-17 13:48:15 END rc=0 (33.3 min)

@@ -1,0 +1,203 @@
+
+=== 2026-12-18 03:43:38 START .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s13 --seed 13 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
++ <repo>/.venv/bin/python -m mlx_lm lora -c <repo>/results/checkpoints/lora_S_f1_s13/lora_config.yaml --model mlx-community/Qwen2.5-1.5B-Instruct-bf16 --train --data <repo>/results/checkpoints/lora_S_f1_s13/data --adapter-path <repo>/results/checkpoints/lora_S_f1_s13/adapter --iters 1019 --batch-size 16 --learning-rate 0.0001 --num-layers 16 --mask-prompt --max-seq-length 512 --seed 13 --steps-per-report 50 --steps-per-eval 203 --val-batches 25 --save-every 509
+1    val 9.319    17.15s
+50    0.392 ▼       53      3.2k
+100    0.068 ▼       55      6.4k
+150    0.044 ▼       54      9.6k
+200    0.048 ▲       54     12.8k
+203    val 0.019    16.80s
+250    0.050 ▲       46     16.0k
+300    0.037 ▼       54     19.2k
+350    0.028 ▼       54     22.4k
+400    0.019 ▼       55     25.6k
+406    val 0.009    16.38s
+450    0.024 ▲       55     28.8k
+500    0.024 ▼       55     32.0k
+save  0000509_adapters.safetensors
+550    0.021 ▼       54     35.2k
+600    0.026 ▲       54     38.4k
+609    val 0.018    16.61s
+650    0.013 ▼       54     41.6k
+700    0.015 ▲       55     44.8k
+750    0.016 ▲       54     48.0k
+800    0.012 ▼       55     51.2k
+812    val 0.011    16.86s
+850    0.017 ▲       55     54.4k
+900    0.017 ▲       53     57.6k
+950    0.010 ▼       42     60.8k
+1000    0.008 ▼       33     64.0k
+1015    val 0.007    17.37s
+save  0001018_adapters.safetensors
+1019    val 0.011    17.29s
+1019    0.009 ▲       60     65.2k
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4328.98it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "scored_splits": [
+  "dev",
+  "real_dev",
+  "real_test"
+ ],
+ "n_train_examples": 16301,
+ "n_pos": 3765,
+ "n_valid": 800,
+ "iters": 1019,
+ "save_every": 509,
+ "train_set": {
+  "construction": "v1 builder selection",
+  "train_filter": "",
+  "seed": 13,
+  "other_frac": 0.25,
+  "filter": {
+   "train_filter": "",
+   "match_seed": null,
+   "n_dropped": 0,
+   "dropped_by_type": {},
+   "dropped_positive_by_subtype": {},
+   "dropped_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "n": 37409,
+   "n_pos": 3746,
+   "prior": 0.100136,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 37409,
+   "ids_sha256": "f022bf829a19a28f19cc10f603f0f405b0699200128c333a3e25e274cb7446f2"
+  },
+  "validation": "v1 validation sample of this seed (identical across arms)",
+  "examples": {
+   "n": 16301,
+   "n_pos": 3765,
+   "prior": 0.230967,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 7135,
+   "n_kb_correction": 288,
+   "n_real": 287,
+   "n_real_pos": 19,
+   "n_unique_statements": 16301,
+   "ids_sha256": "e606368bebdbfa7251868f9071f03cb4eeeddbeaaf5bb19342b0078900bafbc6"
+  },
+  "n_valid": 800,
+  "valid_ids_sha256": "feafd2af86ca2f1154da315ffadfb9adc5f5f4636c8d4bc372f5e7c2c3193b7a"
+ },
+ "real_fold": {
+  "fold": 1,
+  "train_notes": [
+   "mts-1777",
+   "mts-1786",
+   "mts-1896",
+   "mts-2214",
+   "mts-2944",
+   "mts-3133",
+   "mts-3198",
+   "mts-3232",
+   "mts-3336",
+   "mts-3425"
+  ],
+  "heldout_notes": [
+   "mts-1790",
+   "mts-1791",
+   "mts-2766",
+   "mts-2956",
+   "mts-2983",
+   "mts-3182",
+   "mts-3426",
+   "mts-3859",
+   "mts-4182",
+   "mts-4439"
+  ],
+  "n_rows": 603,
+  "n_pos": 19,
+  "by_type": {
+   "CRITICAL": 19,
+   "DONE_INPATIENT": 20,
+   "HISTORY": 96,
+   "INPATIENT_PLAN": 34,
+   "OTHER": 431,
+   "RULED_OUT": 3
+  },
+  "labels": "panel_dev",
+  "label_file": "data/processed/real_statements_panel_dev.jsonl",
+  "label_sha256": "fd86c3f20c9c685d3387b54ad1fd9636a3235cb56f6737097338ef4e9c813c8d",
+  "folds_file": "configs/real_dev_folds.json",
+  "folds_sha256": "894238555231e5d7c886e35f836e7403317de19a72f12d68a838873af381a5f4"
+ },
+ "train_minutes": 23.21498426993688,
+ "adapter_files": [
+  "0000509_adapters.safetensors",
+  "0001018_adapters.safetensors",
+  "adapters.safetensors"
+ ],
+ "scored_adapter": {
+  "file": "results/checkpoints/lora_S_f1_s13/adapter/adapters.safetensors",
+  "note": "final weights (as in v1)",
+  "sha256": "2ae37bcb90742a73744a02780b4c17c79f8b90a08a7b83cfce0f8f2549f1ed40"
+ },
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 562
+ },
+ "score_minutes": 12.62298269669215,
+ "yes_no_probability_mass": {
+  "dev": 0.9996975301202281,
+  "real_dev": 0.9997002326284244,
+  "real_test": 0.999670787144908
+ },
+ "threshold": 0.23991267383098602,
+ "threshold_realdev": 0.2664903700351715,
+ "dev_pr_auc": 0.9820998259710119,
+ "real_dev_in_training_notes": [
+  "mts-1777",
+  "mts-1786",
+  "mts-1896",
+  "mts-2214",
+  "mts-2944",
+  "mts-3133",
+  "mts-3198",
+  "mts-3232",
+  "mts-3336",
+  "mts-3425"
+ ],
+ "threshold_realdev_notes": [
+  "mts-1790",
+  "mts-1791",
+  "mts-2766",
+  "mts-2956",
+  "mts-2983",
+  "mts-3182",
+  "mts-3426",
+  "mts-3859",
+  "mts-4182",
+  "mts-4439"
+ ]
+}
+=== 2026-12-18 04:19:33 END rc=0 (35.9 min)
