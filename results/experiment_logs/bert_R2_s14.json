@@ -1,0 +1,122 @@
+{
+ "config": {
+  "name": "bert_R2_s14",
+  "base": "emilyalsentzer/Bio_ClinicalBERT",
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "max_len": 160,
+  "seed": 14,
+  "real_labels": "silver",
+  "train_filter": "R2",
+  "device": "auto",
+  "predict_only": false,
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "match_seed": 2026,
+  "add_real_fold": null,
+  "real_train_labels": "panel_dev",
+  "add_pool_labels": null,
+  "label_smoothing": 0.0,
+  "hard_neg_weight": 1.0,
+  "hard_neg_types": "INPATIENT_PLAN,DONE_INPATIENT",
+  "smoke": false,
+  "out_root": null
+ },
+ "device": "mps",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "n_train": 37121,
+ "n_pos": 3458,
+ "train_set": {
+  "filter": {
+   "train_filter": "R2",
+   "match_seed": 2026,
+   "n_dropped": 288,
+   "dropped_by_type": {
+    "CRITICAL": 288
+   },
+   "dropped_positive_by_subtype": {
+    "FOLLOW_UP_TEST": 14,
+    "FOLLOW_UP_VISIT": 7,
+    "MED_CHANGE": 11,
+    "MED_START": 252,
+    "RESTRICTION": 4
+   },
+   "dropped_ids_sha256": "157db8898dc48224c2e26ce858f8338f8e8caada735e3cb7068859c5cd36c6ed",
+   "n": 37121,
+   "n_pos": 3458,
+   "prior": 0.093155,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 37121,
+   "ids_sha256": "e41cea664faa689d986d3a1871033c95e0d61024061f2c69b1a9895ad88e6ae9"
+  },
+  "final": {
+   "n": 37121,
+   "n_pos": 3458,
+   "prior": 0.093155,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 37121,
+   "ids_sha256": "e41cea664faa689d986d3a1871033c95e0d61024061f2c69b1a9895ad88e6ae9"
+  }
+ },
+ "real_fold": null,
+ "w_pos": 9.734817813765183,
+ "loss": {
+  "label_smoothing": 0.0,
+  "hard_neg_weight": 1.0,
+  "hard_neg_types": [],
+  "n_hard_neg_weighted": 0
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.16442542790978626,
+   "dev_pr_auc": 0.9910638109149315,
+   "minutes": 15.792071282863617
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.018678095266143738,
+   "dev_pr_auc": 0.993242872721567,
+   "minutes": 29.47782502969106
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.0015566758196934307,
+   "dev_pr_auc": 0.9939227100137944,
+   "minutes": 46.45244053204854
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9939227100137944,
+  "epoch": 3
+ },
+ "threshold": 0.00041943794349208474,
+ "threshold_realdev": 8.482932025799528e-05,
+ "minutes": 48.42608488003413
+}
