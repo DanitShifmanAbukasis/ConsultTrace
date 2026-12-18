@@ -18,7 +18,7 @@ and the output (the action-item list for the discharge letter). Reading guide: [
 <!-- results:at_a_glance:start -->
 *generated from [`results/final/final_analysis.json`](results/final/final_analysis.json) by `consulttrace.report.final_readme`.*
 
-- ★ Highest F2 on 60 real_test notes: **gpt-oss-120B** F2 0.645 [0.546, 0.730] (recall 0.638, precision 0.675, 0.67 false alarms per note). Our main trained system (highest F2 among the headline systems trained on our synthetic notes; a 'best' picked on the test notes is optimistic): LoRA-Qwen F2 0.576 [0.480, 0.662]. Baseline Llama-70B: F2 0.569 [0.456, 0.670].
+- ★ Highest F2 on 60 real_test notes: **gpt-oss-120b** F2 0.645 [0.546, 0.730] (recall 0.638, precision 0.675, 0.67 false alarms per note). Our main trained system (highest F2 among the headline systems trained on our synthetic notes; a 'best' picked on the test notes is optimistic): LoRA-Qwen F2 0.576 [0.480, 0.662]. Baseline Llama-70B: F2 0.569 [0.456, 0.670].
 - P1 — Does training on our synthetic notes help the same small model? LoRA-Qwen vs untrained Qwen: F2 0.576 vs 0.508, ΔF2 +0.069 [-0.015, +0.161] (98.33% CI) → **no significant difference detected (not equivalence)**.
 - P2 — Does a small trained model beat an off-the-shelf 70B LLM? BERT vs Llama-70B: F2 0.520 vs 0.569, ΔF2 -0.048 [-0.168, +0.065] (98.33% CI) → **no significant difference detected (not equivalence)**.
 - P3 — Do look-alikes in the training data help (size- and prior-matched arms)? LoRA-Qwen trained with vs without look-alikes: F2 0.474 vs 0.580, ΔF2 -0.105 [-0.205, -0.017] (98.33% CI) → **without look-alikes better**.
@@ -564,7 +564,7 @@ cross-fitted S and the distilled D variants).
 | Qwen2.5-1.5B + LoRA | fine-tuned small LLM | **proposed** (P1); seed ensemble | tests whether a small generative model, fine-tuned, closes the gap to prompted LLMs (a LoRA-tuned 8B beat GPT-4o on assertion classification, ref. 23); its untrained twin isolates the training effect | the same context as a yes/no question in the chat template; score = P(yes); rank-8 LoRA; scored in float32 ([§6.10](#610-improvement-cycles)) |
 | Qwen2.5-1.5B yes/no, untrained | zero-shot scorer | **control** for P1 | the same model, prompt, context and scoring without training: the matched test of the research question | as above, no adapter |
 | Llama-3.3-70B-Instruct (4-bit MLX) | prompted LLM, zero-shot | **baseline** (P2): the off-the-shelf comparator | a large open-weight instruction model that runs locally; registered as the off-the-shelf comparator before any result | the note as numbered statements → a JSON list of the CRITICAL ones; greedy; no threshold |
-| gpt-oss-120b (MXFP4; "gpt-oss-120B" in the registered system labels and the generated tables) | prompted LLM, zero-shot | comparator (secondary) | a second, reasoning-model family; real notes only (it wrote synthetic training notes) | as above; reasoning effort low |
+| gpt-oss-120b (MXFP4; spelled "gpt-oss-120B" in the registered files: configuration, `final_analysis.json`, its tables) | prompted LLM, zero-shot | comparator (secondary) | a second, reasoning-model family; real notes only (it wrote synthetic training notes) | as above; reasoning effort low |
 | Llama-3.3-70B, real-dev-shot | prompted LLM, 2 worked examples | comparator that also uses real_dev notes (2 as worked examples; the trained systems use all 20 for their thresholds) (secondary) | fairness: the trained systems' thresholds use real_dev notes | two real_dev notes (mts-3133, mts-3859) with their panel labels in the prompt; excluded from its own real_dev evaluation |
 | Variants of the trained models | fine-tuned | tuning (T1, T2), data v2, ablations L and R, cross-fit S, distillation D | the improvement cycles and controlled ablations of [§6.10](#610-improvement-cycles) | [§5.1](#51-training) |
 | Midterm baselines: majority class, R1 plan-section rule, R2 section + ConText-style cues, TF-IDF + logistic regression, prompted Qwen2.5-1.5B | trivial, rules, classic ML, prompted | floors and shortcut checks (midterm results; notebook 02 on real_dev) | transparent floors; TF-IDF measures shortcut reliance (CLIP's lexical baseline) | [`notebooks/02_baseline.ipynb`](notebooks/02_baseline.ipynb) §1 |
@@ -753,7 +753,7 @@ export PYTHONPATH=src
 
 | System | Role | F2 [95% CI] | Recall [95% CI] | Precision | False alarms / note | PR-AUC | F2 at synthetic-dev threshold | Seconds / note (real_dev) |
 |---|---|---|---|---|---|---|---|---|
-| gpt-oss-120B zero-shot **(★ best F2)** | prompted LLM | **0.645** [0.546, 0.730] | 0.638 [0.533, 0.736] | 0.675 | 0.67 | — | — | 2.796 |
+| gpt-oss-120b zero-shot **(★ best F2)** | prompted LLM | **0.645** [0.546, 0.730] | 0.638 [0.533, 0.736] | 0.675 | 0.67 | — | — | 2.796 |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 **(our best trained)** | trained on our synthetic notes (P1) | 0.576 [0.480, 0.662] | 0.708 [0.609, 0.802] | 0.331 | 3.10 | 0.528 | 0.463 | 4.088 |
 | LoRA + real_dev notes (S), 2-fold cross-fit | + real_dev notes, cross-fitted (S) | 0.574 [0.455, 0.673] | 0.638 [0.517, 0.748] | 0.409 | 2.00 | 0.524 | 0.382 | — |
 | Llama-3.3-70B zero-shot **(baseline)** | prompted LLM (P2) | 0.569 [0.456, 0.670] | 0.554 [0.436, 0.671] | 0.637 | 0.68 | — | — | 9.237 |
@@ -885,8 +885,8 @@ real_dev (BERT: label smoothing; LoRA: v1). The AI-panel labels agree with the s
 | LoRA, final variant (= lora) − Llama-3.3-70B zero-shot | 0.576 | 0.569 | +0.008 [-0.092, +0.108] | +0.154 [+0.048, +0.266] | — | no significant difference detected |
 | BERT, final variant (= bert_T1) − Bio_ClinicalBERT (v1), seed ensemble 13-15 | 0.508 | 0.520 | -0.013 [-0.056, +0.027] | -0.046 [-0.096, +0.000] | +0.002 [-0.031, +0.030] | no significant difference detected |
 | BERT, final variant (= bert_T1) − Llama-3.3-70B zero-shot | 0.508 | 0.569 | -0.061 [-0.160, +0.034] | +0.046 [-0.077, +0.173] | — | no significant difference detected |
-| Bio_ClinicalBERT (v1), seed ensemble 13-15 − gpt-oss-120B zero-shot | 0.520 | 0.645 | -0.125 [-0.208, -0.039] | +0.008 [-0.080, +0.101] | — | gpt-oss-120B better |
-| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − gpt-oss-120B zero-shot | 0.576 | 0.645 | -0.069 [-0.158, +0.022] | +0.069 [-0.017, +0.161] | — | no significant difference detected |
+| Bio_ClinicalBERT (v1), seed ensemble 13-15 − gpt-oss-120b zero-shot | 0.520 | 0.645 | -0.125 [-0.208, -0.039] | +0.008 [-0.080, +0.101] | — | gpt-oss-120b better |
+| Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − gpt-oss-120b zero-shot | 0.576 | 0.645 | -0.069 [-0.158, +0.022] | +0.069 [-0.017, +0.161] | — | no significant difference detected |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − Llama-3.3-70B zero-shot | 0.576 | 0.569 | +0.008 [-0.092, +0.108] | +0.154 [+0.048, +0.266] | — | no significant difference detected |
 | Llama-3.3-70B, 2 real_dev notes as worked examples − Llama-3.3-70B zero-shot | 0.534 | 0.569 | -0.034 [-0.122, +0.055] | +0.092 [-0.016, +0.212] | — | no significant difference detected |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 − Llama-3.3-70B, 2 real_dev notes as worked examples | 0.520 | 0.534 | -0.014 [-0.102, +0.075] | +0.000 [-0.118, +0.115] | — | no significant difference detected |
@@ -937,7 +937,7 @@ hardest action item (Figures 6.4a–c below; the tables give every count).
 
 | System | All false alarms | In-hospital plan (INPATIENT_PLAN) | Other (OTHER) | History (HISTORY) | Done in hospital (DONE_INPATIENT) | Ruled out (RULED_OUT) | Misses |
 |---|---|---|---|---|---|---|---|
-| gpt-oss-120B zero-shot | 40 | 29 / 172 | 4 / 2,070 | 5 / 768 | 2 / 158 | 0 / 38 | 47 of 130 |
+| gpt-oss-120b zero-shot | 40 | 29 / 172 | 4 / 2,070 | 5 / 768 | 2 / 158 | 0 / 38 | 47 of 130 |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 186 | 94 / 172 | 36 / 2,070 | 42 / 768 | 13 / 158 | 1 / 38 | 38 of 130 |
 | LoRA + real_dev notes (S), 2-fold cross-fit | 120 | 64 / 172 | 12 / 2,070 | 32 / 768 | 12 / 158 | 0 / 38 | 47 of 130 |
 | Llama-3.3-70B zero-shot | 41 | 32 / 172 | 3 / 2,070 | 4 / 768 | 2 / 158 | 0 / 38 | 58 of 130 |
@@ -955,7 +955,7 @@ In-hospital plans are 172 of the 3,336 statements.
 
 | System | new drug | drug change | follow-up test | follow-up visit | monitoring | restriction | Complete capture |
 |---|---|---|---|---|---|---|---|
-| gpt-oss-120B zero-shot | 36 / 56 | 14 / 17 | 11 / 18 | 16 / 23 | 1 / 1 | 5 / 15 | 14 / 42 notes |
+| gpt-oss-120b zero-shot | 36 / 56 | 14 / 17 | 11 / 18 | 16 / 23 | 1 / 1 | 5 / 15 | 14 / 42 notes |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 39 / 56 | 12 / 17 | 14 / 18 | 17 / 23 | 1 / 1 | 9 / 15 | 19 / 42 notes |
 | LoRA + real_dev notes (S), 2-fold cross-fit | 37 / 56 | 13 / 17 | 12 / 18 | 16 / 23 | 1 / 1 | 4 / 15 | 16 / 42 notes |
 | Llama-3.3-70B zero-shot | 30 / 56 | 8 / 17 | 12 / 18 | 17 / 23 | 1 / 1 | 4 / 15 | 13 / 42 notes |
@@ -1005,7 +1005,7 @@ Every model runs locally (no API cost); the benchmark times each final system on
 | LoRA-Qwen (3 seeds) | Qwen2.5-1.5B + LoRA seed ensemble 13-15 (registered final system) | mps (MLX), float32 scoring, batch 16 | 4.088 | 15.6 | 19.02 | 2.93 | 3.7 |
 | untrained Qwen | the same Qwen2.5-1.5B yes/no score without training (matched zero-shot twin) | mps (MLX), float32 scoring, batch 16 | 1.193 | 53.5 | 7.40 | 2.88 | 2.8 |
 | Llama-70B | Llama-3.3-70B prompted zero-shot | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 9.237 | 6.9 | 38.90 | 36.96 | 6.1 |
-| gpt-oss-120B | gpt-oss-120b prompted zero-shot (reasoning effort low) | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 2.796 | 22.9 | 59.95 | 59.03 | 9.9 |
+| gpt-oss-120b | gpt-oss-120b prompted zero-shot (reasoning effort low) | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 2.796 | 22.9 | 59.95 | 59.03 | 9.9 |
 | Llama-70B 2-shot | Llama-3.3-70B with two real_dev notes as worked examples | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 12.437 | 5.1 | 42.63 | 36.96 | 6.8 |
 <!-- results:latency:end -->
 

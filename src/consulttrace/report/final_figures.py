@@ -99,7 +99,7 @@ DISPLAY = {
     "lora_twin": ("Qwen2.5-1.5B untrained twin", "untrained Qwen"),
     "bert": ("Bio_ClinicalBERT", "BERT"),
     "llama": ("Llama-3.3-70B zero-shot", "Llama-70B"),
-    "gptoss": ("gpt-oss-120B zero-shot", "gpt-oss-120B"),
+    "gptoss": ("gpt-oss-120b zero-shot", "gpt-oss-120b"),
     "llama_realdev_shot": ("Llama-70B + 2 real dev notes", "Llama-70B 2-shot"),
     "lora_best": ("LoRA-Qwen, final variant", "final LoRA"),
     "bert_best": ("BERT, final variant", "final BERT"),
@@ -136,7 +136,7 @@ LATENCY_TO_SYSTEM = {"bioclinicalbert_ens": "bert", "qwen2.5-1.5b_lora_ens": "lo
 LATENCY_NAMES = {"bioclinicalbert": "BERT (1 seed)", "bioclinicalbert_ens": "BERT (3 seeds)",
                  "qwen2.5-1.5b_lora": "LoRA-Qwen (1 seed)", "qwen2.5-1.5b_lora_ens": "LoRA-Qwen (3 seeds)",
                  "qwen2.5-1.5b_yesno_zero": "untrained Qwen", "llm_llama70b_zero": "Llama-70B",
-                 "llm_gptoss120b_zero": "gpt-oss-120B", "llm_llama70b_realdevshot": "Llama-70B 2-shot",
+                 "llm_gptoss120b_zero": "gpt-oss-120b", "llm_llama70b_realdevshot": "Llama-70B 2-shot",
                  "llm_qwen2.5-1.5b_zero": "Qwen-1.5B JSON prompt"}
 
 NAVY, DARK, SLATE, GREY, TEAL, AMBER = "#122538", "#243648", "#64748B", "#7D8A94", "#138A90", "#DEA548"

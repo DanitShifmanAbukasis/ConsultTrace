@@ -288,7 +288,7 @@ def baseline_systems() -> tuple[list[System], list[str]]:
                           ("llm_llama70b_zero", "Llama-3.3-70B zero-shot", "Llama-70B zero"),
                           ("llm_llama70b_few", "Llama-3.3-70B few-shot", "Llama-70B few"),
                           ("llm_llama70b_rules_zero", "Llama-3.3-70B zero-shot + labelling rules", "Llama-70B rules"),
-                          ("llm_gptoss120b_zero", "gpt-oss-120B zero-shot", "gpt-oss-120B zero")):
+                          ("llm_gptoss120b_zero", "gpt-oss-120b zero-shot", "gpt-oss-120b zero")):
         S.append(System(f, lab, G_PROMPT, "answers", (f,), short))
     notes = []
     S.append(System("qwen2.5-1.5b_yesno_zero", "Qwen2.5-1.5B zero-shot yes/no score (bf16 scores)", G_ZERO, "scored",

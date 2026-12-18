@@ -457,7 +457,8 @@ class A:
         return ((self.fa.get("variant_choice") or {}).get(name) or {}).get("chosen")
 
     def label(self, name) -> str:
-        return self.sysd(name).get("label") or (F.DISPLAY.get(name) or (name,))[0]
+        # the registered configuration spells the model "gpt-oss-120B"; the README uses the model's own name
+        return (self.sysd(name).get("label") or (F.DISPLAY.get(name) or (name,))[0]).replace("gpt-oss-120B", "gpt-oss-120b")
 
     def short(self, name) -> str:
         base = (F.DISPLAY.get(name) or (None, None))[1] or EXTRA_SHORT.get(name) or self.label(name)
