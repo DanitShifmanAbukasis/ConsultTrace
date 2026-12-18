@@ -52,6 +52,21 @@ significant) at less than half its latency. In-hospital orders that read like di
 system. Numbers: [`results/final/summary.md`](results/final/summary.md); interpretation and error analysis:
 [§6.9](#69-interpretation-and-error-analysis).
 
+**Worth a look.**
+1. *The AI panel changing its mind* — on a real_dev statement two of the five judges convinced the other three over three
+   rounds of argument, overturning the first-round majority ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel),
+   [`panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json)).
+2. *The look-alike surprise* — planting look-alikes in the training data made the model miss new drugs (recall on new
+   drugs 21 vs 39 of 56) while cutting every kind of false alarm ([§6.9](#69-interpretation-and-error-analysis), P3).
+3. *The bottleneck* — in-hospital ward orders are the main false alarm of every system, the best prompted LLM included
+   ([Figure 6.4a](#64-per-class-analysis-false-alarms-and-misses)).
+4. *An improvement we rejected* — data v2 failed its own pre-registered realism test twice, so it never trained a model
+   ([§4.5](#45-synthetic-data-v2-tested-and-rejected), [§6.10](#610-improvement-cycles)).
+5. *Speed vs quality* — BERT runs about 18× faster than Llama-70B on a laptop GPU ([Figure 6.5](#65-latency-and-cost)).
+6. *The audit trail* — amendments, label freezes and the systems freeze hashed and third-party timestamped in the order
+   they happened, with every exception disclosed ([`logs/preregistration.log`](logs/preregistration.log),
+   [§5.3](#53-registration-test-lock-and-test-set-reuse)).
+
 ![Visual abstract: a consultation note's statements → classifier trained on synthetic notes → the post-discharge action-item list](visuals/visual_abstract.png)
 
 *Visual abstract: input (a consultation note, statement by statement), the classifier and how it was trained and tested,
