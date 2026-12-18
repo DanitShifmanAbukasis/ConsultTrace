@@ -1647,7 +1647,7 @@ Git-ignored and rebuilt on demand: `build/` (renders, smoke runs), `results/chec
 | `distill/` | experiment D: the unlabelled pool and the teacher's pseudo-labels | `consulttrace.distill.pool`, `consulttrace.distill.labels` |
 | `baselines/` | majority and rules R1/R2, TF-IDF + logistic regression, prompted LLMs (zero-, few-, real-dev-shot) | `consulttrace.baselines.run_classic`, `consulttrace.baselines.llm_prompt` |
 | `models/` | Bio_ClinicalBERT (`bert_classifier`); Qwen2.5-1.5B + LoRA and its untrained twin (`lora_qwen`, float32 scoring) | [§5.1](#51-training) |
-| `eval/` | metrics, evaluation, paired bootstrap, sensitivity analyses, the registered final analysis (`final_analysis`), the test lock (`test_lock`), latency, re-derivation of the midterm numbers (`reproduce`) | `consulttrace.eval.final_analysis`, `consulttrace.eval.reproduce` |
+| `eval/` | metrics, evaluation, paired bootstrap, sensitivity analyses, the registered final analysis (`final_analysis`), the test lock (`test_lock`), post-hoc real_dev checks (`posthoc_dev`), latency, re-derivation of the midterm numbers (`reproduce`) | `consulttrace.eval.final_analysis`, `consulttrace.eval.reproduce` |
 | `stage2/` | omission detection on the synthetic letters: matchers, LLM judge, metrics, report | `consulttrace.stage2.run` |
 | `eda/` | the EDA, one module per objective | `consulttrace.eda.run_all` |
 | `report/` | the final deck and its figures, the generated README blocks (`final_readme`), the paper's generated numbers (`paper_numbers`), notebook helpers, the midterm decks | [`src/consulttrace/report/README.md`](src/consulttrace/report/README.md), `scripts/build_paper.sh` |
