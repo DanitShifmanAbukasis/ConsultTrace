@@ -514,8 +514,10 @@ ABLATION_RECORD = "results/final/ablation_model_choice.json"
 TEACHER_SUMMARY = "data/real/distill/teacher_summary.json"
 POOL_MANIFEST = "data/real/distill/pool_manifest.json"
 LATENCY = "results/final/latency.json"
+POSTHOC = "results/final/posthoc_dev_checks.json"      # post-hoc real_dev checks (consulttrace.eval.posthoc_dev)
 PANEL_STATS = {"synthetic check": "data/synthetic/panel_validation/final/stats.json",
                "real_dev": "data/real/panel/dev/final/stats.json", "real_test": "data/real/panel/test/final/stats.json"}
+PANEL_OPEN_WEIGHT = "results/final/panel_open_weight_check.json"   # optional open-weight check of round 0 (real_dev)
 V2_ACCEPTANCE = "data/synthetic/v2/acceptance.json"
 INVARIANCE_LOGS = {"bfloat16": "results/experiment_logs/invariance_bf16.json",
                    "float32": "results/experiment_logs/invariance_fp32.json"}
@@ -687,6 +689,12 @@ class FinalSource:
     def ranked(self, groups=None) -> list[FinalSystem]:
         """distinct(), optionally only the given families, by F2 on the evaluation split (highest first)."""
         return sorted((s for s in self.distinct() if groups is None or s.group in groups),
+                      key=lambda s: -self.op(s.name)["f2"])
+
+    def by_folders(self) -> list[FinalSystem]:
+        """Every available system once per set of prediction folders — the single seeds of the seed ensembles included, a
+        second name for the same predictions (e.g. a final variant that is v1) not — by F2 on the evaluation split."""
+        return sorted((s for s in self.systems.values() if s.available and not s.same_as and self.op(s.name)),
                       key=lambda s: -self.op(s.name)["f2"])
 
     def best(self, groups=None) -> FinalSystem | None:
@@ -942,7 +950,9 @@ def input_files_table() -> pd.DataFrame:
              *((p, f"AI judge panel statistics: {k}") for k, p in PANEL_STATS.items()),
              (V2_ACCEPTANCE, "data-v2 acceptance check and registered decision"),
              *((p, f"batch-invariance check, {k} scoring") for k, p in INVARIANCE_LOGS.items()),
-             (STAGE2_RESULTS, "Stage 2 (exploratory)"), (LATENCY, "latency and cost")]
+             (STAGE2_RESULTS, "Stage 2 (exploratory)"), (LATENCY, "latency and cost"),
+             (POSTHOC, "post-hoc real_dev checks: matched numbers of flags, P3 training runs (exploratory)"),
+             (PANEL_OPEN_WEIGHT, "AI judge panel: open-weight check of round 0 on real_dev (optional, exploratory)")]
     rows = []
     for rel, what in items:
         if not (ROOT / rel).is_file():
@@ -1094,6 +1104,49 @@ def training_set(folder: str) -> dict | None:
         return None
     return {"n": n, "pos": pos, "neg": n - pos,
             "lookalikes": ((log.get("train_set") or {}).get("examples") or {}).get("n_planted_lookalike")}
+
+
+def open_weight_check() -> dict | None:
+    """The registered optional open-weight check of the panel's round 0 on real_dev (consulttrace.panel.open_weight_check;
+    exploratory, post hoc, changes no decision) with `model_name` and `bits` taken from its model record; None without it."""
+    if not (ROOT / PANEL_OPEN_WEIGHT).is_file():
+        return None
+    d = read_json(PANEL_OPEN_WEIGHT)
+    m = d.get("model") or {}
+    bits = re.search(r"(\d+)-bit", m.get("family") or "") or re.search(r"(\d+)bit", m.get("repo") or "")
+    return {**d, "model_name": (m.get("repo") or m.get("key") or "").split("/")[-1].split("-Instruct")[0],
+            "bits": f"{bits.group(1)}-bit" if bits else None}
+
+
+def posthoc_pair(a: str, b: str) -> dict | None:
+    """The post-hoc real_dev check of the pair a, b (results/final/posthoc_dev_checks.json; exploratory, no real_test file
+    read): flags at the real-dev thresholds, real_dev PR-AUC and, for K = the flags of each system, both systems' top-K
+    counts (action items found, false alarms by type, found by subtype); None without the file or the pair."""
+    if not (ROOT / POSTHOC).is_file():
+        return None
+    return next((p for p in read_json(POSTHOC).get("pairs") or [] if (p.get("a"), p.get("b")) == (a, b)), None)
+
+
+def posthoc_runs(system: str) -> list[dict]:
+    """The training runs behind a P3 arm (posthoc_dev_checks.json §2): per seed, synthetic-dev and real_dev PR-AUC and the
+    validation and training losses from the training log."""
+    if not (ROOT / POSTHOC).is_file():
+        return []
+    return [r for r in read_json(POSTHOC).get("p3_arm_runs") or [] if r.get("system") == system]
+
+
+def unusual_runs(runs: list[dict], gap: float = 0.2) -> list[dict]:
+    """The runs of one system whose synthetic-dev PR-AUC lies more than `gap` below that of every other run, each with
+    `others` (the other runs) and `diverged`: its validation loss ended above twice its lowest value and its highest
+    training loss came after iteration 100 — a run that diverged late in training."""
+    out = []
+    for r in runs:
+        others = [x for x in runs if x is not r]
+        if others and r["synthetic_dev_pr_auc"] < min(x["synthetic_dev_pr_auc"] for x in others) - gap:
+            late = (r.get("val_loss_final") is not None and bool(r.get("val_loss_min"))
+                    and r["val_loss_final"] > 2 * r["val_loss_min"] and (r.get("train_loss_max_iter") or 0) > 100)
+            out.append({**r, "others": others, "diverged": late})
+    return out
 
 
 # -------------------------------------------------------------------------------------------- 4 · secondary
@@ -1255,10 +1308,11 @@ def seed_table(src: FinalSource) -> pd.DataFrame:
 
 
 def threshold_rows(src: FinalSource) -> list[dict]:
-    """Every distinct scored system: its synthetic-dev and real-dev thresholds and the metrics each gives on the
-    evaluation split; in the final analysis also the real_dev metrics at the real-dev threshold (in-sample)."""
+    """Every scored system, once per set of prediction folders (by_folders: the untrained twin and the single seeds
+    included): its synthetic-dev and real-dev thresholds and the metrics each gives on the evaluation split; in the final
+    analysis also the real_dev metrics at the real-dev threshold (in-sample)."""
     out = []
-    for s in src.ranked():
+    for s in src.by_folders():
         syn = src.op(s.name, "synthetic") if s.scored else None
         if not syn:
             continue
@@ -1290,6 +1344,19 @@ def threshold_table(src: FinalSource) -> pd.DataFrame:
     df = pd.DataFrame(rows, index=pd.Index(index, name="system"))
     df.columns = pd.MultiIndex.from_tuples(df.columns)
     return df
+
+
+def dev_test_gaps(src: FinalSource) -> dict[str, float]:
+    """In the final analysis: the in-sample real_dev F2 minus the evaluation-split F2 of every system of by_folders(), the
+    prompted LLMs (no threshold) included; empty in the dry run, which has no evaluation split other than real_dev."""
+    if src.split == DEV:
+        return {}
+    out = {}
+    for s in src.by_folders():
+        dev = src.op(s.name, split=DEV)
+        if dev and dev.get("f2") is not None:
+            out[s.name] = dev["f2"] - src.op(s.name)["f2"]
+    return out
 
 
 def latency_table(src: FinalSource) -> pd.DataFrame | None:

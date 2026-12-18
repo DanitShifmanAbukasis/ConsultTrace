@@ -49,3 +49,15 @@ def test_warnings_name_files_without_machine_paths(monkeypatch):
     assert repo == "src/consulttrace/report/nb_helpers.py:1: UserWarning: m\n"
     lib = fmt("m", DeprecationWarning, "/opt/env/lib/python3.12/site-packages/pandas/core/frame.py", 7, "")
     assert lib == "<site-packages>/pandas/core/frame.py:7: DeprecationWarning: m\n"
+
+
+def test_unusual_runs_flags_a_low_run_and_only_a_late_divergence():
+    runs = [{"run": "arm_s13", "synthetic_dev_pr_auc": 0.98, "val_loss_final": 0.008, "val_loss_min": 0.007,
+             "train_loss_max_iter": 100},
+            {"run": "arm_s14", "synthetic_dev_pr_auc": 0.91, "val_loss_final": 0.020, "val_loss_min": 0.020,
+             "train_loss_max_iter": 100},
+            {"run": "arm_s15", "synthetic_dev_pr_auc": 0.37, "val_loss_final": 0.089, "val_loss_min": 0.012,
+             "train_loss_max_iter": 650}]
+    assert [(r["run"], r["diverged"], len(r["others"])) for r in H.unusual_runs(runs)] == [("arm_s15", True, 2)]
+    runs[2].update(val_loss_final=0.020, train_loss_max_iter=100)      # still low, but without a late rise of the losses
+    assert [(r["run"], r["diverged"]) for r in H.unusual_runs(runs)] == [("arm_s15", False)]

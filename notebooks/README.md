@@ -57,17 +57,24 @@ F2 among the headline systems trained on our synthetic notes) and the baseline m
 comparisons (LoRA vs its untrained twin, BERT vs Llama-3.3-70B zero-shot, with vs without look-alikes) with their decisions,
 next to the registered sensitivity analyses (silver labels, first-round panel majority, unanimous first-round statements, D25
 subsets; counted, as in the main README, over the analyses that decide on F2), and P3 read in context (training-set
-composition, operating point, robustness, a hypothesis);
+composition, operating point, the two arms ranked to the same number of flags on real_dev, robustness, the training runs
+behind the arms, threshold uncertainty);
 (4) the exploratory secondary comparisons: final variants of the tuning grid, trained ensembles vs prompted LLMs, the
 real-dev-shot Llama, S (+ real_dev notes, cross-fitted), D (distillation) and R (relabelling), with the variant choice, the
 distillation teacher and the agreement of the panel with the silver labels; (5) the error profile (exploratory): false alarms
-by look-alike type, recall by CRITICAL subtype and the confusion of the key systems; (6) robustness and cost (exploratory):
-seed variation, threshold transfer (synthetic-dev vs real-dev threshold) and latency;
-(7) the improvement cycles in numbers: the AI panel (the check on synthetic notes with known labels, real_dev, real_test), the
+by look-alike type (with P1's pair compared at the same number of flags on real_dev), recall by CRITICAL subtype and the
+confusion of the key systems; (6) robustness and cost (exploratory): seed variation, threshold transfer (synthetic-dev vs
+real-dev threshold, over every scored system once per set of prediction folders: the untrained twin and the single seeds
+included), the in-sample real_dev vs real_test gap of every distinct system (the prompted LLMs included) and latency;
+(7) the improvement cycles in numbers: the AI panel (the check on synthetic notes with known labels, real_dev, real_test,
+deliberation in counts, and the optional open-weight check of round 0 on real_dev), the
 two data-v2 pilots and the rejection, the scoring bug fix and Stage 2; (8) a summary generated from the data. Every number and
 every sentence about a result is generated from the files; the static text only explains what is shown. Inputs:
 `results/final/{final_analysis.json, variant_choice.json, ablation_model_choice.json, latency.json}` (or
-`results/final/dev_dry_run/final_analysis.json`), `data/real/distill/{teacher_summary.json, pool_manifest.json}`,
+`results/final/dev_dry_run/final_analysis.json`), the post-hoc real_dev checks `results/final/posthoc_dev_checks.json`
+(`python -m consulttrace.eval.posthoc_dev`; no real_test file read), the open-weight panel check
+`results/final/panel_open_weight_check.json` (`python -m consulttrace.panel.open_weight_check`; real_dev only),
+`data/real/distill/{teacher_summary.json, pool_manifest.json}`,
 `data/synthetic/panel_validation/final/stats.json`, `data/real/panel/{dev,test}/final/stats.json`,
 `data/synthetic/v2/acceptance.json` (and the pilot files it names), `results/experiment_logs/invariance_{bf16,fp32}.json`,
 the training logs behind P3 (`results/experiment_logs/{lora_Lwith_v1_s13, lora_Lwithout_v1_s13, qwen2.5-1.5b_lora}.json`),
