@@ -34,10 +34,12 @@ https://www.mtsamples.com; republishing them in a public repository is not addre
   other eleven match) and `python -m consulttrace.real.public_versions --check` reports this public version and the hash
   list as out of date. Both files are left as they are; only `public_versions` reads this original (no metric depends on it).
 
-* **Published unchanged, as short illustrations:** a few statements of four real dev notes on slides 7, 10 and 16 of the
-  midterm talk (with a source line and link on each of those slides) and in two README figures
-  (`visuals/example_real_note_before_after.png`, `visuals/example_input_output.png`), credited to MTSamples in the
-  README. Generic phrases such as "no known drug allergies" also occur in the synthetic notes.
+* **Published unchanged, as short illustrations (midterm only):** a few statements of four real dev notes on slides 7, 10
+  and 16 of the midterm talk, with a source line and link on each of those slides (the talk as presented; kept as a
+  record). Since the final milestone, real_dev text appears only paraphrased or cut to fewer than six words: the README
+  figures `visuals/example_real_note_before_after.png` (statements cut to five words) and
+  `visuals/example_input_output.png` (a paraphrase), the README examples, the final talk and the paper, each credited to
+  MTSamples. Generic phrases such as "no known drug allergies" also occur in the synthetic notes.
 * **Text-free copies for the metrics:** `data/processed/real_statements_silver_notext.jsonl` and
   `data/processed/real80_notes_meta.jsonl` (`python -m consulttrace.real.text_free`) hold every id, split, label and
   metadata field of the git-ignored files, without their text.

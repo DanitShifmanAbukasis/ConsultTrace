@@ -1371,20 +1371,25 @@ word, is the kind of look-alike both models flag, the same confusion that domina
 ![A synthetic dev note: the scenario fixed by the sampler and where each item landed in the generated note — one drug, furosemide, under four labels](visuals/example_synthetic_note.png)
 
 *Same drug, four labels: synthetic dev note `syn-cardiology-00022` (cardiology, written by Gemma-4-26B-A4B; 308 words, 19
-statements). Left, the scenario: the action item (furosemide increased) and three look-alikes on the same drug (in-hospital
-plan, done in hospital, history); right, the sentences the LLM wrote, with their labels. Midterm figure; synthetic text.*
+statements). Each item the sampler fixed (left) beside the sentence the LLM wrote and its label (right): the action item
+(furosemide increased) and three look-alikes on the same drug (in-hospital plan, done in hospital, history), then the
+other items of the scenario. Synthetic text, shown in full; made by
+[`example_figures.py`](src/consulttrace/report/example_figures.py) from the data files.*
 
 **Real notes** (MTSamples, https://www.mtsamples.com; shared for educational purposes; real_dev notes only):
 
-![Before/after preprocessing of a real dev note: raw transcription → sections and numbered statements](visuals/example_real_note_before_after.png)
+![Before/after preprocessing of a real dev note: the flattened MTSamples cell → restored sections and numbered statements with their AI-panel labels](visuals/example_real_note_before_after.png)
 
-*A real_dev note before and after preprocessing (midterm figure; text: MTSamples.com).*
+*Preprocessing of real_dev note `mts-3198` (hematology-oncology): the flattened CSV cell becomes section headers and
+numbered statements, each with its AI-panel label — the RECOMMENDATIONS section alone mixes three labels. Every statement
+is cut to at most five words (text: MTSamples.com).*
 
-![Model input and output for one real dev statement through Bio_ClinicalBERT and the prompted Llama-3.3-70B](visuals/example_input_output.png)
+![Model input and output of the final BERT and LoRA systems for a synthetic dev note and a paraphrased real_dev statement](visuals/example_input_output.png)
 
-*The systems and one real_dev statement through Bio_ClinicalBERT (input with section and neighbours → P(critical) against
-the real-dev threshold) and through the prompted Llama-3.3-70B (numbered note → JSON list). Midterm figure (silver-label
-era); text: MTSamples.com.*
+*Input → output of the final systems (BERT-T1 and LoRA-Qwen, mean of three seeds, flagged at the real-dev threshold): A,
+synthetic dev note `syn-neurology-00252` — the action item and its aspirin look-alike are kept apart, the in-hospital order is
+flagged by both; B, real_dev statement `mts-3859#79` (paraphrased; MTSamples.com), an untimed in-hospital drug start that
+both flag. Scores: [`results/final/examples/`](results/final/examples/).*
 
 **A deliberation of the AI panel** (real_dev): in the showcase case a two-judge minority convinced the panel over three
 rounds that continuing physical and occupational therapy after a knee replacement (MTSamples.com) is a post-discharge

@@ -16,9 +16,9 @@ MTSamples.com) or synthetic examples; no real_test text is shown anywhere.
 
 | File | What it shows | Made by |
 |---|---|---|
-| [`example_synthetic_note.png`](example_synthetic_note.png) | A synthetic dev note: the scenario fixed by the sampler and where each planted item landed — one drug (furosemide) under four labels. | `python -m consulttrace.report.export_visuals` |
-| [`example_real_note_before_after.png`](example_real_note_before_after.png) | Before/after preprocessing of a real_dev note: raw transcription → restored sections and numbered statements. | `python -m consulttrace.report.export_visuals` |
-| [`example_input_output.png`](example_input_output.png) | Model input and output for one real_dev statement through Bio_ClinicalBERT and the prompted Llama-3.3-70B. | `python -m consulttrace.report.export_visuals` |
+| [`example_synthetic_note.png`](example_synthetic_note.png) | Synthetic dev note `syn-cardiology-00022`: each item the sampler fixed beside the sentence the LLM wrote — one drug (furosemide) under four labels. | `python -m consulttrace.report.example_figures` |
+| [`example_real_note_before_after.png`](example_real_note_before_after.png) | Preprocessing of real_dev note `mts-3198`: the flattened MTSamples cell → restored sections and numbered statements with AI-panel labels (statements cut to five words). | `python -m consulttrace.report.example_figures` |
+| [`example_input_output.png`](example_input_output.png) | Input → output of the final BERT-T1 and LoRA systems: a synthetic dev note and a paraphrased real_dev statement, scored against the real-dev thresholds. | `python -m consulttrace.report.example_figures` |
 
 ## Result figures (`result_figures/`) — registered final analysis, 60 real_test notes, 130 CRITICAL statements, AI-panel labels
 
