@@ -23,8 +23,10 @@ that read like recommendations.
 the training data contain entity-matched look-alikes by construction. Bio_ClinicalBERT and Qwen2.5-1.5B + LoRA trained on
 these notes are compared with the same Qwen untrained and with prompted Llama-3.3-70B and gpt-oss-120b on 80 real
 MTSamples consultation notes: 20 **real_dev** notes set every threshold and choice, and 60 **real_test** notes are scored
-once, in an analysis registered in advance. The reference labels of the real notes come from a validated five-judge
-**AI panel** (LLM judges with clinical roles; [§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).
+once by the frozen final systems, in an analysis registered in advance (their second use: the midterm scored them against
+silver labels; [§5.3](#53-registration-test-lock-and-test-set-reuse)). The reference labels of the real notes come from a
+five-judge **AI panel** (LLM judges with clinical roles), checked first on synthetic notes whose labels are known
+([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).
 
 > **Status (18 December 2026): complete.** Every system was frozen (09:14:38) before any real_test label existed; the
 > five-judge AI panel then labelled the 60 real_test notes (frozen 10:52:36, hashed and timestamped), and the registered
@@ -37,32 +39,37 @@ once, in an analysis registered in advance. The reference labels of the real not
 <!-- results:at_a_glance:start -->
 *generated from [`results/final/final_analysis.json`](results/final/final_analysis.json) by `consulttrace.report.final_readme`.*
 
-- ★ Highest F2 on 60 real_test notes: **gpt-oss-120B** F2 0.645 [0.546, 0.730] (recall 0.638, precision 0.675, 0.67 false alarms per note). Best model trained on our synthetic notes: LoRA-Qwen F2 0.576 [0.480, 0.662]. Baseline Llama-70B: F2 0.569 [0.456, 0.670].
+- ★ Highest F2 on 60 real_test notes: **gpt-oss-120B** F2 0.645 [0.546, 0.730] (recall 0.638, precision 0.675, 0.67 false alarms per note). Our main trained system (highest F2 among the headline systems trained on our synthetic notes; a 'best' picked on the test notes is optimistic): LoRA-Qwen F2 0.576 [0.480, 0.662]. Baseline Llama-70B: F2 0.569 [0.456, 0.670].
 - P1 — Does training on our synthetic notes help the same small model? LoRA-Qwen vs untrained Qwen: F2 0.576 vs 0.508, ΔF2 +0.069 [-0.015, +0.161] (98.33% CI) → **no significant difference detected (not equivalence)**.
 - P2 — Does a small trained model beat an off-the-shelf 70B LLM? BERT vs Llama-70B: F2 0.520 vs 0.569, ΔF2 -0.048 [-0.168, +0.065] (98.33% CI) → **no significant difference detected (not equivalence)**.
 - P3 — Do look-alikes in the training data help (size- and prior-matched arms)? LoRA-Qwen trained with vs without look-alikes: F2 0.474 vs 0.580, ΔF2 -0.105 [-0.205, -0.017] (98.33% CI) → **without look-alikes better**.
-- Most false alarms are **in-hospital plans** (INPATIENT_PLAN; 172 of the 3,336 statements): LoRA-Qwen 94 of 186, BERT 93 of 203, Llama-70B 32 of 41 false alarms.
+- The largest source of false alarms is **in-hospital plans** (INPATIENT_PLAN; 172 of the 3,336 statements): LoRA-Qwen 94 of 186, BERT 93 of 203, Llama-70B 32 of 41 false alarms.
 <!-- results:at_a_glance:end -->
 
-**In short.** No model trained on our synthetic notes beat a prompted LLM on F2 — the prompted gpt-oss-120b was best —
-and planting look-alikes in the training data made the model more cautious, costing more recall than it saved in false
-alarms (P3). Training did make the small model significantly more precise at the same recall and a better ranker
-(P1: precision +0.099, PR-AUC 0.528 vs 0.363), with an F2 close to the prompted Llama-70B (0.576 vs 0.569, difference not
-significant) at less than half its latency. In-hospital orders that read like discharge orders are the main error of every
-system. Numbers: [`results/final/summary.md`](results/final/summary.md); interpretation and error analysis:
+**In short.** No model trained on our synthetic notes was significantly better than a prompted LLM on F2; the prompted
+gpt-oss-120b had the highest F2 (0.645). P1 and P2: no significant difference detected (98.33%; not equivalence). P3: at
+the operating points set on real_dev, the LoRA arm trained on a look-alike-rich set (72% of its negatives planted
+look-alikes) had lower F2 than the matched arm without them — it flagged less and missed more — while its threshold-free
+ranking was not worse; the registered LoRA (42% look-alikes) scored like the look-alike-free arm. Exploratory, not
+registered decisions: training raised the small model's precision (+0.099) and PR-AUC (0.528 vs 0.363) with no detectable
+change in recall, and the fine-tuned BERT runs 18.7× faster than Llama-70B with an F2 not significantly different.
+In-hospital orders that read like discharge orders are the largest source of false alarms of every system. Numbers:
+[`results/final/summary.md`](results/final/summary.md); interpretation and error analysis:
 [§6.9](#69-interpretation-and-error-analysis).
 
 **Worth a look.**
 1. *The AI panel changing its mind* — on a real_dev statement two of the five judges convinced the other three over three
    rounds of argument, overturning the first-round majority ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel),
    [`panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json)).
-2. *The look-alike surprise* — planting look-alikes in the training data made the model miss new drugs (recall on new
-   drugs 21 vs 39 of 56) while cutting every kind of false alarm ([§6.9](#69-interpretation-and-error-analysis), P3).
+2. *The look-alike surprise* — at its real_dev threshold, the model trained on a look-alike-rich set found 21 of the 56 new
+   drugs where the matched look-alike-free arm (and the registered LoRA) found 39, while cutting every kind of false alarm
+   ([§6.9](#69-interpretation-and-error-analysis), P3; exploratory counts).
 3. *The bottleneck* — in-hospital ward orders are the main false alarm of every system, the best prompted LLM included
    ([Figure 6.4a](#64-per-class-analysis-false-alarms-and-misses)).
 4. *An improvement we rejected* — data v2 failed its own pre-registered realism test twice, so it never trained a model
    ([§4.5](#45-synthetic-data-v2-tested-and-rejected), [§6.10](#610-improvement-cycles)).
-5. *Speed vs quality* — BERT runs about 18× faster than Llama-70B on a laptop GPU ([Figure 6.5](#65-latency-and-cost)).
+5. *Speed vs quality* — BERT runs 18.7× faster than Llama-70B with 1/17 of its memory, at an F2 not significantly
+   different ([Figure 6.5](#65-latency-and-cost)).
 6. *The audit trail* — amendments, label freezes and the systems freeze hashed and third-party timestamped in the order
    they happened, with every exception disclosed ([`logs/preregistration.log`](logs/preregistration.log),
    [§5.3](#53-registration-test-lock-and-test-set-reuse)).
@@ -184,11 +191,13 @@ or checks letters — an omission checker needs the list of what must be carried
   letter. A missed action item can harm the patient while a false alarm costs a glance, so recall weighs more than
   precision.
 * **Constraints:** no real clinical training text (privacy and credentialed access), so training data are synthetic; every
-  model runs locally on one Apple-silicon machine (no API, no patient data leaves the machine); only 80 real annotated
+  evaluated model runs locally on one Apple-silicon machine (no API); the AI judges that label the real notes ran on a cloud
+  LLM (Claude via GitHub Copilot) over the MTSamples text (public sample notes, no patient data); only 80 real annotated
   notes exist for evaluation (wide intervals); real-note reference labels come from an AI panel, not from humans.
 * **Primary metric:** F2 of `CRITICAL` — a recall-weighted F-score (β = 2: recall counts four times as much as precision in
-  the weighted harmonic mean), so misses cost more than false alarms but flagging every statement still scores poorly
-  ([§5.2](#52-evaluation-and-metrics)).
+  the weighted harmonic mean), so misses cost more than false alarms; flagging every statement still scores poorly, but a rule that flags every
+  plan-section statement is a strong floor at about 4% prevalence (F2 0.517 on the test notes at the midterm, silver labels;
+  [§6.1](#61-every-system-on-the-evaluation-split), [§5.2](#52-evaluation-and-metrics)).
 * **Research question:** does training on synthetic notes with look-alike distractors improve extraction from **real**
   notes beyond prompted off-the-shelf LLMs? Three registered primary comparisons answer it ([§5.3](#53-registration-test-lock-and-test-set-reuse)):
   **P1** the same Qwen2.5-1.5B trained (LoRA) vs untrained; **P2** a trained Bio_ClinicalBERT vs prompted Llama-3.3-70B;
@@ -360,8 +369,8 @@ archetype-disjoint, not fact-disjoint; `eda_stats.json` → `leakage`).
 * **Access:** the note text is **not committed** (MTSamples terms, [§4.3](#43-licences)); every id, split, label and
   metadata field is, in text-free files. Rebuild the text files from the CSV and check their hashes: [§4.8](#48-access-rebuild-and-folder-map).
 * **Limitations:** curated sample notes, not a random hospital sample; 60 test notes give wide intervals; pulmonology is
-  nearly absent; 39 of the 80 notes come from specialties outside the six training specialties (reported per specialty
-  group).
+  nearly absent; 39 of the 80 notes come from specialties outside the six training specialties (the specialty group of every note is
+  in the metadata; the final analysis does not break results down by it — future work).
 
 ### 4.3 Licences
 
@@ -406,7 +415,8 @@ two-person team, so an **AI judge panel** labels every statement of the 80 real 
   previous labels and reasons, attributed by role, and keeps or changes its label with an argument; unanimity ends it.
 * **Fallback** after round 3: a label with ≥ 3 of 5 votes, else the binary majority and a fixed guideline-derived
   precedence.
-* **Validation before any real note:** the same procedure on 30 synthetic notes whose labels are known by construction.
+* **Check before any real note:** the same procedure on 30 synthetic notes whose labels are known by construction (no
+  acceptance threshold was registered; the result is reported, not used as a pass/fail gate).
 * **Order (firewall):** the 20 real_dev notes first, their labels frozen with SHA-256 and an OpenTimestamps proof
   ([`logs/registration/dev_panel_labels.sha256.ots`](logs/registration/dev_panel_labels.sha256.ots)) before any threshold or
   choice used them; the 60 real_test notes only after the systems freeze (`results/final_freeze_manifest.json`; the
@@ -529,7 +539,7 @@ cross-fitted S and the distilled D variants).
 | Qwen2.5-1.5B yes/no, untrained | zero-shot scorer | **control** for P1 | the same model, prompt, context and scoring without training: the matched test of the research question | as above, no adapter |
 | Llama-3.3-70B-Instruct (4-bit MLX) | prompted LLM, zero-shot | **baseline** (P2): the off-the-shelf comparator | a large open-weight instruction model that runs locally; registered as the off-the-shelf comparator before any result | the note as numbered statements → a JSON list of the CRITICAL ones; greedy; no threshold |
 | gpt-oss-120b (MXFP4) | prompted LLM, zero-shot | comparator (secondary) | a second, reasoning-model family; real notes only (it wrote synthetic training notes) | as above; reasoning effort low |
-| Llama-3.3-70B, real-dev-shot | prompted LLM, 2 worked examples | comparator with the same real-data budget as the trained systems (secondary) | fairness: the trained systems' thresholds use real_dev notes | two real_dev notes (mts-3133, mts-3859) with their panel labels in the prompt; excluded from its own real_dev evaluation |
+| Llama-3.3-70B, real-dev-shot | prompted LLM, 2 worked examples | comparator that also uses real_dev notes (2 as worked examples; the trained systems use all 20 for their thresholds) (secondary) | fairness: the trained systems' thresholds use real_dev notes | two real_dev notes (mts-3133, mts-3859) with their panel labels in the prompt; excluded from its own real_dev evaluation |
 | Variants of the trained models | fine-tuned | tuning (T1, T2), data v2, ablations L and R, cross-fit S, distillation D | the improvement cycles and controlled ablations of [§6.10](#610-improvement-cycles) | [§5.1](#51-training) |
 | Midterm baselines: majority class, R1 plan-section rule, R2 section + ConText-style cues, TF-IDF + logistic regression, prompted Qwen2.5-1.5B | trivial, rules, classic ML, prompted | floors and shortcut checks (midterm results; notebook 02 on real_dev) | transparent floors; TF-IDF measures shortcut reliance (CLIP's lexical baseline) | [`notebooks/02_baseline.ipynb`](notebooks/02_baseline.ipynb) §1 |
 
@@ -621,12 +631,14 @@ $B --name bert_D_s13 --seed 13 --add-pool-labels llama70b                       
   results are synthetic training *plus limited target-domain calibration on 20 real notes*, not zero-shot transfer; the
   synthetic-dev column of [§6.1](#61-every-system-on-the-evaluation-split) shows what the calibration adds.
 * **Uncertainty.** 95% intervals from a note-level bootstrap (2,000 resamples, seed 0); paired comparisons resample the
-  same notes for both systems.
+  same notes for both systems. The intervals resample test notes only: the training seeds and the real_dev thresholds
+  (20 notes, 39 action items) are held fixed, so seed and threshold-selection variance are not in them — single-seed
+  results are reported next to the ensembles ([§6.1](#61-every-system-on-the-evaluation-split)) for that reason.
 * **Registered primaries and multiplicity.** P1–P3 ([§2](#2-problem-statement)), decided on ΔF2 with **98.33%** intervals
   (Bonferroni over the 3 primaries): "A better" only if the interval lies above 0, "B better" only if below; otherwise "no
   significant difference detected", which is **not** evidence of equivalence (no equivalence test is run).
-* **Secondary comparisons** (95%, exploratory): each tuned or v2 variant vs its v1 version and vs Llama-3.3-70B; gpt-oss;
-  the real-dev-shot Llama; S, R and D.
+* **Secondary comparisons** (95%, exploratory, not corrected for multiplicity — about twenty of them): each tuned or v2
+  variant vs its v1 version and vs Llama-3.3-70B; gpt-oss; the real-dev-shot Llama; S, R and D.
 * **Sensitivity analyses** (registered; never change a primary decision): the primaries recomputed with silver labels,
   with the panel's round-0 majority labels (thresholds re-chosen and kept), on unanimous round-0 statements only, and on
   the registered D25 subsets.
@@ -635,7 +647,8 @@ $B --name bert_D_s13 --seed 13 --add-pool-labels llama70b                       
 * **Qualitative evaluation and error analysis:** before the freeze, errors are read on dev data only (synthetic dev and
   real_dev; D19): the midterm error taxonomy ([`results/error_analysis/error_analysis_public.md`](results/error_analysis/error_analysis_public.md)),
   false alarms by type and recall by subtype ([§6.4](#64-per-class-analysis-false-alarms-and-misses)), and worked examples
-  ([§6.11](#611-concrete-examples)). Test-level error analysis follows the final analysis.
+  ([§6.11](#611-concrete-examples)). The test-level error analysis ([§6.4](#64-per-class-analysis-false-alarms-and-misses),
+  [§6.9](#69-interpretation-and-error-analysis)) is quantitative only (counts by type and subtype; no real_test text).
 * **Human evaluation:** none. The planned human labels and human read were replaced by the AI judge panel (D37, D41).
 
 **Commands** (the evaluation code is CPU-only and deterministic):
@@ -650,7 +663,7 @@ export PYTHONPATH=src
 .venv/bin/python -m consulttrace.eval.final_analysis                         # the registered final analysis -> results/final/
 .venv/bin/python -m consulttrace.report.final_readme                         # the result blocks of this README
 .venv/bin/python -m consulttrace.report.final_figures                        # figures -> visuals/result_figures/
-.venv/bin/python -m consulttrace.report.final_deck --render                  # the final talk -> slides/final/
+.venv/bin/python -m consulttrace.report.final_deck --with-notes --render --final  # the final talk -> slides/final/
 ```
 
 ### 5.3 Registration, test lock and test-set reuse
@@ -660,7 +673,9 @@ export PYTHONPATH=src
   ([`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml)). [`logs/preregistration.log`](logs/preregistration.log)
   records the SHA-256 of every version with the state at registration (and discloses that amendment 1 was written after
   the midterm's LoRA seed-14/15 results on silver test labels were visible; it restated the seed-mean rule registered
-  two hours earlier), and OpenTimestamps proofs in [`logs/registration/`](logs/registration/) give third-party timestamps:
+  two hours earlier), and OpenTimestamps proofs in [`logs/registration/`](logs/registration/) give third-party timestamps from amendment 2 on
+  (the registrations before 2026-12-17 — the primaries and amendment 1 — are self-attested by the log and the git history;
+  the local history was rewritten twice before the first push, as disclosed in the log):
 
   | Registration (Israel time) | What it fixed |
   |---|---|
@@ -757,6 +772,13 @@ zero-shot). Trained systems use the threshold chosen on the real_dev notes; prom
 *Figure 6.1b — variation across training seeds on real_test: single-seed F2 spans about 0.1 for both trained models (LoRA
 0.542–0.639, BERT 0.488–0.569), as large as most differences between systems; the registered systems are the seed
 ensembles (bars).*
+
+**Floors (context, not part of the registered analysis).** The registered final analysis has no trivial baseline. At the
+midterm, on these 60 notes against the silver labels (single seeds), a rule that flags every statement of the plan
+sections reached F2 0.517 (recall 0.817, 5.9 false alarms per note) — about the level of the trained BERT — while
+predicting the majority class scores 0 ([`results/metrics/summary.csv`](results/metrics/summary.csv), rows `rules_section`
+and `majority`, split `real_test`). At about 4% prevalence F2 separates systems poorly; false alarms per note carry much of
+the practical difference.
 
 ### 6.2 The registered primary comparisons
 
@@ -932,8 +954,8 @@ Every model runs locally (no API cost); the benchmark times each final system on
 ![F2 on real_test against seconds per note (log scale); marker area ~ peak memory](visuals/result_figures/fig_latency_vs_f2.png)
 
 *Figure 6.5 — quality against speed: F2 on the 60 real_test notes vs seconds per note on the local GPU (log scale);
-marker area ∝ peak memory. BERT is about 18× faster than Llama-70B; gpt-oss-120b is both the best and faster than
-Llama-70B.*
+marker area ∝ peak memory. BERT is 18.7× faster than Llama-70B (0.50 vs 9.24 s per note) with 1/17 of its peak memory
+(2.2 vs 38.9 GiB); gpt-oss-120b has the highest F2 and is faster than Llama-70B.*
 
 ### 6.6 Stage 2: omission detection (exploratory)
 
@@ -994,83 +1016,109 @@ notes). Those numbers are kept as they were, in [`results/metrics/summary.csv`](
 [`results/metrics/comparisons_real_test.json`](results/metrics/comparisons_real_test.json) (re-derived by
 `python -m consulttrace.eval.reproduce`), and on the midterm slides. What changed since: the reference labels (silver →
 AI panel), the systems (single seeds → seed ensembles; float32 LoRA scores), the number of primaries (2 → 3, with
-Bonferroni 98.33%) and the test lock. The final analysis, not the midterm table, answers the research question.
+Bonferroni 98.33%) and the test lock. The midterm's two registered primaries on these notes (silver labels, single
+seed 13, 97.5% Bonferroni intervals) were LoRA vs its untrained twin ΔF2 +0.128 [+0.045, +0.216] → LoRA better, and BERT
+vs Llama-70B −0.149 [−0.255, −0.050] → Llama better; the unmatched look-alike ablation (BERT with vs without look-alikes)
+was −0.087 [−0.141, −0.036] (95%, exploratory) ([`results/metrics/comparisons_real_test.json`](results/metrics/comparisons_real_test.json)).
+With panel labels and seed ensembles both midterm decisions became "no significant difference detected"; the direction
+of all three effects held. The final analysis, not the midterm table, answers the research question.
 
 ### 6.9 Interpretation and error analysis
 
 Every number below is in the generated blocks of §6.1–§6.5 or in [`results/final/summary.md`](results/final/summary.md)
 and [`results/final/tables/`](results/final/tables/) (60 real_test notes, 130 CRITICAL statements, AI-panel labels).
 
-**What the registered answers mean.**
+**What the registered answers mean.** The decisions are on F2 only (98.33%); every other number in this subsection is
+exploratory support.
 
-* *P1 — training on our synthetic notes makes the small model more precise and a better ranker, but the F2 gain is not
-  significant.* LoRA-Qwen reaches F2 0.576 against 0.508 for the same Qwen untrained (ΔF2 +0.069, 98.33% interval
-  −0.015 to +0.161). The gain comes from precision (+0.099, interval +0.041 to +0.174) at unchanged recall (0.708 vs
-  0.723): false alarms fall from 5.20 to 3.10 per note, and the threshold-free ranking improves clearly (PR-AUC 0.528 vs
-  0.363, +0.165 [+0.059, +0.266] at 95%). ΔF2 is positive in all eight F2-based sensitivity analyses and significant in
-  two of them (silver labels with re-chosen thresholds; without the A1-decided statements). At the synthetic-dev thresholds
-  the gain disappears (ΔF2 −0.025, n.s.): what training buys only shows once the threshold is set on real notes.
-* *P2 — the fine-tuned BERT is not distinguishable from the prompted Llama-3.3-70B on F2* (0.520 vs 0.569; ΔF2 −0.048,
-  interval −0.168 to +0.065; not equivalence). The two fail differently: BERT finds more action items (recall 0.646 vs
-  0.554, n.s.) and captures every action item of more notes (18 vs 13 of the 42 notes with one), but raises five times the
-  false alarms (3.38 vs 0.68 per note; precision −0.344 [−0.460, −0.235]). With silver labels Llama is significantly
-  better (−0.116); with every other label set the difference stays non-significant. In practice BERT runs about 18× faster
-  (0.50 vs 9.24 s per note, §6.5) and fits on a laptop, but its false alarms would cost a reader time on every note.
-* *P3 — planting look-alikes in the training data did not help F2; the matched arm without them is better* (LoRA, the
-  model chosen by the registered dev rule: with-arm real_dev PR-AUC 0.429 vs BERT 0.420). F2 0.474 with vs 0.580 without,
-  ΔF2 −0.105 (interval −0.205 to −0.017). Look-alikes made the model more conservative: recall −0.254, precision +0.173,
-  false alarms 1.03 vs 3.28 per note; the threshold-free PR-AUC is slightly higher with them (0.455 vs 0.415, n.s.) and at
-  the synthetic-dev thresholds the sign reverses (+0.062, n.s.). The difference has the same sign in all eight F2-based
-  sensitivity analyses and is significant in three (round-0 majority labels, both threshold variants; unanimous
-  statements); the BERT arms point the same way (0.483 with vs 0.513 without, exploratory). *Evidence for why:* the
-  with-look-alikes arm lost most of its recall on new drugs (21 vs 39 of 56) and restrictions (4 vs 7 of 15) while cutting
-  false alarms of every look-alike type (history 50 → 5, in-hospital plans 109 → 44, other 26 → 11;
-  [`tables/fp_by_type.csv`](results/final/tables/fp_by_type.csv), [`tables/recall_by_subtype.csv`](results/final/tables/recall_by_subtype.csv)).
-  *Hypothesis (not tested):* our look-alikes are entity-matched — the same drug appears as history, as treatment given and
-  as an action — so the model learned to distrust a drug mention without an explicit start or after-discharge cue, while
-  real notes often state new drugs in medication lists or narrative without one (rule A1). Under a recall-weighted metric
-  the precision gained did not pay for the recall lost.
+* *P1 — no significant difference detected on F2.* LoRA-Qwen reaches F2 0.576 against 0.508 for the same Qwen untrained
+  (ΔF2 +0.069, 98.33% interval −0.015 to +0.161). Exploratory: the difference lies in precision (+0.099, interval +0.041
+  to +0.174) with no detectable change in recall (Δ −0.015, interval −0.126 to +0.104); false alarms fall from 5.20 to
+  3.10 per note, and the threshold-free ranking improves (PR-AUC 0.528 vs 0.363, +0.165 [+0.059, +0.266] at 95%). ΔF2 is
+  positive in all eight F2-based sensitivity analyses (which share notes and most labels, so they are not independent)
+  and significant in two (silver labels with re-chosen thresholds; without the A1-decided statements). Per seed, the P1
+  difference is +0.131, +0.056 and +0.034 (seeds 13, 14, 15 vs the twin). At the synthetic-dev thresholds the difference
+  disappears (ΔF2 −0.025, n.s.).
+* *P2 — no significant difference detected between the fine-tuned BERT and the prompted Llama-3.3-70B* (F2 0.520 vs
+  0.569; ΔF2 −0.048, interval −0.168 to +0.065; not equivalence). Exploratory: BERT's recall point estimate is higher
+  (0.646 vs 0.554, n.s.) and it raises about five times the false alarms (3.38 vs 0.68 per note; precision −0.344
+  [−0.460, −0.235]). With silver labels Llama is significantly better (−0.116); with every other label set the difference
+  stays non-significant. In practice BERT runs 18.7× faster (0.50 vs 9.24 s per note) with 1/17 of the memory (2.2 vs
+  38.9 GiB, §6.5), but its false alarms would cost a reader time on every note.
+* *P3 — at the registered operating points, the arm trained on a look-alike-rich set had lower F2 than the matched arm
+  without look-alikes* (LoRA, the model chosen by the registered dev rule — a near tie: with-arm real_dev PR-AUC 0.4285 vs
+  BERT 0.4204). F2 0.474 vs 0.580, ΔF2 −0.105 (interval −0.205 to −0.017). What it means, and what it does not:
+  * *Composition.* The arms are size- and prior-matched (≈ 10,880 examples, 34.4% positives), so 72% of the with-arm's
+    negatives are planted look-alikes (5,133 of 7,135) against none in the without-arm; the registered v1 LoRA has 42%
+    (5,133 of 12,268) and scores like the without-arm (F2 0.576 vs 0.580; new-drug recall 39 of 56 in both)
+    ([`reviews/agent_reports/code-train.md`](reviews/agent_reports/code-train.md) §5). The result is about a
+    look-alike-*rich* training set, not about look-alikes as such.
+  * *Operating point, not ranking.* The with-arm flagged less (recall −0.254, precision +0.173, false alarms 1.03 vs 3.28
+    per note) but ranked no worse (PR-AUC 0.455 vs 0.415, n.s.), and at the synthetic-dev thresholds the sign reverses
+    (+0.062, n.s.). On real_dev the arms were tied in-sample (0.580 vs 0.594); the with-arm's real_dev threshold (0.315)
+    equals its synthetic-dev one (0.3125), and its recall fell from 0.615 on real_dev to 0.469 on real_test.
+  * *Robustness.* The decision holds in 3 of the 8 F2-based sensitivity analyses (round-0 majority labels, both threshold
+    variants; unanimous statements), with a negative sign in all 8; with silver labels it is not significant. The BERT
+    arms agree on F2 (0.483 vs 0.513) but not on PR-AUC (0.419 vs 0.347) or at the synthetic-dev thresholds (0.472 vs
+    0.285).
+  * *Not an independent confirmation.* P3 was registered after the midterm, when an unmatched BERT ablation on these same
+    60 test notes (silver labels) had shown the same direction (ΔF2 −0.087 [−0.141, −0.036],
+    [`results/metrics/comparisons_real_test.json`](results/metrics/comparisons_real_test.json)); the final P3 replicates
+    that direction with matched arms on reused data.
+  * *Hypothesis (not tested):* at its real_dev threshold the look-alike-rich arm missed mostly new drugs (found 21 vs 39
+    of 56) and restrictions (4 vs 7 of 15) ([`tables/recall_by_subtype.csv`](results/final/tables/recall_by_subtype.csv)).
+    With most of its negatives entity-matched look-alikes — the same drug as history, as treatment given and as an
+    action — the model may have learned to distrust a drug mention without an explicit start or after-discharge cue,
+    while real notes often state new drugs in medication lists or narrative without one (rule A1).
 
-**Why the best method wins, and where every system still fails.**
+**Why the best system wins, and where every system still fails** (exploratory).
 
-* *The best system is the prompted gpt-oss-120b* (F2 0.645 [0.546, 0.730], recall 0.638, precision 0.675, 0.67 false
-  alarms per note), significantly above BERT (−0.125 [−0.208, −0.039], secondary) and not significantly above LoRA-Qwen
-  (−0.069, n.s.). A large instruction-following model reads the timing and setting of an order from the whole note; our
-  small models score one statement with its neighbours and inherit the synthetic notes' style. It also runs faster than
-  Llama-70B (2.8 vs 9.2 s per note).
-* *In-hospital plans are the main error of every system* (Figure 6.4a): LoRA-Qwen flags 94 of the 172 in-hospital plans
-  (1.57 of its 3.10 false alarms per note), BERT 93, the untrained Qwen 100, Llama-70B 32, gpt-oss-120b 29 (73% of its
-  false alarms). Training on synthetic notes roughly halved the false alarms on every other look-alike type (LoRA vs its
-  untrained twin: history 85 → 42, done in hospital 48 → 13, other 76 → 36) but not on in-hospital plans (100 → 94) — the
-  one look-alike our synthetic plan sections did not imitate (data v2 failed criterion C5 on exactly the plan sections).
-* *Restrictions are the hardest action item* (15 statements: recall LoRA 9, BERT 7, Llama-70B 4, gpt-oss 5); "avoid X",
+* *The highest F2 is the prompted gpt-oss-120b's* (0.645 [0.546, 0.730], recall 0.638, precision 0.675, 0.67 false
+  alarms per note), significantly above BERT (−0.125 [−0.208, −0.039], uncorrected secondary) and not significantly above
+  LoRA-Qwen (−0.069, n.s.); it also runs faster than Llama-70B (2.8 vs 9.2 s per note). *Hypothesis (not tested):* it
+  reads the whole numbered note, so it can see the timing and setting of an order, while our small models score one
+  statement with its neighbours and carry the style of the synthetic notes. Even gpt-oss-120b misses 47 of the 130 action
+  items — its misses outnumber its false alarms (40).
+* *In-hospital plans are the largest source of false alarms of every system* (Figure 6.4a): LoRA-Qwen 94 of its 186 false
+  alarms, BERT 93 of 203, the untrained Qwen 100 of 312, Llama-70B 32 of 41, gpt-oss-120b 29 of 40 (172 in-hospital plans
+  among the 3,336 statements). Training on synthetic notes cut the other look-alike false alarms (LoRA vs its untrained
+  twin: history 85 → 42, done in hospital 48 → 13, other 76 → 36) but not the in-hospital-plan ones (100 → 94). This is
+  consistent with, but does not single out, the synthetic timing-cue shortcut of §4.1: the untrained twin and the prompted
+  LLMs show the same pattern, and CRITICAL vs in-hospital plan is also the largest disagreement between the panel and the
+  silver labels (8 of their 19 binary disagreements) — the ambiguity of ward orders and the uncertainty of the reference
+  labels explain it equally well.
+* *Restrictions are the hardest action item* (15 statements: recall LoRA 9, BERT 7, gpt-oss 5, Llama-70B 4); "avoid X",
   "no driving" and "not a candidate for Y" read like history or advice rather than orders.
-* *Calibration does not transfer:* at the synthetic-dev threshold LoRA's recall falls from 0.708 to 0.454 (F2 0.576 →
-  0.463); real positives get much lower scores than synthetic ones, so every trained system needs a threshold set on real
-  notes.
-* *Seed variation is as large as most differences between systems* (single-seed F2 0.542–0.639 for LoRA, 0.488–0.569
-  for BERT; Figure 6.1b), which is why the registered systems are seed ensembles.
+* *Calibration:* at the synthetic-dev threshold LoRA's recall falls from 0.708 to 0.454 (F2 0.576 → 0.463); across the
+  23 trained systems the real-dev threshold changes real_test F2 by a median +0.04 (−0.005 to +0.23; largest for the LoRA
+  models and the look-alike-free arms), so the threshold matters most for the models whose scores shift most between
+  synthetic and real notes.
+* *Uncertainty the intervals leave out:* the bootstrap resamples test notes only; training seeds and the real_dev
+  thresholds (20 notes, 39 action items) are held fixed. Single-seed F2 spans about 0.1 (LoRA 0.542–0.639, BERT
+  0.488–0.569; Figure 6.1b), and in-sample real_dev F2 exceeds real_test F2 for every system except the untrained twin
+  (median +0.10).
 
 **Did the dev findings hold on real_test?** (the bullets below were written from the 20 real_dev notes before the test
 labels existed; the verdict in bold is from the registered analysis)
 
-* *Prompted 70B leads; training helps the small model.* **Partly.** On the test notes the prompted gpt-oss-120b leads,
-  not Llama-70B (whose F2 is close to LoRA-Qwen's); training helps the small model in precision and PR-AUC but not
-  significantly in F2. Dev statement: in the dev dry run the zero-shot Llama-3.3-70B had the highest F2 and gpt-oss-120b
+* *Prompted 70B leads; training helps the small model.* **Partly.** On the test notes the prompted gpt-oss-120b has the
+  highest F2, not Llama-70B (whose F2 is not significantly different from LoRA-Qwen's); training raises the small model's
+  precision and PR-AUC (exploratory) but its F2 gain is not significant (P1). Dev statement: in the dev dry run the zero-shot Llama-3.3-70B had the highest F2 and gpt-oss-120b
   the highest precision; the trained ensembles followed, with more false alarms per note, and the LoRA ensemble was clearly
   above its untrained twin in F2 and in threshold-free PR-AUC.
 * *Calibration on real notes matters.* **Held** (see above). Dev statement: at their synthetic-dev thresholds the trained
   systems lost much of their real_dev F2; part of the in-sample real-dev gain is optimism (a leave-one-note-out check
   estimates it in [`notebooks/02_baseline.ipynb`](notebooks/02_baseline.ipynb) §3.4).
-* *In-hospital plans are the main error.* **Held, for every system.** Dev statement: for the trained ensembles and both
+* *In-hospital plans are the main error.* **Held as the largest source of false alarms, for every system.** Dev statement: for the trained ensembles and both
   prompted LLMs most false alarms were in-hospital plans; the midterm error analysis on real dev (silver labels) found the
   same (131 of the 275 false alarms of the four registered systems), and LoRA training reduced misses and other false
   alarms but not these ([`results/error_analysis/error_analysis_public.md`](results/error_analysis/error_analysis_public.md)).
 * *Likely causes* (hypotheses from the dev errors and the EDA, not tested causes): real ward orders read like discharge
   orders without any timing word, while the synthetic look-alikes carried explicit timing cues the models could use as a
   shortcut (§4.1); drugs started in hospital but written inside a medication list or a story are missed (rule A1); advice
-  told as narrative, hedge or pending result is missed by the untrained twin. **The test results add evidence for the first
-  two** (in-hospital plans; the new-drug recall lost with look-alikes). Synthetic-dev examples of each, with the models'
+  told as narrative, hedge or pending result is missed by the untrained twin. **The test results are consistent with the
+  first two but do not single them out** (the untrained twin and the prompted LLMs flag in-hospital plans too; the
+  new-drug recall lost with a look-alike-rich training set is an exploratory count). Synthetic-dev examples of each, with the models'
   scores: [§6.11](#611-concrete-examples).
 * *What did not work on dev.* Neither data-v2 pilot made the plan sections realistic enough (criterion C5: the
   plan-section classifier's AUC did not fall in pilot 1 and fell by 0.012 in pilot 2, short of the required 0.02), so v2
@@ -1080,30 +1128,32 @@ labels existed; the verdict in bold is from the registered analysis)
 
 | Hypothesis or assumption | Verdict on real_test | Evidence |
 |---|---|---|
-| P1: training the small model on our synthetic notes improves F2 over the same untrained model | not supported on F2 (no significant difference detected); supported for precision and ranking | ΔF2 +0.069 [−0.015, +0.161]; Δprecision +0.099 [+0.041, +0.174]; ΔPR-AUC +0.165 [+0.059, +0.266] ([§6.2](#62-the-registered-primary-comparisons)) |
+| P1: training the small model on our synthetic notes improves F2 over the same untrained model | not supported on F2 (no significant difference detected); exploratory: higher precision and PR-AUC | ΔF2 +0.069 [−0.015, +0.161]; Δprecision +0.099 [+0.041, +0.174]; ΔPR-AUC +0.165 [+0.059, +0.266] ([§6.2](#62-the-registered-primary-comparisons)) |
 | P2: a small trained model beats a prompted 70B LLM | not supported (no significant difference detected; not equivalence) | ΔF2 −0.048 [−0.168, +0.065]; 3.38 vs 0.68 false alarms per note ([§6.2](#62-the-registered-primary-comparisons)) |
-| P3: look-alikes in the training data improve F2 | contradicted: the arm without look-alikes is better | ΔF2 −0.105 [−0.205, −0.017]; recall −0.254, precision +0.173 ([§6.2](#62-the-registered-primary-comparisons)) |
-| Synthetic-dev thresholds transfer to real notes | not supported | LoRA recall 0.708 (real-dev threshold) vs 0.454 (synthetic-dev threshold) ([§6.1](#61-every-system-on-the-evaluation-split)) |
+| P3: look-alikes in the training data improve F2 | not supported at the registered operating point: the look-alike-rich arm (72% of negatives) had lower F2; ranking and synthetic-dev thresholds point the other way (n.s.); replicates a midterm direction on the same notes | ΔF2 −0.105 [−0.205, −0.017]; recall −0.254, precision +0.173; ΔPR-AUC +0.041 (n.s.) ([§6.2](#62-the-registered-primary-comparisons), [§6.9](#69-interpretation-and-error-analysis)) |
+| Synthetic-dev thresholds transfer to real notes | partly: little F2 lost for most BERT systems, much for the LoRA models | median F2 change +0.04 (−0.005 to +0.23); LoRA recall 0.708 (real-dev threshold) vs 0.454 (synthetic-dev threshold) ([§6.1](#61-every-system-on-the-evaluation-split)) |
 | Data v2 makes the plan sections realistic (C5) | rejected before any model used it (D43) | C5 drop 0.012 < 0.02 ([§4.5](#45-synthetic-data-v2-tested-and-rejected)) |
 | Targeted tuning (T1/T2) improves the final variant | not supported | BERT-T1 (chosen on dev) vs v1: −0.013 [−0.056, +0.027]; LoRA kept v1 ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
 | S: adding the 20 real dev notes to training helps (exploratory) | not supported | BERT +0.025 [−0.019, +0.079]; LoRA −0.002 [−0.066, +0.059] ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
-| D: training on Llama's labels of 113 unlabelled real notes helps (exploratory) | not supported; worse for LoRA | BERT +0.032 [−0.012, +0.076]; LoRA −0.079 [−0.165, −0.000] ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
+| D: training on Llama's labels of 113 unlabelled real notes helps (exploratory) | not supported; LoRA-D borderline worse (interval touches 0) | BERT +0.032 [−0.012, +0.076]; LoRA −0.079 [−0.165, −0.000] ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
 | Two real worked examples help the prompted Llama (exploratory) | not supported | −0.034 [−0.122, +0.055]; false alarms 0.68 → 3.03 per note ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
-| The AI panel gives usable reference labels | supported within its limits (no human gold) | recall 0.990 on synthetic notes with known labels; test κ 0.960, every dispute settled by consensus; κ 0.920 vs silver ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)) |
+| The AI panel gives usable reference labels | plausible, not independently validated (no human gold; no acceptance threshold registered; one base model) | recall 0.990, precision 0.915 (six-way κ 0.849) on synthetic notes with known labels; test κ 0.960 and consensus on every dispute measure self-consistency, not accuracy; every registered decision changes under the silver labels ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel), [§6.2](#62-the-registered-primary-comparisons)) |
 
 **Conclusion and specific future work.**
 
 *Answer to the research question.* Training on synthetic consultation notes with look-alike statements did **not**
 identify the action items of real consultation notes better than an off-the-shelf prompted LLM: on the registered F2
-metric no trained model beat a prompted LLM (the prompted gpt-oss-120b was best, F2 0.645), the fine-tuned BERT was not
-distinguishable from the prompted Llama-70B (P2), and the look-alikes themselves cost more recall than they saved in false
-alarms (P3). The strongest positive results are that training made the small model significantly more precise and a much
-better ranker (P1: precision +0.099, PR-AUC +0.165), bringing a 1.5B model running on a laptop GPU to an F2 close to the
-prompted Llama-70B (0.576 vs 0.569, not significant) at less than half its latency, and that a validated five-judge AI
-panel can label thousands of real statements with near-perfect agreement and an auditable deliberation trail. The
-strongest negative result is the in-hospital-plan look-alike: every system confuses ward orders with discharge orders, and
-synthetic notes did not teach the models otherwise. These conclusions rest on AI-made labels, 60 notes and the second use
-of those notes ([§10](#10-limitations)).
+metric no model trained on our synthetic notes was significantly better than a prompted LLM (the prompted gpt-oss-120b
+had the highest F2, 0.645), the fine-tuned BERT was not distinguishable from the prompted Llama-70B (P2), and a
+look-alike-rich training set lowered F2 at the operating point chosen on real_dev (P3) — a replication, on the reused
+test notes, of a direction first seen at the midterm. Exploratory, not registered decisions: training raised the small
+model's precision and ranking (P1: precision +0.099, PR-AUC +0.165), and the fine-tuned BERT runs 18.7× faster than
+Llama-70B with an F2 not significantly different. The method contributions stand independently of these results: a
+generator that fixes every label before an LLM writes the note, a five-judge AI panel whose votes and deliberations are
+public and auditable, and a registered, frozen, single-read test analysis with every exception disclosed. The clearest
+negative finding is the in-hospital-plan look-alike: every system, prompted or trained, confuses ward orders with
+discharge orders. These conclusions rest on AI-made labels (every registered decision changes under the silver labels),
+60 notes and the second use of those notes ([§10](#10-limitations)).
 
 *What we would do differently.* (1) Make the synthetic plan sections and medication lists look like real dictation —
 first-person ward orders without timing words, new drugs inside lists — the two places where our notes and real notes
@@ -1122,7 +1172,7 @@ confirmatory re-test without test-set reuse. (4) Re-run Stage 2 on real discharg
 Six cycles of evidence → change → re-measurement (the six of slide 9 of the final talk), each recorded in the decisions log
 and, from the final milestone on, registered before its data existed:
 
-1. **Labels:** silver → a validated five-judge AI panel (D37).
+1. **Labels:** silver → a five-judge AI panel checked on synthetic notes (D37).
 2. **Training data:** v1 → v2, judged by six pre-registered criteria; two pilots, rejected (D42, D43).
 3. **Tuning:** a pre-declared grid aimed at the main error; the final variant chosen on real_dev (amendment 2).
 4. **Scoring bug:** batch-dependent bf16 LoRA scores → float32 re-scoring (registered bug fix 1).
@@ -1131,8 +1181,8 @@ and, from the final milestone on, registered before its data existed:
 
 **1. Labels: silver → AI panel.** *Evidence:* the midterm's silver labels came from two runs of one LLM plus an LLM
 adjudicator (κ 0.96, a self-consistency measure), and about 4,150 human labels were not feasible. *Change:* a five-judge
-panel with distinct clinical roles, blind first round and deliberation (D37), validated on 30 synthetic notes with known
-labels before any real note ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)). *Re-measurement:* on
+panel with distinct clinical roles, blind first round and deliberation (D37), checked on 30 synthetic notes with known
+labels before any real note (no acceptance threshold was registered) ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)). *Re-measurement:* on
 real_dev the panel finds every silver `CRITICAL` statement and adds three; deliberation overturned the silver label in the
 showcase case (panel block, §4.4).
 
@@ -1517,18 +1567,35 @@ analyses and documentation were produced with AI agents under the team's directi
 
 ## 10. Limitations
 
-* **Reference labels are AI-made.** Five judges of one base model: correlated errors, no human ground truth for the real
-  notes; panel–silver agreement is partly an upper bound (same model family) ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).
+* **Reference labels are AI-made, and the decisions depend on them.** Five judges of one base model: correlated errors, no
+  human ground truth for the real notes; the synthetic check had no registered acceptance threshold and its construction
+  labels come from a knowledge base drafted with the same model family; agreement (κ, consensus) measures
+  self-consistency, not accuracy; panel–silver agreement is partly an upper bound (same family). Every registered decision
+  changes under the silver labels (P1 A better, P2 B better, P3 not significant; [§6.2](#62-the-registered-primary-comparisons)),
+  so the reference standard matters as much as the effects. The registered optional open-weight panel check
+  (Mistral-Small-3.2-24B on real_dev, amendment 2) was not run. The judges were instructed to open only their prompt and
+  packet; this was not technically enforced or audited. The judges ran on a cloud LLM (Claude via GitHub Copilot) over
+  the MTSamples text; every evaluated model ran locally
+  ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).
 * **Small real evaluation set.** 60 test notes and few action items per note give wide intervals; "no significant
   difference detected" is not equivalence.
 * **Test notes reused.** The final analysis is the second, disclosed use of the 60 test notes, and the labelling
   conventions were informed by all 80 notes (D22); results are confirmatory only for the three registered primaries.
-* **Limited target-domain calibration.** The main operating points use thresholds fitted on 20 real_dev notes, which are
-  in-sample on real_dev and may not transfer; the synthetic-dev thresholds are reported next to them.
+  P3 was registered after the midterm had shown the same direction on these notes (an unmatched BERT ablation, silver
+  labels, ΔF2 −0.087): the final P3 is a replication on reused data, not an independent confirmation
+  ([§6.8](#68-midterm-results-silver-labels)).
+* **Limited target-domain calibration, and uncertainty outside the intervals.** The main operating points use thresholds
+  fitted on 20 real_dev notes (39 action items), which are in-sample on real_dev and may not transfer (real_dev F2 exceeds
+  real_test F2 for every system except the untrained twin, median +0.10); the synthetic-dev thresholds are reported next
+  to them. The bootstrap intervals hold the seeds and these thresholds fixed; single-seed F2 varies by about 0.1.
 * **Synthetic-to-real gap.** The synthetic notes are easy to tell from real ones (§4.1); their quality checks are LLM-based
   and partly made by the model family that wrote the knowledge base; a few percent of notes carry generation noise.
 * **MTSamples is not a hospital sample.** Curated, transcribed sample notes; some specialties are nearly absent; the
-  annotated set is all that exists (no fresh holdout).
+  annotated set is all that exists (no fresh holdout). MTSamples is public web text, so the prompted LLMs and the AI judges
+  may have seen these notes in pretraining.
+* **F2 at low prevalence.** With about 4% action items, F2 separates systems poorly: at the midterm a rule flagging every
+  plan-section statement reached F2 0.517 on these notes (silver labels), about the level of the trained BERT; false alarms
+  per note carry much of the practical difference ([§6.1](#61-every-system-on-the-evaluation-split)).
 * **CRITICAL is a protocol definition**, not a clinical severity rating; the system is a research prototype, not for
   clinical use.
 * **Stage 2 is synthetic only**: LLM-written letters with labels by construction, filtered by a lexical check.

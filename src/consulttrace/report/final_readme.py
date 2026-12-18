@@ -548,7 +548,8 @@ def block_at_a_glance(S: Sources) -> str:
         t = (f"- {tag}★ Highest F2 on {n_notes} {an.split} notes: {who} {fx(best)} (recall {f3(m.get('recall'))}, "
              f"precision {f3(m.get('precision'))}, {f2_(m.get('fp_per_note'))} false alarms per note).")
         if ours and ours != best:
-            t += f" Best model trained on our synthetic notes: {an.short(ours)} {fx(ours)}."
+            t += (f" Our main trained system (highest F2 among the headline systems trained on our synthetic notes; "
+                  f"a 'best' picked on the test notes is optimistic): {an.short(ours)} {fx(ours)}.")
         if base != best and an.available(base):
             t += f" Baseline {an.short(base)}: {fx(base)}."
         lines.append(t)
@@ -577,8 +578,8 @@ def block_at_a_glance(S: Sources) -> str:
         t0 = tops[shown[0]]
         n_t0 = (an.op(shown[0])["fp_by_type"].get(t0) or {}).get("n")
         if len(set(tops.values())) == 1:
-            lines.append(f"- {tag}Most false alarms are **{TYPE_NAME[t0]}s** ({t0}; {num(n_t0)} of the {num(n_st)} "
-                         f"statements): {', '.join(parts)} false alarms.")
+            lines.append(f"- {tag}The largest source of false alarms is **{TYPE_NAME[t0]}s** ({t0}; {num(n_t0)} of the "
+                         f"{num(n_st)} statements): {', '.join(parts)} false alarms.")
         else:
             lines.append(f"- {tag}Largest false-alarm type per system: {', '.join(parts)} false alarms.")
     return "\n".join(lines)
