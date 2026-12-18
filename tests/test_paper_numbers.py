@@ -215,3 +215,26 @@ def test_abstract_length_expands_the_generated_numbers():
     numbers_tex = "\\newcommand{\\BestFtwo}{0.645}\n"
     assert PN.abstract_text(paper, numbers_tex) == "The highest F2 (0.645) had 72% of the—cases."
     assert len(PN.abstract_text(PAPER.read_text(), PN.build(PN.Inputs(fa=None)))) <= PN.ARXIV_ABSTRACT_LIMIT
+
+
+def test_open_weight_disagreements_and_matched_flags_come_from_the_json(repo):
+    labels = ["CRITICAL", "HISTORY", "RULED_OUT", "DONE_INPATIENT", "INPATIENT_PLAN", "OTHER"]
+    matrix = [[26, 4, 0, 2, 7, 0], [0, 232, 0, 0, 1, 3], [0, 3, 2, 1, 1, 5],      # rows: Claude panel; columns: open weight
+              [0, 21, 0, 13, 6, 13], [11, 0, 0, 0, 64, 4], [0, 250, 2, 10, 8, 567]]
+    repo.files["results/final/panel_open_weight_check.json"] = json.dumps({"vs_claude_final": {
+        "n": 1256, "confusion": {"labels": labels, "matrix": matrix},
+        "critical": {"reference_critical": 39, "panel_critical": 37, "tp": 26},
+        "bootstrap_95": {"kappa_binary": {"lo": 0.4014, "hi": 0.8204}}}}).encode()
+    side = {"tp": 1, "fp": 2, "fp_by_type": {}, "found_by_subtype": {"MED_START": "1 of 19"}}
+    repo.files["results/final/posthoc_dev_checks.json"] = json.dumps({"pairs": [{
+        "a": "lora", "b": "lora_twin", "flags_at_real_dev_threshold": {"lora": 91, "lora_twin": 138},
+        "matched": [{"k": 138, "a": side, "b": {**side, "tp": 26}},                     # not in the order of the flags
+                    {"k": 91, "a": {**side, "fp_by_type": {"INPATIENT_PLAN": 40}}, "b": side}]}]}).encode()
+    assert run() == 0
+    text = numbers(repo)
+    assert (macro(text, "OwBinDisagree"), macro(text, "OwBinDisagreeCritPlan"), macro(text, "OwOtherToHistory")) == \
+        ("24", "18", "250")                                                  # 13 + 11 disagreements; 7 + 11 on the plan boundary
+    assert macro(text, "OwKappaBinCI") == "[0.401, 0.820]" and macro(text, "OwFleissBin") == "---"
+    assert (macro(text, "PhPoneKa"), macro(text, "PhPoneKb")) == ("91", "138")
+    assert macro(text, "PhPoneKaAFPInpatientPlan") == "40" and macro(text, "PhPoneKbBFound") == "26"
+    assert macro(text, "PhPthreeKa") == "---"                                 # pair missing: defined, not invented

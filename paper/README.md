@@ -2,7 +2,8 @@
 
 `ConsultTrace_paper.pdf` is the project's written report: an arXiv-style paper (abstract; introduction, related work, task,
 data, systems and design, results, discussion, limitations, ethics and AI use, conclusion in 10 pages; references;
-appendices with the data, training, AI-panel, registration, sensitivity, secondary, error, latency and Stage-2 details) by
+appendices with the data, training, AI-panel (with the open-weight check), registration, sensitivity, secondary, post-hoc
+real_dev, error, latency and Stage-2 details) by
 Danit Shifman Abukasis and David Levin. It is the concise, argued version of the repository [README](../README.md) and
 agrees with it in every number: both are generated from the same result files with the same formatting helpers.
 
@@ -35,16 +36,19 @@ A missing figure is drawn as a grey placeholder box instead of failing the build
 such as `\MainRowsPrompted`. It formats every value with the helpers of the README's generated blocks
 (`consulttrace.report.final_readme`); it recomputes no metric, and its only arithmetic is on reported values (a recall
 from its counts, false alarms per note, speed-ups from the latency table, counts over the sensitivity analyses, the
-half-widths of the primary intervals, and the median gain of the real_dev over the synthetic-dev threshold over the scored
-systems of `tables/systems.csv`). Results are read from
+half-widths of the primary intervals, the median gain of the real_dev over the synthetic-dev threshold over the scored
+systems of `tables/systems.csv`, the in-sample real_dev minus real_test F2 gap over the distinct systems, and counts read
+off confusion matrices: the deliberated statements and the open-weight disagreements). Results are read from
 
 1. `--source PATH`, if given; else
 2. `results/final/final_analysis.json`, the registered final analysis on the 60 real_test notes, when it exists; else
 3. `results/final/dev_dry_run/final_analysis.json`, its dry run on the 20 real_dev notes (same schema, in-sample).
 
 The other inputs are the public, text-free summaries the README cites (data and panel statistics, the deliberation
-showcase, the data-v2 acceptance files, latency, Stage 2, the silver-label scores of the earlier analysis, ...). The
-AI-panel statistics of the real_test notes are read only for a final-mode analysis. The header of `numbers.tex` lists the
+showcase, the data-v2 acceptance files, latency, Stage 2, the silver-label scores of the earlier analysis, the post-hoc
+real_dev checks `results/final/posthoc_dev_checks.json` and the open-weight panel check
+`results/final/panel_open_weight_check.json`, ...). The AI-panel statistics of the real_test notes are read only for a
+final-mode analysis. The header of `numbers.tex` lists the
 SHA-256 of every input, so
 
 ```bash

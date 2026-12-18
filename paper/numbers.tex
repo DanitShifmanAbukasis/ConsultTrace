@@ -45,6 +45,8 @@
 %   3028ccf0dc2fbae7  results/final/examples/syn_example.json
 %   d8ddb82bb1010a91  results/final/final_analysis.json
 %   b3f4d5923ffc5b9d  results/final/latency.json
+%   c4026ee5920b6a8c  results/final/panel_open_weight_check.json
+%   a9c97471fee390db  results/final/posthoc_dev_checks.json
 %   2ecd2367f2120a5e  results/final/showcase/panel_deliberation_showcase.json
 %   6435ab80bd906628  results/final/tables/systems.csv
 %   0558f51090f0547e  results/metrics/comparisons_real_test.json
@@ -217,6 +219,10 @@
 \newcommand{\PanelDelibRzeroSixSyn}{46.7\%}
 \newcommand{\PanelDelibRzeroBinSyn}{100\%}
 \newcommand{\PanelDelibNSyn}{15}
+\newcommand{\PanelDelibFinalSixRightSyn}{6}
+\newcommand{\PanelDelibFinalBinRightSyn}{15}
+\newcommand{\PanelDelibRzeroSixRightSyn}{7}
+\newcommand{\PanelDelibRzeroBinRightSyn}{15}
 \newcommand{\PanelNotesDev}{20}
 \newcommand{\PanelStatementsDev}{1,256}
 \newcommand{\PanelKappaDev}{0.979}
@@ -244,6 +250,10 @@
 \newcommand{\PanelDelibRzeroSixDev}{48.1\%}
 \newcommand{\PanelDelibRzeroBinDev}{96.3\%}
 \newcommand{\PanelDelibNDev}{27}
+\newcommand{\PanelDelibFinalSixRightDev}{13}
+\newcommand{\PanelDelibFinalBinRightDev}{24}
+\newcommand{\PanelDelibRzeroSixRightDev}{13}
+\newcommand{\PanelDelibRzeroBinRightDev}{26}
 \newcommand{\PanelNotesTest}{60}
 \newcommand{\PanelStatementsTest}{3,336}
 \newcommand{\PanelKappaTest}{0.960}
@@ -271,6 +281,10 @@
 \newcommand{\PanelDelibRzeroSixTest}{69.8\%}
 \newcommand{\PanelDelibRzeroBinTest}{93\%}
 \newcommand{\PanelDelibNTest}{149}
+\newcommand{\PanelDelibFinalSixRightTest}{104}
+\newcommand{\PanelDelibFinalBinRightTest}{138}
+\newcommand{\PanelDelibRzeroSixRightTest}{104}
+\newcommand{\PanelDelibRzeroBinRightTest}{139}
 \newcommand{\DevPanelCritical}{39}
 \newcommand{\DevPanelInpatientPlan}{79}
 \newcommand{\DevPanelHistory}{236}
@@ -401,6 +415,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraFP}{186}
 \newcommand{\LoraTP}{92}
 \newcommand{\LoraFN}{38}
+\newcommand{\LoraFlags}{278}
 \newcommand{\LoraNCritical}{130}
 \newcommand{\LoraMisses}{38 of 130}
 \newcommand{\LoraCapture}{19 of 42}
@@ -450,6 +465,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\TwinFP}{312}
 \newcommand{\TwinTP}{94}
 \newcommand{\TwinFN}{36}
+\newcommand{\TwinFlags}{406}
 \newcommand{\TwinNCritical}{130}
 \newcommand{\TwinMisses}{36 of 130}
 \newcommand{\TwinCapture}{20 of 42}
@@ -499,6 +515,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertFP}{203}
 \newcommand{\BertTP}{84}
 \newcommand{\BertFN}{46}
+\newcommand{\BertFlags}{287}
 \newcommand{\BertNCritical}{130}
 \newcommand{\BertMisses}{46 of 130}
 \newcommand{\BertCapture}{18 of 42}
@@ -548,6 +565,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LlamaFP}{41}
 \newcommand{\LlamaTP}{72}
 \newcommand{\LlamaFN}{58}
+\newcommand{\LlamaFlags}{113}
 \newcommand{\LlamaNCritical}{130}
 \newcommand{\LlamaMisses}{58 of 130}
 \newcommand{\LlamaCapture}{13 of 42}
@@ -597,6 +615,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\GptossFP}{40}
 \newcommand{\GptossTP}{83}
 \newcommand{\GptossFN}{47}
+\newcommand{\GptossFlags}{123}
 \newcommand{\GptossNCritical}{130}
 \newcommand{\GptossMisses}{47 of 130}
 \newcommand{\GptossCapture}{14 of 42}
@@ -633,7 +652,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\GptossThresholdSyn}{---}
 \newcommand{\GptossMissPct}{36\%}
 \newcommand{\LlamaShotName}{Llama-3.3-70B, 2-shot}
-\newcommand{\LlamaShotShort}{Llama-70B 2-shot}
+\newcommand{\LlamaShotShort}{Llama-70B, 2 real examples}
 \newcommand{\LlamaShotFtwo}{0.534}
 \newcommand{\LlamaShotFtwoCI}{[0.433, 0.627]}
 \newcommand{\LlamaShotRecall}{0.646}
@@ -646,6 +665,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LlamaShotFP}{182}
 \newcommand{\LlamaShotTP}{84}
 \newcommand{\LlamaShotFN}{46}
+\newcommand{\LlamaShotFlags}{266}
 \newcommand{\LlamaShotNCritical}{130}
 \newcommand{\LlamaShotMisses}{46 of 130}
 \newcommand{\LlamaShotCapture}{18 of 42}
@@ -681,8 +701,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LlamaShotThreshold}{---}
 \newcommand{\LlamaShotThresholdSyn}{---}
 \newcommand{\LlamaShotMissPct}{35\%}
-\newcommand{\LoraFinalName}{LoRA-Qwen, final variant (= v1)}
-\newcommand{\LoraFinalShort}{final LoRA (= v1)}
+\newcommand{\LoraFinalName}{LoRA-Qwen, final variant (v1)}
+\newcommand{\LoraFinalShort}{final LoRA (v1)}
 \newcommand{\LoraFinalFtwo}{0.576}
 \newcommand{\LoraFinalFtwoCI}{[0.480, 0.662]}
 \newcommand{\LoraFinalRecall}{0.708}
@@ -695,6 +715,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraFinalFP}{186}
 \newcommand{\LoraFinalTP}{92}
 \newcommand{\LoraFinalFN}{38}
+\newcommand{\LoraFinalFlags}{278}
 \newcommand{\LoraFinalNCritical}{130}
 \newcommand{\LoraFinalMisses}{38 of 130}
 \newcommand{\LoraFinalCapture}{19 of 42}
@@ -730,8 +751,8 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraFinalThreshold}{0.05891}
 \newcommand{\LoraFinalThresholdSyn}{0.3778}
 \newcommand{\LoraFinalMissPct}{29\%}
-\newcommand{\BertFinalName}{BERT, final variant (= T1)}
-\newcommand{\BertFinalShort}{final BERT (= T1)}
+\newcommand{\BertFinalName}{BERT, final variant (label smoothing)}
+\newcommand{\BertFinalShort}{final BERT (label smoothing)}
 \newcommand{\BertFinalFtwo}{0.508}
 \newcommand{\BertFinalFtwoCI}{[0.397, 0.605]}
 \newcommand{\BertFinalRecall}{0.600}
@@ -744,6 +765,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertFinalFP}{170}
 \newcommand{\BertFinalTP}{78}
 \newcommand{\BertFinalFN}{52}
+\newcommand{\BertFinalFlags}{248}
 \newcommand{\BertFinalNCritical}{130}
 \newcommand{\BertFinalMisses}{52 of 130}
 \newcommand{\BertFinalCapture}{17 of 42}
@@ -780,7 +802,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertFinalThresholdSyn}{0.3666}
 \newcommand{\BertFinalMissPct}{40\%}
 \newcommand{\LoraToneName}{LoRA-T1 (2 epochs)}
-\newcommand{\LoraToneShort}{LoRA-T1}
+\newcommand{\LoraToneShort}{LoRA, two epochs}
 \newcommand{\LoraToneFtwo}{0.511}
 \newcommand{\LoraToneFtwoCI}{[0.390, 0.614]}
 \newcommand{\LoraToneRecall}{0.523}
@@ -793,6 +815,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraToneFP}{78}
 \newcommand{\LoraToneTP}{68}
 \newcommand{\LoraToneFN}{62}
+\newcommand{\LoraToneFlags}{146}
 \newcommand{\LoraToneNCritical}{130}
 \newcommand{\LoraToneMisses}{62 of 130}
 \newcommand{\LoraToneCapture}{11 of 42}
@@ -829,7 +852,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraToneThresholdSyn}{0.5132}
 \newcommand{\LoraToneMissPct}{48\%}
 \newcommand{\LoraTtwoName}{LoRA-T2 (oversampled in-hospital look-alikes)}
-\newcommand{\LoraTtwoShort}{LoRA-T2}
+\newcommand{\LoraTtwoShort}{LoRA, 3$\times$ in-hospital look-alikes}
 \newcommand{\LoraTtwoFtwo}{0.576}
 \newcommand{\LoraTtwoFtwoCI}{[0.480, 0.665]}
 \newcommand{\LoraTtwoRecall}{0.769}
@@ -842,6 +865,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraTtwoFP}{248}
 \newcommand{\LoraTtwoTP}{100}
 \newcommand{\LoraTtwoFN}{30}
+\newcommand{\LoraTtwoFlags}{348}
 \newcommand{\LoraTtwoNCritical}{130}
 \newcommand{\LoraTtwoMisses}{30 of 130}
 \newcommand{\LoraTtwoCapture}{26 of 42}
@@ -891,6 +915,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraVtwoFP}{---}
 \newcommand{\LoraVtwoTP}{---}
 \newcommand{\LoraVtwoFN}{---}
+\newcommand{\LoraVtwoFlags}{---}
 \newcommand{\LoraVtwoNCritical}{---}
 \newcommand{\LoraVtwoMisses}{---}
 \newcommand{\LoraVtwoCapture}{---}
@@ -927,7 +952,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraVtwoThresholdSyn}{---}
 \newcommand{\LoraVtwoMissPct}{---}
 \newcommand{\BertToneName}{BERT-T1 (label smoothing)}
-\newcommand{\BertToneShort}{BERT-T1}
+\newcommand{\BertToneShort}{BERT, label smoothing}
 \newcommand{\BertToneFtwo}{0.508}
 \newcommand{\BertToneFtwoCI}{[0.397, 0.605]}
 \newcommand{\BertToneRecall}{0.600}
@@ -940,6 +965,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertToneFP}{170}
 \newcommand{\BertToneTP}{78}
 \newcommand{\BertToneFN}{52}
+\newcommand{\BertToneFlags}{248}
 \newcommand{\BertToneNCritical}{130}
 \newcommand{\BertToneMisses}{52 of 130}
 \newcommand{\BertToneCapture}{17 of 42}
@@ -976,7 +1002,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertToneThresholdSyn}{0.3666}
 \newcommand{\BertToneMissPct}{40\%}
 \newcommand{\BertTtwoName}{BERT-T2 (weighted in-hospital look-alikes)}
-\newcommand{\BertTtwoShort}{BERT-T2}
+\newcommand{\BertTtwoShort}{BERT, weighted in-hospital look-alikes}
 \newcommand{\BertTtwoFtwo}{0.503}
 \newcommand{\BertTtwoFtwoCI}{[0.396, 0.600]}
 \newcommand{\BertTtwoRecall}{0.562}
@@ -989,6 +1015,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertTtwoFP}{133}
 \newcommand{\BertTtwoTP}{73}
 \newcommand{\BertTtwoFN}{57}
+\newcommand{\BertTtwoFlags}{206}
 \newcommand{\BertTtwoNCritical}{130}
 \newcommand{\BertTtwoMisses}{57 of 130}
 \newcommand{\BertTtwoCapture}{13 of 42}
@@ -1038,6 +1065,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertVtwoFP}{---}
 \newcommand{\BertVtwoTP}{---}
 \newcommand{\BertVtwoFN}{---}
+\newcommand{\BertVtwoFlags}{---}
 \newcommand{\BertVtwoNCritical}{---}
 \newcommand{\BertVtwoMisses}{---}
 \newcommand{\BertVtwoCapture}{---}
@@ -1087,6 +1115,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSFP}{120}
 \newcommand{\LoraSTP}{83}
 \newcommand{\LoraSFN}{47}
+\newcommand{\LoraSFlags}{203}
 \newcommand{\LoraSNCritical}{130}
 \newcommand{\LoraSMisses}{47 of 130}
 \newcommand{\LoraSCapture}{16 of 42}
@@ -1136,6 +1165,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSFP}{231}
 \newcommand{\BertSTP}{92}
 \newcommand{\BertSFN}{38}
+\newcommand{\BertSFlags}{323}
 \newcommand{\BertSNCritical}{130}
 \newcommand{\BertSMisses}{38 of 130}
 \newcommand{\BertSCapture}{22 of 42}
@@ -1172,7 +1202,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSThresholdSyn}{0.01159}
 \newcommand{\BertSMissPct}{29\%}
 \newcommand{\BertDName}{BERT-D (+ Llama-labelled pool)}
-\newcommand{\BertDShort}{BERT-D}
+\newcommand{\BertDShort}{BERT + Llama-labelled consults}
 \newcommand{\BertDFtwo}{0.552}
 \newcommand{\BertDFtwoCI}{[0.451, 0.639]}
 \newcommand{\BertDRecall}{0.669}
@@ -1185,6 +1215,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertDFP}{181}
 \newcommand{\BertDTP}{87}
 \newcommand{\BertDFN}{43}
+\newcommand{\BertDFlags}{268}
 \newcommand{\BertDNCritical}{130}
 \newcommand{\BertDMisses}{43 of 130}
 \newcommand{\BertDCapture}{20 of 42}
@@ -1221,7 +1252,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertDThresholdSyn}{0.002722}
 \newcommand{\BertDMissPct}{33\%}
 \newcommand{\LoraDName}{LoRA-D (+ Llama-labelled pool)}
-\newcommand{\LoraDShort}{LoRA-D}
+\newcommand{\LoraDShort}{LoRA + Llama-labelled consults}
 \newcommand{\LoraDFtwo}{0.497}
 \newcommand{\LoraDFtwoCI}{[0.370, 0.607]}
 \newcommand{\LoraDRecall}{0.500}
@@ -1234,6 +1265,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraDFP}{69}
 \newcommand{\LoraDTP}{65}
 \newcommand{\LoraDFN}{65}
+\newcommand{\LoraDFlags}{134}
 \newcommand{\LoraDNCritical}{130}
 \newcommand{\LoraDMisses}{65 of 130}
 \newcommand{\LoraDCapture}{10 of 42}
@@ -1283,6 +1315,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraWithFP}{62}
 \newcommand{\LoraWithTP}{61}
 \newcommand{\LoraWithFN}{69}
+\newcommand{\LoraWithFlags}{123}
 \newcommand{\LoraWithNCritical}{130}
 \newcommand{\LoraWithMisses}{69 of 130}
 \newcommand{\LoraWithCapture}{7 of 42}
@@ -1332,6 +1365,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraWithoutFP}{197}
 \newcommand{\LoraWithoutTP}{94}
 \newcommand{\LoraWithoutFN}{36}
+\newcommand{\LoraWithoutFlags}{291}
 \newcommand{\LoraWithoutNCritical}{130}
 \newcommand{\LoraWithoutMisses}{36 of 130}
 \newcommand{\LoraWithoutCapture}{25 of 42}
@@ -1381,6 +1415,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertWithFP}{126}
 \newcommand{\BertWithTP}{69}
 \newcommand{\BertWithFN}{61}
+\newcommand{\BertWithFlags}{195}
 \newcommand{\BertWithNCritical}{130}
 \newcommand{\BertWithMisses}{61 of 130}
 \newcommand{\BertWithCapture}{11 of 42}
@@ -1430,6 +1465,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertWithoutFP}{223}
 \newcommand{\BertWithoutTP}{85}
 \newcommand{\BertWithoutFN}{45}
+\newcommand{\BertWithoutFlags}{308}
 \newcommand{\BertWithoutNCritical}{130}
 \newcommand{\BertWithoutMisses}{45 of 130}
 \newcommand{\BertWithoutCapture}{17 of 42}
@@ -1479,6 +1515,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraRzeroFP}{186}
 \newcommand{\LoraRzeroTP}{92}
 \newcommand{\LoraRzeroFN}{38}
+\newcommand{\LoraRzeroFlags}{278}
 \newcommand{\LoraRzeroNCritical}{130}
 \newcommand{\LoraRzeroMisses}{38 of 130}
 \newcommand{\LoraRzeroCapture}{19 of 42}
@@ -1528,6 +1565,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraRoneFP}{---}
 \newcommand{\LoraRoneTP}{---}
 \newcommand{\LoraRoneFN}{---}
+\newcommand{\LoraRoneFlags}{---}
 \newcommand{\LoraRoneNCritical}{---}
 \newcommand{\LoraRoneMisses}{---}
 \newcommand{\LoraRoneCapture}{---}
@@ -1577,6 +1615,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraRtwoFP}{---}
 \newcommand{\LoraRtwoTP}{---}
 \newcommand{\LoraRtwoFN}{---}
+\newcommand{\LoraRtwoFlags}{---}
 \newcommand{\LoraRtwoNCritical}{---}
 \newcommand{\LoraRtwoMisses}{---}
 \newcommand{\LoraRtwoCapture}{---}
@@ -1626,6 +1665,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertRzeroFP}{203}
 \newcommand{\BertRzeroTP}{84}
 \newcommand{\BertRzeroFN}{46}
+\newcommand{\BertRzeroFlags}{287}
 \newcommand{\BertRzeroNCritical}{130}
 \newcommand{\BertRzeroMisses}{46 of 130}
 \newcommand{\BertRzeroCapture}{18 of 42}
@@ -1675,6 +1715,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertRoneFP}{117}
 \newcommand{\BertRoneTP}{74}
 \newcommand{\BertRoneFN}{56}
+\newcommand{\BertRoneFlags}{191}
 \newcommand{\BertRoneNCritical}{130}
 \newcommand{\BertRoneMisses}{56 of 130}
 \newcommand{\BertRoneCapture}{16 of 42}
@@ -1724,6 +1765,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertRtwoFP}{154}
 \newcommand{\BertRtwoTP}{77}
 \newcommand{\BertRtwoFN}{53}
+\newcommand{\BertRtwoFlags}{231}
 \newcommand{\BertRtwoNCritical}{130}
 \newcommand{\BertRtwoMisses}{53 of 130}
 \newcommand{\BertRtwoCapture}{16 of 42}
@@ -1773,6 +1815,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSeedThirteenFP}{248}
 \newcommand{\BertSeedThirteenTP}{83}
 \newcommand{\BertSeedThirteenFN}{47}
+\newcommand{\BertSeedThirteenFlags}{331}
 \newcommand{\BertSeedThirteenNCritical}{130}
 \newcommand{\BertSeedThirteenMisses}{47 of 130}
 \newcommand{\BertSeedThirteenCapture}{18 of 42}
@@ -1822,6 +1865,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSeedFourteenFP}{201}
 \newcommand{\BertSeedFourteenTP}{80}
 \newcommand{\BertSeedFourteenFN}{50}
+\newcommand{\BertSeedFourteenFlags}{281}
 \newcommand{\BertSeedFourteenNCritical}{130}
 \newcommand{\BertSeedFourteenMisses}{50 of 130}
 \newcommand{\BertSeedFourteenCapture}{15 of 42}
@@ -1871,6 +1915,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\BertSeedFifteenFP}{181}
 \newcommand{\BertSeedFifteenTP}{90}
 \newcommand{\BertSeedFifteenFN}{40}
+\newcommand{\BertSeedFifteenFlags}{271}
 \newcommand{\BertSeedFifteenNCritical}{130}
 \newcommand{\BertSeedFifteenMisses}{40 of 130}
 \newcommand{\BertSeedFifteenCapture}{19 of 42}
@@ -1920,6 +1965,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSeedThirteenFP}{203}
 \newcommand{\LoraSeedThirteenTP}{106}
 \newcommand{\LoraSeedThirteenFN}{24}
+\newcommand{\LoraSeedThirteenFlags}{309}
 \newcommand{\LoraSeedThirteenNCritical}{130}
 \newcommand{\LoraSeedThirteenMisses}{24 of 130}
 \newcommand{\LoraSeedThirteenCapture}{27 of 42}
@@ -1969,6 +2015,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSeedFourteenFP}{258}
 \newcommand{\LoraSeedFourteenTP}{99}
 \newcommand{\LoraSeedFourteenFN}{31}
+\newcommand{\LoraSeedFourteenFlags}{357}
 \newcommand{\LoraSeedFourteenNCritical}{130}
 \newcommand{\LoraSeedFourteenMisses}{31 of 130}
 \newcommand{\LoraSeedFourteenCapture}{21 of 42}
@@ -2018,6 +2065,7 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\LoraSeedFifteenFP}{179}
 \newcommand{\LoraSeedFifteenTP}{85}
 \newcommand{\LoraSeedFifteenFN}{45}
+\newcommand{\LoraSeedFifteenFlags}{264}
 \newcommand{\LoraSeedFifteenNCritical}{130}
 \newcommand{\LoraSeedFifteenMisses}{45 of 130}
 \newcommand{\LoraSeedFifteenCapture}{19 of 42}
@@ -2088,13 +2136,15 @@ C6 & audit disagreement on planted CRITICAL & $\leq$ 7.7\% & 7.4\% & --- & 2.6\%
 \newcommand{\RdevBertWithRecall}{0.718}
 \newcommand{\RdevBertWithoutFtwo}{0.601}
 \newcommand{\RdevBertWithoutRecall}{0.795}
-\newcommand{\DevGapN}{30}
-\newcommand{\DevGapAbove}{29}
+\newcommand{\DevGapN}{26}
+\newcommand{\DevGapAbove}{25}
 \newcommand{\DevGapExceptions}{untrained Qwen}
-\newcommand{\DevGapMedian}{+0.10}
-\newcommand{\PoneSeedThirteenDeltaFtwo}{+0.131}
-\newcommand{\PoneSeedFourteenDeltaFtwo}{+0.056}
-\newcommand{\PoneSeedFifteenDeltaFtwo}{+0.034}
+\newcommand{\DevGapMedian}{+0.11}
+\newcommand{\RdevLlamaFtwo}{0.721}
+\newcommand{\RdevGptossFtwo}{0.660}
+\newcommand{\PoneSeedThirteenDeltaFtwo}{+0.132}
+\newcommand{\PoneSeedFourteenDeltaFtwo}{+0.057}
+\newcommand{\PoneSeedFifteenDeltaFtwo}{+0.035}
 
 % --- main table rows (headline systems, grouped, sorted by F2 within a group)
 \newcommand{\MainRowsPrompted}{%
@@ -2109,7 +2159,7 @@ Qwen2.5-1.5B, untrained & 0.508 [0.419, 0.591] & 0.723 & 0.232 & 5.20 & 0.363 & 
 LoRA-S (+ one real\_dev fold) & 0.574 [0.455, 0.673] & 0.638 & 0.409 & 2.00 & 0.524 & 0.382 \\
 BERT-D (+ Llama-labelled pool) & 0.552 [0.451, 0.639] & 0.669 & 0.325 & 3.02 & 0.427 & 0.515 \\
 BERT-S (+ one real\_dev fold) & 0.546 [0.441, 0.635] & 0.708 & 0.285 & 3.85 & 0.453 & 0.503 \\
-BERT, final variant (= T1) & 0.508 [0.397, 0.605] & 0.600 & 0.315 & 2.83 & 0.422 & 0.489 \\
+BERT, final variant (label smoothing) & 0.508 [0.397, 0.605] & 0.600 & 0.315 & 2.83 & 0.422 & 0.489 \\
 LoRA-D (+ Llama-labelled pool) & 0.497 [0.370, 0.607] & 0.500 & 0.485 & 1.15 & 0.525 & 0.426 \\}
 \newcommand{\OtherRows}{%
 LoRA-T1 (2 epochs) & 0.511 [0.390, 0.614] & 0.523 & 0.466 & 1.30 & 0.488 & 0.388 \\
@@ -2127,31 +2177,31 @@ BERT v1, seed 15 & 0.569 [0.467, 0.655] & 0.692 & 0.332 & 3.02 & 0.395 & 0.480 \
 LoRA v1, seed 13 (float32 scores) & 0.639 [0.550, 0.713] & 0.815 & 0.343 & 3.38 & 0.494 & 0.423 \\
 LoRA v1, seed 14 (float32 scores) & 0.564 [0.469, 0.652] & 0.762 & 0.277 & 4.30 & 0.474 & 0.440 \\
 LoRA v1, seed 15 (float32 scores) & 0.542 [0.438, 0.635] & 0.654 & 0.322 & 2.98 & 0.484 & 0.411 \\}
-\newcommand{\DuplicateSystems}{LoRA-Qwen, final variant (= v1) = Qwen2.5-1.5B + LoRA; BERT-T1 (label smoothing) = BERT, final variant (= T1); LoRA R0 (full v1 training set) = Qwen2.5-1.5B + LoRA; BERT R0 (full v1 training set) = Bio\_ClinicalBERT}
+\newcommand{\DuplicateSystems}{LoRA-Qwen, final variant (v1) = Qwen2.5-1.5B + LoRA; BERT-T1 (label smoothing) = BERT, final variant (label smoothing); LoRA R0 (full v1 training set) = Qwen2.5-1.5B + LoRA; BERT R0 (full v1 training set) = Bio\_ClinicalBERT}
 \newcommand{\FPTypeRows}{%
 gpt-oss-120b & 40 & 29 / 172 & 4 / 2,070 & 5 / 768 & 2 / 158 & 0 / 38 & 47 / 130 \\
 LoRA-Qwen & 186 & 94 / 172 & 36 / 2,070 & 42 / 768 & 13 / 158 & 1 / 38 & 38 / 130 \\
 LoRA-S & 120 & 64 / 172 & 12 / 2,070 & 32 / 768 & 12 / 158 & 0 / 38 & 47 / 130 \\
 Llama-70B & 41 & 32 / 172 & 3 / 2,070 & 4 / 768 & 2 / 158 & 0 / 38 & 58 / 130 \\
-BERT-D & 181 & 101 / 172 & 23 / 2,070 & 35 / 768 & 21 / 158 & 1 / 38 & 43 / 130 \\
+BERT + Llama-labelled consults & 181 & 101 / 172 & 23 / 2,070 & 35 / 768 & 21 / 158 & 1 / 38 & 43 / 130 \\
 BERT-S & 231 & 91 / 172 & 42 / 2,070 & 65 / 768 & 33 / 158 & 0 / 38 & 38 / 130 \\
-Llama-70B 2-shot & 182 & 114 / 172 & 37 / 2,070 & 7 / 768 & 23 / 158 & 1 / 38 & 46 / 130 \\
+Llama-70B, 2 real examples & 182 & 114 / 172 & 37 / 2,070 & 7 / 768 & 23 / 158 & 1 / 38 & 46 / 130 \\
 BERT & 203 & 93 / 172 & 47 / 2,070 & 48 / 768 & 15 / 158 & 0 / 38 & 46 / 130 \\
-final BERT (= T1) & 170 & 98 / 172 & 30 / 2,070 & 25 / 768 & 15 / 158 & 2 / 38 & 52 / 130 \\
+final BERT (label smoothing) & 170 & 98 / 172 & 30 / 2,070 & 25 / 768 & 15 / 158 & 2 / 38 & 52 / 130 \\
 untrained Qwen & 312 & 100 / 172 & 76 / 2,070 & 85 / 768 & 48 / 158 & 3 / 38 & 36 / 130 \\
-LoRA-D & 69 & 54 / 172 & 8 / 2,070 & 5 / 768 & 2 / 158 & 0 / 38 & 65 / 130 \\}
+LoRA + Llama-labelled consults & 69 & 54 / 172 & 8 / 2,070 & 5 / 768 & 2 / 158 & 0 / 38 & 65 / 130 \\}
 \newcommand{\SubtypeRows}{%
 gpt-oss-120b & 36 / 56 & 14 / 17 & 11 / 18 & 16 / 23 & 1 / 1 & 5 / 15 & 14 / 42 \\
 LoRA-Qwen & 39 / 56 & 12 / 17 & 14 / 18 & 17 / 23 & 1 / 1 & 9 / 15 & 19 / 42 \\
 LoRA-S & 37 / 56 & 13 / 17 & 12 / 18 & 16 / 23 & 1 / 1 & 4 / 15 & 16 / 42 \\
 Llama-70B & 30 / 56 & 8 / 17 & 12 / 18 & 17 / 23 & 1 / 1 & 4 / 15 & 13 / 42 \\
-BERT-D & 38 / 56 & 13 / 17 & 13 / 18 & 18 / 23 & 0 / 1 & 5 / 15 & 20 / 42 \\
+BERT + Llama-labelled consults & 38 / 56 & 13 / 17 & 13 / 18 & 18 / 23 & 0 / 1 & 5 / 15 & 20 / 42 \\
 BERT-S & 42 / 56 & 15 / 17 & 13 / 18 & 14 / 23 & 1 / 1 & 7 / 15 & 22 / 42 \\
-Llama-70B 2-shot & 39 / 56 & 14 / 17 & 14 / 18 & 14 / 23 & 1 / 1 & 2 / 15 & 18 / 42 \\
+Llama-70B, 2 real examples & 39 / 56 & 14 / 17 & 14 / 18 & 14 / 23 & 1 / 1 & 2 / 15 & 18 / 42 \\
 BERT & 35 / 56 & 14 / 17 & 13 / 18 & 14 / 23 & 1 / 1 & 7 / 15 & 18 / 42 \\
-final BERT (= T1) & 33 / 56 & 13 / 17 & 11 / 18 & 14 / 23 & 1 / 1 & 6 / 15 & 17 / 42 \\
+final BERT (label smoothing) & 33 / 56 & 13 / 17 & 11 / 18 & 14 / 23 & 1 / 1 & 6 / 15 & 17 / 42 \\
 untrained Qwen & 46 / 56 & 15 / 17 & 10 / 18 & 15 / 23 & 1 / 1 & 7 / 15 & 20 / 42 \\
-LoRA-D & 23 / 56 & 11 / 17 & 9 / 18 & 16 / 23 & 1 / 1 & 5 / 15 & 10 / 42 \\}
+LoRA + Llama-labelled consults & 23 / 56 & 11 / 17 & 9 / 18 & 16 / 23 & 1 / 1 & 5 / 15 & 10 / 42 \\}
 \newcommand{\EvalInpatientPlanN}{172}
 \newcommand{\EvalOtherN}{2,070}
 \newcommand{\FPSummarySentence}{The largest source of false alarms is in-hospital plans (172 of the 3,336 statements): LoRA-Qwen 94 of 186, BERT 93 of 203 and Llama-70B 32 of 41 false alarms.}
@@ -2390,6 +2440,12 @@ D25: without silver-uncertain statements & f2 & 3,319 (115) & +0.069 n.s.\newlin
 \newcommand{\SensPthreeFtwoMin}{\textminus{}0.108}
 \newcommand{\SensPthreeFtwoMax}{\textminus{}0.058}
 \newcommand{\SensPthreeFtwoSignificant}{3}
+\newcommand{\SilverRechosenChangedN}{3}
+\newcommand{\SilverRechosenChangedWord}{three}
+\newcommand{\SilverRechosenChangedList}{P1, P2 and P3}
+\newcommand{\SilverFixedChangedN}{2}
+\newcommand{\SilverFixedChangedWord}{two}
+\newcommand{\SilverFixedChangedList}{P2 and P3}
 
 % --- secondary comparisons (95%, exploratory), final variants, reference vs silver labels
 \newcommand{\SecBertVsGptossFtwoA}{0.520}
@@ -2646,50 +2702,54 @@ D25: without silver-uncertain statements & f2 & 3,319 (115) & +0.069 n.s.\newlin
 \newcommand{\SecBertFinalVsLlamaDeltaPRAUCCI}{---}
 \newcommand{\SecBertFinalVsLlamaDirection}{no significant difference detected}
 \newcommand{\SecondaryMainRows}{%
-BERT-D $-$ BERT & 0.552 / 0.520 & +0.032 [\textminus{}0.012, +0.076] & +0.023 [\textminus{}0.035, +0.085] & n.s. \\
-BERT-D $-$ Llama-70B & 0.552 / 0.569 & \textminus{}0.017 [\textminus{}0.114, +0.074] & +0.115 [+0.007, +0.227] & n.s. \\
-BERT-D $-$ BERT-S & 0.552 / 0.546 & +0.006 [\textminus{}0.042, +0.057] & \textminus{}0.038 [\textminus{}0.109, +0.034] & n.s. \\
-LoRA-D $-$ LoRA-Qwen & 0.497 / 0.576 & \textminus{}0.079 [\textminus{}0.165, \textminus{}0.000] & \textminus{}0.208 [\textminus{}0.293, \textminus{}0.126] & B \\
+BERT + Llama-labelled consults $-$ BERT & 0.552 / 0.520 & +0.032 [\textminus{}0.012, +0.076] & +0.023 [\textminus{}0.035, +0.085] & n.s. \\
+BERT + Llama-labelled consults $-$ Llama-70B & 0.552 / 0.569 & \textminus{}0.017 [\textminus{}0.114, +0.074] & +0.115 [+0.007, +0.227] & n.s. \\
+BERT + Llama-labelled consults $-$ BERT-S & 0.552 / 0.546 & +0.006 [\textminus{}0.042, +0.057] & \textminus{}0.038 [\textminus{}0.109, +0.034] & n.s. \\
+LoRA + Llama-labelled consults $-$ LoRA-Qwen & 0.497 / 0.576 & \textminus{}0.079 [\textminus{}0.165, \textminus{}0.000] & \textminus{}0.208 [\textminus{}0.293, \textminus{}0.126] & B \\
 BERT-S $-$ BERT & 0.546 / 0.520 & +0.025 [\textminus{}0.019, +0.079] & +0.062 [+0.000, +0.138] & n.s. \\
 LoRA-S $-$ LoRA-Qwen & 0.574 / 0.576 & \textminus{}0.002 [\textminus{}0.066, +0.059] & \textminus{}0.069 [\textminus{}0.150, +0.008] & n.s. \\
-final BERT (= T1) $-$ BERT & 0.508 / 0.520 & \textminus{}0.013 [\textminus{}0.056, +0.027] & \textminus{}0.046 [\textminus{}0.096, +0.000] & n.s. \\
-Llama-70B 2-shot $-$ Llama-70B & 0.534 / 0.569 & \textminus{}0.034 [\textminus{}0.122, +0.055] & +0.092 [\textminus{}0.016, +0.212] & n.s. \\
-BERT $-$ Llama-70B 2-shot & 0.520 / 0.534 & \textminus{}0.014 [\textminus{}0.102, +0.075] & +0.000 [\textminus{}0.118, +0.115] & n.s. \\
+final BERT (label smoothing) $-$ BERT & 0.508 / 0.520 & \textminus{}0.013 [\textminus{}0.056, +0.027] & \textminus{}0.046 [\textminus{}0.096, +0.000] & n.s. \\
+Llama-70B, 2 real examples $-$ Llama-70B & 0.534 / 0.569 & \textminus{}0.034 [\textminus{}0.122, +0.055] & +0.092 [\textminus{}0.016, +0.212] & n.s. \\
+BERT $-$ Llama-70B, 2 real examples & 0.520 / 0.534 & \textminus{}0.014 [\textminus{}0.102, +0.075] & +0.000 [\textminus{}0.118, +0.115] & n.s. \\
 BERT R1 $-$ BERT R2 & 0.520 / 0.513 & +0.008 [\textminus{}0.032, +0.050] & \textminus{}0.023 [\textminus{}0.074, +0.029] & n.s. \\
 BERT $-$ gpt-oss-120b & 0.520 / 0.645 & \textminus{}0.125 [\textminus{}0.208, \textminus{}0.039] & +0.008 [\textminus{}0.080, +0.101] & B \\}
 \newcommand{\SecondaryRows}{%
 BERT $-$ gpt-oss-120b & 0.520 / 0.645 & \textminus{}0.125 [\textminus{}0.208, \textminus{}0.039] & +0.008 [\textminus{}0.080, +0.101] & --- & B \\
 LoRA-Qwen $-$ gpt-oss-120b & 0.576 / 0.645 & \textminus{}0.069 [\textminus{}0.158, +0.022] & +0.069 [\textminus{}0.017, +0.161] & --- & n.s. \\
 LoRA-Qwen $-$ Llama-70B & 0.576 / 0.569 & +0.008 [\textminus{}0.092, +0.108] & +0.154 [+0.048, +0.266] & --- & n.s. \\
-Llama-70B 2-shot $-$ Llama-70B & 0.534 / 0.569 & \textminus{}0.034 [\textminus{}0.122, +0.055] & +0.092 [\textminus{}0.016, +0.212] & --- & n.s. \\
-BERT $-$ Llama-70B 2-shot & 0.520 / 0.534 & \textminus{}0.014 [\textminus{}0.102, +0.075] & +0.000 [\textminus{}0.118, +0.115] & --- & n.s. \\
-LoRA-Qwen $-$ Llama-70B 2-shot & 0.576 / 0.534 & +0.042 [\textminus{}0.035, +0.125] & +0.062 [\textminus{}0.043, +0.164] & --- & n.s. \\
+Llama-70B, 2 real examples $-$ Llama-70B & 0.534 / 0.569 & \textminus{}0.034 [\textminus{}0.122, +0.055] & +0.092 [\textminus{}0.016, +0.212] & --- & n.s. \\
+BERT $-$ Llama-70B, 2 real examples & 0.520 / 0.534 & \textminus{}0.014 [\textminus{}0.102, +0.075] & +0.000 [\textminus{}0.118, +0.115] & --- & n.s. \\
+LoRA-Qwen $-$ Llama-70B, 2 real examples & 0.576 / 0.534 & +0.042 [\textminus{}0.035, +0.125] & +0.062 [\textminus{}0.043, +0.164] & --- & n.s. \\
 BERT-S $-$ BERT & 0.546 / 0.520 & +0.025 [\textminus{}0.019, +0.079] & +0.062 [+0.000, +0.138] & +0.033 [\textminus{}0.007, +0.078] & n.s. \\
 LoRA-S $-$ LoRA-Qwen & 0.574 / 0.576 & \textminus{}0.002 [\textminus{}0.066, +0.059] & \textminus{}0.069 [\textminus{}0.150, +0.008] & \textminus{}0.003 [\textminus{}0.061, +0.053] & n.s. \\
 BERT-S $-$ Llama-70B & 0.546 / 0.569 & \textminus{}0.023 [\textminus{}0.132, +0.078] & +0.154 [+0.027, +0.284] & --- & n.s. \\
 LoRA-S $-$ Llama-70B & 0.574 / 0.569 & +0.005 [\textminus{}0.087, +0.091] & +0.085 [\textminus{}0.016, +0.179] & --- & n.s. \\
 BERT R1 $-$ BERT R2 & 0.520 / 0.513 & +0.008 [\textminus{}0.032, +0.050] & \textminus{}0.023 [\textminus{}0.074, +0.029] & +0.003 [\textminus{}0.034, +0.048] & n.s. \\
 BERT R1 $-$ BERT R0 & 0.520 / 0.520 & \textminus{}0.000 [\textminus{}0.054, +0.052] & \textminus{}0.077 [\textminus{}0.142, \textminus{}0.015] & \textminus{}0.002 [\textminus{}0.047, +0.052] & n.s. \\
-BERT-D $-$ BERT & 0.552 / 0.520 & +0.032 [\textminus{}0.012, +0.076] & +0.023 [\textminus{}0.035, +0.085] & +0.007 [\textminus{}0.051, +0.067] & n.s. \\
-BERT-D $-$ Llama-70B & 0.552 / 0.569 & \textminus{}0.017 [\textminus{}0.114, +0.074] & +0.115 [+0.007, +0.227] & --- & n.s. \\
-BERT-D $-$ BERT-S & 0.552 / 0.546 & +0.006 [\textminus{}0.042, +0.057] & \textminus{}0.038 [\textminus{}0.109, +0.034] & \textminus{}0.026 [\textminus{}0.071, +0.023] & n.s. \\
-LoRA-D $-$ LoRA-Qwen & 0.497 / 0.576 & \textminus{}0.079 [\textminus{}0.165, \textminus{}0.000] & \textminus{}0.208 [\textminus{}0.293, \textminus{}0.126] & \textminus{}0.002 [\textminus{}0.058, +0.055] & B \\
-LoRA-D $-$ Llama-70B & 0.497 / 0.569 & \textminus{}0.072 [\textminus{}0.171, +0.024] & \textminus{}0.054 [\textminus{}0.170, +0.060] & --- & n.s. \\
-final LoRA (= v1) $-$ Llama-70B & 0.576 / 0.569 & +0.008 [\textminus{}0.092, +0.108] & +0.154 [+0.048, +0.266] & --- & n.s. \\
-final BERT (= T1) $-$ BERT & 0.508 / 0.520 & \textminus{}0.013 [\textminus{}0.056, +0.027] & \textminus{}0.046 [\textminus{}0.096, +0.000] & +0.002 [\textminus{}0.031, +0.030] & n.s. \\
-final BERT (= T1) $-$ Llama-70B & 0.508 / 0.569 & \textminus{}0.061 [\textminus{}0.160, +0.034] & +0.046 [\textminus{}0.077, +0.173] & --- & n.s. \\}
+BERT + Llama-labelled consults $-$ BERT & 0.552 / 0.520 & +0.032 [\textminus{}0.012, +0.076] & +0.023 [\textminus{}0.035, +0.085] & +0.007 [\textminus{}0.051, +0.067] & n.s. \\
+BERT + Llama-labelled consults $-$ Llama-70B & 0.552 / 0.569 & \textminus{}0.017 [\textminus{}0.114, +0.074] & +0.115 [+0.007, +0.227] & --- & n.s. \\
+BERT + Llama-labelled consults $-$ BERT-S & 0.552 / 0.546 & +0.006 [\textminus{}0.042, +0.057] & \textminus{}0.038 [\textminus{}0.109, +0.034] & \textminus{}0.026 [\textminus{}0.071, +0.023] & n.s. \\
+LoRA + Llama-labelled consults $-$ LoRA-Qwen & 0.497 / 0.576 & \textminus{}0.079 [\textminus{}0.165, \textminus{}0.000] & \textminus{}0.208 [\textminus{}0.293, \textminus{}0.126] & \textminus{}0.002 [\textminus{}0.058, +0.055] & B \\
+LoRA + Llama-labelled consults $-$ Llama-70B & 0.497 / 0.569 & \textminus{}0.072 [\textminus{}0.171, +0.024] & \textminus{}0.054 [\textminus{}0.170, +0.060] & --- & n.s. \\
+final LoRA (v1) $-$ Llama-70B & 0.576 / 0.569 & +0.008 [\textminus{}0.092, +0.108] & +0.154 [+0.048, +0.266] & --- & n.s. \\
+final BERT (label smoothing) $-$ BERT & 0.508 / 0.520 & \textminus{}0.013 [\textminus{}0.056, +0.027] & \textminus{}0.046 [\textminus{}0.096, +0.000] & +0.002 [\textminus{}0.031, +0.030] & n.s. \\
+final BERT (label smoothing) $-$ Llama-70B & 0.508 / 0.569 & \textminus{}0.061 [\textminus{}0.160, +0.034] & +0.046 [\textminus{}0.077, +0.173] & --- & n.s. \\}
 \newcommand{\SecondaryUnavailable}{LoRA R1 \textminus{} LoRA R2; LoRA R1 \textminus{} LoRA R0; final LoRA \textminus{} LoRA-Qwen}
-\newcommand{\BertFinalChoice}{T1}
+\newcommand{\BertFinalChoice}{label smoothing}
 \newcommand{\BertFinalCandVonePRAUC}{0.430}
-\newcommand{\BertFinalCandTonePRAUC}{0.444}
-\newcommand{\BertFinalCandTtwoPRAUC}{0.426}
+\newcommand{\BertFinalCandTonePRAUC}{---}
+\newcommand{\BertFinalCandTtwoPRAUC}{---}
+\newcommand{\BertFinalCandLabelSmoothingPRAUC}{0.444}
+\newcommand{\BertFinalCandWeightedInHospitalLookAlikesPRAUC}{0.426}
 \newcommand{\LoraFinalChoice}{v1}
 \newcommand{\LoraFinalCandVonePRAUC}{0.543}
-\newcommand{\LoraFinalCandTonePRAUC}{0.499}
-\newcommand{\LoraFinalCandTtwoPRAUC}{0.470}
+\newcommand{\LoraFinalCandTonePRAUC}{---}
+\newcommand{\LoraFinalCandTtwoPRAUC}{---}
+\newcommand{\LoraFinalCandTwoEpochsPRAUC}{0.499}
+\newcommand{\LoraFinalCandThreeInHospitalLookAlikesPRAUC}{0.470}
 \newcommand{\VariantRows}{%
-BERT, final variant & v1 0.430; T1 0.444; T2 0.426 & T1 \\
-LoRA-Qwen, final variant & v1 0.543; T1 0.499; T2 0.470 & v1 \\}
+BERT, final variant (label smoothing) & v1 0.430; label smoothing 0.444; weighted in-hospital look-alikes 0.426 & label smoothing \\
+LoRA-Qwen, final variant (v1) & v1 0.543; two epochs 0.499; 3× in-hospital look-alikes 0.470 & v1 \\}
 \newcommand{\AgreeN}{3,336}
 \newcommand{\AgreeBinary}{0.994}
 \newcommand{\AgreeKappaBinary}{0.920}
@@ -2707,6 +2767,359 @@ LoRA-Qwen, final variant & v1 0.543; T1 0.499; T2 0.470 & v1 \\}
 \newcommand{\CalibGainMin}{\textminus{}0.005}
 \newcommand{\CalibGainMax}{+0.228}
 \newcommand{\CalibGainPositive}{22}
+\newcommand{\CalibSingleSeeds}{6}
+\newcommand{\CalibSingleSeedsWord}{six}
+
+% --- post-hoc real_dev checks: matched numbers of flags, P3 arm runs (results/final/posthoc_dev_checks.json)
+\newcommand{\PhPoneFlagsA}{91}
+\newcommand{\PhPoneFlagsB}{138}
+\newcommand{\PhPonePRAUCA}{0.543}
+\newcommand{\PhPonePRAUCB}{0.281}
+\newcommand{\PhPoneKa}{91}
+\newcommand{\PhPoneKaAFound}{31}
+\newcommand{\PhPoneKaAFP}{60}
+\newcommand{\PhPoneKaAFPInpatientPlan}{40}
+\newcommand{\PhPoneKaAFPHistory}{5}
+\newcommand{\PhPoneKaAFPDoneInpatient}{3}
+\newcommand{\PhPoneKaAFPRuledOut}{0}
+\newcommand{\PhPoneKaAFPOther}{12}
+\newcommand{\PhPoneKaANewDrug}{13}
+\newcommand{\PhPoneKaADrugChange}{3}
+\newcommand{\PhPoneKaAFollowUpTest}{3}
+\newcommand{\PhPoneKaAFollowUpVisit}{8}
+\newcommand{\PhPoneKaAMonitoring}{---}
+\newcommand{\PhPoneKaARestriction}{4}
+\newcommand{\PhPoneKaBFound}{18}
+\newcommand{\PhPoneKaBFP}{73}
+\newcommand{\PhPoneKaBFPInpatientPlan}{32}
+\newcommand{\PhPoneKaBFPHistory}{7}
+\newcommand{\PhPoneKaBFPDoneInpatient}{10}
+\newcommand{\PhPoneKaBFPRuledOut}{0}
+\newcommand{\PhPoneKaBFPOther}{24}
+\newcommand{\PhPoneKaBNewDrug}{9}
+\newcommand{\PhPoneKaBDrugChange}{3}
+\newcommand{\PhPoneKaBFollowUpTest}{2}
+\newcommand{\PhPoneKaBFollowUpVisit}{3}
+\newcommand{\PhPoneKaBMonitoring}{---}
+\newcommand{\PhPoneKaBRestriction}{1}
+\newcommand{\PhPoneKb}{138}
+\newcommand{\PhPoneKbAFound}{35}
+\newcommand{\PhPoneKbAFP}{103}
+\newcommand{\PhPoneKbAFPInpatientPlan}{57}
+\newcommand{\PhPoneKbAFPHistory}{17}
+\newcommand{\PhPoneKbAFPDoneInpatient}{7}
+\newcommand{\PhPoneKbAFPRuledOut}{0}
+\newcommand{\PhPoneKbAFPOther}{22}
+\newcommand{\PhPoneKbANewDrug}{15}
+\newcommand{\PhPoneKbADrugChange}{3}
+\newcommand{\PhPoneKbAFollowUpTest}{4}
+\newcommand{\PhPoneKbAFollowUpVisit}{9}
+\newcommand{\PhPoneKbAMonitoring}{---}
+\newcommand{\PhPoneKbARestriction}{4}
+\newcommand{\PhPoneKbBFound}{26}
+\newcommand{\PhPoneKbBFP}{112}
+\newcommand{\PhPoneKbBFPInpatientPlan}{41}
+\newcommand{\PhPoneKbBFPHistory}{14}
+\newcommand{\PhPoneKbBFPDoneInpatient}{18}
+\newcommand{\PhPoneKbBFPRuledOut}{0}
+\newcommand{\PhPoneKbBFPOther}{39}
+\newcommand{\PhPoneKbBNewDrug}{14}
+\newcommand{\PhPoneKbBDrugChange}{3}
+\newcommand{\PhPoneKbBFollowUpTest}{2}
+\newcommand{\PhPoneKbBFollowUpVisit}{5}
+\newcommand{\PhPoneKbBMonitoring}{---}
+\newcommand{\PhPoneKbBRestriction}{2}
+\newcommand{\PhPoneNewDrugN}{19}
+\newcommand{\PhPoneDrugChangeN}{3}
+\newcommand{\PhPoneFollowUpTestN}{4}
+\newcommand{\PhPoneFollowUpVisitN}{9}
+\newcommand{\PhPoneMonitoringN}{---}
+\newcommand{\PhPoneRestrictionN}{4}
+\newcommand{\PhPthreeFlagsA}{51}
+\newcommand{\PhPthreeFlagsB}{105}
+\newcommand{\PhPthreePRAUCA}{0.429}
+\newcommand{\PhPthreePRAUCB}{0.504}
+\newcommand{\PhPthreeKa}{51}
+\newcommand{\PhPthreeKaAFound}{24}
+\newcommand{\PhPthreeKaAFP}{27}
+\newcommand{\PhPthreeKaAFPInpatientPlan}{23}
+\newcommand{\PhPthreeKaAFPHistory}{0}
+\newcommand{\PhPthreeKaAFPDoneInpatient}{0}
+\newcommand{\PhPthreeKaAFPRuledOut}{0}
+\newcommand{\PhPthreeKaAFPOther}{4}
+\newcommand{\PhPthreeKaANewDrug}{7}
+\newcommand{\PhPthreeKaADrugChange}{3}
+\newcommand{\PhPthreeKaAFollowUpTest}{2}
+\newcommand{\PhPthreeKaAFollowUpVisit}{8}
+\newcommand{\PhPthreeKaAMonitoring}{---}
+\newcommand{\PhPthreeKaARestriction}{4}
+\newcommand{\PhPthreeKaBFound}{21}
+\newcommand{\PhPthreeKaBFP}{30}
+\newcommand{\PhPthreeKaBFPInpatientPlan}{25}
+\newcommand{\PhPthreeKaBFPHistory}{0}
+\newcommand{\PhPthreeKaBFPDoneInpatient}{1}
+\newcommand{\PhPthreeKaBFPRuledOut}{0}
+\newcommand{\PhPthreeKaBFPOther}{4}
+\newcommand{\PhPthreeKaBNewDrug}{8}
+\newcommand{\PhPthreeKaBDrugChange}{2}
+\newcommand{\PhPthreeKaBFollowUpTest}{2}
+\newcommand{\PhPthreeKaBFollowUpVisit}{7}
+\newcommand{\PhPthreeKaBMonitoring}{---}
+\newcommand{\PhPthreeKaBRestriction}{2}
+\newcommand{\PhPthreeKb}{105}
+\newcommand{\PhPthreeKbAFound}{28}
+\newcommand{\PhPthreeKbAFP}{77}
+\newcommand{\PhPthreeKbAFPInpatientPlan}{48}
+\newcommand{\PhPthreeKbAFPHistory}{7}
+\newcommand{\PhPthreeKbAFPDoneInpatient}{4}
+\newcommand{\PhPthreeKbAFPRuledOut}{0}
+\newcommand{\PhPthreeKbAFPOther}{18}
+\newcommand{\PhPthreeKbANewDrug}{10}
+\newcommand{\PhPthreeKbADrugChange}{3}
+\newcommand{\PhPthreeKbAFollowUpTest}{3}
+\newcommand{\PhPthreeKbAFollowUpVisit}{8}
+\newcommand{\PhPthreeKbAMonitoring}{---}
+\newcommand{\PhPthreeKbARestriction}{4}
+\newcommand{\PhPthreeKbBFound}{31}
+\newcommand{\PhPthreeKbBFP}{74}
+\newcommand{\PhPthreeKbBFPInpatientPlan}{52}
+\newcommand{\PhPthreeKbBFPHistory}{1}
+\newcommand{\PhPthreeKbBFPDoneInpatient}{8}
+\newcommand{\PhPthreeKbBFPRuledOut}{0}
+\newcommand{\PhPthreeKbBFPOther}{13}
+\newcommand{\PhPthreeKbBNewDrug}{14}
+\newcommand{\PhPthreeKbBDrugChange}{3}
+\newcommand{\PhPthreeKbBFollowUpTest}{3}
+\newcommand{\PhPthreeKbBFollowUpVisit}{8}
+\newcommand{\PhPthreeKbBMonitoring}{---}
+\newcommand{\PhPthreeKbBRestriction}{3}
+\newcommand{\PhPthreeNewDrugN}{19}
+\newcommand{\PhPthreeDrugChangeN}{3}
+\newcommand{\PhPthreeFollowUpTestN}{4}
+\newcommand{\PhPthreeFollowUpVisitN}{9}
+\newcommand{\PhPthreeMonitoringN}{---}
+\newcommand{\PhPthreeRestrictionN}{4}
+\newcommand{\PhPthreeBertFlagsA}{62}
+\newcommand{\PhPthreeBertFlagsB}{102}
+\newcommand{\PhPthreeBertPRAUCA}{0.420}
+\newcommand{\PhPthreeBertPRAUCB}{0.370}
+\newcommand{\PhPthreeBertKa}{62}
+\newcommand{\PhPthreeBertKaAFound}{28}
+\newcommand{\PhPthreeBertKaAFP}{34}
+\newcommand{\PhPthreeBertKaAFPInpatientPlan}{21}
+\newcommand{\PhPthreeBertKaAFPHistory}{2}
+\newcommand{\PhPthreeBertKaAFPDoneInpatient}{0}
+\newcommand{\PhPthreeBertKaAFPRuledOut}{1}
+\newcommand{\PhPthreeBertKaAFPOther}{10}
+\newcommand{\PhPthreeBertKaANewDrug}{12}
+\newcommand{\PhPthreeBertKaADrugChange}{3}
+\newcommand{\PhPthreeBertKaAFollowUpTest}{2}
+\newcommand{\PhPthreeBertKaAFollowUpVisit}{7}
+\newcommand{\PhPthreeBertKaAMonitoring}{---}
+\newcommand{\PhPthreeBertKaARestriction}{4}
+\newcommand{\PhPthreeBertKaBFound}{23}
+\newcommand{\PhPthreeBertKaBFP}{39}
+\newcommand{\PhPthreeBertKaBFPInpatientPlan}{29}
+\newcommand{\PhPthreeBertKaBFPHistory}{1}
+\newcommand{\PhPthreeBertKaBFPDoneInpatient}{1}
+\newcommand{\PhPthreeBertKaBFPRuledOut}{0}
+\newcommand{\PhPthreeBertKaBFPOther}{8}
+\newcommand{\PhPthreeBertKaBNewDrug}{10}
+\newcommand{\PhPthreeBertKaBDrugChange}{2}
+\newcommand{\PhPthreeBertKaBFollowUpTest}{2}
+\newcommand{\PhPthreeBertKaBFollowUpVisit}{6}
+\newcommand{\PhPthreeBertKaBMonitoring}{---}
+\newcommand{\PhPthreeBertKaBRestriction}{3}
+\newcommand{\PhPthreeBertKb}{102}
+\newcommand{\PhPthreeBertKbAFound}{32}
+\newcommand{\PhPthreeBertKbAFP}{70}
+\newcommand{\PhPthreeBertKbAFPInpatientPlan}{42}
+\newcommand{\PhPthreeBertKbAFPHistory}{8}
+\newcommand{\PhPthreeBertKbAFPDoneInpatient}{2}
+\newcommand{\PhPthreeBertKbAFPRuledOut}{1}
+\newcommand{\PhPthreeBertKbAFPOther}{17}
+\newcommand{\PhPthreeBertKbANewDrug}{14}
+\newcommand{\PhPthreeBertKbADrugChange}{3}
+\newcommand{\PhPthreeBertKbAFollowUpTest}{3}
+\newcommand{\PhPthreeBertKbAFollowUpVisit}{8}
+\newcommand{\PhPthreeBertKbAMonitoring}{---}
+\newcommand{\PhPthreeBertKbARestriction}{4}
+\newcommand{\PhPthreeBertKbBFound}{31}
+\newcommand{\PhPthreeBertKbBFP}{71}
+\newcommand{\PhPthreeBertKbBFPInpatientPlan}{44}
+\newcommand{\PhPthreeBertKbBFPHistory}{6}
+\newcommand{\PhPthreeBertKbBFPDoneInpatient}{3}
+\newcommand{\PhPthreeBertKbBFPRuledOut}{1}
+\newcommand{\PhPthreeBertKbBFPOther}{17}
+\newcommand{\PhPthreeBertKbBNewDrug}{15}
+\newcommand{\PhPthreeBertKbBDrugChange}{2}
+\newcommand{\PhPthreeBertKbBFollowUpTest}{3}
+\newcommand{\PhPthreeBertKbBFollowUpVisit}{7}
+\newcommand{\PhPthreeBertKbBMonitoring}{---}
+\newcommand{\PhPthreeBertKbBRestriction}{4}
+\newcommand{\PhPthreeBertNewDrugN}{19}
+\newcommand{\PhPthreeBertDrugChangeN}{3}
+\newcommand{\PhPthreeBertFollowUpTestN}{4}
+\newcommand{\PhPthreeBertFollowUpVisitN}{9}
+\newcommand{\PhPthreeBertMonitoringN}{---}
+\newcommand{\PhPthreeBertRestrictionN}{4}
+\newcommand{\RunLoraWithSThirteenSynPRAUC}{0.978}
+\newcommand{\RunLoraWithSThirteenDevPRAUC}{0.461}
+\newcommand{\RunLoraWithSThirteenValFinal}{0.008}
+\newcommand{\RunLoraWithSThirteenValMin}{0.007}
+\newcommand{\RunLoraWithSThirteenValMinIter}{544}
+\newcommand{\RunLoraWithSThirteenTrainMax}{0.37}
+\newcommand{\RunLoraWithSThirteenTrainMaxIter}{100}
+\newcommand{\RunLoraWithSFourteenSynPRAUC}{0.909}
+\newcommand{\RunLoraWithSFourteenDevPRAUC}{0.331}
+\newcommand{\RunLoraWithSFourteenValFinal}{0.020}
+\newcommand{\RunLoraWithSFourteenValMin}{0.020}
+\newcommand{\RunLoraWithSFourteenValMinIter}{679}
+\newcommand{\RunLoraWithSFourteenTrainMax}{0.62}
+\newcommand{\RunLoraWithSFourteenTrainMaxIter}{100}
+\newcommand{\RunLoraWithSFifteenSynPRAUC}{0.368}
+\newcommand{\RunLoraWithSFifteenDevPRAUC}{0.175}
+\newcommand{\RunLoraWithSFifteenValFinal}{0.089}
+\newcommand{\RunLoraWithSFifteenValMin}{0.012}
+\newcommand{\RunLoraWithSFifteenValMinIter}{540}
+\newcommand{\RunLoraWithSFifteenTrainMax}{0.84}
+\newcommand{\RunLoraWithSFifteenTrainMaxIter}{650}
+\newcommand{\RunLoraWithoutSThirteenSynPRAUC}{0.504}
+\newcommand{\RunLoraWithoutSThirteenDevPRAUC}{0.378}
+\newcommand{\RunLoraWithoutSThirteenValFinal}{0.036}
+\newcommand{\RunLoraWithoutSThirteenValMin}{0.021}
+\newcommand{\RunLoraWithoutSThirteenValMinIter}{544}
+\newcommand{\RunLoraWithoutSThirteenTrainMax}{0.06}
+\newcommand{\RunLoraWithoutSThirteenTrainMaxIter}{100}
+\newcommand{\RunLoraWithoutSFourteenSynPRAUC}{0.852}
+\newcommand{\RunLoraWithoutSFourteenDevPRAUC}{0.548}
+\newcommand{\RunLoraWithoutSFourteenValFinal}{0.061}
+\newcommand{\RunLoraWithoutSFourteenValMin}{0.024}
+\newcommand{\RunLoraWithoutSFourteenValMinIter}{270}
+\newcommand{\RunLoraWithoutSFourteenTrainMax}{1.57}
+\newcommand{\RunLoraWithoutSFourteenTrainMaxIter}{300}
+\newcommand{\RunLoraWithoutSFifteenSynPRAUC}{0.850}
+\newcommand{\RunLoraWithoutSFifteenDevPRAUC}{0.415}
+\newcommand{\RunLoraWithoutSFifteenValFinal}{0.067}
+\newcommand{\RunLoraWithoutSFifteenValMin}{0.030}
+\newcommand{\RunLoraWithoutSFifteenValMinIter}{135}
+\newcommand{\RunLoraWithoutSFifteenTrainMax}{0.16}
+\newcommand{\RunLoraWithoutSFifteenTrainMaxIter}{100}
+\newcommand{\RunBertWithSThirteenSynPRAUC}{0.993}
+\newcommand{\RunBertWithSThirteenDevPRAUC}{0.374}
+\newcommand{\RunBertWithSThirteenValFinal}{---}
+\newcommand{\RunBertWithSThirteenValMin}{---}
+\newcommand{\RunBertWithSThirteenValMinIter}{---}
+\newcommand{\RunBertWithSThirteenTrainMax}{---}
+\newcommand{\RunBertWithSThirteenTrainMaxIter}{---}
+\newcommand{\RunBertWithSFourteenSynPRAUC}{0.991}
+\newcommand{\RunBertWithSFourteenDevPRAUC}{0.443}
+\newcommand{\RunBertWithSFourteenValFinal}{---}
+\newcommand{\RunBertWithSFourteenValMin}{---}
+\newcommand{\RunBertWithSFourteenValMinIter}{---}
+\newcommand{\RunBertWithSFourteenTrainMax}{---}
+\newcommand{\RunBertWithSFourteenTrainMaxIter}{---}
+\newcommand{\RunBertWithSFifteenSynPRAUC}{0.995}
+\newcommand{\RunBertWithSFifteenDevPRAUC}{0.391}
+\newcommand{\RunBertWithSFifteenValFinal}{---}
+\newcommand{\RunBertWithSFifteenValMin}{---}
+\newcommand{\RunBertWithSFifteenValMinIter}{---}
+\newcommand{\RunBertWithSFifteenTrainMax}{---}
+\newcommand{\RunBertWithSFifteenTrainMaxIter}{---}
+\newcommand{\RunBertWithoutSThirteenSynPRAUC}{0.963}
+\newcommand{\RunBertWithoutSThirteenDevPRAUC}{0.386}
+\newcommand{\RunBertWithoutSThirteenValFinal}{---}
+\newcommand{\RunBertWithoutSThirteenValMin}{---}
+\newcommand{\RunBertWithoutSThirteenValMinIter}{---}
+\newcommand{\RunBertWithoutSThirteenTrainMax}{---}
+\newcommand{\RunBertWithoutSThirteenTrainMaxIter}{---}
+\newcommand{\RunBertWithoutSFourteenSynPRAUC}{0.960}
+\newcommand{\RunBertWithoutSFourteenDevPRAUC}{0.367}
+\newcommand{\RunBertWithoutSFourteenValFinal}{---}
+\newcommand{\RunBertWithoutSFourteenValMin}{---}
+\newcommand{\RunBertWithoutSFourteenValMinIter}{---}
+\newcommand{\RunBertWithoutSFourteenTrainMax}{---}
+\newcommand{\RunBertWithoutSFourteenTrainMaxIter}{---}
+\newcommand{\RunBertWithoutSFifteenSynPRAUC}{0.956}
+\newcommand{\RunBertWithoutSFifteenDevPRAUC}{0.367}
+\newcommand{\RunBertWithoutSFifteenValFinal}{---}
+\newcommand{\RunBertWithoutSFifteenValMin}{---}
+\newcommand{\RunBertWithoutSFifteenValMinIter}{---}
+\newcommand{\RunBertWithoutSFifteenTrainMax}{---}
+\newcommand{\RunBertWithoutSFifteenTrainMaxIter}{---}
+\newcommand{\RunLoraArmsN}{6}
+\newcommand{\RunLoraArmsNWord}{six}
+\newcommand{\RunLoraArmsDevPRAUCMin}{0.175}
+\newcommand{\RunLoraArmsDevPRAUCMax}{0.548}
+\newcommand{\PosthocMatchedRows}{%
+P1 & 91 & LoRA-Qwen & 31 & 60 & 40 & 5 & 3 & 12 & 13 \\
+ &  & untrained Qwen & 18 & 73 & 32 & 7 & 10 & 24 & 9 \\
+ & 138 & LoRA-Qwen & 35 & 103 & 57 & 17 & 7 & 22 & 15 \\
+ &  & untrained Qwen & 26 & 112 & 41 & 14 & 18 & 39 & 14 \\
+\addlinespace
+P3 (LoRA-Qwen) & 51 & with look-alikes & 24 & 27 & 23 & 0 & 0 & 4 & 7 \\
+ &  & without look-alikes & 21 & 30 & 25 & 0 & 1 & 4 & 8 \\
+ & 105 & with look-alikes & 28 & 77 & 48 & 7 & 4 & 18 & 10 \\
+ &  & without look-alikes & 31 & 74 & 52 & 1 & 8 & 13 & 14 \\
+\addlinespace
+P3 arms, BERT & 62 & with look-alikes & 28 & 34 & 21 & 2 & 0 & 10 & 12 \\
+ &  & without look-alikes & 23 & 39 & 29 & 1 & 1 & 8 & 10 \\
+ & 102 & with look-alikes & 32 & 70 & 42 & 8 & 2 & 17 & 14 \\
+ &  & without look-alikes & 31 & 71 & 44 & 6 & 3 & 17 & 15 \\}
+\newcommand{\PosthocRunRows}{%
+LoRA-Qwen, with & 13 & 0.978 & 0.461 & 0.008 / 0.007 (544) & 0.366 (100) \\
+LoRA-Qwen, with & 14 & 0.909 & 0.331 & 0.020 / 0.020 (679) & 0.616 (100) \\
+LoRA-Qwen, with & 15 & 0.368 & 0.175 & 0.089 / 0.012 (540) & 0.840 (650) \\
+LoRA-Qwen, without & 13 & 0.504 & 0.378 & 0.036 / 0.021 (544) & 0.064 (100) \\
+LoRA-Qwen, without & 14 & 0.852 & 0.548 & 0.061 / 0.024 (270) & 1.571 (300) \\
+LoRA-Qwen, without & 15 & 0.850 & 0.415 & 0.067 / 0.030 (135) & 0.160 (100) \\
+BERT, with & 13 & 0.993 & 0.374 & --- & --- \\
+BERT, with & 14 & 0.991 & 0.443 & --- & --- \\
+BERT, with & 15 & 0.995 & 0.391 & --- & --- \\
+BERT, without & 13 & 0.963 & 0.386 & --- & --- \\
+BERT, without & 14 & 0.960 & 0.367 & --- & --- \\
+BERT, without & 15 & 0.956 & 0.367 & --- & --- \\}
+
+% --- open-weight check of the AI panel (results/final/panel_open_weight_check.json; real_dev, round 0)
+\newcommand{\OwNotes}{20}
+\newcommand{\OwStatements}{1,256}
+\newcommand{\OwUnanswered}{0}
+\newcommand{\OwRuntimeMin}{91}
+\newcommand{\OwAgreeSix}{72.0\%}
+\newcommand{\OwAgreeSixCI}{[62.2\%, 79.6\%]}
+\newcommand{\OwKappaSix}{0.536}
+\newcommand{\OwKappaSixCI}{[0.405, 0.643]}
+\newcommand{\OwAgreeBin}{98.1\%}
+\newcommand{\OwKappaBin}{0.674}
+\newcommand{\OwKappaBinCI}{[0.401, 0.820]}
+\newcommand{\OwCritClaude}{39}
+\newcommand{\OwCritOw}{37}
+\newcommand{\OwCritBoth}{26}
+\newcommand{\OwCritPrecision}{0.703}
+\newcommand{\OwCritPrecisionCI}{[0.455, 0.875]}
+\newcommand{\OwCritRecall}{0.667}
+\newcommand{\OwCritRecallCI}{[0.364, 0.870]}
+\newcommand{\OwBinDisagree}{24}
+\newcommand{\OwBinDisagreeCritPlan}{18}
+\newcommand{\OwOtherToHistory}{250}
+\newcommand{\OwFleissSix}{0.892}
+\newcommand{\OwFleissBin}{0.864}
+\newcommand{\OwUnanimousSix}{86.4\%}
+\newcommand{\ClaudeFleissSix}{0.979}
+\newcommand{\ClaudeFleissBin}{0.981}
+\newcommand{\ClaudeUnanimousSix}{97.9\%}
+\newcommand{\OwSilverKappaBin}{0.676}
+\newcommand{\OwSilverKappaBinCI}{[0.411, 0.819]}
+\newcommand{\ClaudeSilverKappaBin}{0.959}
+\newcommand{\ClaudeSilverKappaBinCI}{[0.896, 1.000]}
+\newcommand{\OpenWeightRows}{%
+Mistral, round 0 & Claude, final & 72.0\% & 0.536 & 98.1\% & 0.674\newline [0.401, 0.820] & 39\,/\,37\,/\,26 & 0.703 & 0.667 \\
+Mistral, round 0 & Claude, round 0 & 72.1\% & 0.536 & 98.2\% & 0.694 & 37\,/\,37\,/\,26 & 0.703 & 0.703 \\
+Mistral, round 0 & silver & 72.2\% & 0.539 & 98.2\% & 0.676\newline [0.411, 0.819] & 36\,/\,37\,/\,25 & 0.676 & 0.694 \\
+Claude, final & silver & 97.7\% & 0.955 & 99.8\% & 0.959\newline [0.896, 1.000] & 36\,/\,39\,/\,36 & 0.923 & 1.000 \\}
+\newcommand{\OpenWeightWithinRows}{%
+Mistral judges & 0.892 & 0.864 & 86.4\% & 98.3\% \\
+Claude judges & 0.979 & 0.981 & 97.9\% & 99.8\% \\}
 
 % --- dev evidence (the dev dry run; results/final/examples/dev_cases.json)
 \newcommand{\DevLoraFtwo}{0.628}
@@ -2783,7 +3196,7 @@ LoRA-Qwen, final variant & v1 0.543; T1 0.499; T2 0.470 & v1 \\}
 \newcommand{\DevLoraDFPNote}{1.35}
 \newcommand{\DevBestShort}{Llama-70B}
 \newcommand{\DevBestFtwo}{0.721}
-\newcommand{\DevOursShort}{BERT-D}
+\newcommand{\DevOursShort}{BERT + Llama-labelled consults}
 \newcommand{\DevOursFtwo}{0.688}
 \newcommand{\SectionEvTrainCrit}{3,746}
 \newcommand{\SectionEvTrainCritInPlan}{3,623}
@@ -2870,7 +3283,7 @@ LoRA-Qwen (3 seeds) & mps (MLX), float32 scoring, batch 16 & 4.088 & 15.6 & 19.0
 untrained Qwen & mps (MLX), float32 scoring, batch 16 & 1.193 & 53.5 & 7.40 & 2.88 \\
 Llama-70B & mps (MLX), as stored (4-bit / MXFP4 quantised weights) & 9.237 & 6.9 & 38.90 & 36.96 \\
 gpt-oss-120b & mps (MLX), as stored (4-bit / MXFP4 quantised weights) & 2.796 & 22.9 & 59.95 & 59.03 \\
-Llama-70B 2-shot & mps (MLX), as stored (4-bit / MXFP4 quantised weights) & 12.437 & 5.1 & 42.63 & 36.96 \\}
+Llama-70B, 2 real examples & mps (MLX), as stored (4-bit / MXFP4 quantised weights) & 12.437 & 5.1 & 42.63 & 36.96 \\}
 \newcommand{\LatencyRatioLlamaBert}{18.7}
 \newcommand{\LatencyMemRatioLlamaBert}{17}
 \newcommand{\LatencySpeedupLlamaBert}{18}
@@ -2981,6 +3394,8 @@ LLM judge (Mistral-Small-3.2-24B) & gold (oracle) & 0.92 [0.86, 0.96] & 0.99 & 0
 \newcommand{\MidtermAblationDeltaFtwo}{\textminus{}0.087}
 \newcommand{\MidtermAblationDeltaFtwoCI}{[\textminus{}0.141, \textminus{}0.036]}
 \newcommand{\MidtermAblationNCritical}{115}
+\newcommand{\MidtermBertMinusRule}{\textminus{}0.055}
+\newcommand{\MidtermBertMinusRuleCI}{[\textminus{}0.147, +0.040]}
 \newcommand{\MidtermRuleFtwo}{0.516}
 \newcommand{\MidtermRuleRecall}{0.817}
 \newcommand{\MidtermRulePrecision}{0.209}

@@ -93,6 +93,8 @@ SRC = {
     "test_reads": "logs/test_label_reads.jsonl",
     "midterm_cmp": "results/metrics/comparisons_real_test.json",
     "midterm_summary": "results/metrics/summary.csv",
+    "posthoc": "results/final/posthoc_dev_checks.json",
+    "open_weight": "results/final/panel_open_weight_check.json",
 }
 KB_GLOB = "configs/kb/*.yaml"
 SYSTEMS_TABLE = "tables/systems.csv"   # next to the selected final-analysis JSON (results/final/tables/systems.csv)
@@ -128,6 +130,8 @@ DEV_SYSTEMS = ("lora", "lora_twin", "bert", "llama", "gptoss", "llama_realdev_sh
 LOOKALIKE_COLS = ("INPATIENT_PLAN", "OTHER", "HISTORY", "DONE_INPATIENT", "RULED_OUT")   # = final_readme.LOOKALIKES
 PHASES = (("syn", "Syn"), ("dev", "Dev"), ("test", "Test"))
 DASH = "---"
+NUMBER_WORD = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
+               9: "nine", 10: "ten"}
 # Table names (concise forms of final_figures.DISPLAY; the same systems) and the short names that differ from the README's.
 PAPER_NAME = {
     "llama": "Llama-3.3-70B, zero-shot", "gptoss": "gpt-oss-120b, zero-shot",
@@ -462,9 +466,9 @@ def pname(an: FR.A, n: str) -> str:
     """Display name in tables: a concise version of the deck's long name, with the chosen candidate of a final variant."""
     ch = an.chosen(n)
     if n in PAPER_NAME:
-        return PAPER_NAME[n] + (f" (= {F.VARIANT_TAG.get(ch, ch)})" if ch else "")
+        return PAPER_NAME[n] + (f" ({F.VARIANT_TAG.get(ch, ch)})" if ch else "")
     base = (F.DISPLAY.get(n) or (None,))[0] or an.label(n)
-    return f"{base} (= {F.VARIANT_TAG.get(ch, ch)})" if ch else base
+    return f"{base} ({F.VARIANT_TAG.get(ch, ch)})" if ch else base
 
 
 def pshort(an: FR.A, n: str) -> str:
@@ -697,6 +701,15 @@ def sec_panel(M: Macros, inp: Inputs) -> None:
             M.num(f"PanelDelib{wk}Six{K}", pct(d.get("accuracy_6way")))
             M.num(f"PanelDelib{wk}Bin{K}", F.pct_label(d.get("accuracy_binary")) if d else None)
         M.num(f"PanelDelibN{K}", num(dig(s, "reference", "final_on_deliberated", "n")))
+        for which, wk in (("final_on_deliberated", "Final"), ("r0_majority_on_deliberated", "Rzero")):
+            mat = dig(s, "reference", which, "confusion", "matrix")
+            labs = dig(s, "reference", which, "confusion", "labels") or []
+            six = sum(mat[i][i] for i in range(len(mat))) if mat else None
+            ci = labs.index("CRITICAL") if "CRITICAL" in labs else None
+            binary = (sum(sum(r) for r in mat) - sum(mat[ci][j] for j in range(len(mat)) if j != ci)
+                      - sum(mat[i][ci] for i in range(len(mat)) if i != ci)) if mat and ci is not None else None
+            M.num(f"PanelDelib{wk}SixRight{K}", num(six))     # right six-way labels among the deliberated statements
+            M.num(f"PanelDelib{wk}BinRight{K}", num(binary))
     # final real_dev label counts (column sums of the panel-vs-silver confusion matrix)
     conf = dig(P.get("dev") or {}, "reference", "final", "confusion") or {}
     counts = {}
@@ -903,6 +916,10 @@ def _sys_macros(M: Macros, an: FR.A, prefix: str, n: str) -> None:
     M.num(k + "FP", num(m.get("fp")))
     M.num(k + "TP", num(m.get("tp")))
     M.num(k + "FN", num(m.get("fn")))
+    flags = m.get("n_pred_critical")
+    if flags is None and m.get("tp") is not None and m.get("fp") is not None:
+        flags = m["tp"] + m["fp"]
+    M.num(k + "Flags", num(flags))
     M.num(k + "NCritical", num(m.get("n_critical")))
     M.num(k + "Misses", f"{num(m.get('fn'))} of {num(m.get('n_critical'))}" if m else None)
     M.num(k + "Capture", f"{num(m.get('n_notes_complete'))} of {num(m.get('n_notes_with_critical'))}" if m else None)
@@ -1030,19 +1047,27 @@ def sec_results(M: Macros, inp: Inputs) -> None:
         m = (dv.op(n) or {}) if dv.available(n) else {}
         M.num(f"Rdev{syskey(n)}Ftwo", f3(m.get("f2")))
         M.num(f"Rdev{syskey(n)}Recall", f3(m.get("recall")))
-    gaps = {n: dv.op(n)["f2"] - an.op(n)["f2"] for n in an.systems if an.available(n) and dv.available(n)
-            and (dv.op(n) or {}).get("f2") is not None and (an.op(n) or {}).get("f2") is not None}
+    gaps, seen = {}, set()                            # distinct systems: identical prediction files counted once
+    for n in an.systems:
+        if not (an.available(n) and dv.available(n)) or (dv.op(n) or {}).get("f2") is None \
+                or (an.op(n) or {}).get("f2") is None or an.key(n) in seen:
+            continue
+        seen.add(an.key(n))
+        gaps[n] = dv.op(n)["f2"] - an.op(n)["f2"]
     below = [n for n, g in gaps.items() if g <= 0]
     M.num("DevGapN", num(len(gaps)) if gaps else None)
     M.num("DevGapAbove", num(len(gaps) - len(below)) if gaps else None)
     M.text("DevGapExceptions", ", ".join(listname(an, n) for n in below) if gaps else None)
     M.num("DevGapMedian", d2(statistics.median(gaps.values()), True) if gaps else None)
-    # per-seed P1: each LoRA seed minus the untrained twin, from the displayed (3-decimal) F2 values of the tables
+    for n in ("llama", "gptoss"):                     # no threshold: their real_dev F2 is not in-sample optimism
+        m = (dv.op(n) or {}) if dv.available(n) else {}
+        M.num(f"Rdev{syskey(n)}Ftwo", f3(m.get("f2")))
+    # per-seed P1: each LoRA seed minus the untrained twin (unrounded F2, then rounded)
     twin = (an.op("lora_twin") or {}).get("f2") if an.available("lora_twin") else None
     for sd, w in (("13", "Thirteen"), ("14", "Fourteen"), ("15", "Fifteen")):
         m = (an.op(f"lora_s{sd}") or {}) if an.available(f"lora_s{sd}") else {}
         ok = m.get("f2") is not None and twin is not None
-        M.num(f"PoneSeed{w}DeltaFtwo", s3(float(f3(m["f2"])) - float(f3(twin))) if ok else None)
+        M.num(f"PoneSeed{w}DeltaFtwo", s3(m["f2"] - twin) if ok else None)
     M.section("main table rows (headline systems, grouped, sorted by F2 within a group)")
     heads = sorted(an.headline(), key=lambda n: -an.op(n)["f2"])
     groups = {"Prompted": [n for n in heads if an.family(n) == "prompted"],
@@ -1194,6 +1219,17 @@ def sec_primaries(M: Macros, an: FR.A) -> None:
         M.num(K + "Min", s3(min(vals)) if vals else None)
         M.num(K + "Max", s3(max(vals)) if vals else None)
         M.num(K + "Significant", num(sum(d != "no_significant_difference" for _, d in f2_sens[pid])) if vals else None)
+    # which registered decisions differ under the silver labels (thresholds re-chosen on them / real_dev thresholds kept)
+    for variant, vk in (("thresholds_rechosen", "Rechosen"), ("thresholds_fixed", "Fixed")):
+        prims = ((sens.get("label_sets") or {}).get("silver") or {}).get(variant) or []
+        by_id = {p.get("id"): p for p in prims if p.get("available")}
+        changed = [pid for pid in ("P1", "P2", "P3") if pid in by_id and pid in prim_dec
+                   and by_id[pid].get("decision") != prim_dec[pid]]
+        known = by_id and all(pid in prim_dec for pid in by_id)
+        M.num(f"Silver{vk}ChangedN", num(len(changed)) if known else None)
+        M.text(f"Silver{vk}ChangedWord", NUMBER_WORD.get(len(changed), str(len(changed))) if known else None)
+        M.text(f"Silver{vk}ChangedList", (", ".join(changed[:-1]) + " and " + changed[-1] if len(changed) > 1 else
+                                          changed[0] if changed else "none") if known else None)
 
 
 def sec_secondary(M: Macros, an: FR.A) -> None:
@@ -1283,7 +1319,7 @@ def sec_calibration(M: Macros, inp: Inputs) -> None:
     for r in inp.get("systems_table") or []:
         if r.get("split") == an.split:
             ops.setdefault(r.get("system"), {})[r.get("operating_point")] = r
-    gains, seen = [], set()
+    gains, seen, counted = [], set(), []
     for n, o in ops.items():
         try:
             g = float(o["real_dev_threshold"]["f2"]) - float(o["synthetic_dev_threshold"]["f2"])
@@ -1293,11 +1329,226 @@ def sec_calibration(M: Macros, inp: Inputs) -> None:
         if k not in seen:
             seen.add(k)
             gains.append(g)
+            counted.append(n)
     M.num("CalibSystemsN", num(len(gains)) if gains else None)
     M.num("CalibGainMedian", d2(statistics.median(gains), True) if gains else None)
     M.num("CalibGainMin", s3(min(gains)) if gains else None)
     M.num("CalibGainMax", s3(max(gains)) if gains else None)
     M.num("CalibGainPositive", num(sum(g > 0 for g in gains)) if gains else None)
+    seeds = sum(bool(re.search(r"_s\d+$", n)) for n in counted)
+    M.num("CalibSingleSeeds", num(seeds) if gains else None)
+    M.text("CalibSingleSeedsWord", NUMBER_WORD.get(seeds, str(seeds)) if gains else None)
+
+
+POSTHOC_PAIRS = {("lora", "lora_twin"): "Pone", ("lora_lookalikes_with", "lora_lookalikes_without"): "Pthree",
+                 ("bert_lookalikes_with", "bert_lookalikes_without"): "PthreeBert"}
+POSTHOC_RUNS = {"lora_lookalikes_with": "LoraWith", "lora_lookalikes_without": "LoraWithout",
+                "bert_lookalikes_with": "BertWith", "bert_lookalikes_without": "BertWithout"}
+SEED_WORD = {"13": "Thirteen", "14": "Fourteen", "15": "Fifteen"}
+
+
+def _count_of(x) -> int | None:
+    """The count of a "13 of 19" cell (or an int)."""
+    if isinstance(x, int):
+        return x
+    m = re.match(r"\s*(\d+)\s+of\s+(\d+)", str(x or ""))
+    return int(m.group(1)) if m else None
+
+
+def _total_of(x) -> int | None:
+    m = re.match(r"\s*\d+\s+of\s+(\d+)", str(x or ""))
+    return int(m.group(1)) if m else None
+
+
+def sec_posthoc(M: Macros, inp: Inputs) -> None:
+    """Post-hoc checks on the real_dev notes (exploratory; results/final/posthoc_dev_checks.json, written by
+    consulttrace.eval.posthoc_dev; no real_test number): each pair of P1/P3 systems ranked to the same number of flags,
+    K = the number either system flags at its own real-dev threshold (Ka for A's, Kb for B's), and the training runs behind
+    the P3 arms. Every macro exists (---) when the file is missing."""
+    M.section("post-hoc real_dev checks: matched numbers of flags, P3 arm runs (results/final/posthoc_dev_checks.json)")
+    ph = inp.get("posthoc") or {}
+    pairs = {(p.get("a"), p.get("b")): p for p in ph.get("pairs") or []}
+    for (a, b), K in POSTHOC_PAIRS.items():
+        p = pairs.get((a, b)) or {}
+        flags = p.get("flags_at_real_dev_threshold") or {}
+        pr = p.get("pr_auc") or {}
+        M.num(f"Ph{K}FlagsA", num(flags.get(a)))
+        M.num(f"Ph{K}FlagsB", num(flags.get(b)))
+        M.num(f"Ph{K}PRAUCA", f3(pr.get(a)))
+        M.num(f"Ph{K}PRAUCB", f3(pr.get(b)))
+        by_k = {m.get("k"): m for m in p.get("matched") or []}
+        for kk, side_flags in (("Ka", flags.get(a)), ("Kb", flags.get(b))):
+            m = by_k.get(side_flags) or {}
+            M.num(f"Ph{K}{kk}", num(m.get("k")))
+            for side in ("a", "b"):
+                r = m.get(side) or {}
+                S = f"Ph{K}{kk}{side.upper()}"
+                M.num(S + "Found", num(r.get("tp")))
+                M.num(S + "FP", num(r.get("fp")))
+                fbt = r.get("fp_by_type") or {}
+                for t, tk in (("INPATIENT_PLAN", "InpatientPlan"), ("HISTORY", "History"), ("DONE_INPATIENT", "DoneInpatient"),
+                              ("RULED_OUT", "RuledOut"), ("OTHER", "Other")):
+                    M.num(S + "FP" + tk, num(fbt.get(t)))
+                fbs = r.get("found_by_subtype") or {}
+                for st, sk in SUBKEY.items():
+                    M.num(S + sk, num(_count_of(fbs.get(st))))
+        first = ((p.get("matched") or [{}])[0].get("a") or {}).get("found_by_subtype") or {}
+        for st, sk in SUBKEY.items():
+            M.num(f"Ph{K}{sk}N", num(_total_of(first.get(st))))
+    runs = ph.get("p3_arm_runs") or []
+    by_run = {}
+    for r in runs:
+        sd = re.search(r"_s(\d+)$", str(r.get("run") or ""))
+        if r.get("system") in POSTHOC_RUNS and sd and sd.group(1) in SEED_WORD:
+            by_run[(r["system"], sd.group(1))] = r
+    for sysname, RK in POSTHOC_RUNS.items():
+        for sd, SW in SEED_WORD.items():
+            r = by_run.get((sysname, sd)) or {}
+            K = f"Run{RK}S{SW}"
+            M.num(K + "SynPRAUC", f3(r.get("synthetic_dev_pr_auc")))
+            M.num(K + "DevPRAUC", f3(r.get("real_dev_pr_auc")))
+            M.num(K + "ValFinal", f3(r.get("val_loss_final")))
+            M.num(K + "ValMin", f3(r.get("val_loss_min")))
+            M.num(K + "ValMinIter", num(r.get("val_loss_min_iter")))
+            M.num(K + "TrainMax", f2(r.get("train_loss_max_after_iter_100")))
+            M.num(K + "TrainMaxIter", num(r.get("train_loss_max_iter")))
+    lora = [r.get("real_dev_pr_auc") for (sysname, _), r in by_run.items() if sysname.startswith("lora_")
+            and r.get("real_dev_pr_auc") is not None]
+    M.num("RunLoraArmsN", num(len(lora)) if lora else None)
+    M.text("RunLoraArmsNWord", NUMBER_WORD.get(len(lora), str(len(lora))) if lora else None)
+    M.num("RunLoraArmsDevPRAUCMin", f3(min(lora)) if lora else None)
+    M.num("RunLoraArmsDevPRAUCMax", f3(max(lora)) if lora else None)
+    # appendix tables
+    an = view(inp.fa, comparator(inp))
+    pair_name = {"Pone": "P1", "Pthree": "P3 (LoRA-Qwen)", "PthreeBert": "P3 arms, BERT"}
+    arm_name = {"lora_lookalikes_with": "with look-alikes", "lora_lookalikes_without": "without look-alikes",
+                "bert_lookalikes_with": "with look-alikes", "bert_lookalikes_without": "without look-alikes"}
+    run_name = {"lora_lookalikes_with": "LoRA-Qwen, with", "lora_lookalikes_without": "LoRA-Qwen, without",
+                "bert_lookalikes_with": "BERT, with", "bert_lookalikes_without": "BERT, without"}
+    rows = []
+    for (a, b), K in POSTHOC_PAIRS.items():
+        p = pairs.get((a, b))
+        if not p:
+            continue
+        for i, m in enumerate(p.get("matched") or []):
+            for j, (side, n) in enumerate((("a", a), ("b", b))):
+                r = m.get(side) or {}
+                fbt, fbs = r.get("fp_by_type") or {}, r.get("found_by_subtype") or {}
+                first = not i and not j
+                rows.append(row([tex(pair_name[K]) if first else "", texnum(num(m.get("k"))) if not j else "",
+                                 tex(arm_name.get(n) or (pshort(an, n) if n in an.systems else n)),
+                                 texnum(num(r.get("tp"))),
+                                 texnum(num(r.get("fp")))]
+                                + [texnum(num(fbt.get(t))) for t in ("INPATIENT_PLAN", "HISTORY", "DONE_INPATIENT", "OTHER")]
+                                + [texnum(num(_count_of(fbs.get("MED_START"))))]))
+        rows.append(r"\addlinespace")
+    M.raw("PosthocMatchedRows", "\n".join(rows[:-1]) if rows else pending_row(10))
+    rrows = []
+    for sysname, RK in POSTHOC_RUNS.items():
+        for sd in SEED_WORD:
+            r = by_run.get((sysname, sd))
+            if not r:
+                continue
+            val = (f"{f3(r.get('val_loss_final'))} / {f3(r.get('val_loss_min'))} ({num(r.get('val_loss_min_iter'))})"
+                   if r.get("val_loss_final") is not None else "—")
+            trn = (f"{f3(r.get('train_loss_max_after_iter_100'))} ({num(r.get('train_loss_max_iter'))})"
+                   if r.get("train_loss_max_after_iter_100") is not None else "—")
+            rrows.append(row([tex(run_name[sysname]), sd,
+                              texnum(f3(r.get("synthetic_dev_pr_auc"))), texnum(f3(r.get("real_dev_pr_auc"))),
+                              texnum(val), texnum(trn)]))
+    M.raw("PosthocRunRows", "\n".join(rrows) if rrows else pending_row(6))
+
+
+def _ci95(d: dict | None) -> str | None:
+    """A {lo, hi} bootstrap interval as '[lo, hi]' (3 decimals)."""
+    return ci([d.get("lo"), d.get("hi")]) if d and d.get("lo") is not None and d.get("hi") is not None else None
+
+
+def _ci95pct(d: dict | None) -> str | None:
+    return (f"[{pct(d['lo'])}, {pct(d['hi'])}]" if d and d.get("lo") is not None and d.get("hi") is not None
+            else None)
+
+
+def sec_open_weight(M: Macros, inp: Inputs) -> None:
+    """The registered optional open-weight check of the panel (results/final/panel_open_weight_check.json, written by
+    consulttrace.panel.open_weight_check; real_dev only, round 0, post hoc; changes no decision): the same five judge prompts
+    on an open-weight model, compared with the frozen Claude-panel labels, within each panel, and with the silver labels."""
+    M.section("open-weight check of the AI panel (results/final/panel_open_weight_check.json; real_dev, round 0)")
+    ow = inp.get("open_weight") or {}
+    vf, vr = ow.get("vs_claude_final") or {}, ow.get("vs_claude_r0maj") or {}
+    bs = vf.get("bootstrap_95") or {}
+    comp = ow.get("completeness") or {}
+    M.num("OwNotes", num(comp.get("notes")))
+    M.num("OwStatements", num(vf.get("n")))
+    M.num("OwUnanswered", num(comp.get("judge_answers_unanswered")))
+    M.num("OwRuntimeMin", (f"{(ow.get('runtime') or {})['total_minutes']:.0f}"
+                           if (ow.get("runtime") or {}).get("total_minutes") is not None else None))
+    M.num("OwAgreeSix", pct(vf.get("accuracy_6way")))
+    M.num("OwAgreeSixCI", _ci95pct(bs.get("accuracy_6way")))
+    M.num("OwKappaSix", f3(vf.get("kappa_6way")))
+    M.num("OwKappaSixCI", _ci95(bs.get("kappa_6way")))
+    M.num("OwAgreeBin", pct(vf.get("accuracy_binary")))
+    M.num("OwKappaBin", f3(vf.get("kappa_binary")))
+    M.num("OwKappaBinCI", _ci95(bs.get("kappa_binary")))
+    c = vf.get("critical") or {}
+    M.num("OwCritClaude", num(c.get("reference_critical")))
+    M.num("OwCritOw", num(c.get("panel_critical")))
+    M.num("OwCritBoth", num(c.get("tp")))
+    M.num("OwCritPrecision", f3(c.get("precision")))
+    M.num("OwCritPrecisionCI", _ci95(bs.get("critical_precision")))
+    M.num("OwCritRecall", f3(c.get("recall")))
+    M.num("OwCritRecallCI", _ci95(bs.get("critical_recall")))
+    conf = vf.get("confusion") or {}
+    labs, mat = conf.get("labels") or [], conf.get("matrix") or []
+    idx = {lab: i for i, lab in enumerate(labs)}
+
+    def cell(r, k):
+        return mat[idx[r]][idx[k]] if mat and r in idx and k in idx else None
+
+    crit = idx.get("CRITICAL")
+    dis = (sum(mat[crit][j] for j in range(len(mat)) if j != crit) + sum(mat[i][crit] for i in range(len(mat)) if i != crit)
+           if mat and crit is not None else None)
+    cp = (cell("CRITICAL", "INPATIENT_PLAN") or 0) + (cell("INPATIENT_PLAN", "CRITICAL") or 0) if mat else None
+    M.num("OwBinDisagree", num(dis))
+    M.num("OwBinDisagreeCritPlan", num(cp))
+    M.num("OwOtherToHistory", num(cell("OTHER", "HISTORY")))
+    r0 = ow.get("round0_agreement") or {}
+    for who, K in (("open_weight", "Ow"), ("claude_same_statements", "Claude")):
+        a = r0.get(who) or {}
+        M.num(f"{K}FleissSix", f3(a.get("fleiss_kappa_6way")))
+        M.num(f"{K}FleissBin", f3(a.get("fleiss_kappa_binary")))
+        M.num(f"{K}UnanimousSix", pct(dig(a, "unanimous_6way", "rate")))
+    sv = ow.get("silver") or {}
+    sb = sv.get("bootstrap_95") or {}
+    for who, K in (("open_weight_panel", "Ow"), ("claude_final", "Claude")):
+        M.num(f"{K}SilverKappaBin", f3((sv.get(who) or {}).get("kappa_binary")))
+        M.num(f"{K}SilverKappaBinCI", _ci95((sb.get(who) or {}).get("kappa_binary")))
+    # appendix table: one row per comparison (reference first)
+    def trow(name, ref, d, boot):
+        cc = d.get("critical") or {}
+        kb = texnum(f3(d.get("kappa_binary"))) + (r"\newline " + texnum(_ci95(boot)) if _ci95(boot) else "")
+        return row([tex(name), tex(ref), texnum(pct(d.get("accuracy_6way"))), texnum(f3(d.get("kappa_6way"))),
+                    texnum(pct(d.get("accuracy_binary"))), kb,
+                    r"\,/\,".join(texnum(num(cc.get(k))) for k in ("reference_critical", "panel_critical", "tp")),
+                    texnum(f3(cc.get("precision"))), texnum(f3(cc.get("recall")))])
+
+    rows = []
+    if vf:
+        rows.append(trow("Mistral, round 0", "Claude, final", vf, bs.get("kappa_binary")))
+    if vr:
+        rows.append(trow("Mistral, round 0", "Claude, round 0", vr, None))
+    for who, name in (("open_weight_panel", "Mistral, round 0"), ("claude_final", "Claude, final")):
+        if sv.get(who):
+            rows.append(trow(name, "silver", sv[who], (sb.get(who) or {}).get("kappa_binary")))
+    M.raw("OpenWeightRows", "\n".join(rows) if rows else pending_row(9))
+    wrows = []
+    for who, name in (("open_weight", "Mistral judges"), ("claude_same_statements", "Claude judges")):
+        a = r0.get(who)
+        if a:
+            wrows.append(row([tex(name), texnum(f3(a.get("fleiss_kappa_6way"))), texnum(f3(a.get("fleiss_kappa_binary"))),
+                              texnum(pct(dig(a, "unanimous_6way", "rate"))),
+                              texnum(pct(dig(a, "unanimous_binary", "rate")))]))
+    M.raw("OpenWeightWithinRows", "\n".join(wrows) if wrows else pending_row(5))
 
 
 def sec_dev(M: Macros, inp: Inputs) -> None:
@@ -1496,6 +1747,10 @@ def sec_midterm(M: Macros, inp: Inputs) -> None:
     M.num("MidtermAblationDeltaFtwo", s3(d.get("value")))
     M.num("MidtermAblationDeltaFtwoCI", ci(d.get("ci95"), True) or None)
     M.num("MidtermAblationNCritical", num(cmp_.get("n_critical")))
+    rule_cmp = (inp.get("midterm_cmp") or {}).get("bioclinicalbert@realdev:rules_section") or {}
+    d = rule_cmp.get("delta_f2") or {}
+    M.num("MidtermBertMinusRule", s3(d.get("value")))
+    M.num("MidtermBertMinusRuleCI", ci(d.get("ci95"), True) or None)
     rule = next((r for r in inp.get("midterm_summary") or [] if r.get("model") == "rules_section"
                  and r.get("split") == "real_test"), None)
     val = (lambda k: float(rule[k]) if rule and rule.get(k) not in (None, "") else None)
@@ -1558,8 +1813,8 @@ def sec_registration(M: Macros, inp: Inputs) -> None:
 
 
 SECTIONS = (sec_mode, sec_datasets, sec_generation, sec_eda, sec_panel, sec_showcase, sec_v2, sec_pool, sec_trainsets,
-            sec_invariance, sec_results, sec_calibration, sec_dev, sec_syn_example, sec_latency, sec_stage2, sec_midterm,
-            sec_registration)
+            sec_invariance, sec_results, sec_calibration, sec_posthoc, sec_open_weight, sec_dev, sec_syn_example,
+            sec_latency, sec_stage2, sec_midterm, sec_registration)
 
 
 def build(inp: Inputs) -> str:
