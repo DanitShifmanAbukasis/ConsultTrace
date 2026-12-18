@@ -1553,8 +1553,10 @@ the intended labels: [`examples/README.md`](examples/README.md). Run on all 1,25
 stored scores of the final systems bit for bit on the device each seed was scored on (LoRA everywhere); across CPU and MPS a
 BERT seed differs by up to 2e-5, which flipped 1 of the 1,256 near-threshold flags
 ([`examples/predict_check_real_dev.json`](examples/predict_check_real_dev.json)). It takes about 20 s on an
-Apple M5 Max; the LoRA system needs MLX (Apple silicon). Without the checkpoints, the level-1 example below reads the stored
-scores instead.
+Apple M5 Max; the LoRA system needs MLX (Apple silicon). The checkpoints are not distributed with the repository (414 MB
+per BERT seed, 71 MB per LoRA adapter, beyond GitHub's file limits); rebuild them with the training commands of
+[§5.1](#51-training) (26–60 min per BERT seed and about 45 min per LoRA seed on that machine) — a missing checkpoint makes
+the command print the exact command. Without them, the level-1 example below reads the stored scores instead.
 
 <details><summary><b>Level 1, without the checkpoints</b>: the stored scores of the seed-13 BERT for the plan of the synthetic dev note of §6.11 (click to expand)</summary>
 
