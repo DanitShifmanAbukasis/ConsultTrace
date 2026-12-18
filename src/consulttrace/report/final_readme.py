@@ -79,6 +79,7 @@ SRC = {
     "panel_dev": "data/real/panel/dev/final/stats.json",
     "panel_test": "data/real/panel/test/final/stats.json",
     "showcase": "results/final/showcase/panel_deliberation_showcase.json",
+    "dev_cases": "results/final/examples/dev_cases.json",
     "v2_pilot1": "data/synthetic/v2_pilot1/acceptance_pilot.json",
     "v2_pilot2": "data/synthetic/v2/acceptance_pilot.json",
     "v2_full": "data/synthetic/v2/acceptance.json",
@@ -111,7 +112,7 @@ CMD = {
                "qwen2.5-1.5b_lora qwen2.5-1.5b_lora_ens qwen2.5-1.5b_yesno_zero llm_llama70b_zero llm_gptoss120b_zero "
                "llm_llama70b_realdevshot --shot-labels data/processed/real_statements_panel_dev.jsonl",
 }
-BLOCKS = ("at_a_glance", "datasets", "generation", "examples", "main_table", "primaries", "secondary", "error_profile",
+BLOCKS = ("at_a_glance", "datasets", "generation", "examples", "dev_cases", "main_table", "primaries", "secondary", "error_profile",
           "panel", "v2", "scoring_fix", "stage2", "latency")
 MARK = re.compile(r"<!--\s*results:([A-Za-z0-9_]+):(start|end)\s*-->")
 
@@ -280,6 +281,7 @@ class Sources:
     examples: dict | None = None          # {"scenario", "statements" {id: row}, "preds" {system: {id: row}}, "thresholds"}
     panel: dict = field(default_factory=dict)      # syn / dev / test -> stats.json
     showcase: dict | None = None
+    dev_cases: list | None = None         # results/final/examples/dev_cases.json (report.final_examples)
     v2: dict = field(default_factory=dict)         # pilot1 / pilot2 / full -> acceptance JSON
     invariance: dict = field(default_factory=dict)  # bf16 / fp32 -> experiment log
     stage2_md: str | None = None
@@ -304,7 +306,7 @@ class Sources:
         return cls(root=root, analysis_rel=rel(ap, root), fa=_json(ap), dataset=_json(g["dataset"]),
                    mtsamples=_json(g["mtsamples"]), real_meta=_jsonl(g["real_meta"]), pool=_json(g["pool"]),
                    plan_v1=_json(g["plan_v1"]), finalize_v1=_json(g["finalize_v1"]), examples=load_examples(root),
-                   panel={k: _json(g[f"panel_{k}"]) for k in ("syn", "dev", "test")}, showcase=_json(g["showcase"]),
+                   panel={k: _json(g[f"panel_{k}"]) for k in ("syn", "dev", "test")}, showcase=_json(g["showcase"]), dev_cases=_json(g["dev_cases"]),
                    v2={k: _json(g[f"v2_{k}"]) for k in ("pilot1", "pilot2", "full")},
                    invariance={k: _json(g[f"inv_{k}"]) for k in ("bf16", "fp32")}, stage2_md=_text(g["stage2_md"]),
                    stage2=_json(g["stage2_json"]), latency=_json(g["latency"]),
@@ -1265,8 +1267,35 @@ def block_latency(S: Sources) -> str:
     return "\n".join(L)
 
 
+def block_dev_cases(S: Sources) -> str:
+    cases = S.dev_cases
+    if isinstance(cases, dict):
+        cases = cases.get("cases")
+    if not cases:
+        return pending("real_dev error cases", f"{PY} -m consulttrace.report.final_examples")
+    names = {"bert_best": "BERT (final variant)", "lora_best": "LoRA (final variant)"}
+    keys = [k for k in names if any(k in (c.get("decisions") or {}) for c in cases)]
+    L = [f"*Generated from {link(SRC['dev_cases'])} (`consulttrace.report.final_examples`): errors of the final systems on "
+         "**real_dev** notes only (never real_test), each statement **paraphrased** (no six-word span of the note; real notes: "
+         "MTSamples.com), with the AI-panel label, each system's score (its rank among the 1,256 real_dev statements) at its "
+         "real-dev threshold, and our reading of the likely cause — a hypothesis, not a tested cause.*", "",
+         "| Statement | Section | What it says (paraphrase) | AI-panel label | " + " | ".join(names[k] for k in keys)
+         + " | Error | Likely cause |", "|---|---|---|---|" + "---|" * len(keys) + "---|---|"]
+    for c in cases:
+        cells = []
+        for k in keys:
+            d = (c.get("decisions") or {}).get(k) or {}
+            cells.append("—" if not d else f"{score(d.get('score'))} (#{d.get('rank', '?')}) → "
+                         + ("**flagged**" if d.get("flagged") else "not flagged") + (" ✓" if d.get("correct") else " ✗"))
+        lab = (c.get("panel_label") or "?") + (f"/{c['panel_subtype']}" if c.get("panel_subtype") else "")
+        err = {"false_alarm": "false alarm", "miss": "missed CRITICAL", "missed": "missed CRITICAL"}.get(c.get("error"), c.get("error", ""))
+        L.append(f"| `{c.get('statement_id')}` | {esc(c.get('section', ''))} | {esc(c.get('paraphrase', ''))} | {lab} | "
+                 + " | ".join(cells) + f" | {err} | {esc(c.get('cause', ''))} |")
+    return "\n".join(L)
+
+
 RENDER = {"at_a_glance": block_at_a_glance, "datasets": block_datasets, "generation": block_generation,
-          "examples": block_examples, "main_table": block_main_table, "primaries": block_primaries,
+          "examples": block_examples, "dev_cases": block_dev_cases, "main_table": block_main_table, "primaries": block_primaries,
           "secondary": block_secondary, "error_profile": block_error_profile, "panel": block_panel, "v2": block_v2,
           "scoring_fix": block_scoring_fix, "stage2": block_stage2, "latency": block_latency}
 assert set(RENDER) == set(BLOCKS)
