@@ -1,0 +1,178 @@
+{
+ "config": {
+  "name": "lora_D_s15",
+  "model": "qwen2.5-1.5b",
+  "epochs": 1.0,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "num_layers": 16,
+  "rank": 8,
+  "scale": 20.0,
+  "dropout": 0.0,
+  "other_frac": 0.25,
+  "n_valid": 800,
+  "seed": 15,
+  "real_labels": "silver",
+  "train_filter": "",
+  "skip_train": false,
+  "no_adapter": false,
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "match_seed": 2026,
+  "add_real_fold": null,
+  "real_train_labels": "panel_dev",
+  "add_pool_labels": "llama70b",
+  "oversample_types": "INPATIENT_PLAN,DONE_INPATIENT",
+  "oversample_factor": 1,
+  "score_dtype": "float32",
+  "score_batch_size": 16,
+  "score_splits": "dev,real_dev,real_test",
+  "adapter_from": null,
+  "invariance_check": 0,
+  "smoke": false,
+  "out_root": null
+ },
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "scored_splits": [
+  "dev",
+  "real_dev",
+  "real_test"
+ ],
+ "n_train_examples": 17525,
+ "n_pos": 3813,
+ "n_valid": 800,
+ "iters": 1096,
+ "save_every": 548,
+ "train_set": {
+  "construction": "v1 builder selection",
+  "train_filter": "",
+  "seed": 15,
+  "other_frac": 0.25,
+  "filter": {
+   "train_filter": "",
+   "match_seed": null,
+   "n_dropped": 0,
+   "dropped_by_type": {},
+   "dropped_positive_by_subtype": {},
+   "dropped_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "n": 37409,
+   "n_pos": 3746,
+   "prior": 0.100136,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 37409,
+   "ids_sha256": "f022bf829a19a28f19cc10f603f0f405b0699200128c333a3e25e274cb7446f2"
+  },
+  "validation": "v1 validation sample of this seed (identical across arms)",
+  "examples": {
+   "n": 17525,
+   "n_pos": 3813,
+   "prior": 0.217575,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 7113,
+   "n_kb_correction": 288,
+   "n_real": 1533,
+   "n_real_pos": 67,
+   "n_unique_statements": 17525,
+   "ids_sha256": "f769d5bfbe8837e25aa4835438a36c94e3464ce8d103680f87e924c19e224141"
+  },
+  "n_valid": 800,
+  "valid_ids_sha256": "89b7c2055143b52132f93297b71ded53aafe415fe7eb3b5ca66c3dab5046b836"
+ },
+ "real_fold": null,
+ "pool_labels": {
+  "labels": "llama70b",
+  "label_file": "data/processed/pool_statements_llama70b.jsonl",
+  "label_sha256": "fc91e514ffc7783763bd5f018df8807e18eda0692ac8e6ec2f432f04a0982b62",
+  "n_rows": 5867,
+  "n_pos": 67,
+  "n_notes": 113,
+  "label_source": [
+   "llama-3.3-70b zero-shot (teacher)"
+  ],
+  "annotated_notes_checked": 80
+ },
+ "train_minutes": 20.120092650254566,
+ "train_log": [
+  "1    val 9.306    18.03s",
+  "50    0.323 \u25bc       51      3.2k",
+  "100    0.059 \u25bc       52      6.4k",
+  "150    0.037 \u25bc       51      9.6k",
+  "200    0.544 \u25b2       53     12.8k",
+  "219    val 0.173    16.84s",
+  "250    0.123 \u25bc       54     16.0k",
+  "300    0.078 \u25bc       53     19.2k",
+  "350    0.086 \u25b2       53     22.4k",
+  "400    0.073 \u25bc       52     25.6k",
+  "438    val 0.036    31.81s",
+  "450    0.068 \u25bc       31     28.8k",
+  "500    0.053 \u25bc       72     32.0k",
+  "save  0000548_adapters.safetensors",
+  "550    0.058 \u25b2       83     35.2k",
+  "600    0.052 \u25bc       81     38.4k",
+  "650    0.045 \u25bc       83     41.6k",
+  "657    val 0.035    11.34s",
+  "700    0.048 \u25b2       80     44.8k",
+  "750    0.043 \u25bc       86     48.0k",
+  "800    0.044 \u25b2       86     51.2k",
+  "850    0.036 \u25bc       86     54.4k",
+  "876    val 0.016    10.89s",
+  "900    0.043 \u25b2       84     57.6k",
+  "950    0.033 \u25bc       86     60.8k",
+  "1000    0.037 \u25b2       87     64.0k",
+  "1050    0.030 \u25bc       86     67.2k",
+  "1095    val 0.014    10.81s",
+  "1096    val 0.018    10.98s",
+  "1096    0.030 \u25bc       85     70.1k",
+  "save  0001096_adapters.safetensors"
+ ],
+ "adapter_files": [
+  "0000548_adapters.safetensors",
+  "0001096_adapters.safetensors",
+  "adapters.safetensors"
+ ],
+ "scored_adapter": {
+  "file": "results/checkpoints/lora_D_s15/adapter/adapters.safetensors",
+  "note": "final weights (as in v1)",
+  "sha256": "58aeb21faa0778d4433059ab3af7b7c9dd6df32200238ff804f8cd8052491a27"
+ },
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 562
+ },
+ "score_minutes": 8.339868517716726,
+ "yes_no_probability_mass": {
+  "dev": 0.9998472891269122,
+  "real_dev": 0.9998307970299083,
+  "real_test": 0.9998307875234732
+ },
+ "threshold": 0.8096078634262085,
+ "threshold_realdev": 0.1542540341615677,
+ "dev_pr_auc": 0.9530910997913793
+}
