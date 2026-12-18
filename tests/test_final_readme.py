@@ -175,7 +175,7 @@ def test_numbers_are_copied_from_the_analysis_and_marks_follow_the_deck_rule():
     assert "★ best F2" in best and "baseline" in best and "**0.720** [0.620, 0.820]" in best
     assert "| LoRA ensemble |" in table and "0.613 [0.513, 0.713]" in table           # 3 decimals, as the source tables
     assert "BERT R0 = BERT ensemble" in table                                         # same predictions: not repeated
-    assert "BERT-T1" in table and "registered but not run" in table                   # unavailable systems listed
+    assert "BERT, label smoothing" in table and "registered but not run" in table     # unavailable systems listed
     prim = gen["primaries"]
     assert "+0.213 [+0.010, +0.410]" in prim and "**LoRA-Qwen better**" in prim       # ΔF2 with the 98.33% interval
     assert "P3" in prim and "not available" in prim

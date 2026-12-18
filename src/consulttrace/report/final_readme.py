@@ -457,13 +457,15 @@ class A:
         return ((self.fa.get("variant_choice") or {}).get(name) or {}).get("chosen")
 
     def label(self, name) -> str:
-        # the registered configuration spells the model "gpt-oss-120B"; the README uses the model's own name
-        return (self.sysd(name).get("label") or (F.DISPLAY.get(name) or (name,))[0]).replace("gpt-oss-120B", "gpt-oss-120b")
+        # the registered configuration spells the model "gpt-oss-120B" and refers to systems by their keys
+        # ("(= bert_T1)"); the README uses the model's own name and the systems' display names
+        lab = (self.sysd(name).get("label") or (F.DISPLAY.get(name) or (name,))[0]).replace("gpt-oss-120B", "gpt-oss-120b")
+        return re.sub(r"\(= (\w+)\)", lambda m: f"(= {(F.DISPLAY.get(m.group(1)) or (None, m.group(1)))[1]})", lab)
 
     def short(self, name) -> str:
         base = (F.DISPLAY.get(name) or (None, None))[1] or EXTRA_SHORT.get(name) or self.label(name)
         ch = self.chosen(name)
-        return f"{base} (= {F.VARIANT_TAG.get(ch, ch)})" if ch else base
+        return f"{base} ({F.VARIANT_TAG.get(ch, ch)})" if ch else base
 
     def family(self, name) -> str:
         s = self.sysd(name)

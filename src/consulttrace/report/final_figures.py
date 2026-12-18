@@ -96,23 +96,23 @@ ROLE_SHORT = {"hospitalist": "Hospitalist", "pcp": "PCP", "consultant": "Special
 # (long name for figures and tables, short name for titles); unknown systems fall back to their JSON label
 DISPLAY = {
     "lora": ("Qwen2.5-1.5B + LoRA", "LoRA-Qwen"),
-    "lora_twin": ("Qwen2.5-1.5B untrained twin", "untrained Qwen"),
+    "lora_twin": ("untrained Qwen2.5-1.5B", "untrained Qwen"),
     "bert": ("Bio_ClinicalBERT", "BERT"),
     "llama": ("Llama-3.3-70B zero-shot", "Llama-70B"),
     "gptoss": ("gpt-oss-120b zero-shot", "gpt-oss-120b"),
-    "llama_realdev_shot": ("Llama-70B + 2 real dev notes", "Llama-70B 2-shot"),
+    "llama_realdev_shot": ("Llama-70B, 2 real examples", "Llama-70B, 2 real examples"),
     "lora_best": ("LoRA-Qwen, final variant", "final LoRA"),
     "bert_best": ("BERT, final variant", "final BERT"),
-    "lora_T1": ("LoRA-T1 (2 epochs)", "LoRA-T1"),
-    "lora_T2": ("LoRA-T2 (3x in-hospital look-alikes)", "LoRA-T2"),
+    "lora_T1": ("LoRA, two epochs", "LoRA, two epochs"),
+    "lora_T2": ("LoRA, 3× in-hospital look-alikes", "LoRA, 3× in-hospital look-alikes"),
     "lora_v2": ("LoRA on data v2", "LoRA v2"),
-    "bert_T1": ("BERT-T1 (label smoothing)", "BERT-T1"),
-    "bert_T2": ("BERT-T2 (weighted in-hospital look-alikes)", "BERT-T2"),
+    "bert_T1": ("BERT, label smoothing", "BERT, label smoothing"),
+    "bert_T2": ("BERT, weighted in-hospital look-alikes", "BERT, weighted in-hospital look-alikes"),
     "bert_v2": ("BERT on data v2", "BERT v2"),
-    "lora_S": ("LoRA + real dev notes (S)", "LoRA + real"),
-    "bert_S": ("BERT + real dev notes (S)", "BERT + real"),
-    "bert_D": ("BERT + Llama-labelled real consults (D)", "BERT-D"),
-    "lora_D": ("LoRA + Llama-labelled real consults (D)", "LoRA-D"),
+    "lora_S": ("LoRA + real dev notes", "LoRA + real dev notes"),
+    "bert_S": ("BERT + real dev notes", "BERT + real dev notes"),
+    "bert_D": ("BERT + Llama-labelled consults", "BERT + Llama-labelled consults"),
+    "lora_D": ("LoRA + Llama-labelled consults", "LoRA + Llama-labelled consults"),
     "lora_lookalikes_with": ("LoRA, with look-alikes (matched)", "LoRA with"),
     "lora_lookalikes_without": ("LoRA, without look-alikes", "LoRA without"),
     "bert_lookalikes_with": ("BERT, with look-alikes (matched)", "BERT with"),
@@ -127,8 +127,10 @@ DISPLAY = {
 ORDER = list(DISPLAY)
 MAIN_SET = ("gptoss", "llama", "llama_realdev_shot", "lora_twin", "lora", "bert", "lora_best", "bert_best", "lora_S", "bert_S",
             "bert_D", "lora_D")
-VARIANT_TAG = {"lora": "v1", "bert": "v1", "lora_T1": "T1", "lora_T2": "T2", "lora_v2": "v2", "bert_T1": "T1", "bert_T2": "T2",
-               "bert_v2": "v2"}
+# the chosen candidate of a final variant in plain words (no internal codes such as T1, S, D in names or figure labels)
+VARIANT_TAG = {"lora": "v1", "bert": "v1", "lora_T1": "two epochs", "lora_T2": "3× in-hospital look-alikes",
+               "lora_v2": "data v2", "bert_T1": "label smoothing", "bert_T2": "weighted in-hospital look-alikes",
+               "bert_v2": "data v2"}
 # latency.json system -> final-analysis system (the registered final systems)
 LATENCY_TO_SYSTEM = {"bioclinicalbert_ens": "bert", "qwen2.5-1.5b_lora_ens": "lora", "qwen2.5-1.5b_yesno_zero": "lora_twin",
                      "llm_llama70b_zero": "llama", "llm_gptoss120b_zero": "gptoss",
@@ -136,7 +138,7 @@ LATENCY_TO_SYSTEM = {"bioclinicalbert_ens": "bert", "qwen2.5-1.5b_lora_ens": "lo
 LATENCY_NAMES = {"bioclinicalbert": "BERT (1 seed)", "bioclinicalbert_ens": "BERT (3 seeds)",
                  "qwen2.5-1.5b_lora": "LoRA-Qwen (1 seed)", "qwen2.5-1.5b_lora_ens": "LoRA-Qwen (3 seeds)",
                  "qwen2.5-1.5b_yesno_zero": "untrained Qwen", "llm_llama70b_zero": "Llama-70B",
-                 "llm_gptoss120b_zero": "gpt-oss-120b", "llm_llama70b_realdevshot": "Llama-70B 2-shot",
+                 "llm_gptoss120b_zero": "gpt-oss-120b", "llm_llama70b_realdevshot": "Llama-70B, 2 real examples",
                  "llm_qwen2.5-1.5b_zero": "Qwen-1.5B JSON prompt"}
 
 NAVY, DARK, SLATE, GREY, TEAL, AMBER = "#122538", "#243648", "#64748B", "#7D8A94", "#138A90", "#DEA548"
@@ -249,7 +251,7 @@ class Inputs:
     def label(self, name: str) -> str:
         base = DISPLAY.get(name, (None,))[0] or (((self.fa or {}).get("systems") or {}).get(name) or {}).get("label") or name
         ch = self.chosen_variant(name)
-        return f"{base} (= {VARIANT_TAG.get(ch, ch)})" if ch else base
+        return f"{base} ({VARIANT_TAG.get(ch, ch)})" if ch else base
 
     def short(self, name: str) -> str:
         base = DISPLAY.get(name, (None, None))[1] or self.label(name)
@@ -528,7 +530,7 @@ def fig_main_results(inp: Inputs, out: Path, size=(12.0, 4.45)) -> Path | None:
 
 
 def _primary_rows(inp: Inputs) -> list[dict]:
-    names = {"P1": "P1 LoRA − untrained twin", "P2": "P2 BERT − Llama-70B", "P3": "P3 look-alikes: with − without"}
+    names = {"P1": "P1 LoRA − untrained Qwen", "P2": "P2 BERT − Llama-70B", "P3": "P3 look-alikes: with − without"}
     out = []
     for p in inp.primaries():
         lab = names.get(p.get("id"), p.get("id"))
@@ -655,6 +657,7 @@ def fig_fp_by_type(inp: Inputs, out: Path, size=(6.6, 4.3)) -> Path | None:
     ax.set_axisbelow(True)
     fig.legend(handles=[Patch(color=TYPE_COL[t], label=TYPE_NAMES[t]) for t in LOOKALIKES], loc="upper left",
                bbox_to_anchor=(0.01, 0.995), ncol=3, columnspacing=1.0, handlelength=1.2, fontsize=11)
+    _fit_left(fig, ax, minimum=0.25)   # long system names stay inside the figure
     return _save(fig, path, inp)
 
 

@@ -128,7 +128,7 @@ def draw_abstract(d: FD.FinalDeck, c: FD.Ctx) -> None:
     d.text(s, x0 + 0.15, top + 0.4, w - 0.3, 0.8, "Must the family doctor act on this after discharge?", size=14,
            bold=True, color=D.WHITE)
     paras = [("Trained: ", "Bio_ClinicalBERT, Qwen2.5-1.5B + LoRA on synthetic notes with planted look-alikes"),
-             ("Compared: ", "prompted Llama-3.3-70B, gpt-oss-120b; BERT-D, distilled from Llama's labels"),
+             ("Compared: ", "prompted Llama-3.3-70B, gpt-oss-120b; BERT + Llama-labelled consults (distilled)"),
              ("Threshold: ", f"max F2 on the {c.v(c.real_split('real_dev'), 'dev notes')} real dev notes")]
     d.text(s, x0 + 0.15, top + 1.3, w - 0.3, h - 1.4, [[{"t": a, "bold": True, "color": D.AMBER},
                                                         {"t": b, "color": D.WHITE}] for a, b in paras],

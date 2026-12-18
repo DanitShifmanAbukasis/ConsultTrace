@@ -113,7 +113,7 @@ def test_figures_skip_gracefully_and_remove_stale_files(tmp_path, mock_root):
 def test_derived_quantities_follow_the_schema(mock_root):
     inp = F.Inputs(mock_root)
     assert F.best_system(inp) == "gptoss"                             # highest F2 among the headline systems
-    assert inp.label("lora_best").endswith("(= T1)")                  # final variant named after the registered choice
+    assert inp.label("lora_best").endswith("(two epochs)")            # final variant named in plain words, no code
     assert {e: [s for s, _ in v] for e, v in F.seed_points(inp).items()} == {"lora": ["13", "14", "15"],
                                                                             "bert": ["13", "14", "15"]}
     assert [r["system"] for r in F.latency_rows(inp)][:2] == ["bert", "lora"]
@@ -195,10 +195,11 @@ def test_distillation_and_real_example_rows(mock_root, mock_build):
         i = hyp.index(label)
         assert hyp[i + 2] == verdict
     real = _slide_texts(prs, "s_bk_realdata")
-    assert {"D: BERT-D − BERT", "D: LoRA-D − LoRA-Qwen", "Examples: Llama-70B 2-shot − Llama-70B"} <= set(real)
+    assert {"D: BERT + Llama-labelled consults − BERT", "D: LoRA + Llama-labelled consults − LoRA-Qwen",
+            "Examples: Llama-70B, 2 real examples − Llama-70B"} <= set(real)
     assert "not run" in real and any("labelled 10.0% of 5,000 statements CRITICAL" in t for t in real)
     comparisons = _slide_texts(prs, "s_bk_comparisons")
-    assert "BERT-D − Llama-70B" in comparisons and "not run (no predictions)" in comparisons
+    assert "BERT + Llama-labelled consults − Llama-70B" in comparisons and "not run (no predictions)" in comparisons
 
 
 def test_dev_dry_run_deck_goes_to_build_never_slides(tmp_path):
@@ -272,10 +273,10 @@ def test_examples_slide_from_the_example_files(mock_root, mock_build, tmp_path):
 
 
 def test_paraphrase_check_counts_shared_consecutive_words():
-    note = ["We will keep the head of bed elevated and start chlorhexidine for prevention."]
-    assert E.longest_shared_span("Head of bed up; start a chlorhexidine rinse.", note[0]) == 3
-    assert E.longest_shared_span("keep the head of bed elevated, please", note[0]) == 6
-    assert E.paraphrase_problems({"statement_id": "x#1", "paraphrase": "Keep the head of bed elevated now."}, note) == [
+    note = ["We plan to raise the bed head and begin a chlorhexidine rinse to prevent pneumonia."]   # a made-up sentence
+    assert E.longest_shared_span("Bed head up; begin a chlorhexidine rinse.", note[0]) == 4
+    assert E.longest_shared_span("raise the bed head and begin, please", note[0]) == 6
+    assert E.paraphrase_problems({"statement_id": "x#1", "paraphrase": "Raise the bed head and begin now."}, note) == [
         "x#1: its paraphrase repeats 6 consecutive words of the note"]
     assert E.paraphrase_problems({"statement_id": "x#1", "paraphrase": "Bed head up; chlorhexidine started."}, note) == []
     for case in E.DEV_CASES:                                                       # the authors' cases: dev ids, a cause each
@@ -291,12 +292,12 @@ def test_registered_choice_records_fill_the_choices_before_the_final_analysis(tm
     inp = F.Inputs(tmp_path)
     assert inp.fa is None and inp.chosen_variant("bert_best") == "bert_T1" and inp.p3_choice()["chosen"] == "lora"
     c = FD.Ctx(inp, {}, FD.FinalDeck())
-    assert FD.variant_tags(c) == "BERT T1, LoRA v1"
-    assert FD.variant_names(c) == "BERT-T1 (label smoothing), LoRA v1"
+    assert FD.variant_tags(c) == "BERT: label smoothing; LoRA: v1"
+    assert FD.variant_names(c) == "BERT, label smoothing; LoRA v1"
     r = FD.build(root=tmp_path, out=tmp_path / "deck.pptx")
     assert not any("variant choice" in x for x in r["pending"])                    # the record fills it; the rest stays pending
     cycles = _slide_texts(Presentation(str(r["pptx"])), "s_bk_cycles")
-    assert "dev PR-AUC → BERT-T1, LoRA v1" in cycles and "P3 registered, on LoRA (dev PR-AUC)" in cycles
+    assert "dev PR-AUC → BERT, label smoothing; LoRA v1" in cycles and "P3 registered, on LoRA (dev PR-AUC)" in cycles
 
 
 def test_percentages_near_100_keep_a_decimal_and_panel_notation(mock_root, mock_build):
@@ -349,7 +350,8 @@ def test_lookalike_slide_carries_the_training_set_composition_and_a_labelled_hyp
     assert FD.p3_composition(c) == {"with": (3600, 5000), "n": 8000, "v1": (3600, 12000)}
     texts = _slide_texts(Presentation(str(FD.build(root=root, out=root / "deck.pptx")["pptx"])), "s_lookalikes")
     assert any("72% of the with-arm's negatives are look-alikes; v1 LoRA has 30%" in t for t in texts)
-    assert "HYPOTHESIS (NOT TESTED)" in texts
+    assert "SAME NUMBER OF FLAGS (REAL DEV, POST HOC)" in texts                   # the matched-flag check, not a mechanism
+    assert not any("distrust" in t or "scored like" in t or "tied" in t for t in texts)
 
 
 def test_talk_rules_on_the_main_slides(mock_build):
@@ -386,3 +388,29 @@ def test_showcase_paraphrase_is_never_quoted_as_verbatim():
     assert FD.showcase_problems(para) == []
     runs = FD.excerpt_runs(para)
     assert "“" not in "".join(r["t"] for r in runs) and runs[-1]["t"].strip() == "(paraphrase; MTSamples.com)"
+
+
+def test_open_weight_check_and_registration_days_are_read_from_their_files(tmp_path):
+    root = F.write_mock(tmp_path / "r2", marker=False)
+    ow = {"vs_claude_final": {"kappa_binary": 0.674, "kappa_6way": 0.536,
+                              "critical": {"reference_critical": 39, "panel_critical": 37, "tp": 26, "fp": 11, "fn": 13},
+                              "confusion": {"labels": list(F.TYPES),
+                                            "matrix": [[26, 4, 0, 2, 7, 0], [0, 232, 0, 0, 1, 3], [0, 3, 2, 1, 1, 5],
+                                                       [0, 21, 0, 13, 6, 13], [11, 0, 0, 0, 64, 4], [0, 250, 2, 10, 8, 567]]},
+                              "bootstrap_95": {"kappa_binary": {"lo": 0.401, "hi": 0.820}}},
+          "round0_agreement": {"open_weight": {"fleiss_kappa_binary": 0.864},
+                               "claude_same_statements": {"fleiss_kappa_binary": 0.981}},
+          "silver": {"claude_final": {"kappa_binary": 0.959}, "open_weight_panel": {"kappa_binary": 0.676}},
+          "model": {"repo": "mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit"}}
+    (root / FD.OPEN_WEIGHT).write_text(json.dumps(ow))
+    (root / "logs").mkdir(exist_ok=True)
+    (root / FD.PREREG_LOG).write_text("2026-11-28 21:50:46 IST D25 sensitivity block added\n"
+                                      "2026-11-29 05:52:58 IST final_analysis_amendment_1 added (x)\n"
+                                      "2026-12-04 10:03:13 IST files for the first push (primary_comparisons.yaml)\n"
+                                      "2026-12-17 10:59:00 IST amendment 2 registered (D37)\n")
+    c = FD.Ctx(F.Inputs(root), {}, FD.FinalDeck())
+    x = FD.open_weight(c)
+    assert (x["boundary"], x["n_dis"], x["both"], x["model"]) == (18, 24, 26, "Mistral-Small-3.2-24B")  # the boundary count
+    assert "an open-weight panel agrees only moderately (binary κ 0.67)" in FD.conclusion_caveat(c)
+    assert FD.registration_days(c) == "28–29 Nov"                   # P1-P3 registered after the midterm, not on 17 Dec
+    assert [w for _, w, _ in FD.timeline(c)][:2] == ["P1–P3 registered", "protocol v2.1"]

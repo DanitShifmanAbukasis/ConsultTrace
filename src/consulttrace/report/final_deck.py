@@ -1,15 +1,19 @@
 """Final presentation (slides/final/ConsultTrace_Final.pptx): the whole project end to end, built from the result files.
 
-Sixteen main slides of about one minute each, in the order the talk answers the course's guide: problem (task, prior work);
-data ("one drug, four labels"); the AI-panel reference labels; systems; method (F2, PR-AUC, P1-P3, the timeline); results
-(every system, the three registered comparisons, what moves F2 besides the model, cost); interpretation and error analysis
-(false alarms by type, hypotheses, input -> output examples); improvement cycles with their test effect; achievements and
+Seventeen main slides of about one minute each, in the order the talk answers the course's guide: the project in one
+picture (the README's visual abstract); problem (task, why it matters, prior work); data (generation in four steps, "one drug,
+four labels"); the AI-panel reference labels (and the open-weight cross-check); systems; method (F2, PR-AUC, P1-P3, the
+registration timeline); results (the five headline systems with the floor on the same labels, the three registered
+comparisons, what moves F2 besides the model, cost); interpretation and error analysis (false alarms by type, hypotheses,
+input -> output examples); improvement cycles with their test effect; achievements, what we would do differently and
 specific future work; the answer. Every detail, secondary interval and "Exploratory: ..." sentence lives in the speaker notes
-of the presenter copy or on the hidden backup slides (full tables, P3 in full context, calibration, seeds and sensitivity,
-the deliberation showcase, the examples in full, panel statistics, ablations, real data in training and prompting, data v2,
-Stage 2, synthetic splits, debugging, limitations, prior work). The wording follows the agreed interpretation of the
-registered analysis: decisions on F2 only, everything else labelled exploratory, mechanisms labelled as hypotheses.
-Four deck-only figures are drawn here (fig_lookalike_effect, fig_calibration, fig_cycles, fig_moves). Every number is read
+of the presenter copy or on the hidden backup slides (full tables, P3 in full context and its fragility, floors, calibration,
+seeds and sensitivity, the deliberation showcase, the open-weight panel check, the examples in full, panel statistics,
+ablations, real data in training and prompting, data v2, Stage 2, synthetic splits, debugging, limitations, prior work). The
+wording follows the agreed interpretation of the registered analysis: decisions on F2 only, everything else labelled
+exploratory, mechanisms labelled as hypotheses (and checked at matched numbers of flags where the registered counts compare
+different numbers). Five deck-only figures are drawn here (fig_results_headline, fig_lookalike_effect, fig_calibration,
+fig_cycles, fig_moves). Every number is read
 from a result file through consulttrace.report.final_figures.Inputs (no number is typed by hand); the registered dev-only
 choices (final variants, primary-3 model) come from their records until the final analysis carries them, and the examples
 from results/final/examples/ (consulttrace.report.final_examples). A missing input renders an amber "PENDING: <what>" box, so
@@ -74,12 +78,18 @@ BAD_FILL, BAD_BORDER = "F8E9E7", "E7C4BF"    # a tested and rejected component (
 # the talk's type rules on the main slides (two lecturer reviews): checked by style_warnings and layout_warnings
 CAPTION = "4A5568"   # captions, subtitles, footers: 7.5:1 on white (D.SLATE 4.8:1 and D.GREY 3.5:1 are not used there)
 KICKER_PT = 14       # teal small headers: 14 pt bold is WCAG "large text", where teal (4.2:1 on white) passes
-MIN_PT_ROLE = {"body": 18, "table": 14, "label": 14, "kicker": 12, "caption": 12, "subtitle": 12, "footer": 12, "title": 20}
+MIN_PT_ROLE = {"body": 18, "table": 14, "label": 14, "kicker": 14, "caption": 14, "subtitle": 14, "footer": 12, "title": 20}
 MAX_WORDS = 70       # slide text of a main slide: everything but the running footer and page number (not text in images)
 REPO = "github.com/DanitShifmanAbukasis/ConsultTrace"
 REPO_URL = f"https://{REPO}"
 JUDGE_MODEL = "Claude Opus 5.5"   # every AI judge (README §4.4; docs/panel_protocol.md §12): also the silver/synthetic labels'
 TEST_META = "data/processed/real80_notes_meta.jsonl"   # tracked, label- and text-free: real note id -> split (test-id guard)
+VISUAL_ABSTRACT = "visuals/visual_abstract.png"         # the README's visual abstract (final_visuals): main slide 2
+PLAN_SUMMARY = "data/synthetic/v1/plan_summary.json"     # n_scenarios: synthetic notes planned (labels fixed first)
+FINALIZE_SUMMARY = "data/synthetic/v1/finalize_summary.json"   # overall.keep: synthetic notes kept after checks and audit
+POSTHOC = "results/final/posthoc_dev_checks.json"        # real_dev-only matched-flag checks and the P3 arm training runs
+OPEN_WEIGHT = "results/final/panel_open_weight_check.json"   # the optional open-weight panel check (real_dev, round 0)
+MIDTERM_SUMMARY = "results/metrics/summary.csv"          # the midterm metrics (silver labels): the plan-section rule's floor
 SOURCE_URL = "https://www.mtsamples.com"
 SOURCE_LINE = "Real-note text: MTSamples.com (shared for educational purposes)"
 SOURCE_PARAPHRASE = "Real notes paraphrased from MTSamples.com (shared for educational purposes)"
@@ -90,9 +100,9 @@ TEST_USE_SHORT = "scored once by the frozen systems"   # in small boxes, next to
 # data/processed/synthetic_statements.jsonl at build time (one_drug_problems); a mismatch becomes a PENDING placeholder.
 ONE_DRUG = {"note_id": "syn-cardiology-00029", "drug": "furosemide",
             "rows": (("CRITICAL", "furosemide increased … to 40 mg twice daily"),
-                     ("HISTORY", "Furosemide 40 mg … once daily at home"),
+                     ("HISTORY", "Furosemide 40 mg … at home"),
                      ("DONE_INPATIENT", "IV furosemide … for 4 days"),
-                     ("INPATIENT_PLAN", "IV furosemide … another 24-48 hours … while inpatient"))}
+                     ("INPATIENT_PLAN", "IV furosemide … while inpatient"))}
 SHOWCASE_SCHEMA = """{
   "schema_version": 1,
   "phase": "syn | dev | test",                       # the panel phase the statement comes from
@@ -110,7 +120,7 @@ SHOWCASE_SCHEMA = """{
 TYPE_PLURAL = {"INPATIENT_PLAN": "In-hospital plans", "DONE_INPATIENT": "Treatments already given",
                "HISTORY": "History statements", "RULED_OUT": "Ruled-out diagnoses", "OTHER": "Other statements"}
 DECISION_WORD = {"a_better": "A better", "b_better": "B better", "no_significant_difference": "no significant difference"}
-NUM_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 
 # ------------------------------------------------------------------------------------------------------------- format
@@ -234,6 +244,14 @@ class FinalDeck(D.Deck):
                                                           {"t": what, "color": PEND_TEXT}]],
                   size=size, anchor="m", align="c", role="pending")
 
+    def missing(self, s, c, x, y, w, h, what: str, size: float = 13) -> None:
+        """A missing input: a PENDING box for the repository's own inputs, a neutral note for any other input root."""
+        if c.official_root():
+            self.pending_box(s, x, y, w, h, what, size=size)
+        else:
+            self.text(s, x, y, w, 0.6, f"Not in this input root: {what}", size=12, italic=True, color=CAPTION,
+                      role="caption")
+
     def figure(self, s, path, x, y, w, h, what: str) -> None:
         if path and Path(path).exists():
             self.image(s, path, x, y, w=w, h=h)
@@ -253,7 +271,8 @@ class FinalDeck(D.Deck):
 
     def caption(self, s, x, y, w, text: str, h: float = 0.3, size: float = 11) -> None:
         if self.talk:
-            self.text(s, x, y, w, h, text, size=max(size, 12), italic=True, color=CAPTION, role="caption")
+            self.text(s, x, y, w, h, text, size=max(size, 14 if self.main else 12), italic=True, color=CAPTION,
+                      role="caption")
         else:
             self.text(s, x, y, w, h, text, size=size, italic=True, color=D.SLATE, role="caption")
 
@@ -443,6 +462,13 @@ class Ctx:
     def watermark(self) -> bool:
         return self.inp.mock
 
+    def file(self, rel: str):
+        """A JSON result file of the input root (None when missing)."""
+        return F._load_json(self.inp.root / rel)
+
+    def official_root(self) -> bool:
+        return self.inp.root == ROOT.resolve() and not self.inp.mock
+
 
 # ----------------------------------------------------------------------------------------------------------- phrases
 P_SIDES = {"P1": ("trained", "untrained"), "P2": ("BERT", "Llama-70B"),
@@ -566,7 +592,7 @@ def s_title(d: FinalDeck, c: Ctx):
     if qr and Path(qr).exists():   # only when the optional qrcode package is installed
         d.rect(s, 10.4, 4.15, 2.05, 2.05, fill=D.WHITE, border=D.WHITE)
         d.link(d.image(s, qr, 10.5, 4.25, w=1.85, h=1.85), REPO_URL)
-        d.text(s, 10.15, 6.28, 2.55, 0.32, "the repository", size=12, color="C7D4DB", align="c", role="caption")
+        d.text(s, 10.15, 6.28, 2.55, 0.32, "the repository", size=14, color="C7D4DB", align="c", role="caption")
     d.text(s, 0.9, 6.72, 9.3, 0.32, f"Bar-Ilan University  ·  Lecturer: A. Apartsin  ·  {month}", size=14, color="AEBBC6",
            role="caption")
     d.say(s, "We are Danit and David. ConsultTrace finds, in a specialist's consultation note, the action items the family "
@@ -575,50 +601,100 @@ def s_title(d: FinalDeck, c: Ctx):
              "repository on the slide.", REPO_URL)
 
 
-def kripalani() -> str | None:
-    """'2–43%': the share of discharge summaries lacking follow-up plans (Kripalani et al. 2007), from the literature review."""
+def crop_abstract(src: Path, out: Path) -> Path | None:
+    """The visual abstract without its own title and subtitle (the slide has its title): everything below the figure's
+    divider line (final_visuals draws it at 1.27 in of 7.25 in), trimmed to the drawn content with a small margin."""
+    if not Path(src).exists():
+        return None
+    from PIL import Image, ImageChops
+    im = Image.open(src).convert("RGB")
+    ppi = im.width / 13.333
+    body = im.crop((0, int(1.36 * ppi), im.width, im.height))
+    bbox = ImageChops.difference(body, Image.new("RGB", body.size, (255, 255, 255))).point(lambda v: 255 if v > 24 else 0).getbbox()
+    if bbox:
+        pad = int(0.06 * ppi)
+        body = body.crop((max(0, bbox[0] - pad), max(0, bbox[1] - pad), min(body.width, bbox[2] + pad),
+                          min(body.height, bbox[3] + pad)))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    body.save(out)
+    return out
+
+
+def s_abstract(d: FinalDeck, c: Ctx):
+    s = d.content_slide("ConsultTrace in one picture", None, SEC["def"])
+    p = c.figs.get("abstract")
+    if p and Path(p).exists():
+        from PIL import Image
+        w_px, h_px = Image.open(p).size
+        h = 6.98 - 1.66
+        w = min(12.4, h * w_px / h_px)
+        h = w * h_px / w_px
+        d.image(s, p, (13.333 - w) / 2, 1.66, w=w, h=h)
+    elif c.official_root():
+        d.pending_box(s, 0.65, 1.85, 12.0, 4.9, f"the visual abstract ({VISUAL_ABSTRACT}: python -m "
+                                                "consulttrace.report.final_visuals)", size=14)
+    else:   # another input root: its abstract is drawn by final_visuals --root <root>, not by the deck
+        d.caption(s, 0.65, 1.85, 12.0, f"The visual abstract of this input root: python -m consulttrace.report.final_visuals "
+                                       f"--root <root> ({VISUAL_ABSTRACT})", h=0.7, size=14)
+    d.say(s, "The whole project in one picture. A consultation note is split into statements, and for each one the model "
+             "answers a single question: must the family doctor act on it after discharge? Action items are kept; history, "
+             "ruled-out diagnoses, treatments already given and in-hospital orders, the look-alikes, are left out. We train "
+             "small models on synthetic notes with planted look-alikes, compare them with prompted LLMs on real notes "
+             "labelled by an AI panel, and the bottom line gives the registered answer that the next slides build up.",
+          f"{VISUAL_ABSTRACT} (consulttrace.report.final_visuals: drawn with this deck's design from the same result files; "
+          "the slide shows it below its own title).")
+
+
+def kripalani() -> dict | None:
+    """{'followup': '2–43%', 'pending': '65%'}: discharge summaries lacking follow-up plans and pending test results
+    (Kripalani et al., JAMA 2007), from the literature review (README §1, the paper's introduction)."""
     p = ROOT / "docs" / "literature_review.md"
-    m = re.search(r"Kripalani.*?follow-up plans \(([^)]+)\)", p.read_text(encoding="utf-8")) if p.exists() else None
-    return m.group(1) if m else None
+    t = p.read_text(encoding="utf-8") if p.exists() else ""
+    m = re.search(r"Kripalani.*?pending test results \(([^)]+)\), follow-up plans \(([^)]+)\)", t)
+    return {"pending": m.group(1), "followup": m.group(2)} if m else None
 
 
 # prior work in one line (docs/literature_review.md: [1] CLIP, Mullenbach et al., ACL-IJCNLP 2021; [2] Dalmia, Mantravadi &
 # Desikan, IEEE ICHI 2026 — both on ICU discharge notes of MIMIC-III; look-alikes only through CLIP's annotation rules)
-PRIOR = ("CLIP (Mullenbach 2021) and Dalmia 2026 cover ICU discharge notes; look-alikes are handled only by annotation "
-         "rules.")
-NEW_HERE = "Consultation notes, typed look-alikes planted before generation, a registered test on real notes."
+PRIOR = "ICU discharge notes, look-alikes via annotation rules."
+PRIOR_LEAD = "Prior work (CLIP; Dalmia 2026): "
+NEW_HERE = "consultation notes, typed look-alikes planted before generation, a registered real-note test."
 
 
 def s_task(d: FinalDeck, c: Ctx):
-    s = d.content_slide("The task: post-discharge action items, not look-alikes", None, SEC["def"])
-    d.rect(s, 0.65, 1.85, 12.0, 1.5, fill=D.NAVY, border=D.NAVY)
-    d.body(s, 0.95, 1.92, 11.4, 1.36, [[{"t": "For each statement:  ", "color": "C7D4DB"},
-                                        {"t": "must the family doctor act on it after discharge?", "bold": True,
+    s = d.content_slide("Task: post-discharge action items, not look-alikes", None, SEC["def"])
+    d.rect(s, 0.65, 1.8, 12.0, 1.0, fill=D.NAVY, border=D.NAVY)
+    d.body(s, 0.95, 1.84, 11.4, 0.92, [[{"t": "Must the family doctor act on this statement after discharge?", "bold": True,
                                          "color": D.WHITE}]], size=26, anchor="m")
-    d.rect(s, 0.65, 3.55, 12.0, 1.25, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
-    d.kicker(s, 0.9, 3.63, 11.5, "RESEARCH QUESTION")
-    d.body(s, 0.9, 3.95, 11.5, 0.8, ["Does training on synthetic notes with look-alikes beat a prompted LLM",
-                                      "on real notes?"], size=22, bold=True, color=D.NAVY)
-    for i, (k, t) in enumerate((("PRIOR WORK", PRIOR), ("NEW HERE", NEW_HERE))):
-        x = 0.65 + i * 6.1
-        d.rect(s, x, 5.0, 5.9, 1.9, fill=D.PANEL if i == 0 else D.WHITE, border=D.BORDER)
-        d.kicker(s, x + 0.2, 5.08, 5.5, k)
-        d.body(s, x + 0.2, 5.43, 5.5, 1.42, t)
     kp = kripalani()
-    d.say(s, "The input is one consultation note, split into statements; for each statement the model answers one question: "
-             "must the family doctor act on it after discharge? The hard part is the look-alikes, statements about history, "
-             "ruled-out diagnoses, treatments already given and in-hospital orders that read like action items. Our "
-             "research question is whether training on synthetic notes with planted look-alikes beats simply prompting an "
-             "off-the-shelf LLM on real notes. The closest prior work, CLIP and the LLM study of Dalmia and colleagues, uses "
-             "ICU discharge notes and handles look-alikes only through annotation rules; we add consultation notes, typed "
-             "look-alikes planted before generation and a registered test on real notes.",
-          "docs/literature_review.md ([1] CLIP: Mullenbach et al., ACL-IJCNLP 2021; [2] Dalmia, Mantravadi & Desikan, IEEE "
-          "ICHI 2026; Kripalani et al., JAMA 2007); docs/annotation_guidelines.md (CRITICAL = an actionable post-discharge "
-          "item, not a severity rating).",
-          (f"Why it matters: follow-up plans are missing from {kp} of discharge summaries (Kripalani 2007). " if kp else "")
-          + "Users: the writers of discharge letters (a physician or an LLM) and the family doctors who read them. The metric, "
-            "F2 of CRITICAL, is defined on the method slide; Stage 2 (omissions in discharge letters, exploratory) is "
-            "summarised on the answer slide.")
+    d.body(s, 0.65, 2.9, 12.0, 0.5, [[{"t": f"Discharge summaries lack follow-up plans ({kp['followup']}), pending test "
+                                            f"results ({kp['pending']}): ", "color": D.NAVY},
+                                       {"t": "Kripalani, JAMA 2007", "italic": True, "color": CAPTION}]] if kp else
+           [[d.pend_run("Kripalani 2007 numbers (docs/literature_review.md)")]], size=18)
+    d.rect(s, 0.65, 3.55, 12.0, 1.3, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
+    d.kicker(s, 0.9, 3.63, 11.5, "RESEARCH QUESTION")
+    d.body(s, 0.9, 3.97, 11.5, 0.82, ["Does training on synthetic notes with look-alikes beat a prompted LLM",
+                                      "on real notes?"], size=22, bold=True, color=D.NAVY)
+    d.rect(s, 0.65, 5.05, 12.0, 1.85, fill=D.PANEL, border=D.BORDER)
+    d.body(s, 0.9, 5.12, 11.5, 1.72, [[{"t": PRIOR_LEAD, "bold": True, "color": D.NAVY}, {"t": PRIOR}],
+                                      [{"t": "New: ", "bold": True, "color": D.TEAL}, {"t": NEW_HERE}]],
+           anchor="m", space_after=6)
+    d.say(s, (f"Discharge communication is known to be incomplete: in a systematic review, discharge summaries lacked the "
+              f"follow-up plan in {kp['followup']} and the pending test results in {kp['pending']} of cases (Kripalani and "
+              "colleagues, JAMA 2007). " if kp else "")
+             + "Our task: for each statement of a specialist's consultation note, must the family doctor act on it after "
+               "discharge, while the look-alikes, history, ruled-out diagnoses, treatments already given and in-hospital "
+               "orders, are left out. The research question is whether training on synthetic notes with planted look-alikes "
+               "beats simply prompting an off-the-shelf LLM on real notes. The closest prior work, CLIP and the LLM study of "
+               "Dalmia and colleagues, uses ICU discharge notes and handles look-alikes only through annotation rules; we add "
+               "consultation notes, typed look-alikes planted before generation and a registered test on real notes.",
+          "docs/literature_review.md (ref. 17: Kripalani et al., JAMA 2007, a systematic review of 55 observational and 18 "
+          "intervention studies; [1] CLIP: Mullenbach et al., ACL-IJCNLP 2021; [2] Dalmia, Mantravadi & Desikan, IEEE ICHI "
+          "2026); README §1; docs/annotation_guidelines.md (CRITICAL = an actionable post-discharge item, not a severity "
+          "rating).",
+          "Users: the writers of discharge letters (a physician or an LLM) and the family doctors who read them. The metric, "
+          "F2 of CRITICAL, is defined on the method slide; Stage 2 (omissions in discharge letters, exploratory) is listed "
+          "with the achievements.")
 
 
 D_FILL, D_BORDER = "EEF2F7", "D5DEE8"   # the unlabelled-real-notes (distillation) row
@@ -659,8 +735,8 @@ def pipeline_rows(c: Ctx, detail: bool = False) -> list[tuple[str, str, str, lis
                          f"{c.v(c.real_total('notes'), 'real notes')}; no near-duplicate", None),
                 ("Teacher · Llama-3.3-70B", f"zero-shot labels for {c.v(pc_.get('statements'), 'D pool manifest')} "
                                             "statements", None),
-                ("Student · BERT-D", "synthetic v1 + pseudo-labelled real statements, 3 seeds", None)]
-        ev = [("Classify", "BERT, BERT-D · Qwen + LoRA · prompted LLMs", None),
+                ("Student · BERT", "+ Llama-labelled consults: synthetic v1 + pseudo-labelled real statements, 3 seeds", None)]
+        ev = [("Classify", "BERT (+ Llama-labelled consults) · Qwen + LoRA · prompted LLMs", None),
               ("Thresholds", f"max F2 on the {c.v(n_dev, 'dev notes')} dev notes", None),
               ("Freeze", "systems and thresholds hashed", None),
               ("Test", f"{c.v(n_test, 'test notes')} notes, {TEST_USE_SHORT}", None),
@@ -676,8 +752,8 @@ def pipeline_rows(c: Ctx, detail: bool = False) -> list[tuple[str, str, str, lis
         real = [select, ("Preprocess", f"{c.v(c.real_total('statements'), 'real statements')} statements", None), judges]
         dist = [("Pool", f"{c.v(pc_.get('kept_notes'), 'D pool manifest')} unlabelled consults", None),
                 ("Teacher · Llama-70B", f"labels {c.v(pc_.get('statements'), 'D pool manifest')} statements", None),
-                ("Student · BERT-D", "synthetic + pseudo-labels", None)]
-        ev = [("Classify", "BERT · Qwen + LoRA · BERT-D · LLMs", None),
+                ("Student · BERT", "+ Llama-labelled consults", None)]
+        ev = [("Classify", "BERT · Qwen + LoRA · LLMs", None),
               ("Thresholds", f"max F2, {c.v(n_dev, 'dev notes')} dev notes", None), ("Freeze", "systems hashed", None),
               ("Test", f"{c.v(n_test, 'test notes')} notes, scored once", None),
               ("Stage 2", "omissions in letters", None)]
@@ -736,53 +812,81 @@ def one_drug_problems(root: Path = ROOT) -> list[str] | None:
     return out
 
 
+def generation_counts(c: Ctx) -> tuple[int | None, int | None]:
+    """(synthetic notes planned, kept): data/synthetic/v1/plan_summary.json n_scenarios (every label fixed before any
+    text) and finalize_summary.json overall.keep (after validation, knowledge-base rules and the cross-family audit)."""
+    plan, fin = c.file(PLAN_SUMMARY) or {}, c.file(FINALIZE_SUMMARY) or {}
+    return plan.get("n_scenarios"), ((fin.get("overall") or {}).get("keep") or c.syn_total("notes"))
+
+
+GEN_STEPS = ("Knowledge base", "Labels fixed first", "LLM writes the note", ("Checks +", "cross-family audit"))
+
+
 def s_data(d: FinalDeck, c: Ctx):
     n_dev, n_test = c.real_split("real_dev"), c.real_split("real_test")
     s = d.content_slide("Data: synthetic to train, real to evaluate", None, SEC["data"])
-    boxes = ((c.v(c.syn_total("notes"), "synthetic notes"), "synthetic notes, labels planted first", D.TEAL, D.PANEL),
+    n = len(GEN_STEPS)
+    sw = (12.0 - 0.4 * (n - 1)) / n
+    for i, t in enumerate(GEN_STEPS):
+        x = 0.65 + i * (sw + 0.4)
+        d.rect(s, x, 1.78, sw, 0.72, fill=D.PANEL if i != 1 else D.PANEL_TEAL, border=D.BORDER_TEAL if i == 1 else D.BORDER)
+        d.body(s, x + 0.08, 1.8, sw - 0.16, 0.68, [[{"t": ln, "bold": True, "color": D.NAVY}]
+                                                    for ln in (t if isinstance(t, tuple) else (t,))], align="c", anchor="m")
+        if i < n - 1:
+            d.arrow(s, x + sw + 0.08, 2.0, 0.24, 0.3)
+    planned, kept = generation_counts(c)
+    if planned is None and not c.official_root():
+        top_ = (c.v(kept, "synthetic notes kept"), "synthetic notes kept")
+    else:
+        top_ = (f"{c.v(planned, 'synthetic notes planned')} → {c.v(kept, 'synthetic notes kept')}",
+                "synthetic notes: planned → kept")
+    boxes = ((top_[0], top_[1], D.TEAL, D.PANEL),
              (c.v(c.real_total("notes"), "real notes"),
               f"real MTSamples notes: {c.v(n_dev, 'dev notes')} dev, {c.v(n_test, 'test notes')} test", D.NAVY, D.WHITE))
     for i, (num, what, col, fill) in enumerate(boxes):
-        y = 1.85 + i * 2.25
-        d.rect(s, 0.65, y, 4.7, 2.05, fill=fill, border=D.BORDER)
-        d.body(s, 0.9, y + 0.12, 4.3, 0.8, num, size=40, bold=True, color=col)
-        d.body(s, 0.9, y + 0.95, 4.3, 1.0, what)
+        y = 2.75 + i * 2.1
+        d.rect(s, 0.65, y, 4.7, 1.95, fill=fill, border=D.BORDER)
+        d.body(s, 0.9, y + 0.1, 4.3, 0.75, num, size=34, bold=True, color=col)
+        d.body(s, 0.9, y + 0.88, 4.3, 0.95, what)
     x0 = 5.7
-    d.kicker(s, x0, 1.85, 6.9, "ONE DRUG, FOUR LABELS")
+    d.kicker(s, x0, 2.75, 6.9, "ONE DRUG, FOUR LABELS")
     probs = one_drug_problems()
     drug = re.compile(rf"({ONE_DRUG['drug']})", re.I)
     for i, (lab, abridged) in enumerate(ONE_DRUG["rows"]):
-        y = 2.3 + i * 0.86
+        y = 3.15 + i * 0.8
         d.chip(s, x0, y + 0.1, 2.55, lab, h=0.5, size=14)
         runs = [{"t": part, "bold": True, "color": D.TEAL} if drug.fullmatch(part) else {"t": part}
                 for part in drug.split(abridged) if part]
-        d.body(s, x0 + 2.75, y, 4.2, 0.72, [runs], anchor="m")
-    d.caption(s, x0, 5.75, 6.9, "abridged synthetic note", size=14)
+        d.body(s, x0 + 2.75, y, 4.2, 0.7, [runs], anchor="m")
+    d.caption(s, x0, 6.42, 6.9, "abridged synthetic note", size=14)
     if probs:
-        d.text(s, x0, 6.1, 6.9, 0.35, [[d.pend_run("one-drug example: " + "; ".join(probs), 12)]], size=12, role="pending")
+        d.text(s, x0, 6.05, 6.9, 0.35, [[d.pend_run("one-drug example: " + "; ".join(probs), 12)]], size=12, role="pending")
     pool = (c.inp["pool"] or {}).get("counts") or {}
-    d.caption(s, 0.65, 6.45, 12.0, f"BERT-D (exploratory) adds {c.v(pool.get('kept_notes'), 'D pool manifest')} "
-                                    "Llama-labelled real consults.", h=0.4, size=14)
     kb = c.kb or {}
     vd = c.inp.v2_verdict()
-    d.say(s, "We train on synthetic consultation notes and evaluate only on real ones. A sampler first fixes what each note "
-             "must contain, the action items and, for the same drug or test, typed look-alikes, and only then does an LLM "
-             "write the note, so every label is known before the text exists. Here one drug, furosemide, appears in one "
-             "synthetic note as an action item, as history, as a treatment already given and as an in-hospital order. The "
+    d.say(s, "We train on synthetic consultation notes and evaluate only on real ones. Generation runs in four steps: a "
+             "knowledge base of case archetypes, a scenario that fixes every action item and its typed, entity-matched "
+             "look-alikes first, an LLM that writes the note around them, and code checks plus an audit by a second LLM "
+             + (f"family; {planned:,} notes were planned and {kept:,} kept. " if planned and kept else "family. ")
+             + "Here one drug, furosemide, appears in one synthetic note as an action item, as history, as a treatment "
+             "already given and as an in-hospital order. The "
              f"{c.v(c.real_total('notes'), 'real notes')} real notes come from MTSamples: {c.n_dev()} dev notes set every "
              f"threshold and choice, and the {c.n_test()} test notes were {TEST_USE}.",
-          "data/processed/dataset_summary.json; configs/kb/ (KB loader); data/real/mtsamples_stats.json; "
+          f"{PLAN_SUMMARY} (n_scenarios), {FINALIZE_SUMMARY} (overall.keep, exclusions); data/processed/dataset_summary.json; "
+          "configs/kb/ (KB loader); data/real/mtsamples_stats.json; "
           f"data/processed/synthetic_statements.jsonl ({ONE_DRUG['note_id']}, planted statements; checked at build time); "
           "data/real/distill/pool_manifest.json; data/synthetic/v2/acceptance.json.",
-          f"Synthetic v1: {c.v(c.syn_total('notes'), 'synthetic notes')} notes, "
-          f"{c.v(c.syn_total('statements'), 'synthetic statements')} statements, from {c.v(kb.get('archetypes'), 'KB')} case "
-          f"archetypes in {c.v(kb.get('specialties'), 'KB')} specialties, written by Gemma-4 and gpt-oss-120b (Qwen3.6 only for "
-          "a held-out test split), checked by code and audited by a second LLM family. The example is synthetic dev note "
-          f"{ONE_DRUG['note_id']}, abridged. Real: {c.v(c.real_total('statements'), 'real statements')} statements. "
+          f"Synthetic v1: {c.v(kept, 'synthetic notes kept')} of {c.v(planned, 'synthetic notes planned')} planned notes "
+          f"kept, {c.v(c.syn_total('statements'), 'synthetic statements')} statements, from {c.v(kb.get('archetypes'), 'KB')} "
+          f"case archetypes in {c.v(kb.get('specialties'), 'KB')} specialties, written by Gemma-4 and gpt-oss-120b (Qwen3.6 "
+          "only for a held-out test split); excluded: failed validation, knowledge-base contradictions, too many unplanted "
+          f"recommendations. The example is synthetic dev note {ONE_DRUG['note_id']}, abridged. Real: "
+          f"{c.v(c.real_total('statements'), 'real statements')} statements. "
           + (f"Data v2 (realistic plan sections) was tested in {plural(vd['pilots'], 'pilot')} and {vd['result']} by its "
              "pre-registered criteria (backup). " if vd else "")
-          + f"Exploratory: BERT-D adds {c.v(pool.get('kept_notes'), 'D pool manifest')} unlabelled in-scope MTSamples "
-            f"consults ({c.v(pool.get('statements'), 'D pool manifest')} statements) labelled zero-shot by Llama-3.3-70B.")
+          + f"Exploratory: BERT + Llama-labelled consults adds {c.v(pool.get('kept_notes'), 'D pool manifest')} unlabelled "
+            f"in-scope MTSamples consults ({c.v(pool.get('statements'), 'D pool manifest')} statements) labelled zero-shot by "
+            "Llama-3.3-70B.")
 
 
 def s_bk_pipeline(d: FinalDeck, c: Ctx):
@@ -814,14 +918,15 @@ def v2_phrase(c: Ctx, pilots: bool = True) -> str:
 
 
 def variant_tags(c: Ctx) -> str | None:
-    """'BERT T1, LoRA v1': the registered final variant of each trained model (final analysis or the dev-only record)."""
+    """'BERT: label smoothing; LoRA: v1': the registered final variant of each trained model (final analysis or the
+    dev-only record), in plain words."""
     vc = c.inp.variant_choice()
-    return ", ".join(f"{'LoRA' if k.startswith('lora') else 'BERT'} {F.VARIANT_TAG.get(v.get('chosen'), v.get('chosen'))}"
+    return "; ".join(f"{'LoRA' if k.startswith('lora') else 'BERT'}: {F.VARIANT_TAG.get(v.get('chosen'), v.get('chosen'))}"
                      for k, v in vc.items() if v.get("chosen")) or None
 
 
 def variant_names(c: Ctx) -> str | None:
-    """'BERT-T1 (label smoothing), LoRA v1': the final variants by name."""
+    """'BERT, label smoothing; LoRA v1': the final variants by name."""
     vc = c.inp.variant_choice()
     out = []
     for k in ("bert_best", "lora_best"):
@@ -829,7 +934,7 @@ def variant_names(c: Ctx) -> str | None:
         if ch:
             out.append(f"{'LoRA' if k.startswith('lora') else 'BERT'} v1" if ch in ("bert", "lora")
                        else F.DISPLAY.get(ch, (ch,))[0])
-    return ", ".join(out) or None
+    return "; ".join(out) or None
 
 
 def stage2_best(c: Ctx) -> dict | None:
@@ -850,76 +955,154 @@ def stage2_name(c: Ctx, r: dict) -> str:
 
 # ------------------------------------------------------------------------------------------------ 3 · methodology
 def deliberation_effect(c: Ctx) -> dict | None:
-    """Six-way accuracy of the panel's final labels vs the round-0 majority on the synthetic statements that went to
-    deliberation (labels known by construction): {n, final, r0}."""
+    """The panel's final labels vs the round-0 majority on the synthetic statements that went to deliberation (labels known
+    by construction), in counts: {n, final, r0 (six-way accuracy), final_k, r0_k (right of n), bin_final, bin_r0}."""
     ref = ((c.panel("syn") or {}).get("reference") or {})
     a, b = ref.get("final_on_deliberated") or {}, ref.get("r0_majority_on_deliberated") or {}
-    if a.get("accuracy_6way") is None or b.get("accuracy_6way") is None:
+    if a.get("accuracy_6way") is None or b.get("accuracy_6way") is None or not a.get("n"):
         return None
-    return {"n": a.get("n"), "final": a["accuracy_6way"], "r0": b["accuracy_6way"]}
+    n = a["n"]
+    k = lambda x: round((x or 0) * n)  # noqa: E731
+    return {"n": n, "final": a["accuracy_6way"], "r0": b["accuracy_6way"], "final_k": k(a["accuracy_6way"]),
+            "r0_k": k(b["accuracy_6way"]), "bin_final": k(a.get("accuracy_binary")), "bin_r0": k(b.get("accuracy_binary"))}
+
+
+def minority_moves(c: Ctx) -> list[tuple[str, int, int]]:
+    """[(phase, changes that went to the round-0 minority view, labels deliberation changed)] for syn, dev and test
+    (panel stats: deliberation.minority_view_won, changed_by_deliberation)."""
+    out = []
+    for ph in ("syn", "dev", "test"):
+        dl = (c.panel(ph) or {}).get("deliberation") or {}
+        if dl.get("changed_by_deliberation") is not None and dl.get("minority_view_won") is not None:
+            out.append((ph, dl["minority_view_won"], dl["changed_by_deliberation"]))
+    return out
 
 
 def deliberation_line(c: Ctx) -> list[dict]:
     de = deliberation_effect(c)
     if not de:
         return [c.d.pend_run("deliberation accuracy on the synthetic check (panel.stats reference.*_on_deliberated)")]
-    did = ("did not improve" if de["final"] < de["r0"] else "did not change" if de["final"] == de["r0"] else "improved")
-    return [{"t": "Deliberation settles disputes; ", "bold": True, "color": D.NAVY},
-            {"t": f"on synthetic notes with known labels it {did} accuracy ({pc(de['final'])} vs {pc(de['r0'])} six-way on "
-                  f"the {de['n']} deliberated statements)."}]
+    mv = minority_moves(c)
+    every = bool(mv) and all(a == b for _, a, b in mv)
+    return [{"t": "Deliberation: ", "bold": True, "color": D.NAVY},
+            {"t": f"{de['final_k']} of {de['n']} right, round-0 majority {de['r0_k']}"
+                  + ("; every change moved to the minority view" if every else "")}]
+
+
+def open_weight(c: Ctx) -> dict | None:
+    """The optional open-weight panel check (Mistral-Small-3.2-24B, round 0, real_dev only, after the freeze) against the
+    Claude panel: {kb, kb_ci, k6, crit, ow_crit, both, n_dis, boundary, r0_ow, r0_claude, silver_claude, silver_ow, model}."""
+    x = c.file(OPEN_WEIGHT)
+    v = (x or {}).get("vs_claude_final") or {}
+    if v.get("kappa_binary") is None:
+        return None
+    cr = v.get("critical") or {}
+    conf = v.get("confusion") or {}
+    labs, mat = conf.get("labels") or [], conf.get("matrix") or []
+    boundary = None
+    if "CRITICAL" in labs and "INPATIENT_PLAN" in labs and mat:
+        i, j = labs.index("CRITICAL"), labs.index("INPATIENT_PLAN")
+        boundary = mat[i][j] + mat[j][i]
+    r0 = x.get("round0_agreement") or {}
+    sil = x.get("silver") or {}
+    ci_ = ((v.get("bootstrap_95") or {}).get("kappa_binary") or {})
+    model = str(((x.get("model") or {}).get("repo") or "")).split("/")[-1]
+    m = re.match(r"([A-Za-z]+-[A-Za-z]+-[\d.]+-\d+B)", model)
+    return {"kb": v["kappa_binary"], "kb_ci": (ci_.get("lo"), ci_.get("hi")), "k6": v.get("kappa_6way"),
+            "acc6": v.get("accuracy_6way"), "crit": cr.get("reference_critical"), "ow_crit": cr.get("panel_critical"),
+            "both": cr.get("tp"), "n_dis": (cr.get("fp") or 0) + (cr.get("fn") or 0), "boundary": boundary,
+            "precision": cr.get("precision"), "recall": cr.get("recall"), "n": v.get("n"),
+            "r0_ow": (r0.get("open_weight") or {}).get("fleiss_kappa_binary"),
+            "r0_claude": (r0.get("claude_same_statements") or {}).get("fleiss_kappa_binary"),
+            "r0_ow6": (r0.get("open_weight") or {}).get("fleiss_kappa_6way"),
+            "r0_claude6": (r0.get("claude_same_statements") or {}).get("fleiss_kappa_6way"),
+            "silver_claude": (sil.get("claude_final") or {}).get("kappa_binary"),
+            "silver_ow": (sil.get("open_weight_panel") or {}).get("kappa_binary"),
+            "model": m.group(1) if m else (model or "an open-weight model"), "created": x.get("created_at")}
+
+
+OW_READING = ("The labels carry more uncertainty than the panel's internal agreement suggests; this does not show which "
+              "panel is right.")
 
 
 def s_panel(d: FinalDeck, c: Ctx):
     s = d.content_slide(f"Reference labels: {NUM_WORDS[len(F.JUDGES)]} AI judges, checked on known labels", None,
                         SEC["data"])
     syn, dev, test = c.panel("syn"), c.panel("dev"), c.panel("test")
-    d.rect(s, 0.65, 1.85, 4.9, 5.05, fill=D.NAVY, border=D.NAVY)
-    d.body(s, 0.95, 2.05, 4.3, 0.7, JUDGE_MODEL, size=32, bold=True, color=D.WHITE)
-    d.body(s, 0.95, 2.8, 4.3, 0.5, f"in {NUM_WORDS[len(F.JUDGES)]} clinical roles", size=22, color="DDECEC")
-    for i in range(len(F.JUDGES)):   # one disc per judge
-        d.rect(s, 1.0 + i * 0.8, 3.75, 0.55, 0.55, fill=D.TEAL if i % 2 == 0 else D.AMBER, border=None, shape=MSO_SHAPE.OVAL)
-    d.body(s, 0.95, 4.75, 4.3, 1.9, "same family as the silver and synthetic labels", color="DDECEC")
-    x0, w = 5.85, 6.8
-    d.rect(s, x0, 1.85, w, 1.75, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
+    ow = open_weight(c)
+    d.rect(s, 0.65, 1.8, 4.4, 5.1, fill=D.NAVY, border=D.NAVY)
+    d.body(s, 0.95, 2.05, 3.9, 0.7, JUDGE_MODEL, size=32, bold=True, color=D.WHITE)
+    for i in range(len(F.JUDGES)):   # one disc per judge (five clinical roles: in the notes)
+        d.rect(s, 1.0 + i * 0.72, 3.15, 0.5, 0.5, fill=D.TEAL if i % 2 == 0 else D.AMBER, border=None, shape=MSO_SHAPE.OVAL)
+    d.body(s, 0.95, 4.2, 3.9, 1.5, "same family as silver labels", size=22, color="DDECEC")
+    x0, w = 5.3, 7.35
     k = ((syn or {}).get("reference") or {}).get("final") or {}
-    d.kicker(s, x0 + 0.22, 1.93, w - 0.4, f"KNOWN LABELS · {syn['n_notes']} SYNTHETIC NOTES" if syn else "KNOWN LABELS")
-    d.body(s, x0 + 0.22, 2.3, w - 0.4, 0.55,
+    d.rect(s, x0, 1.8, w, 1.95, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
+    d.kicker(s, x0 + 0.22, 1.88, w - 0.4, "KNOWN LABELS")
+    d.body(s, x0 + 0.22, 2.2, w - 0.4, 0.55,
            [[{"t": f"CRITICAL recall {f3(k['critical']['recall'])} · precision {f3(k['critical']['precision'])}"}]
             if k else [d.pend_run("synthetic check statistics")]], size=24, bold=True, color=D.NAVY)
-    d.caption(s, x0 + 0.22, 2.98, w - 0.4, "no acceptance threshold was registered", size=14)
-    d.rect(s, x0, 3.78, w, 1.25, fill=D.WHITE, border=D.BORDER)
-    d.kicker(s, x0 + 0.22, 3.86, w - 0.4, "ROUND-0 FLEISS κ · REAL NOTES")
-    kap = [f"{f3(x['round0']['fleiss_kappa_6way'])} {n}" for n, x in (("dev", dev), ("test", test)) if x]
-    d.body(s, x0 + 0.22, 4.22, w - 0.4, 0.6, [[{"t": " · ".join(kap)}] if kap else [d.pend_run("panel statistics")]],
-           size=24, bold=True, color=D.NAVY)
-    d.rect(s, x0, 5.21, w, 1.69, fill=D.WHITE, border=D.AMBER, line_w=1.2)
-    d.body(s, x0 + 0.22, 5.29, w - 0.6, 1.55, [deliberation_line(c)], anchor="m")   # 6.2 in: "six-way" stays whole
+    d.body(s, x0 + 0.22, 2.82, w - 0.4, 0.85, [deliberation_line(c)])
+    d.rect(s, x0, 3.9, w, 1.35, fill=D.WHITE, border=D.BORDER)
+    d.kicker(s, x0 + 0.22, 3.98, w - 0.4, "BINARY κ · REAL DEV")
+    if ow:
+        kap = [{"t": f"{f2(ow['r0_claude'])} within our panel · {f2(ow['kb'])} vs an open-weight panel"}]
+    elif dev:
+        kap = [{"t": f"{f3(dev['round0']['fleiss_kappa_6way'])} within our panel (six-way)"}]
+    else:
+        kap = [d.pend_run("panel statistics")]
+    if not ow and c.official_root():
+        kap.append(d.pend_run(f"open-weight panel check ({OPEN_WEIGHT})"))
+    d.body(s, x0 + 0.22, 4.32, w - 0.4, 0.85, [kap], size=22, bold=True, color=D.NAVY)
+    if ow:
+        d.rect(s, x0, 5.4, w, 1.5, fill=D.WHITE, border=D.AMBER, line_w=1.2)
+        d.body(s, x0 + 0.22, 5.45, w - 0.44, 1.4, OW_READING, anchor="m")
     res = (test or {}).get("resolution") or {}
     src = res.get("by_source") or {}
     fb = res.get("fallback") or {}
     rounds = "/".join(str(src.get(f"panel:consensus_r{r}", 0)) for r in (1, 2, 3))
     de = deliberation_effect(c)
     dl = (test or {}).get("deliberation") or {}
+    mv = minority_moves(c)
     d.say(s, f"Human labels for all {c.v(c.real_total('statements'), 'real statements')} real statements were not feasible, "
              f"so five LLM judges, one model in five clinical roles, label every statement: blind first, then up to three "
-             "rounds of deliberation on disputes, then a fixed majority rule. Before any real note, we checked the procedure "
-             f"on {syn['n_notes'] if syn else 'the'} synthetic notes whose labels we know: the panel found "
-             f"{pc((k.get('critical') or {}).get('recall'))} of the action items, and no acceptance threshold had been "
-             "registered in advance. On real notes the judges agree almost perfectly in the blind round, but that measures "
-             "the self-consistency of one model, not accuracy. Deliberation settles disputes, yet on the synthetic notes it "
-             "did not make the labels more accurate, so these are AI-made labels, not human gold.",
-          "docs/panel_protocol.md; data/synthetic/panel_validation/final/stats.json (reference.final, "
-          "final_on_deliberated, r0_majority_on_deliberated); data/real/panel/{dev,test}/final/stats.json; README §4.4.",
+             "rounds of deliberation on disputes, then a fixed majority rule. On synthetic notes with known labels the "
+             f"panel found {pc((k.get('critical') or {}).get('recall'))} of the action items, but deliberation did not make "
+             "the labels more accurate, and on real notes the judges' near-perfect agreement measures one model's "
+             "self-consistency, not accuracy. "
+             + ("An independent open-weight panel with the same prompts agrees with ours only moderately, so the labels carry "
+                "more uncertainty than the panel's internal agreement suggests; this does not show which panel is right. "
+                if ow else "")
+             + "These are AI-made labels, not human gold.",
+          "docs/panel_protocol.md; data/synthetic/panel_validation/final/stats.json (reference.final, final_on_deliberated, "
+          "r0_majority_on_deliberated, deliberation); data/real/panel/{dev,test}/final/stats.json; "
+          f"{OPEN_WEIGHT} (and .md); README §4.4.",
           f"Judges: {', '.join(F.ROLE_TITLES[j].lower() for j in F.JUDGES)}; all {JUDGE_MODEL}, the model family of the "
           "midterm silver labels and of the synthetic labels, so their errors are correlated. "
-          + (f"Synthetic check: six-way κ {f3(k.get('kappa_6way'))} against the known labels. " if k else "")
-          + (f"Deliberated synthetic statements: {pc(de['final'])} six-way accuracy after deliberation vs {pc(de['r0'])} for "
-             f"the round-0 majority (n = {de['n']}). " if de else "")
+          + (f"Synthetic check ({syn['n_notes']} notes): six-way κ {f3(k.get('kappa_6way'))} against the known labels; no "
+             "acceptance threshold was registered. " if k and syn else "")
+          + (f"Deliberated synthetic statements (n = {de['n']}): the final label was right for {de['final_k']} and the "
+             f"round-0 majority for {de['r0_k']} (six-way; binary {de['bin_final']} and {de['bin_r0']} of {de['n']}). "
+             if de else "")
+          + ("Every label the deliberation changed moved to the round-0 minority view ("
+             + "; ".join(f"{PHASE_WORD.get(ph, ph)} {a} of {b}" for ph, a, b in mv) + "). " if mv else "")
+          + (f"Round-0 Fleiss κ (six-way): {f3(dev['round0']['fleiss_kappa_6way'])} dev, "
+             f"{f3(test['round0']['fleiss_kappa_6way'])} test. " if dev and test else "")
           + (f"Test notes: {pc(test['round0']['unanimous_6way']['rate'])} unanimous in round 0; "
              f"{res.get('disputed_after_round0', 0):,} disputes, consensus in rounds 1/2/3: {rounds}, "
              f"{(fb.get('majority') or 0) + (fb.get('majority_tiebreak') or 0)} by the majority fallback; "
              f"{dl.get('changed_by_deliberation', '—')} final labels differ from the round-0 majority. " if test else "")
+          + (f"Open-weight check (registered as optional; real_dev only, run after the freeze; changes no decision): the "
+             f"same five judge prompts on {ow['model']} (4-bit, local, no deliberation) vs our final labels: binary κ "
+             f"{f3(ow['kb'])} {ci(ow['kb_ci'])}, six-way κ {f3(ow['k6'])}; CRITICAL {ow['crit']} (ours) vs {ow['ow_crit']} "
+             f"(open-weight), {ow['both']} in both; {ow['boundary']} of the {ow['n_dis']} binary disagreements are on the "
+             f"action-item vs in-hospital-plan boundary; round-0 binary κ within each panel {f2(ow['r0_ow'])} (open-weight) "
+             f"vs {f2(ow['r0_claude'])} (ours); the silver labels, also {JUDGE_MODEL}, side with our panel (binary κ "
+             f"{f2(ow['silver_claude'])} vs {f2(ow['silver_ow'])}). Backup: the open-weight panel check. " if ow else "")
           + "The course instructor approved AI-panel labels in place of human labels (decision D41).")
+
+
+PHASE_WORD = {"syn": "synthetic", "dev": "real dev", "test": "real test"}
 
 
 def _vote(v: str | None) -> tuple[str, str | None]:
@@ -1095,7 +1278,7 @@ def n_seeds(c: Ctx, name: str = "lora") -> int | None:
 def s_systems(d: FinalDeck, c: Ctx):
     s = d.content_slide("Systems: trained small models vs prompted LLMs", None, SEC["method"])
     rows = [["System", "Kind", "Compared with"],
-            ["Qwen2.5-1.5B + LoRA", "trained on synthetic notes", "its untrained twin"],
+            ["Qwen2.5-1.5B + LoRA", "trained on synthetic notes", "untrained Qwen"],
             ["Bio_ClinicalBERT", "trained on synthetic notes", "Llama-70B"],
             ["Llama-3.3-70B", "prompted, zero-shot", "baseline"],
             ["gpt-oss-120b", "prompted, zero-shot", "—"],
@@ -1105,10 +1288,11 @@ def s_systems(d: FinalDeck, c: Ctx):
     k = n_seeds(c)
     d.body(s, 0.65, 5.5, 12.0, 0.5, f"Trained models: {c.v(k, 'seed ensembles')}-seed ensembles, flagged above the max-F2 "
                                     f"threshold of the {c.n_dev()} real dev notes.")
-    d.caption(s, 0.65, 6.25, 12.0, "Also in the results, exploratory: BERT-D, real dev notes in training, Llama with two "
-                                   "real notes.", h=0.4, size=14)
+    d.caption(s, 0.65, 6.25, 12.0, "Exploratory variants, in the backups: + real dev notes; + Llama-labelled consults; "
+                                   "Llama-70B, 2 real examples.", h=0.4, size=14)
     vn = variant_names(c)
-    d.say(s, "We train two small models on our synthetic notes: Qwen 1.5B with LoRA, whose untrained copy gives the cleanest "
+    d.say(s, "We train two small models on our synthetic notes: Qwen 1.5B with LoRA, whose untrained copy, the untrained "
+             "Qwen, gives the cleanest "
              "test of what training adds, and Bio_ClinicalBERT, the encoder of the closest prior work. We compare them with "
              "two large prompted LLMs, Llama-3.3-70B, the registered baseline, and gpt-oss-120b, which answer directly "
              "without a threshold. The trained models are three-seed ensembles whose threshold is chosen on the real dev "
@@ -1117,9 +1301,10 @@ def s_systems(d: FinalDeck, c: Ctx):
           "results/experiment_logs/{bioclinicalbert,qwen2.5-1.5b_lora}.json; configs/final_analysis.yaml; "
           "results/final/variant_choice.json; key settings: backup slide 'systems and key settings'.",
           (f"Final variants, chosen on the dev notes by the registered rule (highest real-dev PR-AUC): {vn}. " if vn else "")
-          + "Exploratory systems: BERT-D (a student trained on synthetic notes plus Llama-labelled unlabelled real consults), "
-            "the cross-fitted S models (synthetic notes plus one fold of the dev notes) and Llama-70B with two real dev notes "
-            "as worked examples (the same real-data budget the trained models use for their threshold).")
+          + "Exploratory systems: BERT + Llama-labelled consults (a student trained on synthetic notes plus unlabelled real "
+            "consults labelled by Llama-70B), BERT and LoRA + real dev notes (synthetic notes plus one fold of the dev notes, "
+            "cross-fitted) and Llama-70B, 2 real examples (two real dev notes as worked examples: the same real-data budget "
+            "the trained models use for their threshold).")
 
 
 def s_bk_settings(d: FinalDeck, c: Ctx):
@@ -1136,13 +1321,13 @@ def s_bk_settings(d: FinalDeck, c: Ctx):
             ["Bio_ClinicalBERT (110M)", "fine-tuned", f"{c.v(bert.get('n_train'), 'BERT log')} synthetic statements",
              bset, "P2 vs Llama-70B"],
             ["Qwen2.5-1.5B + LoRA", "fine-tuned", f"{c.v(lora.get('n_train_examples'), 'LoRA log')} synthetic examples",
-             lset, "P1 vs its twin"],
+             lset, "P1 vs untrained Qwen"],
             ["Qwen2.5-1.5B, untrained", "control", "same prompt and scoring", "—", "isolates training"],
-            ["BERT-D (student)", "fine-tuned", f"+ {c.v(pool.get('statements'), 'D pool manifest')} Llama-labelled real "
+            ["BERT + Llama-labelled consults", "fine-tuned", f"+ {c.v(pool.get('statements'), 'D pool manifest')} Llama-labelled real "
                                                "statements", "as BERT", "student vs teacher"],
             ["Llama-3.3-70B", "prompted", "numbered statements → JSON", "zero-shot", "baseline (P2)"],
             ["gpt-oss-120b", "prompted", "the same prompt", "zero-shot", "alternative"],
-            ["Llama-70B + 2 real notes", "prompted", "2 dev notes as worked examples", "AI-panel labels",
+            ["Llama-70B, 2 real examples", "prompted", "2 dev notes as worked examples", "AI-panel labels",
              "same real-data budget"]]
     d.table(s, 0.65, 1.8, 12.0, rows, col_w=[2.45, 1.3, 3.25, 3.3, 1.7], font=12, row_h=0.47, header_h=0.36,
             bold_first_col=True, highlight_rows=(1, 2))
@@ -1150,7 +1335,8 @@ def s_bk_settings(d: FinalDeck, c: Ctx):
     d.rect(s, 0.65, 5.6, 12.0, 1.0, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
     d.text(s, 0.82, 5.64, 11.7, 0.92, [[{"t": "Why these: ", "bold": True, "color": D.NAVY},
                                        {"t": "BERT = closest prior work's encoder (CLIP); LoRA-Qwen has an untrained "
-                                             "twin; LLMs = off-the-shelf; BERT-D = LLM labels on real notes. "},
+                                             "copy; LLMs = off-the-shelf; + Llama-labelled consults = LLM labels on real "
+                                             "notes. "},
                                        {"t": "Final variants (dev): ", "bold": True, "color": D.NAVY},
                                        {"t": f"{vn}." if vn else ""}] + ([] if vn else [d.pend_run("variant choice"),
                                                                                       {"t": "."}])],
@@ -1163,13 +1349,37 @@ def s_bk_settings(d: FinalDeck, c: Ctx):
           "(final variants, chosen on the dev notes by the registered rule).")
 
 
+PREREG_LOG = "logs/preregistration.log"
+
+
+def registration_days(c: Ctx) -> str | None:
+    """'28–29 Nov': the days P1–P3 were registered (the pre-registration log's entries before protocol v2.1: the primaries,
+    the D25 sensitivity block, D30 with P3 and amendment 1), from logs/preregistration.log."""
+    p = c.inp.root / PREREG_LOG
+    days = []
+    for ln in p.read_text(encoding="utf-8").splitlines() if p.exists() else []:
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2}) \d{2}:\d{2}(?::\d{2})? IST (.*)", ln)
+        if not m:
+            continue
+        if re.match(r"(D25 sensitivity|D30 final_analysis|final_analysis_amendment_1 added)", m.group(4)):
+            days.append(_dt.date(int(m[1]), int(m[2]), int(m[3])))
+    if not days:
+        return None
+    a, b = min(days), max(days)
+    mon = lambda x: x.strftime("%b")  # noqa: E731
+    if a == b:
+        return f"{a.day} {mon(a)}"
+    return f"{a.day}–{b.day} {mon(b)}" if mon(a) == mon(b) else f"{a.day} {mon(a)}–{b.day} {mon(b)}"
+
+
 def timeline(c: Ctx) -> list[tuple[str | None, str, str]]:
-    """[(time '18 Dec 09:14' or None, what, the input it needs)]: registration, freeze, test labels, the single scoring."""
+    """[(time, what, the input it needs)]: P1–P3 registered (after the midterm's silver-label results), protocol v2.1
+    (amendment 2), the systems freeze, the test-phase AI-panel labels and the single scoring."""
     regs, _ = c.inp.registrations()
-    clean = next((x for x in regs if all(k in x["state"] for k in ("no AI-panel label", "no data-v2 note", "no tuned"))),
-                 None)
+    v21 = next((x for x in regs if x["amendment"] == 2), None)
     fz, test = c.freeze(), c.panel("test")
-    return [(when(clean["time"]) if clean else None, "registered", "registration log"),
+    return [(registration_days(c), "P1–P3 registered", "registration log"),
+            (when(v21["time"]).rsplit(" ", 1)[0] if v21 and when(v21["time"]) else None, "protocol v2.1", "amendment 2"),
             (when(fz.get("created_at")), "frozen", "freeze manifest"),
             (when((test or {}).get("created_at")), "test labels", "test-phase panel statistics"),
             (when((c.fa or {}).get("created")) if c.fa and not c.inp.dry_run else None, "scored once", "final analysis")]
@@ -1177,68 +1387,73 @@ def timeline(c: Ctx) -> list[tuple[str | None, str, str]]:
 
 def s_method(d: FinalDeck, c: Ctx):
     beta = ((c.fa or {}).get("settings") or {}).get("beta", 2)
-    s = d.content_slide("Method: F2, dev-only thresholds, P1–P3, a freeze", None, SEC["method"])
-    defs = (("F2: ", f"recall weighs more than precision (β = {beta})."),
-            ("PR-AUC: ", "area under the precision–recall curve; threshold-free ranking quality."),
-            ("Thresholds: ", f"max F2 on {c.n_dev()} real dev notes."))
+    s = d.content_slide("Method: F2, dev-only thresholds, P1–P3", None, SEC["method"])
+    defs = (("F2: ", "recall weighs more than precision."),
+            ("PR-AUC: ", "area under the precision–recall curve; threshold-free ranking quality."))
     for i, (k, t) in enumerate(defs):
-        y = 1.85 + i * 1.35
-        d.rect(s, 0.65, y, 6.15, 1.2, fill=D.PANEL if i != 1 else D.PANEL_TEAL, border=D.BORDER)
-        d.body(s, 0.88, y + 0.08, 5.75, 1.05, [[{"t": k, "bold": True, "color": D.NAVY}, {"t": t}]], anchor="m")
+        y = 1.85 + i * 1.45
+        d.rect(s, 0.65, y, 6.15, 1.3, fill=D.PANEL if i == 0 else D.PANEL_TEAL, border=D.BORDER)
+        d.body(s, 0.88, y + 0.08, 5.75, 1.15, [[{"t": k, "bold": True, "color": D.NAVY}, {"t": t}]], anchor="m")
     x0, w = 7.05, 5.6
-    d.rect(s, x0, 1.85, w, 3.9, fill=D.WHITE, border=D.BORDER)
-    d.kicker(s, x0 + 0.22, 1.95, w - 0.4, f"REGISTERED (ΔF2, {c.lvl()})")
-    pairs = (("P1", "LoRA-Qwen vs untrained twin"), ("P2", "BERT vs Llama-70B"), ("P3", "with vs without look-alikes"))
+    d.rect(s, x0, 1.85, w, 2.9, fill=D.WHITE, border=D.BORDER)
+    d.kicker(s, x0 + 0.22, 1.93, w - 0.4, "REGISTERED")
+    pairs = (("P1", "LoRA-Qwen vs untrained Qwen"), ("P2", "BERT vs Llama-70B"), ("P3", "with vs without look-alikes"))
     for i, (pid, t) in enumerate(pairs):
-        y = 2.45 + i * 0.85
-        d.rect(s, x0 + 0.22, y, 0.75, 0.6, fill=D.TEAL, border=None)
-        d.text(s, x0 + 0.22, y, 0.75, 0.6, pid, size=18, bold=True, color=D.WHITE, align="c", anchor="m", role="label")
-        d.body(s, x0 + 1.15, y, w - 1.35, 0.6, t, anchor="m")
-    d.caption(s, x0 + 0.22, 5.08, w - 0.4, "everything else: exploratory", size=14)
+        y = 2.3 + i * 0.72
+        d.rect(s, x0 + 0.22, y, 0.75, 0.56, fill=D.TEAL, border=None)
+        d.text(s, x0 + 0.22, y, 0.75, 0.56, pid, size=18, bold=True, color=D.WHITE, align="c", anchor="m", role="label")
+        d.body(s, x0 + 1.15, y, w - 1.35, 0.56, t, anchor="m")
+    d.caption(s, x0 + 0.22, 4.33, w - 0.4, "everything else: exploratory", size=14)
     steps = timeline(c)
     n = len(steps)
-    sw = (12.0 - 0.35 * (n - 1)) / n
-    prev_day = None
+    sw = (12.0 - 0.3 * (n - 1)) / n
     for i, (t, what, need) in enumerate(steps):
-        x = 0.65 + i * (sw + 0.35)
-        d.rect(s, x, 6.05, sw, 0.8, fill=D.PANEL_TEAL if i % 2 == 0 else D.PANEL, border=D.BORDER_TEAL)
+        x = 0.65 + i * (sw + 0.3)
+        d.rect(s, x, 4.95, sw, 1.1, fill=D.PANEL_TEAL if i % 2 == 0 else D.PANEL, border=D.BORDER_TEAL)
         if t:
-            day, hm = t.rsplit(" ", 1)
-            stamp = day if i == 0 else hm if day == prev_day else t   # the registration day; then the hours of the freeze
-            prev_day = day
-            runs = [{"t": f"{stamp}  ", "bold": True, "color": D.TEAL}, {"t": what, "color": D.NAVY}]
+            stamp = t if i < 3 else t.rsplit(" ", 1)[-1]   # the days, then the hours of the freeze day
+            lines = [[{"t": stamp, "bold": True, "color": D.TEAL}], [{"t": what, "color": D.NAVY}]]
         elif c.fa and not c.inp.dry_run:
-            runs = [{"t": what, "color": D.NAVY}]
+            lines = [[{"t": what, "color": D.NAVY}]]
         elif c.inp.dry_run:   # a dev dry run happens before the test labels and the final run exist
-            runs = [{"t": what, "color": D.NAVY}, {"t": " (not yet)", "color": CAPTION}]
+            lines = [[{"t": what, "color": D.NAVY}], [{"t": "(not yet)", "color": CAPTION}]]
         else:
-            runs = [{"t": what + " ", "color": D.NAVY}, d.pend_run(need)]
-        d.body(s, x + 0.1, 6.07, sw - 0.2, 0.76, [runs], align="c", anchor="m")
+            lines = [[{"t": what + " ", "color": D.NAVY}, d.pend_run(need)]]
+        d.body(s, x + 0.06, 4.97, sw - 0.12, 1.06, lines, align="c", anchor="m")
         if i < n - 1:
-            d.arrow(s, x + sw + 0.06, 6.3, 0.23, 0.3)
+            d.arrow(s, x + sw + 0.04, 5.36, 0.22, 0.28)
+    d.caption(s, 0.65, 6.15, 12.0, "after the midterm's silver-label results", size=14)
     from consulttrace.eval import final_analysis as FA
     n_boot = ((c.fa or {}).get("settings") or {}).get("n_boot", FA.N_BOOT)
     regs, n_ots = c.inp.registrations()
     reads = c.inp.test_reads()
     jac, th = c.near_dup()
+    mid = midterm_p3(c)
     d.say(s, "F2 weighs recall above precision, because a missed action item matters more than a false alarm; PR-AUC, the "
              "area under the precision–recall curve, measures how well a system ranks the statements without any threshold. "
-             f"Every threshold and model choice uses only the {c.n_dev()} dev notes. The three registered comparisons, P1 to "
-             f"P3, are the only decisions, each on the F2 difference with a {c.lvl()} interval; everything else is "
-             "exploratory. The plan was registered first, the systems were frozen before the test labels existed, and the "
-             "frozen systems were then scored once.",
-          "configs/primary_comparisons.yaml, docs/research_protocol_v2_1.md, logs/preregistration.log, logs/registration/, "
-          "results/final_freeze_manifest.json, data/real/panel/test/final/stats.json (created_at), "
+             f"Every threshold and model choice uses only the {c.n_dev()} dev notes, and the three registered comparisons, P1 "
+             f"to P3, are the only decisions, each on the F2 difference with a {c.lvl()} interval. "
+             + (f"P1 to P3 were registered on {steps[0][0]}, after the midterm's silver-label results on the same test "
+                f"notes, and protocol 2.1 followed on {steps[1][0]}. " if steps[0][0] and steps[1][0] else
+                "P1 to P3 were registered after the midterm's silver-label results on the same test notes. ")
+             + "The systems were frozen before any real-test AI-panel label existed, and the frozen systems were then scored "
+               "once.",
+          "configs/primary_comparisons.yaml, docs/research_protocol_v2_1.md, logs/preregistration.log (D25, D30, amendment 1; "
+          "amendment 2 = protocol v2.1), logs/registration/, results/final_freeze_manifest.json, "
+          "data/real/panel/test/final/stats.json (created_at), final_analysis.json (created), "
           "src/consulttrace/eval/test_lock.py, data/real/distill/pool_manifest.json.",
           f"F2 = (1 + β²)·P·R / (β²·P + R) with β = {beta}: recall has weight {beta ** 2} in the harmonic mean. Paired "
           f"note-level bootstrap ({n_boot:,} resamples); a difference is significant only if its interval excludes 0 "
-          f"(Bonferroni {c.lvl()} for the three primaries, 95% for everything exploratory). P1: LoRA-Qwen minus its "
-          "untrained twin (does training help?); P2: BERT minus Llama-70B (small trained vs big prompted); P3: the matched "
+          f"(Bonferroni {c.lvl()} for the three primaries, 95% for everything exploratory). P1: LoRA-Qwen minus the "
+          "untrained Qwen (does training help?); P2: BERT minus Llama-70B (small trained vs big prompted); P3: the matched "
           "arms with minus without planted look-alikes, on the model chosen on dev (LoRA). "
-          f"{plural(n_ots, 'external timestamp proof')} of the registrations. "
+          + (f"P3's direction was already visible at the midterm (unmatched BERT ablation, silver labels: ΔF2 "
+             f"{sg(mid['value'], 3)}). " if mid else "")
+          + f"The OpenTimestamps proofs ({plural(n_ots, 'proof')}) resolve time bins of the registrations; the order within a "
+            "bin rests on the log and the git history. "
           + (f"The test lock logged {plural(reads, 'read')} of the test labels. " if reads is not None else "")
-          + (f"The unlabelled notes of D were checked for near-duplicates of the annotated notes (maximum 5-gram Jaccard "
-             f"{f2(jac)}, cut-off {f2(th, 1)}). " if jac is not None and th else "")
+          + (f"The unlabelled notes of the distillation were checked for near-duplicates of the annotated notes (maximum "
+             f"5-gram Jaccard {f2(jac)}, cut-off {f2(th, 1)}). " if jac is not None and th else "")
           + f"The {c.n_test()} test notes were scored at the midterm with silver labels: this is their second use.")
 
 
@@ -1373,7 +1588,7 @@ CYCLES = ("Reference labels", "Training data", "Model tuning", "Scoring bug", "A
 
 def s_bk_cycles(d: FinalDeck, c: Ctx):
     s = d.content_slide(f"Backup — {NUM_WORDS[len(CYCLES)]} improvement cycles: evidence → fix → decision",
-                        "Decided before any test label · their effect on test: main slide and the next backup slide",
+                        "Decided before any real_test AI-panel label · their effect on test: main slide and the next backup slide",
                         SEC["backup"])
     sa, syn = c.inp["silver_agreement"] or {}, c.panel("syn")
     vals = F.v2_values(c.inp) or {}
@@ -1421,7 +1636,7 @@ def s_bk_cycles(d: FinalDeck, c: Ctx):
     if inc:
         d.rect(s, 0.65, 6.3, 12.0, 0.55, fill=D.WHITE, border=D.AMBER, line_w=1.2)
         d.text(s, 0.82, 6.33, 11.7, 0.49, [inc], size=12, anchor="m")
-    d.say(s, "Six cycles, each from evidence to a fix to a decision taken before any test label existed. Silver labels "
+    d.say(s, "Six cycles, each from evidence to a fix to a decision taken before any real-test AI-panel label existed. Silver labels "
              "from one LLM became a five-judge panel checked on known labels; the EDA's timing-word shortcut led to data v2, "
              "which fixed the cues but failed its pre-set realism test on both pilots and was rejected. The largest source "
              "of dev false alarms, in-hospital plans, led to a tuning grid whose winner was chosen on dev; a batch-size "
@@ -1488,7 +1703,7 @@ def s_cycles(d: FinalDeck, c: Ctx):
     det = [f"{_cycle_label(c.inp, r)}: ΔF2 {sg(r['rec']['result']['delta']['f2']['value'], 3)} "
            f"{ci(r['rec']['result']['delta']['f2'].get('ci95'), True, 3)} ({DECISION_WORD[r['rec']['direction']]})"
            for r in rows_]
-    d.say(s, "Six cycles took us from evidence to a change decided before any test label existed. Silver labels from one "
+    d.say(s, "Six cycles took us from evidence to a change decided before any real-test AI-panel label existed. Silver labels from one "
              "LLM became the five-judge panel; the timing-cue shortcut found by the data analysis led to data v2, which "
              "failed its pre-set realism criterion and never reached training; in-hospital false alarms led to a tuning "
              "grid whose winner was chosen on dev; a batch-size scoring bug was fixed; and the look-alike ablation became "
@@ -1505,7 +1720,7 @@ def s_cycles(d: FinalDeck, c: Ctx):
 
 
 def variant_names_short(c: Ctx) -> str | None:
-    """'BERT-T1, LoRA v1': the final variant of each trained model (dev rule)."""
+    """'BERT, label smoothing; LoRA v1': the final variant of each trained model (dev rule)."""
     vc = c.inp.variant_choice()
     out = []
     for k in ("bert_best", "lora_best"):
@@ -1513,7 +1728,7 @@ def variant_names_short(c: Ctx) -> str | None:
         if ch:
             out.append(("LoRA" if k.startswith("lora") else "BERT") + " v1" if ch in ("bert", "lora")
                        else F.DISPLAY.get(ch, (None, ch))[1])
-    return ", ".join(out) or None
+    return "; ".join(out) or None
 
 
 def s_v2(d: FinalDeck, c: Ctx):
@@ -1624,26 +1839,104 @@ def _sec_delta(c: Ctx, a: str, b: str, m: str = "f2") -> tuple[dict | None, dict
     return r, (((r or {}).get("result") or {}).get("delta") or {}).get(m) or {}
 
 
+HEADLINE = ("gptoss", "llama", "lora", "bert", "lora_twin")   # the five systems of the systems slide (the rest: backups)
+
+
+def detectable(c: Ctx) -> float | None:
+    """'about 0.1': the F2 difference the registered test can detect, as the median half-width of the three primaries'
+    F2 intervals (98.33%), rounded to one decimal."""
+    import statistics
+    hw = [(d_["ci"][1] - d_["ci"][0]) / 2 for d_ in (c.delta(c.prim(k)) for k in ("P1", "P2", "P3"))
+          if d_ and d_.get("ci")]
+    return round(statistics.median(hw), 1) if hw else None
+
+
+def _margin(a: float, b: float) -> str:
+    """a − b as the README does it: the displayed three-decimal values, rounded half up to two decimals."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str((Decimal(f3(a)) - Decimal(f3(b))).quantize(Decimal("0.01"), ROUND_HALF_UP))
+
+
+def floors(c: Ctx, dev: bool = False) -> dict | None:
+    """The floors on the same labels (context, not part of the registered analysis). Test notes, midterm silver labels:
+    the plan-section rule, TF-IDF + logistic regression and the majority class (results/metrics/summary.csv), the final
+    systems on the same silver labels (final_analysis.json → sensitivity.label_sets.silver.thresholds_fixed) and the
+    midterm BERT − rule ΔF2 (results/metrics/comparisons_real_test.json). With `dev`, also real_dev with the AI-panel labels
+    (in-sample): the rule and TF-IDF + LR re-scored from their stored real_dev predictions (nb_helpers.evaluate_real_dev,
+    as notebook 02) and the final systems' real_dev F2 at their real-dev thresholds."""
+    import csv
+    p = c.inp.root / MIDTERM_SUMMARY
+    rows = list(csv.DictReader(p.open(encoding="utf-8"))) if p.exists() else []
+    get = lambda model, k="f2": next((float(r[k]) for r in rows if r.get("model") == model  # noqa: E731
+                                      and r.get("split") == "real_test" and r.get(k) not in (None, "")), None)
+    rule = get("rules_section")
+    fixed = (((((c.fa or {}).get("sensitivity") or {}).get("label_sets") or {}).get("silver") or {})
+             .get("thresholds_fixed") or [])
+    silver = {}
+    for q in fixed:
+        if q.get("available") and q.get("result"):
+            for side in ("a", "b"):
+                if (q["result"].get(side) or {}).get("f2") is not None:
+                    silver.setdefault(q[side], q["result"][side]["f2"])
+    if rule is None or not silver or c.inp.dry_run:
+        return None
+    mid = ((F._load_json(c.inp.root / MIDTERM_COMPARISONS) or {}).get("bioclinicalbert@realdev:rules_section") or {})
+    out = {"rule": rule, "rule_recall": get("rules_section", "recall"), "rule_fpn": get("rules_section", "fp_per_note"),
+           "tfidf": get("tfidf_lr@realdev"), "majority": get("majority"), "silver": silver,
+           "bert_rule": mid.get("delta_f2"), "dev": None}
+    if dev and c.inp.root == ROOT.resolve():
+        try:
+            from consulttrace.report import nb_helpers as NB
+            sy = [NB.System("rules_section", "rule", "rule", "answers", ("rules_section",)),
+                  NB.System("tfidf_lr@realdev", "tfidf", "classic", "answers", ("tfidf_lr@realdev",))]
+            _, res = NB.evaluate_real_dev(sy, label_set="panel_dev", n_boot=0)
+            sysd = {n: (c.inp.op(n, "real_dev") or {}).get("f2") for n in ("lora", "bert", "lora_twin", "llama", "gptoss")}
+            out["dev"] = {"rule": res["rules_section"].ops[NB.OWN]["f2"], "tfidf": res["tfidf_lr@realdev"].ops[NB.OWN]["f2"],
+                          **{k: v for k, v in sysd.items() if v is not None}}
+        except Exception as e:  # the stored predictions or the dev labels are missing: the dev rows stay pending
+            out["dev_error"] = f"{type(e).__name__}: {e}"
+    return out
+
+
+def floor_line(c: Ctx) -> list[dict] | None:
+    """The results slide's floor line (never 'clear the rule'): the systems above the rule's point estimate, by how much,
+    against the difference this test can detect, and the P2 system at the rule's level."""
+    fl, mde = floors(c), detectable(c)
+    if not fl:
+        return None
+    above = [(n, v) for n, v in fl["silver"].items() if n in ("lora", "llama") and v > fl["rule"]]
+    if not above:
+        return None
+    ms = sorted(_margin(v, fl["rule"]) for _, v in above)
+    rng = ms[0] if ms[0] == ms[-1] else f"{ms[0]}–{ms[-1]}"
+    txt = (f"plan-section rule {f3(fl['rule'])}; " + " and ".join(f"{c.inp.short(n)} {f3(v)}" for n, v in
+                                                                    sorted(above, key=lambda x: x[1]))
+           + f" exceed it by {rng}" + (f", below the ≈\u00a0{mde:.1f} this test can detect" if mde else ""))
+    b = fl["silver"].get("bert")
+    if b is not None and abs(b - fl["rule"]) < (mde or 0.1):
+        txt += f"; BERT {f3(b)}, at the rule's level"
+    return [{"t": "Floor, same silver labels: ", "bold": True, "color": D.NAVY}, {"t": txt + "."}]
+
+
 def s_results_main(d: FinalDeck, c: Ctx):
     best, base = c.best(), c.inp.baseline()
     n = c.v(c.n_eval_notes(), "test notes")
     sub = (f"{n} {c.eval_words()} notes, in-sample · AI-panel labels · 95% intervals" if c.inp.dry_run else
-           f"{n} test notes, {TEST_USE_SHORT} (their second use) · AI-panel labels · 95% intervals")
+           f"{n} test notes (first used at the midterm, silver labels) · AI-panel labels · 95% intervals")
     s = d.content_slide(results_title(c), sub, SEC["results"])
     _dry_banner(d, c, s)
-    d.figure(s, c.figs.get("main_results"), 0.65, 1.68, 12.0, 4.45, "final analysis (results/final/final_analysis.json, "
-                                                                   "after the systems freeze and the test panel labels)")
+    d.figure(s, c.figs.get("results_headline"), 0.65, 1.66, 12.0, 3.75, "final analysis (results/final/final_analysis.json, "
+                                                                        "after the systems freeze and the test panel labels)")
     bt = c.best_trained()
+    bt = bt if bt in HEADLINE else next((x for x in ("lora", "bert") if c.m(x)), bt)
     mb, mt = c.m(base), c.m(bt) if bt else None
     talk, det = [], []
     if best and bt and mb and mt:
         r, dl = _sec_delta(c, bt, base)
         ns = bool(r and r["direction"] == "no_significant_difference")
-        d.body(s, 0.65, 6.2, 12.0, 0.7, [[{"t": "Best trained (picked on test): ", "bold": True, "color": D.NAVY},
-                                          {"t": f"{c.inp.short(bt)} {f3(mt['f2'])} vs {c.inp.short(base)} {f3(mb['f2'])}"
-                                                + (" (n.s.)" if ns else "")
-                                                + (f"; {c.inp.short(best)} highest, {f3(c.f2_of(best))}." if best != bt
-                                                   else ".")}]])
+        d.body(s, 0.65, 5.48, 12.0, 0.5, [[{"t": "Best trained (picked on test): ", "bold": True, "color": D.NAVY},
+                                           {"t": f"{c.inp.short(bt)} {f3(mt['f2'])} vs {c.inp.short(base)} {f3(mb['f2'])}"
+                                                 + (", no significant difference." if ns else ".")}]])
         if c.trained_beat_prompted() is False and c.inp.family(best) == "prompted":
             talk.append("No model trained on our synthetic notes was significantly better than a prompted LLM on F2.")
         talk.append(f"{c.inp.short(best)} has the highest F2, {f3(c.f2_of(best))}; the best trained system on the test notes, "
@@ -1665,12 +1958,32 @@ def s_results_main(d: FinalDeck, c: Ctx):
                        f"{mb['fp_per_note']:.2f} false alarms per note; with only "
                        f"{pc(mt['n_critical'] / mt['n_statements'], 1)} of the statements critical, F2 separates the "
                        "systems poorly, so false alarms per note carry much of the practical difference.")
-    talk.append("Each row shows F2, recall and precision with 95% intervals; trained systems use a threshold chosen on the "
-                "dev notes, the prompted LLMs answer directly.")
+    fl = floor_line(c)
+    if fl:
+        d.body(s, 0.65, 6.02, 12.0, 0.92, [fl])
+        f_ = floors(c)
+        talk.append("For context, on the midterm's silver labels of the same notes a rule that flags every plan-section "
+                    f"statement scores {f3(f_['rule'])}; our best systems exceed it by less than this test can detect, and "
+                    "BERT is at its level.")
+        mid = f_.get("bert_rule") or {}
+        det.append(f"Floors (silver labels, not part of the registered analysis): the plan-section rule {f3(f_['rule'])} "
+                   f"(recall {f3(f_.get('rule_recall'))}, {f2(f_.get('rule_fpn'))} false alarms per note), TF-IDF + "
+                   f"logistic regression {f3(f_.get('tfidf'))}, majority class {f3(f_.get('majority'))}; the final systems "
+                   "on the same silver labels (thresholds fixed): " + ", ".join(
+                       f"{c.inp.short(k)} {f3(v)}" for k, v in sorted(f_["silver"].items(), key=lambda x: -x[1])
+                       if k in ("lora", "lora_twin", "bert", "llama"))
+                   + (f"; at the midterm, single seed: BERT − rule ΔF2 {sg(mid.get('value'), 3)} "
+                      f"{ci(mid.get('ci95'), True, 3)} (95%)" if mid.get("value") is not None else "") + ". Full table: backup.")
+    elif c.official_root() and not c.inp.dry_run:
+        d.body(s, 0.65, 6.02, 12.0, 0.6, [[d.pend_run("floors on the same labels (results/metrics/summary.csv, "
+                                                     "sensitivity.label_sets.silver)")]])
+    talk.append("Each row shows F2, recall and precision with 95% intervals; the other systems are in the backups.")
     d.say(s, " ".join(talk[:5]),
           "results/final/final_analysis.json → systems.<name>.metrics.real_test.operating_points, secondary (best trained "
-          "− baseline: F2 and recall); figure visuals/result_figures/fig_main_results.png (final_figures.fig_main_results; "
-          "its '· our main' tag marks the best trained system, picked on test).", " ".join(det))
+          "− baseline: F2 and recall), sensitivity.label_sets.silver.thresholds_fixed; results/metrics/summary.csv "
+          "(rules_section, tfidf_lr@realdev, majority: real_test, silver labels), results/metrics/comparisons_real_test.json; "
+          "figure built by final_deck.fig_results_headline (every system: visuals/result_figures/fig_main_results.png).",
+          " ".join(det))
 
 
 # ------------------------------------------------------------------------------------------------ concrete examples
@@ -1732,11 +2045,29 @@ def _badge(d: FinalDeck, s, x, y, w, h, dec: dict, size: float = 12) -> None:
                             {"t": "✓" if ok else "✗", "bold": True, "color": col}]], size=size, align="c", anchor="m")
 
 
-def examples_title(syn: dict) -> str:
+def implicit_scope(text: str | None) -> bool:
+    """True when a statement carries none of the explicit timing cues of the EDA (after discharge, outpatient, while
+    inpatient, prior to discharge, tomorrow / tonight: consulttrace.eda.textfeat.cue_flags)."""
+    try:
+        from consulttrace.eda import textfeat as T
+    except Exception:  # the EDA helpers are part of the package; without them no claim is made
+        return False
+    return bool(text) and not any(T.cue_flags(text).values())
+
+
+IMPLICIT_TITLE = "Both final models flag in-hospital orders whose scope is only implicit"
+
+
+def examples_title(syn: dict, dev: dict | None = None) -> str:
     main = [x for x in syn["statements"] if x.get("main")]
     fooled = [x for x in main if x["label"] != "CRITICAL" and all(x["decisions"][r]["flagged"] for r in EX_ROLES)]
     if fooled:
-        return f"Input → output: both final models flag the {TYPE_SING.get(fooled[0]['label'], 'look-alike')}"
+        f0 = fooled[0]
+        case = next((x for x in (dev or {}).get("cases") or [] if x.get("main") and x.get("error") == "false_alarm"), None)
+        if (f0["label"] == "INPATIENT_PLAN" and implicit_scope(f0["text"])
+                and (case is None or (case.get("panel_label") == "INPATIENT_PLAN" and implicit_scope(case.get("paraphrase"))))):
+            return IMPLICIT_TITLE
+        return f"Input → output: both final models flag the {TYPE_SING.get(f0['label'], 'look-alike')}"
     if all(x["decisions"][r]["correct"] for x in main for r in EX_ROLES):
         return "Input → output: every planted statement decided right"
     return "Concrete examples: model input → output and failure cases"
@@ -1754,7 +2085,8 @@ def s_examples(d: FinalDeck, c: Ctx):
         return
     names = {r: ex_name(syn, r) for r in EX_ROLES}
     heads = {r: ex_head(c, syn, r) for r in EX_ROLES}
-    s = d.content_slide(examples_title(syn), None, SEC["interp"])
+    title = examples_title(syn, dev)
+    s = d.content_slide(title, None, SEC["interp"])
     xs, wb = {"bert_best": 9.3, "lora_best": 11.05}, 1.6
     d.kicker(s, 0.65, 1.8, 8.0, "SYNTHETIC DEV NOTE")
     for r, x in xs.items():
@@ -1792,6 +2124,8 @@ def s_examples(d: FinalDeck, c: Ctx):
             + (f"Both models get {len(main) - len(fooled)} of the {len(main)} statements right and flag the "
                f"{TYPE_SING.get(fooled[0]['label'], 'look-alike')}, the look-alike type that is the largest source of false "
                "alarms on real notes. " if fooled else f"Both models get all {len(main)} statements right. ")
+            + ("Neither flagged order has a timing word such as while inpatient; only its context marks it as in-hospital, "
+               "which is our reading of why both models take it for an action item. " if title == IMPLICIT_TITLE else "")
             + (f"The bottom row is a real dev statement in our own words, a {ERROR_WORD.get(case['error'], '').lower()} of "
                "both models; our reading of its cause is a hypothesis, not a tested cause." if case else ""))
     det = [f"Thresholds (real dev, max F2): {names['bert_best']} {thr(syn['systems']['bert_best']['threshold_real_dev'])}, "
@@ -1931,30 +2265,41 @@ def primary_sentences(c: Ctx, ps: dict) -> str:
                                            "without look-alikes"}[p3["decision"]]
         if p3["decision"] != "no_significant_difference":
             dpr = ((p3.get("reported_next_to_it") or {}).get("pr_auc") or {}).get("delta_pr_auc") or {}
-            s3 += ("; its threshold-free ranking was no worse" if dpr.get("ci95") and not _significant({"ci": dpr["ci95"]})
-                   else "") + ", and the backup slide gives the context it needs"
+            s3 += ("; no significant difference was detected in its threshold-free ranking" if dpr.get("ci95") and not
+                   _significant({"ci": dpr["ci95"]}) else "") + ", and the backup slides give its context and its fragility"
         out.append(s3 + ".")
     return " ".join(out)
 
 
+def p3_holds(c: Ctx) -> tuple[int, int] | None:
+    """(F2 sensitivity analyses in which P3's registered decision holds, all of them)."""
+    x = sens_summary(c).get("P3")
+    return (len(x["sig"]), x["n"]) if x else None
+
+
 def decision_line(c: Ctx, pid: str, p: dict) -> list[dict]:
-    """One line per registered comparison: what is compared, then the decision (P3 with its minimal context: the share of
-    look-alikes among the arm's negatives, the dev-chosen threshold and the threshold-free ranking)."""
+    """One line per registered comparison: what is compared, then the decision; P3 with its minimal context (the ranking,
+    how often the decision holds in the sensitivity analyses, the midterm direction on the same notes)."""
     dec = p["decision"]
     if pid == "P1":
-        what = f"Training ({c.inp.short(p['a'])} vs its untrained twin): "
+        what = f"{c.inp.short(p['a'])} vs {c.inp.short(p['b'])}: "
     elif pid == "P2":
         what = f"{c.inp.short(p['a'])} vs prompted {c.inp.short(p['b'])}: "
     else:
-        comp = p3_composition(c)
-        what = "Look-alike-rich arm" + (f" ({share(comp['with'])} of negatives)" if comp else "") + " vs none: "
+        what = "Look-alike-rich arm: "
     if dec == "no_significant_difference":
-        res = "no significant difference detected"
+        res = "no significant difference"
     elif pid == "P3":
         pr = ((p.get("reported_next_to_it") or {}).get("pr_auc") or {}).get("delta_pr_auc") or {}
-        res = (f"{'lower' if dec == 'b_better' else 'higher'} F2 at its dev-chosen threshold"
-               + ("; ranking no worse (n.s.)" if pr.get("ci95") and not _significant({"ci": pr["ci95"]}) and dec == "b_better"
-                  else ""))
+        res = f"{'lower' if dec == 'b_better' else 'higher'} F2 at its dev threshold"
+        if pr.get("ci95") and not _significant({"ci": pr["ci95"]}):
+            res += "; no significant difference in ranking"
+        h = p3_holds(c)
+        if h:
+            res += f"; holds in {h[0]} of {h[1]} sensitivity analyses"
+        mid = midterm_p3(c)
+        if mid and (mid["value"] < 0) == (c.delta(p)["value"] < 0):
+            res += "; repeats the midterm direction on the same notes"
     else:
         res = {"a_better": f"{P_SIDES[pid][0]} significantly better", "b_better": f"{P_SIDES[pid][1]} significantly better"}[dec]
     return [{"t": what, "bold": True, "color": D.NAVY}, {"t": res}]
@@ -1962,29 +2307,36 @@ def decision_line(c: Ctx, pid: str, p: dict) -> list[dict]:
 
 def s_results_primary(d: FinalDeck, c: Ctx):
     ps = {k: c.prim(k) for k in ("P1", "P2", "P3")}
-    s = d.content_slide(primary_title(ps), f"ΔF2 = A − B on the {c.v(c.n_eval_notes(), 'test notes')} {c.eval_words()} "
-                                           f"notes · {c.lvl()} Bonferroni intervals · only ΔF2 decides", SEC["results"])
+    s = d.content_slide(primary_title(ps), f"{c.v(c.n_eval_notes(), 'test notes')} {c.eval_words()} notes · {c.lvl()} "
+                                           "intervals · ΔF2 decides", SEC["results"])
     _dry_banner(d, c, s)
-    d.figure(s, c.figs.get("primary_forest"), 0.65, 1.68, 12.0, 2.75, "primary comparisons (final_analysis.json → primary)")
+    d.figure(s, c.figs.get("primary_forest"), 0.65, 1.62, 12.0, 2.75, "primary comparisons (final_analysis.json → primary)")
+    ys = (4.45, 5.0, 5.55)
     for i, pid in enumerate(("P1", "P2", "P3")):
-        y = 4.55 + i * 0.72
+        y = ys[i]
         p = ps[pid]
         col = DEC_COL[p["decision"]] if p else CAPTION
-        d.rect(s, 0.65, y + 0.06, 0.8, 0.52, fill=col if col != D.SLATE else CAPTION, border=None)
-        d.text(s, 0.65, y + 0.06, 0.8, 0.52, pid, size=18, bold=True, color=D.WHITE, align="c", anchor="m", role="label")
+        d.rect(s, 0.65, y + 0.04, 0.8, 0.46, fill=col if col != D.SLATE else CAPTION, border=None)
+        d.text(s, 0.65, y + 0.04, 0.8, 0.46, pid, size=18, bold=True, color=D.WHITE, align="c", anchor="m", role="label")
         if p:
             body = [decision_line(c, pid, p)]
         elif c.fa is None:
             body = [[d.pend_run("final analysis")]]
         else:  # registered outcome: a primary the final analysis could not compute is reported, not hidden
             body = [[{"t": "not available: " + _short_words((c.inp.primary(pid) or {}).get("reason") or "not computed", 12)}]]
-        d.body(s, 1.65, y, 11.0, 0.66, body, anchor="m")
+        d.body(s, 1.65, y, 11.0, 0.54 if pid != "P3" else 0.9, body, anchor="m" if pid != "P3" else "t")
+    mde = detectable(c)
+    if mde:
+        d.caption(s, 0.65, 6.5, 12.0, f"{c.n_test()} notes cannot detect F2 differences below ≈\u00a0{mde:.1f}.", h=0.4,
+                  size=16)
     d.say(s, f"The three registered comparisons, each decided on F2 alone with a {c.lvl()} interval. "
              + primary_sentences(c, ps)
-             + " A non-significant result is not evidence of equivalence.",
+             + (f" With {c.n_test()} notes, F2 differences below about {mde:.1f} are not detectable, and a non-significant "
+                "result is not evidence of equivalence." if mde else " A non-significant result is not evidence of equivalence."),
           "final_analysis.json → primary[].result.delta.{f2,recall,precision}.ci_primary, decision, reported_next_to_it "
-          "(pr_auc, synthetic_dev_threshold); systems.*.fp_per_note; results/experiment_logs/lora_Lwith_v1_s13.json and "
-          "qwen2.5-1.5b_lora.json (training-set composition); primary_3_model_choice; sensitivity.",
+          "(pr_auc, synthetic_dev_threshold); systems.*.fp_per_note; sensitivity (P3 in 3 of 8); "
+          "results/metrics/comparisons_real_test.json (midterm ablation); results/experiment_logs/lora_Lwith_v1_s13.json "
+          "and qwen2.5-1.5b_lora.json (training-set composition); primary_3_model_choice; results/final/posthoc_dev_checks.json.",
           primary_details(c, ps))
 
 
@@ -2002,20 +2354,19 @@ TYPE_SHORT = {"INPATIENT_PLAN": "in-hospital plans", "DONE_INPATIENT": "treatmen
               "RULED_OUT": "ruled-out diagnoses", "OTHER": "other statements"}
 
 
-def training_by_type(c: Ctx) -> dict | None:
-    """P1's pair (trained LoRA vs its untrained twin): false alarms per look-alike type, the types where training cut them
-    by half or more, and the type it barely moved. {top, pairs [(type, twin, trained)], halved, top_pair, top_ratio}."""
-    p1 = c.inp.primary("P1") or {}
-    a, b = c.m(p1.get("a") or "lora"), c.m(p1.get("b") or "lora_twin")
-    top, _, _ = _top_fp_type(c)
-    if not (a and b and top and a.get("fp_by_type") and b.get("fp_by_type")):
+def matched_flags(c: Ctx, pid: str = "P1") -> dict | None:
+    """The real_dev-only check at matched numbers of flags (results/final/posthoc_dev_checks.json): {flags {a, b} at the
+    real-dev thresholds, rows [{k, a, b}] with tp and false alarms by type, pr_auc {a, b}, a, b (system names)}."""
+    x = next((q for q in (c.file(POSTHOC) or {}).get("pairs") or [] if str(q.get("id", "")).startswith(pid)), None)
+    if not x or not x.get("matched"):
         return None
-    fp = lambda m, t: (m["fp_by_type"].get(t) or {}).get("fp", 0)  # noqa: E731
-    pairs = [(t, fp(b, t), fp(a, t)) for t in ("HISTORY", "DONE_INPATIENT", "OTHER", "RULED_OUT", "INPATIENT_PLAN")
-             if t != top and fp(b, t) >= 10]
-    tp = (top, fp(b, top), fp(a, top))
-    return {"top": top, "pairs": pairs, "halved": bool(pairs) and all(y <= 0.55 * x for _, x, y in pairs), "top_pair": tp,
-            "top_ratio": tp[2] / tp[1] if tp[1] else None}
+    return {"a": x["a"], "b": x["b"], "flags": x.get("flags_at_real_dev_threshold") or {}, "rows": x["matched"],
+            "pr_auc": x.get("pr_auc") or {}}
+
+
+def test_flags(c: Ctx, name: str) -> int | None:
+    m = c.m(name) or {}
+    return (m["tp"] + m["fp"]) if m.get("tp") is not None and m.get("fp") is not None else None
 
 
 def hardest_action(c: Ctx) -> tuple[str, int, list[tuple[str, float]]] | None:
@@ -2055,15 +2406,15 @@ def s_results_types(d: FinalDeck, c: Ctx):
     title = (f"{TYPE_PLURAL[top]} are the largest source of false alarms of "
              + ("every system" if k == n else f"{k} of {n} systems")
              if top else "Errors: false alarms by look-alike type")
-    s = d.content_slide(title, f"Exploratory error analysis · {c.v(c.n_eval_notes(), 'test notes')} {c.eval_words()} notes · "
-                               "false alarms by the AI-panel label of the statement", SEC["interp"])
+    s = d.content_slide(title, f"Exploratory · {c.v(c.n_eval_notes(), 'test notes')} {c.eval_words()} notes · false alarms "
+                               "by AI-panel label", SEC["interp"])
     _dry_banner(d, c, s)
-    d.figure(s, c.figs.get("fp_by_type"), 0.65, 1.72, 6.6, 4.3, "false alarms by type (final_analysis.json)")
+    d.figure(s, c.figs.get("fp_headline"), 0.65, 1.68, 6.6, 4.4, "false alarms by type (final_analysis.json)")
     best, bt = c.best(), c.best_trained()
     mb, mt = (c.m(best) if best else None), (c.m(bt) if bt else None)
     x0, w = 7.6, 5.05
     d.rect(s, x0, 1.85, w, 1.95, fill=D.PANEL_TEAL, border=D.BORDER_TEAL)
-    d.kicker(s, x0 + 0.22, 1.93, w - 0.4, "WHY THE BEST SYSTEM LEADS")
+    d.kicker(s, x0 + 0.22, 1.93, w - 0.4, f"WHY {c.inp.short(best).upper()} LEADS" if best else "WHY THE BEST SYSTEM LEADS")
     if mb and mt and best != bt:
         d.body(s, x0 + 0.22, 2.3, w - 0.4, 1.45, [[{"t": f"{c.inp.short(best)}: ", "bold": True, "color": D.NAVY},
                                                    {"t": f"recall {f2(mb['recall'])} vs {c.inp.short(bt)}'s "
@@ -2073,16 +2424,21 @@ def s_results_types(d: FinalDeck, c: Ctx):
         d.body(s, x0 + 0.22, 2.3, w - 0.4, 1.45, [[d.pend_run("final analysis")]] if c.fa is None else "—")
     prompted = bool(best) and c.inp.family(best) == "prompted"
     if prompted:
-        d.rect(s, x0, 3.98, w, 1.15, fill=D.WHITE, border=D.AMBER, line_w=1.2)
-        d.body(s, x0 + 0.22, 4.03, w - 0.4, 1.05, [[{"t": "Hypothesis (not tested): ", "bold": True, "color": AMBER_DARK},
+        d.rect(s, x0, 3.98, w, 1.0, fill=D.WHITE, border=D.AMBER, line_w=1.2)
+        d.body(s, x0 + 0.22, 4.02, w - 0.4, 0.92, [[{"t": "Hypothesis (not tested): ", "bold": True, "color": AMBER_DARK},
                                                    {"t": "it reads the whole numbered note."}]], anchor="m")
-    tb = training_by_type(c)
-    if tb and tb["top_ratio"] is not None:
-        t0, a0, b0 = tb["top_pair"]
-        d.body(s, x0, 5.35, w, 1.15, [[{"t": "Training ", "bold": True, "color": D.NAVY},
-                                       {"t": f"cut the other look-alike false alarms, "
-                                             + (f"not the {TYPE_SHORT[t0]} ({a0} → {b0})." if tb["top_ratio"] >= 0.8 else
-                                                f"and the {TYPE_SHORT[t0]} ({a0} → {b0}).")}]])
+    mf = matched_flags(c, "P1")
+    row = None
+    if mf:
+        ka = mf["flags"].get(mf["a"])
+        row = next((r for r in mf["rows"] if r.get("k") == ka), mf["rows"][0])
+        fa_, fb_ = (row["a"].get("fp_by_type") or {}), (row["b"].get("fp_by_type") or {})
+        d.body(s, x0, 5.12, w, 1.8, [[{"t": "At equal flags ", "bold": True, "color": D.NAVY},
+                                      {"t": f"(real dev, K\u00a0=\u00a0{row['k']}), training ranks in-hospital orders higher: "
+                                            f"{fa_.get('INPATIENT_PLAN')} vs {fb_.get('INPATIENT_PLAN')} false alarms; the "
+                                            "registered counts compare unequal flags."}]])
+    elif c.official_root() and not c.inp.dry_run:
+        d.body(s, x0, 5.12, w, 0.8, [[d.pend_run(f"matched-flag check ({POSTHOC})")]])
     talk, det = [], []
     if top and mb:
         talk.append(f"{TYPE_PLURAL[top]} are the largest source of false alarms of "
@@ -2097,22 +2453,36 @@ def s_results_types(d: FinalDeck, c: Ctx):
     if prompted:
         talk.append("Our hypothesis, not tested, is that it reads the whole numbered note, while our small models score one "
                     "statement with its neighbours.")
-    if tb:
-        talk.append(f"Training on synthetic notes cut the untrained Qwen's false alarms on the other look-alike types, "
-                    f"{'but not' if tb['top_ratio'] and tb['top_ratio'] >= 0.8 else 'and'} on {TYPE_SHORT[tb['top']]}.")
+    if row:
+        talk.append("What training did to the look-alikes needs the same number of flags: on the real dev notes, at the "
+                    "same number of flags, training ranks treatments already given and other statements lower but "
+                    "in-hospital orders higher than the untrained model does, while the registered counts by type compare "
+                    "different numbers of flags.")
     if top:
         rows = [r for r in c.inp.main_rows() if r.m.get("fp_by_type")]
         det.append(f"{TYPE_PLURAL[top]} among the false alarms (exploratory): " + ", ".join(
             f"{r.short} {(r.m['fp_by_type'].get(top) or {}).get('fp', 0)} of {r.m.get('fp', 0)}" for r in rows) + ".")
-    if tb:
-        det.append("Untrained Qwen → LoRA-Qwen false alarms: " + ", ".join(
-            f"{TYPE_SHORT[t_]} {x} → {y}" for t_, x, y in tb["pairs"] + [tb["top_pair"]]) + ".")
+    if mf and row:
+        a_, b_ = mf["a"], mf["b"]
+        n_dev_crit = (c.inp.op(a_, "real_dev") or {}).get("n_critical")
+        det.append(f"Matched-flag check (real_dev only, post hoc, exploratory; {POSTHOC}): at their real-dev thresholds "
+                   f"{c.inp.short(b_)} flags {mf['flags'].get(b_)} statements and {c.inp.short(a_)} {mf['flags'].get(a_)} "
+                   f"on real_dev ({test_flags(c, b_)} vs {test_flags(c, a_)} on the test notes), so the registered counts by "
+                   f"type compare different numbers of flags. Ranked to the same number: "
+                   + "; ".join(f"K = {r['k']}: action items found {r['a']['tp']} vs {r['b']['tp']}"
+                               + (f" of {n_dev_crit}" if n_dev_crit else "") + ", in-hospital-plan "
+                               f"false alarms {(r['a'].get('fp_by_type') or {}).get('INPATIENT_PLAN')} vs "
+                               f"{(r['b'].get('fp_by_type') or {}).get('INPATIENT_PLAN')}, done in hospital "
+                               f"{(r['a'].get('fp_by_type') or {}).get('DONE_INPATIENT')} vs "
+                               f"{(r['b'].get('fp_by_type') or {}).get('DONE_INPATIENT')}, other "
+                               f"{(r['a'].get('fp_by_type') or {}).get('OTHER')} vs {(r['b'].get('fp_by_type') or {}).get('OTHER')}"
+                               for r in mf["rows"])
+                   + f" ({c.inp.short(a_)} vs {c.inp.short(b_)}).")
         dis = label_disagreement(c, top) if top else None
         if dis and dis[2]:
-            det.append("Consistent with, but not proof of, a synthetic timing-cue shortcut: the untrained model and the "
-                       f"prompted LLMs show the same pattern, and {TYPE_SHORT[top]} vs CRITICAL is also the largest "
-                       f"panel–silver disagreement ({dis[0]} of {dis[1]}), so ward-order ambiguity and reference uncertainty "
-                       "explain it equally well.")
+            det.append(f"{TYPE_PLURAL[top]} vs CRITICAL is also the largest panel–silver disagreement ({dis[0]} of "
+                       f"{dis[1]}), so ward-order ambiguity and reference uncertainty are plausible readings; the untrained "
+                       "model and the prompted LLMs show the same pattern.")
     ha = hardest_action(c)
     if ha:
         det.append(f"Hardest action type: {F.SUBTYPE_NAMES.get(ha[0], ha[0])} (n = {ha[1]}): "
@@ -2123,8 +2493,9 @@ def s_results_types(d: FinalDeck, c: Ctx):
                    f"{mb.get('fp', 0)} false alarms.")
     d.say(s, " ".join(talk[:5]) if talk else "Where the false alarms come from, by the panel's label of the statement.",
           "final_analysis.json → systems.*.metrics.real_test.operating_points.*.fp_by_type / recall_by_subtype / fn, "
-          "label_agreement.real_test.confusion; figure fig_fp_by_type.png; recall per action type: backup.",
-          " ".join(det))
+          f"label_agreement.real_test.confusion; {POSTHOC} (pairs P1: matched numbers of flags, real_dev only); figure "
+          "built by final_deck.fig_fp_headline (every headline system: fig_fp_by_type.png); recall per action type: "
+          "backup.", " ".join(det))
 
 
 def speedup(a: dict, b: dict) -> str:
@@ -2372,7 +2743,7 @@ def s_bk_robust(d: FinalDeck, c: Ctx):
         talk.append("With the midterm silver labels, every registered decision would have been different.")
     talk.append("They are reported next to the primaries and never replace them.")
     d.say(s, " ".join(talk[:5]),
-          "final_analysis.json → systems *_s13/_s14/_s15 (per-seed F2), primary P1 (twin F2), "
+          "final_analysis.json → systems *_s13/_s14/_s15 (per-seed F2), primary P1 (untrained Qwen F2), "
           "sensitivity.label_sets.*.{thresholds_rechosen,thresholds_fixed}, sensitivity.unanimous_r0, "
           "sensitivity.d25_subsets (F2 subsets; the recall-only subsets are in the backup table).")
 
@@ -2410,12 +2781,55 @@ def threshold_message(c: Ctx) -> str | None:
     return msg
 
 
+def arm_runs(c: Ctx, model: str = "lora") -> dict | None:
+    """The training runs behind the P3 arms (results/final/posthoc_dev_checks.json p3_arm_runs, from the experiment logs):
+    {runs, lo, hi (real_dev PR-AUC range), diverged [runs whose final validation loss is >= 5x their lowest]}."""
+    runs = [r for r in (c.file(POSTHOC) or {}).get("p3_arm_runs") or [] if str(r.get("system", "")).startswith(model + "_")]
+    pr = [r["real_dev_pr_auc"] for r in runs if r.get("real_dev_pr_auc") is not None]
+    if not pr:
+        return None
+    div = [r for r in runs if r.get("val_loss_final") and r.get("val_loss_min") and r["val_loss_final"] >= 5 * r["val_loss_min"]]
+    return {"runs": runs, "lo": min(pr), "hi": max(pr), "diverged": div}
+
+
+def silver_changes(c: Ctx) -> dict | None:
+    """How many registered decisions change with the silver labels: {rechosen, fixed, of, p1_fixed (record)}."""
+    sets = ((((c.fa or {}).get("sensitivity") or {}).get("label_sets") or {}).get("silver") or {})
+    out = {}
+    for var in ("thresholds_rechosen", "thresholds_fixed"):
+        recs = {q["id"]: q for q in sets.get(var) or [] if q.get("available")}
+        n = [recs[k]["decision"] != c.prim(k)["decision"] for k in ("P1", "P2", "P3") if k in recs and c.prim(k)]
+        if len(n) != 3:
+            return None
+        out[var] = sum(n)
+        out[var + "_recs"] = recs
+    return {"rechosen": out["thresholds_rechosen"], "fixed": out["thresholds_fixed"], "of": 3,
+            "fixed_recs": out["thresholds_fixed_recs"]}
+
+
+def silver_banner(c: Ctx) -> str | None:
+    sc = silver_changes(c)
+    if not sc:
+        return None
+    word = lambda k: "every decision changes" if k == sc["of"] else (  # noqa: E731
+        "no decision changes" if k == 0 else f"{NUM_WORDS.get(k, k)} of {NUM_WORDS.get(sc['of'], sc['of'])} change")
+    return (f"Silver labels: {word(sc['rechosen'])} with thresholds re-chosen, "
+            f"{word(sc['fixed']).replace(' changes', '').replace(' change', '')} with real-dev thresholds kept.")
+
+
 def s_moves(d: FinalDeck, c: Ctx):
     s = d.content_slide("What moves F2 besides the model: seed, threshold source, label source", None, SEC["results"])
     _dry_banner(d, c, s)
-    sp, tm, flips = seed_spread(c), threshold_message(c), silver_flips(c)
+    sp, tm, banner = seed_spread(c), threshold_message(c), silver_banner(c)
+    ar = arm_runs(c)
     dry = "on the test notes only (not in the dev dry run)" if c.inp.dry_run else None
-    cols = (("TRAINING SEED", f"Single-seed F2 spans up to {sp[0]:.2f}" if sp else None),
+    seed = None
+    if sp:
+        seed = f"v1 systems: single-seed F2 spans about {sp[0]:.1f}"
+        if ar:
+            seed += "; P3 arm runs vary more" + (f", {NUM_WORDS.get(len(ar['diverged']), len(ar['diverged']))} diverged"
+                                                if ar["diverged"] else "")
+    cols = (("TRAINING SEED", seed),
             ("THRESHOLD SOURCE", tm or (f"Synthetic-dev thresholds: {dry}" if dry else None)),
             ("LABEL SOURCE", "P1–P3 with AI-panel vs silver labels" if c.fa else None))
     w = (12.0 - 2 * 0.3) / 3
@@ -2425,47 +2839,58 @@ def s_moves(d: FinalDeck, c: Ctx):
         d.body(s, x, 2.08, w, 1.25, [[{"t": msg, "bold": True, "color": D.NAVY}]] if msg else
                [[d.pend_run("final analysis")]])
     if c.figs.get("deck_moves") or not c.inp.dry_run:
-        d.figure(s, c.figs.get("deck_moves"), 0.65, 3.33, 12.0, 2.95, "per-seed systems, both thresholds and the "
+        d.figure(s, c.figs.get("deck_moves"), 0.65, 3.3, 12.0, 2.75, "per-seed systems, both thresholds and the "
                                                                      "silver-label sensitivity analysis (final_analysis.json)")
     else:   # the dev dry run reports the real_dev operating point only
         d.caption(s, 0.65, 3.4, 12.0, f"The figure needs the synthetic-dev operating points, reported {dry}.", size=14)
-    if flips is not None:
-        d.rect(s, 0.65, 6.33, 12.0, 0.58, fill=D.NAVY, border=D.NAVY)
-        d.body(s, 0.85, 6.35, 11.6, 0.54, "With silver labels every registered decision changes." if flips else
-               "With silver labels the registered decisions do not all change.", bold=True, color=D.WHITE, anchor="m",
-               size=20)
+    if banner:
+        d.rect(s, 0.65, 6.1, 12.0, 0.82, fill=D.NAVY, border=D.NAVY)
+        d.body(s, 0.85, 6.12, 11.6, 0.78, banner, bold=True, color=D.WHITE, anchor="m", size=18)
     ts = threshold_shift(c) or {}
     ps1 = per_seed_p1(c)
     pts = F.seed_points(c.inp)
+    sc = silver_changes(c)
     talk = ["Three things besides the model move F2 as much as the differences between systems."]
     if sp:
-        talk.append(f"The training seed: the same model trained three times spans up to {sp[0]:.2f} in F2, and our "
-                    "intervals hold the seeds fixed.")
+        talk.append(f"The training seed: for the v1 systems one seed's F2 spans about {sp[0]:.1f}, and the runs behind the P3 "
+                    "arms vary more, one of them diverged in training; our intervals hold the seeds fixed.")
     if ts.get("lora"):
         lo, b = ts["lora"], ts.get("bert")
         talk.append(f"The threshold source: with thresholds chosen on synthetic dev notes, LoRA-Qwen's recall falls from "
                     f"{f2(lo['real']['recall'])} to {f2(lo['syn']['recall'])} and its F2 from {f3(lo['real']['f2'])} to "
                     f"{f3(lo['syn']['f2'])}" + (f", while BERT's F2 moves only from {f3(b['real']['f2'])} to "
                                                 f"{f3(b['syn']['f2'])}." if b else "."))
-    if flips:
-        talk.append("The label source: with the midterm silver labels instead of the AI panel, every registered decision "
-                    "changes.")
+    if sc:
+        talk.append("The label source: with the midterm silver labels and thresholds re-chosen on them, every registered "
+                    "decision changes; with the real-dev thresholds kept, two of the three change.")
     det = []
     if pts:
-        det.append("Single-seed F2 (exploratory): " + "; ".join(
+        det.append("Single-seed F2 of the v1 systems (exploratory): " + "; ".join(
             f"{c.inp.short(n)} " + ", ".join(f"s{sd} {f3(v)}" for sd, v in vals) for n, vals in pts.items()) + ".")
+    if ar:
+        det.append(f"The {len(ar['runs'])} LoRA runs behind the P3 arms vary more (real_dev PR-AUC {f3(ar['lo'])} to "
+                   f"{f3(ar['hi'])}); " + "; ".join(
+                       f"{r['run']} diverged late in training (highest training loss {r['train_loss_max_after_iter_100']} at "
+                       f"iteration {r['train_loss_max_iter']}; final validation loss {r['val_loss_final']} vs its lowest "
+                       f"{r['val_loss_min']} at iteration {r['val_loss_min_iter']}; synthetic-dev PR-AUC "
+                       f"{f3(r['synthetic_dev_pr_auc'])})" for r in ar["diverged"])
+                   + "; no run-health rule was registered, so the registered ensembles include every run (backup: P3 "
+                     "fragility).")
     if ps1:
         det.append("Per-seed P1 ΔF2: " + ", ".join(f"{sg(v, 3)} (s{sd})" for sd, v in ps1) + ".")
+    if sc:
+        fx = sc["fixed_recs"]
+        det.append("Silver labels, real-dev thresholds kept: " + "; ".join(
+            f"{k} {DECISION_WORD[q['decision']]} ({sg(c.delta(q)['value'], 3)} {ci(c.delta(q)['ci'], True, 3)})"
+            for k, q in fx.items()) + ".")
     sil = ((((c.fa or {}).get("sensitivity") or {}).get("label_sets") or {}).get("silver") or {}).get("thresholds_rechosen")
     if sil:
         det.append("Silver labels, thresholds re-chosen: " + "; ".join(
             f"{q['id']} {DECISION_WORD[q['decision']]} ({sg(c.delta(q)['value'], 3)} {ci(c.delta(q)['ci'], True, 3)})"
             for q in sil if q.get("available")) + ".")
-    ss = sens_summary(c)
-    if ss:
-        det.append("All F2 sensitivity analyses (they share notes and most labels, so they are not independent): " + "; ".join(
-            f"{pid} {'> 0' if x['sign'] > 0 else '< 0' if x['sign'] < 0 else 'mixed sign'} in {x['n']}, significant in "
-            f"{len(x['sig'])}" for pid, x in ss.items()) + ".")
+    det.append("The registered intervals resample the test notes with the real-dev thresholds held fixed: the uncertainty "
+               f"of thresholds chosen on {c.n_dev()} notes is not in them, and P3, decided at those thresholds, is the "
+               "decision most exposed to it.")
     for pid in ("P1", "P3"):
         p = c.prim(pid)
         sd = (((p or {}).get("reported_next_to_it") or {}).get("synthetic_dev_threshold") or {}).get("delta", {}).get("f2")
@@ -2473,12 +2898,14 @@ def s_moves(d: FinalDeck, c: Ctx):
             det.append(f"{pid} at synthetic-dev thresholds: ΔF2 {sg(sd['value'], 3)} {ci(sd.get('ci95'), True, 3)}.")
     gap = dev_test_gap(c)
     if gap:
-        det.append(f"In-sample dev F2 exceeds test F2 for every system except the {' and the '.join(gap[1]) or '—'} "
-                   f"(median {sg(gap[2])}, {gap[0]} systems), a gap the test intervals do not include.")
+        det.append(f"In-sample dev F2 exceeds test F2 for {gap[0] - len(gap[1])} of the {gap[0]} distinct systems (all but "
+                   f"the {' and the '.join(gap[1]) or '—'}; median {sg(gap[2])}), the prompted LLMs included, so the gap is "
+                   "not only threshold optimism.")
     d.say(s, " ".join(talk[:5]),
           "final_analysis.json → systems *_s13/_s14/_s15, operating_points.{real_dev_threshold,synthetic_dev_threshold}, "
-          "primary[].reported_next_to_it, sensitivity.label_sets.silver; figure built by final_deck.fig_moves; full "
-          "tables: backups (seeds and sensitivity, calibration).", " ".join(det))
+          "primary[].reported_next_to_it, sensitivity.label_sets.silver.{thresholds_rechosen,thresholds_fixed}; "
+          f"{POSTHOC} (p3_arm_runs); figure built by final_deck.fig_moves; full tables: backups (seeds and sensitivity, "
+          "calibration, P3 fragility).", " ".join(det))
 
 
 # ------------------------------------------------------------------- interpretation helpers and the backup versions
@@ -2879,7 +3306,7 @@ def s_lookalikes(d: FinalDeck, c: Ctx):
     model = ("LoRA" if str((p3 or {}).get("a")).startswith("lora") else "BERT") if p3 else "the P3 model"
     dpr = ((x or {}).get("pr") or {}).get("delta_pr_auc") or {}
     if p3 and p3["decision"] == "b_better" and dpr.get("ci95") and not _significant({"ci": dpr["ci95"]}):
-        title = "Backup — P3 in context: lower F2 at the chosen threshold; ranking no worse"
+        title = "Backup — P3 in context: lower F2 at the dev threshold, ranking n.s."
     else:
         title = "Backup — P3 in context: what the look-alike-rich training set changed"
     s = d.content_slide(title, f"{model} matched arms (seed ensembles), {c.v(c.n_eval_notes(), 'test notes')} "
@@ -2894,12 +3321,12 @@ def s_lookalikes(d: FinalDeck, c: Ctx):
         comp = x["comp"]
         if comp:
             items.append(("Composition: ", f"{share(comp['with'])} of the with-arm's negatives are look-alikes"
-                                           + (f"; v1 LoRA has {share(comp['v1'])} and scored like the without-arm (F2 "
-                                              f"{f3(x['v1']['f2'])} vs {f3(b['f2'])})" if comp["v1"] and x["v1"] else "")
+                                           + (f"; v1 LoRA has {share(comp['v1'])}, its F2 close to the without-arm's "
+                                              f"({f3(x['v1']['f2'])} vs {f3(b['f2'])})" if comp["v1"] and x["v1"] else "")
                                            + "."))
         op = []
         if x["dev_a"] and x["dev_b"]:
-            op.append(f"tied on dev, in-sample ({f3(x['dev_a']['f2'])} vs {f3(x['dev_b']['f2'])})")
+            op.append(f"close on dev, in-sample ({f3(x['dev_a']['f2'])} vs {f3(x['dev_b']['f2'])})")
         if x["pr"].get("a_pr_auc") is not None and dpr.get("ci95"):
             op.append(f"PR-AUC {f3(x['pr']['a_pr_auc'])} vs {f3(x['pr']['b_pr_auc'])}"
                       + (" (n.s.)" if not _significant({"ci": dpr["ci95"]}) else ""))
@@ -2926,33 +3353,28 @@ def s_lookalikes(d: FinalDeck, c: Ctx):
     d.kicker(s, x0 + 0.17, 1.86, w - 0.3, "CONTEXT (FROM THE RESULT FILES)")
     d.bullets(s, x0 + 0.17, 2.14, w - 0.3, box_h - 0.38, items or [d.pend("final analysis (P3 context)")], size=11.5, gap=4)
     d.rect(s, x0, 1.8 + box_h + 0.12, w, 6.9 - 1.8 - box_h - 0.12, fill=D.WHITE, border=D.AMBER, line_w=1.2)
-    d.kicker(s, x0 + 0.17, 1.86 + box_h + 0.12, w - 0.3, "HYPOTHESIS (NOT TESTED)", color=AMBER_DARK)
-    hyp = "it may distrust drugs named without a start cue."
-    if lost and a and b:
-        rec = lambda m, k: m["recall_by_subtype"].get(k) or {}  # noqa: E731
-        k0 = lost["top"]
-        ha = hardest_action(c)
-        sub2 = ha[0] if ha and ha[0] != k0 else None
-        hyp = (f"At its threshold the arm missed mostly {F.SUBTYPE_NAMES.get(k0, k0)}s ({rec(a, k0).get('tp')} vs "
-               f"{rec(b, k0).get('tp')} of {rec(a, k0).get('n')})"
-               + (f" and {F.SUBTYPE_NAMES.get(sub2, sub2)}s ({rec(a, sub2).get('tp')} vs {rec(b, sub2).get('tp')} of "
-                  f"{rec(a, sub2).get('n')})" if sub2 else "")
-               + (f"; with {share(x['comp']['with'])} entity-matched look-alike negatives " if x and x["comp"] else "; ")
-               + hyp)
-    d.text(s, x0 + 0.17, 2.18 + box_h + 0.12, w - 0.32, 6.9 - 2.24 - box_h - 0.12, _cap(hyp), size=11.5)
+    d.kicker(s, x0 + 0.17, 1.86 + box_h + 0.12, w - 0.3, "SAME NUMBER OF FLAGS (REAL DEV, POST HOC)", color=AMBER_DARK)
+    d.text(s, x0 + 0.17, 2.18 + box_h + 0.12, w - 0.32, 6.9 - 2.24 - box_h - 0.12,
+           _cap(p3_calibration_short(c) or ("the matched-flag check of the arms: " + (d.pend(f"{POSTHOC} (pairs P3)")
+                                                                                   if c.official_root() else
+                                                                                   f"not in this input root ({POSTHOC})"))),
+           size=11.5)
     talk = ["P3 needs its context."]
     if x and a and b and x["comp"] and x["comp"]["v1"] and x["v1"]:
         talk.append(f"The arm with look-alikes was trained on a look-alike-rich set, {share(x['comp']['with'])} of its "
-                    f"negatives, while the registered v1 model has {share(x['comp']['v1'])} and scored like the arm "
+                    f"negatives, while the registered v1 model has {share(x['comp']['v1'])} and an F2 close to the arm "
                     "without them.")
     if x and x["dev_a"] and x["dev_b"] and dpr.get("ci95") and not _significant({"ci": dpr["ci95"]}):
-        talk.append("The two arms were tied on the dev notes, their test ranking is not significantly different and the "
+        talk.append("The two arms were close on the dev notes, no significant difference was detected in their test "
+                    "ranking, and the "
                     "sign reverses at synthetic-dev thresholds, so the F2 loss reflects the operating point more than the "
                     f"ranking; the decision holds in {len(x['sens']['sig']) if x['sens'] else '—'} of the "
                     f"{x['sens']['n'] if x['sens'] else '—'} F2 sensitivity analyses, and the midterm had already seen "
                     "the same direction on these notes, so this is a replication on reused data.")
-    talk.append("Hypothesis, not tested: at its threshold the look-alike-rich arm missed mostly new drugs and restrictions, "
-                "perhaps because it learned to distrust drug mentions without an explicit start cue.")
+    if p3_calibration_text(c):
+        talk.append("Ranked to the same number of flags on the real dev notes, the two arms find similar numbers of action "
+                    "items, so most of the gap at the operating points is where the arm's threshold falls, a calibration "
+                    "finding, not what it ranks.")
     d.say(s, " ".join(talk[:5]), "final_analysis.json → primary P3 (decision, reported_next_to_it), systems "
                                  "lora_lookalikes_with / lora_lookalikes_without / lora (real_test and real_dev metrics), "
                                  "sensitivity; results/experiment_logs/lora_Lwith_v1_s13.json, qwen2.5-1.5b_lora.json "
@@ -2973,11 +3395,11 @@ def p3_context_text(c: Ctx) -> str | None:
     if comp:
         out.append(f"{share(comp['with'])} of the with-arm's negatives are planted look-alikes ({comp['with'][0]:,} of "
                    f"{comp['with'][1]:,}; the without-arm has none)"
-                   + (f"; the registered v1 LoRA has {share(comp['v1'])} and scored like the without-arm (F2 "
-                      f"{f3(x['v1']['f2'])} vs {f3(b['f2'])}), so the result is about a look-alike-rich training set, not "
+                   + (f"; the registered v1 LoRA has {share(comp['v1'])} and an F2 close to the without-arm's "
+                      f"({f3(x['v1']['f2'])} vs {f3(b['f2'])}), so the result is about a look-alike-rich training set, not "
                       "about look-alikes as such" if comp["v1"] and x["v1"] else "") + ".")
     if x["dev_a"] and x["dev_b"]:
-        out.append(f"Operating point: the arms were tied on dev, in-sample ({f3(x['dev_a']['f2'])} vs "
+        out.append(f"Operating point: the arms were close on dev, in-sample ({f3(x['dev_a']['f2'])} vs "
                    f"{f3(x['dev_b']['f2'])}); the with-arm's recall fell from {f3(x['dev_a'].get('recall'))} on dev to "
                    f"{f3(a['recall'])} on test.")
     dpr = (x["pr"] or {}).get("delta_pr_auc") or {}
@@ -2997,15 +3419,39 @@ def p3_context_text(c: Ctx) -> str | None:
         out.append(f"Reused notes: P3 was registered after the midterm, whose unmatched BERT ablation on these test notes "
                    f"(silver labels) gave ΔF2 {sg(x['midterm']['value'], 3)} {ci(x['midterm'].get('ci95'), True, 3)}; "
                    "a replication on reused data, not an independent confirmation.")
-    lost = lookalike_losses(c)
-    if lost and a.get("recall_by_subtype") and b.get("recall_by_subtype"):
-        rec = lambda m, k: m["recall_by_subtype"].get(k) or {}  # noqa: E731
-        k0 = lost["top"]
-        out.append(f"Hypothesis (not tested): at its threshold the arm missed mostly {F.SUBTYPE_NAMES.get(k0, k0)}s "
-                   f"({rec(a, k0).get('tp')} vs {rec(b, k0).get('tp')} of {rec(a, k0).get('n')} found); with mostly "
-                   "entity-matched look-alike negatives it may have learned to distrust drug mentions without an explicit "
-                   "start or after-discharge cue.")
+    cal = p3_calibration_text(c)
+    if cal:
+        out.append("Matched-flag check (real_dev only, post hoc): " + cal)
     return " ".join(out)
+
+
+def p3_calibration_text(c: Ctx) -> str | None:
+    """The P3 arms ranked to the same number of flags on real_dev (results/final/posthoc_dev_checks.json): action items
+    and new drugs found at each K, the arms' real_dev PR-AUC, and the reading (calibration, not ranking)."""
+    mf = matched_flags(c, "P3")
+    p3 = c.prim("P3")
+    if not (mf and p3):
+        return None
+    a_, b_ = mf["a"], mf["b"]
+    n_crit = (c.inp.op(a_, "real_dev") or {}).get("n_critical")
+    rows = "; ".join(f"K = {r['k']}: {r['a']['tp']} vs {r['b']['tp']}" + (f" of {n_crit}" if n_crit else "")
+                     + f" action items, new drugs {(r['a'].get('found_by_subtype') or {}).get('MED_START', '—')} vs "
+                       f"{(r['b'].get('found_by_subtype') or {}).get('MED_START', '—')}" for r in mf["rows"])
+    pr = mf["pr_auc"]
+    return (f"at their real-dev thresholds the with-arm flags {mf['flags'].get(a_)} statements and the without-arm "
+            f"{mf['flags'].get(b_)}; ranked to the same number ({rows}) the arms find similar numbers of action items "
+            + (f"(real_dev PR-AUC {f3(pr.get(a_))} vs {f3(pr.get(b_))}). " if pr.get(a_) is not None else ". ")
+            + "Most of the gap at the operating points is where the arm's threshold falls (calibration), not what it "
+              "ranks; the hypothesis that the arm learned to distrust drug mentions is withdrawn.")
+
+
+def p3_calibration_short(c: Ctx) -> str | None:
+    mf = matched_flags(c, "P3")
+    if not mf:
+        return None
+    rows = "; ".join(f"{r['a']['tp']} vs {r['b']['tp']} at K\u00a0=\u00a0{r['k']}" for r in mf["rows"])
+    return (f"ranked to the same number of flags, the arms find similar numbers of action items ({rows}): the gap is "
+            "mostly where the threshold falls (calibration), not what the arm ranks.")
 
 
 def lookalike_losses(c: Ctx) -> dict | None:
@@ -3095,10 +3541,12 @@ def s_calibration(d: FinalDeck, c: Ctx):
 def dev_test_gap(c: Ctx) -> tuple[int, list[str], float] | None:
     """(systems with both splits, the short names of those whose in-sample real_dev F2 is not above their real_test F2, the
     median gap dev − test) over every available system of the final analysis."""
-    gaps, exc = [], []
+    gaps, exc, seen = [], [], set()
     for n in c.inp.systems():
         a, b = c.inp.op(n, "real_dev"), c.inp.op(n)
-        if a and b and a.get("f2") is not None and b.get("f2") is not None:
+        key = tuple(sorted((c.inp.system(n) or {}).get("prediction_dirs") or [])) or n
+        if a and b and a.get("f2") is not None and b.get("f2") is not None and key not in seen:
+            seen.add(key)
             gaps.append(a["f2"] - b["f2"])
             if a["f2"] <= b["f2"]:
                 exc.append(c.inp.short(n))
@@ -3209,21 +3657,32 @@ def s_cycles_test(d: FinalDeck, c: Ctx):
 
 
 FUTURE = (  # each with its size, method and metric (the README's next steps, made specific); the notes give them in full
-    ("Human-label 300 test statements → panel recall, precision, κ",
+    ("300 human-labelled statements: panel recall, precision",
      "Human-label 300 test statements (every CRITICAL and in-hospital-plan candidate plus a random sample) and report the "
      "AI panel's recall, precision and κ against clinicians."),
-    (("Look-alike share 0/25/50%, picked on dev PR-AUC", "→ F2, false alarms"),   # two lines
+    ("Look-alike share 0–50%, chosen on dev PR-AUC",
      "Train LoRA with look-alikes at 0%, 25% and 50% of the negatives, choose the share on real-dev PR-AUC, and report F2 "
      "and false alarms per note."),
-    ("In-hospital-plan filter → ≤ 1 false alarm/note at recall ≥ 0.70",
+    ("In-hospital filter: ≤ 1 false alarm/note, recall ≥ 0.70",
      "Add an in-hospital-plan filter behind LoRA, with the target of at most one false alarm per note at a recall of at "
      "least 0.70."),
-    ("Dictated plan sections → realism AUC drop ≥ 0.02",
-     "Rewrite the synthetic plan sections in a dictated first-person style until the realism check (the data-v2 criterion "
-     "C5) passes, an AUC drop of at least 0.02."),
-    ("Re-test on ≥ 100 MIMIC-IV-Note notes → F2",
+    ("Re-test on ≥ 100 MIMIC-IV-Note notes",
      "Re-test the frozen systems on at least 100 MIMIC-IV-Note notes, a fresh test set without reuse, with the registered "
      "F2 comparisons."))
+FUTURE_NOTES_ONLY = ("Rewrite the synthetic plan sections in a dictated first-person style until the realism check passes "
+                     "(data-v2 criterion C5: a classifier that separates real from synthetic plan sections must lose at "
+                     "least 0.02 AUC).")
+DIFFERENTLY = "Test plan-section realism (real-vs-synthetic classifier) before generating; keep a never-used test set."
+
+
+def stage2_short(c: Ctx) -> str | None:
+    """'Stage 2: LLM judge finds 92% of omissions (synthetic)': the best Stage-2 detector given the gold lists."""
+    r = stage2_best(c)
+    if not r:
+        return None
+    name = stage2_name(c, r).split(" (")[0]
+    name = name if name.startswith("LLM") else name[:1].lower() + name[1:]
+    return f"Stage 2: {pc(r['m']['recall'])} of omissions found (synthetic)"
 
 
 def s_achievements(d: FinalDeck, c: Ctx):
@@ -3232,27 +3691,36 @@ def s_achievements(d: FinalDeck, c: Ctx):
     top, k, n = _top_fp_type(c)
     ps = {pid: c.prim(pid) for pid in ("P1", "P2", "P3")}
     negative = all(ps.values()) and not any(p["decision"] == "a_better" for p in ps.values())
-    achieved = ["Task + typed look-alike taxonomy",
-                f"{n_real}-note benchmark, public AI-panel labels and votes",
-                "A pre-registered negative result" if negative else "A pre-registered test on real notes",
-                "The in-hospital-plan diagnosis" if top == "INPATIENT_PLAN" and k == n else "The false-alarm diagnosis"]
-    lw = 4.45   # left card; the right card takes the rest, so most future-work lines fit on one line
-    d.rect(s, 0.65, 1.85, lw, 5.05, fill=D.PANEL, border=D.BORDER)
-    d.kicker(s, 0.85, 1.95, lw - 0.4, "ACHIEVED")
-    for i, t in enumerate(achieved):
-        y = 2.42 + i * 1.1
-        d.rect(s, 0.85, y, 0.1, 0.8, fill=D.TEAL, border=None, radius=False)
-        d.body(s, 1.07, y, lw - 0.55, 0.8, t, bold=True, color=D.NAVY, anchor="m")
+    achieved = [("Look-alike taxonomy", NUM["s_data"]), (f"Public {n_real}-note benchmark", NUM["s_panel"]),
+                ("Pre-registered negative result" if negative else "Pre-registered real-note test",
+                 NUM["s_results_primary"]),
+                ("In-hospital-plan diagnosis" if top == "INPATIENT_PLAN" and k == n else "False-alarm diagnosis",
+                 NUM["s_results_types"])]
+    st2 = stage2_short(c)
+    lw = 4.75
+    d.rect(s, 0.65, 1.8, lw, 5.1, fill=D.PANEL, border=D.BORDER)
+    d.kicker(s, 0.85, 1.88, lw - 0.4, "ACHIEVED")
+    items = [[{"t": t, "bold": True, "color": D.NAVY}, {"t": f"  → {num}", "bold": True, "color": D.TEAL}]
+             for t, num in achieved]
+    items.append([{"t": st2, "bold": True, "color": D.NAVY}] if st2 else [d.pend_run("Stage 2 results")])
+    for i, runs in enumerate(items):
+        y = 2.28 + i * 0.9
+        d.rect(s, 0.85, y + 0.06, 0.1, 0.7, fill=D.TEAL, border=None, radius=False)
+        d.body(s, 1.07, y, lw - 0.55, 0.82, [runs], anchor="m")
     rx = 0.65 + lw + 0.25
     rw = 12.65 - rx
-    d.rect(s, rx, 1.85, rw, 5.05, fill=D.WHITE, border=D.BORDER)
-    d.kicker(s, rx + 0.2, 1.95, rw - 0.4, "NEXT")
+    d.rect(s, rx, 1.8, rw, 3.35, fill=D.WHITE, border=D.BORDER)
+    d.kicker(s, rx + 0.2, 1.88, rw - 0.4, "NEXT")
     for i, (t, _) in enumerate(FUTURE):
-        y = 2.38 + i * 0.9
-        d.rect(s, rx + 0.22, y + 0.33, 0.14, 0.14, fill=D.TEAL, border=None, shape=MSO_SHAPE.OVAL)
-        d.body(s, rx + 0.5, y, rw - 0.65, 0.8, list(t) if isinstance(t, tuple) else t, anchor="m")
+        y = 2.24 + i * 0.7
+        d.rect(s, rx + 0.22, y + 0.24, 0.14, 0.14, fill=D.TEAL, border=None, shape=MSO_SHAPE.OVAL)
+        d.body(s, rx + 0.5, y, rw - 0.65, 0.62, t, anchor="m")
+    d.rect(s, rx, 5.3, rw, 1.6, fill=D.WHITE, border=D.AMBER, line_w=1.2)
+    d.kicker(s, rx + 0.2, 5.37, rw - 0.4, "WOULD DO DIFFERENTLY", color=AMBER_DARK)
+    d.body(s, rx + 0.2, 5.7, rw - 0.4, 1.15, DIFFERENTLY, anchor="m")
     p1 = ps.get("P1")
     lo = c.m("lora")
+    r2 = stage2_best(c)
     ev = [f"Evidence: the {n_real} real notes, their AI-panel labels and every judge's vote are public (text-free); the "
           "registration, the freeze manifest and the single scoring of the test notes are logged."]
     if negative:
@@ -3260,31 +3728,47 @@ def s_achievements(d: FinalDeck, c: Ctx):
     if top and k == n and lo:
         ev.append(f"{TYPE_PLURAL[top]} are the largest source of false alarms of every system (LoRA-Qwen "
                   f"{(lo['fp_by_type'].get(top) or {}).get('fp', 0)} of {lo['fp']}).")
+    if r2:
+        ev.append(f"Stage 2 (exploratory, synthetic letters only): {stage2_name(c, r2)} with the gold action-item lists, "
+                  f"omission recall {f2(r2['m']['recall'])} {ci((r2['m'].get('ci95') or {}).get('recall'))}, "
+                  f"{f2(r2['m'].get('fa_per_letter'))} false alarms per letter; end to end, Stage 1's false positives become "
+                  "letter false alarms (backup).")
     eff = [x for x in training_effects(c) if x.startswith("training made")]
     if p1 and eff:
         ev.append(f"Exploratory: {eff[0]}.")
-    d.say(s, "What we achieved: a task definition with a typed look-alike taxonomy, a benchmark of real notes whose "
-             "AI-panel labels and every judge's vote are public, a pre-registered negative result, and a diagnosis, "
-             "in-hospital plans as the largest source of false alarms of every system. Next, each step with its size, "
-             "method and metric: human labels for 300 test statements to calibrate the panel against clinicians, the "
-             "look-alike share as a knob chosen on real dev notes, an in-hospital-plan filter behind LoRA, realistic "
-             "dictated plan sections, and a re-test on fresh MIMIC-IV-Note notes.",
+    d.say(s, "What we achieved, each with the slide that shows it: a typed look-alike taxonomy, a benchmark of real notes "
+             "whose AI-panel labels and every judge's vote are public, a pre-registered negative result, the in-hospital-plan "
+             "diagnosis, and Stage 2, where an LLM judge given the gold list finds most omitted action items in synthetic "
+             "letters. Next, each step with its size, method and metric: human labels for 300 test statements to calibrate "
+             "the panel against clinicians, the look-alike share as a knob chosen on real dev notes, an in-hospital filter "
+             "behind LoRA, and a re-test on fresh MIMIC-IV-Note notes. With hindsight, we would test whether a classifier "
+             "can tell our synthetic plan sections from real ones before generating thousands of notes, and keep a test set "
+             "that was never used before the final analysis.",
           "README §6.9 (what we contribute; next steps); data/real/panel/*/final/ (labels and votes); final_analysis.json; "
-          "data/synthetic/v2/acceptance.json (C5).",
-          " ".join(ev) + " Future work in full: " + " ".join(f"({i}) {full}" for i, (_, full) in enumerate(FUTURE, 1)))
+          "results/stage2/stage2_results.json; data/synthetic/v2/acceptance.json (C5: the realism check).",
+          " ".join(ev) + " Future work in full: " + " ".join(f"({i}) {full}" for i, (_, full) in enumerate(FUTURE, 1))
+          + f" ({len(FUTURE) + 1}) {FUTURE_NOTES_ONLY} The realism check of data v2 (C5) is a classifier trained to tell real "
+            "from synthetic plan sections; a high AUC means they are easy to tell apart.")
 
 
-def stage2_line(c: Ctx) -> list[dict] | None:
-    """Stage 2's one-line result (exploratory, synthetic letters): the best detector with the gold action-item lists."""
-    r = stage2_best(c)
-    if not r:
-        return None
-    name = stage2_name(c, r).split(" (")[0]
-    name = name if name.startswith("LLM") else name[:1].lower() + name[1:]
-    art = "an" if name.startswith("LLM") or name[:1] in "aeiou" else "a"
-    return [{"t": "Stage 2 ", "bold": True, "color": D.NAVY},
-            {"t": f"(exploratory, synthetic letters): given the gold list, {art} {name} caught {pc(r['m']['recall'])} of "
-                  "omissions."}]
+def decision_text(c: Ctx, q: dict) -> str:
+    """'Llama-70B better' / 'no significant difference' for a comparison record A − B."""
+    return {"a_better": f"{c.inp.short(q['a'])} better", "b_better": f"{c.inp.short(q['b'])} better"}.get(
+        q.get("decision"), "no significant difference")
+
+
+def conclusion_caveat(c: Ctx) -> str:
+    """The answer's caveat: AI-made labels, the open-weight cross-check and the silver-label decisions."""
+    ow, sc = open_weight(c), silver_changes(c)
+    parts = []
+    if ow:
+        parts.append(f"an open-weight panel agrees only moderately (binary κ {f2(ow['kb'])})")
+    if sc:
+        w = lambda k: "every decision changes" if k == sc["of"] else f"{NUM_WORDS.get(k, k)} of three change"  # noqa: E731
+        parts.append(f"with silver labels {w(sc['rechosen'])} with thresholds re-chosen, "
+                     f"{w(sc['fixed']).replace(' changes', '').replace(' change', '')} with them kept")
+    return "Caveat, AI-made labels: " + ("; ".join(parts) if parts else "one model family, checked on synthetic notes "
+                                                                         "with known labels") + "."
 
 
 def s_conclusion(d: FinalDeck, c: Ctx):
@@ -3299,18 +3783,13 @@ def s_conclusion(d: FinalDeck, c: Ctx):
     d.rect(s, 0.65, 1.85, 12.0, 1.75, fill=D.NAVY, border=D.NAVY)
     d.body(s, 0.95, 1.92, 11.4, 1.6, [[{"t": main, "bold": True, "color": D.WHITE}]] if main else
            [[d.pend_run("final analysis")]], size=24, anchor="m")
-    flips = silver_flips(c)
-    lim = ("Caveat: AI-made labels; with silver labels every registered decision changes." if flips else
-           "Caveat: AI-made labels from one model family, checked on synthetic notes with known labels.")
-    d.rect(s, 0.65, 3.85, 12.0, 0.95, fill=D.WHITE, border=D.AMBER, line_w=1.2)
-    d.body(s, 0.9, 3.9, 11.5, 0.85, lim, anchor="m", size=20)
-    st2 = stage2_line(c)
-    if st2:
-        d.body(s, 0.65, 5.0, 12.0, 0.6, [st2], anchor="m")
-    repo = d.body(s, 0.65, 5.95, 12.0, 0.7, [[{"t": "Repository: ", "color": D.NAVY},
+    d.rect(s, 0.65, 3.85, 12.0, 1.5, fill=D.WHITE, border=D.AMBER, line_w=1.2)
+    d.body(s, 0.9, 3.9, 11.5, 1.4, conclusion_caveat(c), anchor="m", size=20)
+    repo = d.body(s, 0.65, 5.75, 12.0, 0.7, [[{"t": "Repository: ", "color": D.NAVY},
                                               {"t": REPO, "bold": True, "color": D.TEAL}]], size=22, anchor="m")
     d.link(repo, REPO_URL)
     eff = training_effects(c)
+    ow, sc = open_weight(c), silver_changes(c)
     talk = []
     if ans and c.trained_beat_prompted() is False:
         talk.append("Our answer to the research question: on the registered F2 metric, no model trained on our synthetic "
@@ -3318,26 +3797,27 @@ def s_conclusion(d: FinalDeck, c: Ctx):
                     + (f", and the prompted {c.inp.short(best)} had the highest F2." if best else "."))
     elif ans:
         talk.append(f"Our answer to the research question: {ans[1][0].lower() + ans[1][1:]}")
-    talk.append("The answer rests on AI-made labels" + (", and with the midterm silver labels every registered decision "
-                                                        "would change" if flips else "")
+    talk.append("The answer rests on AI-made labels"
+                + (": an independent open-weight panel agrees with ours only moderately, so the labels carry more "
+                   "uncertainty than the panel's internal agreement suggests" if ow else "")
+                + (", and with the midterm silver labels every registered decision changes when the thresholds are "
+                   "re-chosen, two of the three when they are kept" if sc else "")
                 + f"; the {c.n_test()} test notes were also used twice.")
-    if st2:
-        talk.append("Stage 2, an exploratory extension on synthetic discharge letters, shows that an LLM judge finds most "
-                    "omitted action items when the list is given.")
     talk.append("Code, data, labels and votes are in the repository.")
     det = []
     if eff and eff[0].startswith("training made"):
         det.append("Exploratory, not the registered decision: " + eff[0] + ".")
-    r = stage2_best(c)
-    if r:
-        det.append(f"Stage 2 in full: {stage2_name(c, r)} with the gold lists, omission recall {f2(r['m']['recall'])} "
-                   f"{ci((r['m'].get('ci95') or {}).get('recall'))}, {f2(r['m'].get('fa_per_letter'))} false alarms per "
-                   "letter; end to end, Stage 1's false positives become letter false alarms; synthetic letters only, so it "
-                   "says little about real letters.")
-    det.append(f"With {c.n_test()} test notes, F2 differences below about 0.1 are not detectable.")
+    if sc:
+        p1 = sc["fixed_recs"].get("P1")
+        if p1:
+            det.append("Silver labels with the real-dev thresholds kept: " + "; ".join(
+                f"{k} {decision_text(c, q)} ({sg(c.delta(q)['value'], 3)} {ci(c.delta(q)['ci'], True, 3)})"
+                for k, q in sc["fixed_recs"].items()) + ".")
+    mde = detectable(c)
+    if mde:
+        det.append(f"With {c.n_test()} test notes, F2 differences below about {mde:.1f} are not detectable.")
     d.say(s, " ".join(talk[:5]), "final_analysis.json (primary, secondary best trained − baseline, systems, sensitivity); "
-                                 "results/stage2/stage2_results.json; README; docs/research_protocol_v2_1.md §4.6.",
-          " ".join(det))
+                                 f"{OPEN_WEIGHT}; README; docs/research_protocol_v2_1.md §4.6.", " ".join(det))
 
 
 # ---------------------------------------------------------------------------------------------------------- backups
@@ -3685,12 +4165,15 @@ def s_bk_demo(d: FinalDeck, c: Ctx):
                   {"t": "a plainly worded note written by hand for this demo; no reported number uses it, and on the real "
                         "notes in-hospital plans remain the largest source of false alarms."}])
     d.text(s, 0.65, y, 12.0, 6.95 - y, lines, size=12, space_after=4)
+    pc_n = (F._load_json(c.inp.root / "examples" / "predict_check_real_dev.json") or {}).get("n_statements")
     d.say(s, "A demonstration of inference, not an evaluation: the frozen final systems run on a short hand-written "
              "cardiology note built around the proposal's own example statements. Every system flags exactly the intended "
              "action items and none of the look-alikes, but the note is plainly worded and much easier than the real "
              "notes.",
           f"{DEMO_README} (recorded output and the intended labels), examples/demo_consult_note.txt, "
-          "src/consulttrace/predict.py; thresholds from final_analysis.json (systems.*.thresholds.real_test_applied).")
+          "src/consulttrace/predict.py; thresholds from final_analysis.json (systems.*.thresholds.real_test_applied)"
+          + (f"; examples/predict_check_real_dev.json (the same command re-scored all {pc_n:,} real_dev statements and "
+             "compared every score with the stored predictions of the frozen systems)." if pc_n else "."))
 
 
 def s_bk_panel(d: FinalDeck, c: Ctx):
@@ -4051,7 +4534,7 @@ def s_bk_bugfix(d: FinalDeck, c: Ctx):
                                                "float32) in results/experiment_logs/", size=13)
     d.text(s, 0.65, 3.25, 12.0, 0.7, "Why it matters: with bf16, a statement's score depended on which other statements "
                                      "shared its batch, so thresholds and comparisons could shift for no reason. Every LoRA "
-                                     "and twin score of the final analysis is a float32 re-score (*_fp32 folders); the "
+                                     "and untrained-Qwen score of the final analysis is a float32 re-score (*_fp32 folders); the "
                                      "midterm folders stay unchanged.", size=11.5)
     inc = memory_incidents(c.inp.root if (c.inp.root / RUN_LOG).exists() else ROOT)
     d.kicker(s, 0.65, 4.1, 12.0, "OUT-OF-MEMORY CRASHES OF THE FINAL MILESTONE (docs/run_log.md)")
@@ -4156,7 +4639,7 @@ def s_bk_p3(d: FinalDeck, c: Ctx):
             ["Recall / precision, test", f"{f3(a['recall'])} / {f3(a['precision'])}", f"{f3(b['recall'])} / "
                                                                                        f"{f3(b['precision'])}",
              "flagged less, more precise"],
-            ["F2, dev (in-sample)", f3((x["dev_a"] or {}).get("f2")), f3((x["dev_b"] or {}).get("f2")), "tied on dev"],
+            ["F2, dev (in-sample)", f3((x["dev_a"] or {}).get("f2")), f3((x["dev_b"] or {}).get("f2")), "close on dev"],
             ["Recall, dev → test", f"{f3((x['dev_a'] or {}).get('recall'))} → {f3(a['recall'])}",
              f"{f3((x['dev_b'] or {}).get('recall'))} → {f3(b['recall'])}", ""],
             ["Threshold: real dev / synthetic dev", f"{thr(ta.get('real_dev'))} / {thr(ta.get('synthetic_dev'))}",
@@ -4195,6 +4678,160 @@ def s_bk_p3(d: FinalDeck, c: Ctx):
              "F2 difference at the dev-chosen thresholds; everything else is exploratory.",
           "final_analysis.json → primary P3, systems lora_/bert_lookalikes_with/without, primary_3_model_choice, sensitivity; "
           "results/experiment_logs/lora_Lwith_v1_s13.json, qwen2.5-1.5b_lora.json; results/metrics/comparisons_real_test.json.")
+
+
+def s_bk_open_weight(d: FinalDeck, c: Ctx):
+    ow = open_weight(c)
+    s = d.content_slide("Backup — open-weight panel check" + (f": moderate agreement (binary κ {f2(ow['kb'])})" if ow else
+                                                              ""),
+                        (f"{ow['model']}, same five judge prompts, round 0 only · {ow['n']:,} real dev statements · "
+                         "optional, after the freeze" if ow else
+                         "registered as optional: the same prompts with an open-weight model, real dev notes only"),
+                        SEC["backup"])
+    if not ow:
+        d.missing(s, c, 0.65, 1.85, 12.0, 4.8, f"open-weight panel check ({OPEN_WEIGHT}: python -m "
+                                               "consulttrace.panel.open_weight_check)")
+        d.say(s, "The registered optional check of the AI-panel labels with an open-weight model. It is filled in from its "
+                 "result file.", OPEN_WEIGHT)
+        return
+    x = c.file(OPEN_WEIGHT)
+    v = x["vs_claude_final"]
+    bt = v.get("bootstrap_95") or {}
+    iv = lambda k, pct=False: (f"[{pc(bt[k]['lo'], 1)}, {pc(bt[k]['hi'], 1)}]" if pct else  # noqa: E731
+                               f"[{f3(bt[k]['lo'])}, {f3(bt[k]['hi'])}]") if bt.get(k) else "—"
+    rows = [["Open-weight panel vs our panel's final labels", "value", "95% interval (notes)"],
+            ["Agreement, six-way", pc(v.get("accuracy_6way"), 1), iv("accuracy_6way", True)],
+            ["Cohen's κ, six-way", f3(v.get("kappa_6way")), iv("kappa_6way")],
+            ["Agreement, binary (CRITICAL vs not)", pc(v.get("accuracy_binary"), 1), iv("accuracy_binary", True)],
+            ["Cohen's κ, binary", f3(v.get("kappa_binary")), iv("kappa_binary")],
+            ["CRITICAL precision / recall (ours as reference)", f"{f3(ow['precision'])} / {f3(ow['recall'])}",
+             f"{iv('critical_precision')} / {iv('critical_recall')}"],
+            ["CRITICAL: ours / open-weight / both", f"{ow['crit']} / {ow['ow_crit']} / {ow['both']}", ""],
+            ["Binary disagreements on the action-item ↔ in-hospital-plan boundary",
+             f"{ow['boundary']} of {ow['n_dis']}", ""],
+            ["Round-0 Fleiss κ within each panel, binary (open-weight / ours)",
+             f"{f3(ow['r0_ow'])} / {f3(ow['r0_claude'])}", ""],
+            ["Silver labels vs each panel, binary κ (ours / open-weight)",
+             f"{f3(ow['silver_claude'])} / {f3(ow['silver_ow'])}", ""]]
+    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[6.6, 2.4, 3.0], font=12, row_h=0.4, header_h=0.36, bold_first_col=True)
+    d.rect(s, 0.65, 5.95, 12.0, 0.92, fill=D.WHITE, border=D.AMBER, line_w=1.2)
+    d.text(s, 0.85, 5.99, 11.6, 0.84, [[{"t": "Reading: ", "bold": True, "color": AMBER_DARK},
+                                        {"t": "an independent open-weight panel agrees only moderately. " + OW_READING
+                                              + f" The silver labels are also {JUDGE_MODEL}, so their agreement with our "
+                                                "panel is not independent evidence."}]], size=12.5, anchor="m")
+    d.say(s, "The registered optional check: the same five judge prompts, run on an open-weight model of another family "
+             "without deliberation, re-label the real dev statements. It agrees with our panel only moderately, with most "
+             "binary disagreements on the boundary between action items and in-hospital plans, and its judges agree less "
+             "with each other than ours do. The labels therefore carry more uncertainty than our panel's internal agreement "
+             "suggests, and the check does not show which panel is right.",
+          f"{OPEN_WEIGHT} and .md (consulttrace.panel.open_weight_check: vs_claude_final, round0_agreement, silver, "
+          "bootstrap over the 20 notes); configs/primary_comparisons.yaml (final_analysis_amendment_2: optional "
+          "open-weight panel check); README §4.4.",
+          f"Model {x['model'].get('repo')} (4-bit MLX), greedy decoding, one note per call, one retry; "
+          f"{x['completeness'].get('judge_answers_unanswered', '—')} of {x['completeness'].get('judge_answers_expected', '—'):,} "
+          f"judge answers missing; runtime {x['runtime'].get('total_minutes', '—')} min. The comparison is not symmetric: "
+          "a 24B model in 4-bit, no tools and no deliberation, with prompts validated on Claude judges only.")
+
+
+def s_bk_floors(d: FinalDeck, c: Ctx):
+    fl = floors(c, dev=True)
+    s = d.content_slide("Backup — floors on the same labels (context, not part of the registered analysis)",
+                        "Test notes: the midterm silver labels · real dev notes: the AI-panel labels, thresholds in-sample",
+                        SEC["backup"])
+    if not fl:
+        d.missing(s, c, 0.65, 1.85, 12.0, 4.8, f"floors ({MIDTERM_SUMMARY}, final_analysis.json → "
+                                               "sensitivity.label_sets.silver.thresholds_fixed)")
+        d.say(s, "The floors on the same labels: a plan-section rule and a classical baseline next to the final systems. "
+                 "They are filled in from the result files.", MIDTERM_SUMMARY)
+        return
+    dv = fl.get("dev") or {}
+    sil = fl["silver"]
+    ptxt = lambda k: f3(dv[k]) if dv.get(k) is not None else (  # noqa: E731
+        "—" if dv or not c.official_root() else d.pend("real_dev floors"))
+    rows = [["System", "Test notes, silver labels", "Real dev, AI-panel labels (in-sample)"],
+            ["Rule: flag every plan-section statement", f3(fl["rule"]), ptxt("rule")],
+            ["TF-IDF + logistic regression (threshold on real dev)", f3(fl.get("tfidf")), ptxt("tfidf")],
+            ["Majority class (never CRITICAL)", "0" if fl.get("majority") == 0 else f3(fl.get("majority")), "—"]]
+    for n in ("llama", "lora", "lora_twin", "bert", "gptoss"):
+        rows.append([c.inp.short(n), f3(sil.get(n)) if sil.get(n) is not None else "—", ptxt(n)])
+    d.table(s, 0.65, 1.8, 12.0, rows, col_w=[5.6, 3.0, 3.4], font=12.5, row_h=0.42, header_h=0.38, bold_first_col=True)
+    mde = detectable(c)
+    above = sorted(_margin(v, fl["rule"]) for k, v in sil.items() if k in ("lora", "llama") and v > fl["rule"])
+    mid = fl.get("bert_rule") or {}
+    lines = []
+    if above:
+        lines.append([{"t": "Above the rule's point estimate: ", "bold": True, "color": D.NAVY},
+                      {"t": f"LoRA-Qwen and Llama-70B by {above[0]}–{above[-1]}" + (f", below the ≈ {mde:.1f} difference "
+                                                                                    "this test can detect" if mde else "")
+                            + "."}])
+    if mid.get("value") is not None:
+        lines.append([{"t": "At the rule's level: ", "bold": True, "color": D.NAVY},
+                      {"t": f"BERT, the P2 system ({f3(sil.get('bert'))}; at the midterm, single seed: BERT − rule ΔF2 "
+                            f"{sg(mid['value'], 3)} {ci(mid.get('ci95'), True, 3)}, 95%), and the untrained Qwen."}])
+    lines.append([{"t": "At about 4% prevalence ", "bold": True, "color": D.NAVY},
+                  {"t": "F2 separates systems poorly; false alarms per note carry much of the practical difference "
+                        f"(the rule: {f2(fl.get('rule_fpn'))} per note)."}])
+    d.text(s, 0.65, 5.75, 12.0, 1.15, lines, size=12.5, space_after=4)
+    d.say(s, "The registered analysis has no trivial baseline, so these floors reuse numbers that already exist. On the "
+             "same silver labels of the test notes, LoRA-Qwen and Llama-70B exceed a rule that flags every plan-section "
+             "statement by less than this test can detect, and BERT is at the rule's level. They are context, not part of "
+             "the registered decisions.",
+          f"{MIDTERM_SUMMARY} (rules_section, tfidf_lr@realdev, majority; split real_test, silver labels); final_analysis.json "
+          "→ sensitivity.label_sets.silver.thresholds_fixed and systems.*.metrics.real_dev; "
+          f"{MIDTERM_COMPARISONS} (bioclinicalbert@realdev:rules_section); the real_dev floors re-scored from the stored "
+          "predictions with the AI-panel dev labels (consulttrace.report.nb_helpers.evaluate_real_dev, as notebook 02).")
+
+
+def s_bk_p3_fragility(d: FinalDeck, c: Ctx):
+    mf, ar, p3 = matched_flags(c, "P3"), arm_runs(c), c.prim("P3")
+    s = d.content_slide("Backup — P3 is fragile: calibration, an unstable arm run, threshold uncertainty",
+                        "Real dev notes only, post hoc and exploratory (no test read) · the registered P3 decision is "
+                        "unchanged", SEC["backup"])
+    if not (mf and ar and p3):
+        d.missing(s, c, 0.65, 1.85, 12.0, 4.8, f"P3 fragility ({POSTHOC}: python -m consulttrace.eval.posthoc_dev)")
+        d.say(s, "Why the P3 decision is fragile: calibration, training instability and threshold uncertainty. It is filled "
+                 "in from the post-hoc real-dev checks.", POSTHOC)
+        return
+    a_, b_ = mf["a"], mf["b"]
+    d.kicker(s, 0.65, 1.72, 5.9, "1 · SAME NUMBER OF FLAGS (REAL DEV)")
+    t1 = [["K (flags)", "with", "without"]]
+    for r in mf["rows"]:
+        t1.append([f"K = {r['k']}: action items", str(r["a"]["tp"]), str(r["b"]["tp"])])
+        t1.append(["   new drugs", (r["a"].get("found_by_subtype") or {}).get("MED_START", "—"),
+                   (r["b"].get("found_by_subtype") or {}).get("MED_START", "—")])
+    t1.append(["real_dev PR-AUC", f3(mf["pr_auc"].get(a_)), f3(mf["pr_auc"].get(b_))])
+    d.table(s, 0.65, 2.02, 5.9, t1, col_w=[3.3, 1.3, 1.3], font=12, row_h=0.38, header_h=0.34, bold_first_col=True)
+    d.kicker(s, 6.8, 1.72, 5.85, "2 · THE SIX LORA ARM RUNS (TRAINING LOGS)")
+    t2 = [["Run", "syn-dev PR-AUC", "real_dev PR-AUC", "val. loss final / lowest"]]
+    div = {r["run"] for r in ar["diverged"]}
+    for r in ar["runs"]:
+        name = r["run"].replace("lora_L", "").replace("_v1_s", " s")
+        cells = [name + (" (diverged)" if r["run"] in div else ""), f3(r.get("synthetic_dev_pr_auc")),
+                 f3(r.get("real_dev_pr_auc")), f"{r.get('val_loss_final')} / {r.get('val_loss_min')}"]
+        t2.append([{"t": x, "color": BAD, "bold": True} for x in cells] if r["run"] in div else cells)
+    d.table(s, 6.8, 2.02, 5.85, t2, col_w=[2.1, 1.15, 1.2, 1.4], font=11.5, row_h=0.36, header_h=0.5, bold_first_col=True)
+    d.rect(s, 0.65, 5.05, 12.0, 1.85, fill=D.PANEL, border=D.BORDER)
+    d.text(s, 0.85, 5.1, 11.6, 1.75, [
+        [{"t": "1 · Calibration: ", "bold": True, "color": D.NAVY},
+         {"t": f"the with-arm flags {mf['flags'].get(a_)} real dev statements at its threshold, the without-arm "
+               f"{mf['flags'].get(b_)}; at the same number they find similar numbers of action items, so most of the gap is "
+               "where the threshold falls, not what the arm ranks."}],
+        [{"t": "2 · Instability: ", "bold": True, "color": D.NAVY},
+         {"t": f"{NUM_WORDS.get(len(div), len(div))} with-arm run diverged late in training; no run-health rule was "
+               "registered, so the registered seed ensembles include every run."}],
+        [{"t": "3 · Threshold uncertainty: ", "bold": True, "color": D.NAVY},
+         {"t": f"the intervals hold the real-dev thresholds fixed; thresholds chosen on {c.n_dev()} notes add uncertainty "
+               "that P3, decided at them, is most exposed to."}]], size=12, space_after=4)
+    d.say(s, "Three reasons to hold P3 loosely. At the same number of flags on the real dev notes the two arms find similar "
+             "numbers of action items, so the gap at the operating points is mostly where the arm's threshold falls. One "
+             "of the with-look-alikes training runs diverged late in training and is still in the registered ensemble, and "
+             "the registered intervals do not include the uncertainty of thresholds chosen on twenty notes.",
+          f"{POSTHOC} and .md (consulttrace.eval.posthoc_dev: pairs P3, p3_arm_runs from results/experiment_logs/); "
+          "final_analysis.json → primary P3.",
+          "; ".join(f"{r['run']}: synthetic-dev PR-AUC {f3(r['synthetic_dev_pr_auc'])}, real_dev {f3(r['real_dev_pr_auc'])}, "
+                    f"final validation loss {r['val_loss_final']} (lowest {r['val_loss_min']} at iteration "
+                    f"{r['val_loss_min_iter']}), highest training loss after iteration 100 {r['train_loss_max_after_iter_100']} "
+                    f"(iteration {r['train_loss_max_iter']})" for r in ar["runs"]) + ".")
 
 
 def _literature_rows() -> list[list[str]] | None:
@@ -4386,7 +5023,7 @@ def _silver_primaries(inp: F.Inputs) -> dict:
     return {q["id"]: q for q in rec or [] if q.get("available")}
 
 
-def fig_moves(inp: F.Inputs, out: Path, size=(12.0, 2.95)) -> Path | None:
+def fig_moves(inp: F.Inputs, out: Path, size=(12.0, 2.75)) -> Path | None:
     """What moves F2 besides the model, one panel per main-slide column: (a) F2 per training seed and the registered
     ensemble, (b) F2 at the real-dev (used) and at the synthetic-dev threshold, (c) the registered ΔF2 of P1–P3 with the
     AI-panel labels and with the midterm silver labels (98.33% intervals)."""
@@ -4481,8 +5118,98 @@ def fig_moves(inp: F.Inputs, out: Path, size=(12.0, 2.95)) -> Path | None:
     return F._save(fig, path, inp)
 
 
-DECK_FIGURES = {"deck_lookalikes": fig_lookalike_effect, "deck_calibration": fig_calibration, "deck_cycles": fig_cycles,
-                "deck_moves": fig_moves}
+def fig_results_headline(inp: F.Inputs, out: Path, size=(12.0, 3.75)) -> Path | None:
+    """The main results slide's figure: F2, recall and precision (95% intervals) of the five headline systems of the
+    systems slide, drawn at the slide's size so that every text is >= 14 pt; no caption (the subtitle carries it)."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    path = Path(out) / "fig_deck_results.png"
+    rows = sorted((r for r in (inp.row(n) for n in HEADLINE) if r), key=lambda r: -r.m["f2"])
+    if not rows:
+        return F._skip(path)
+    F._style()
+    best, base = rows[0].name, inp.baseline()
+    trained = [r for r in rows if r.family in ("trained", "variant")]
+    bt = trained[0].name if trained else None
+    base_m = inp.op(base)
+    fig, axes = plt.subplots(1, 3, figsize=size, sharey=True)
+    fig.subplots_adjust(left=0.2, right=0.985, top=0.8, bottom=0.12, wspace=0.08)
+    for ax, (k, title) in zip(axes, (("f2", "F2 (decides)"), ("recall", "Recall"), ("precision", "Precision"))):
+        for i, r in enumerate(rows):
+            col = F.FAM_COL[r.family]
+            v = r.m.get(k)
+            if v is None:
+                continue
+            if r.name == best:
+                ax.axhspan(i - 0.42, i + 0.42, color="#FBEFD9", zorder=0, lw=0)
+            ci_ = F._ci(r.m, k)
+            if ci_:
+                ax.plot(ci_, [i, i], color=col, lw=3, alpha=0.85, solid_capstyle="round", zorder=2)
+            ax.plot([v], [i], marker=F.FAM_MARK[r.family], ms=10, color=col, mec="white", mew=1.0, zorder=3)
+            ax.text((ci_[1] if ci_ else v) + 0.025, i, f"{v:.2f}", va="center", fontsize=14, color=F.DARK,
+                    fontweight="bold" if k == "f2" else "normal")
+        if base_m and base_m.get(k) is not None:
+            ax.axvline(base_m[k], color=F.SLATE, lw=1.2, ls=(0, (4, 3)), alpha=0.8, zorder=1)
+        ax.set_xlim(0, 1.14)
+        ax.set_xticks([0, 0.5, 1.0])
+        ax.set_xticklabels(["0", "0.5", "1"], fontsize=14)
+        ax.set_title(title, loc="left", fontsize=15)
+        ax.grid(axis="x", color="#E5EAEE", lw=0.8)
+        ax.set_axisbelow(True)
+    tag = {best: "★ highest F2", base: "baseline"}
+    if bt and bt != best:
+        tag[bt] = "best trained (picked on test)"
+    axes[0].set_yticks(range(len(rows)))
+    axes[0].set_yticklabels([r.short + (f"\n{tag[r.name]}" if r.name in tag else "") for r in rows], fontsize=14)
+    for t, r in zip(axes[0].get_yticklabels(), rows):
+        if r.name in tag:
+            t.set_fontweight("bold")
+    axes[0].set_ylim(len(rows) - 0.5, -0.5)
+    fams = [f for f in ("trained", "control", "prompted") if any(r.family == f for r in rows)]
+    handles = [Line2D([], [], marker=F.FAM_MARK[f], color=F.FAM_COL[f], ls="", ms=9, label=F.FAM_NAME[f]) for f in fams]
+    handles.append(Line2D([], [], color=F.SLATE, ls=(0, (4, 3)), lw=1.2, label="baseline's value"))
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.2, 1.0), ncol=len(handles), handletextpad=0.3,
+               columnspacing=1.4, fontsize=14)
+    F._fit_left(fig, axes[0])
+    return F._save(fig, path, inp)
+
+
+def fig_fp_headline(inp: F.Inputs, out: Path, size=(6.6, 4.4)) -> Path | None:
+    """False alarms of the five headline systems stacked by the AI-panel label of the statement, drawn at the slide's
+    size so that every text is >= 14 pt (the README figure fig_fp_by_type shows every headline system)."""
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+    path = Path(out) / "fig_deck_fp.png"
+    rows = sorted((r for r in (inp.row(n) for n in HEADLINE) if r and r.m.get("fp_by_type")), key=lambda r: r.m.get("fp", 0))
+    if not rows:
+        return F._skip(path)
+    F._style()
+    fig, ax = plt.subplots(figsize=size)
+    fig.subplots_adjust(left=0.3, right=0.97, top=0.74, bottom=0.16)
+    for i, r in enumerate(rows):
+        left = 0
+        for t in F.LOOKALIKES:
+            n = (r.m["fp_by_type"].get(t) or {}).get("fp", 0)
+            if n:
+                ax.barh(i, n, left=left, color=F.TYPE_COL[t], height=0.66, edgecolor="white", lw=0.6)
+                left += n
+        ax.text(left + 4, i, f"{left:,}", va="center", fontsize=14, color=F.DARK, fontweight="bold")
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r.short for r in rows], fontsize=14)
+    ax.set_xlabel("false alarms (60 test notes)" if inp.split == "real_test" else "false alarms", fontsize=14)
+    ax.tick_params(axis="x", labelsize=14)
+    ax.set_xlim(0, max(r.m.get("fp", 0) for r in rows) * 1.22 + 1)
+    ax.grid(axis="x", color="#E5EAEE", lw=0.8)
+    ax.set_axisbelow(True)
+    fig.legend(handles=[Patch(color=F.TYPE_COL[t], label=F.TYPE_NAMES[t]) for t in F.LOOKALIKES], loc="upper left",
+               bbox_to_anchor=(0.01, 0.995), ncol=3, columnspacing=0.9, handlelength=1.1, fontsize=14)
+    F._fit_left(fig, ax, minimum=0.22)
+    return F._save(fig, path, inp)
+
+
+DECK_FIGURES = {"results_headline": fig_results_headline, "fp_headline": fig_fp_headline,
+                "deck_lookalikes": fig_lookalike_effect,
+                "deck_calibration": fig_calibration, "deck_cycles": fig_cycles, "deck_moves": fig_moves}
 
 
 def make_deck_figures(inp: F.Inputs, out: Path) -> dict[str, Path | None]:
@@ -4492,13 +5219,13 @@ def make_deck_figures(inp: F.Inputs, out: Path) -> dict[str, Path | None]:
 
 
 # -------------------------------------------------------------------------------------------------------- assembly
-MAIN = (s_title, s_task, s_data, s_panel, s_systems, s_method,                      # problem, data, models and method
+MAIN = (s_title, s_abstract, s_task, s_data, s_panel, s_systems, s_method,          # problem, data, models and method
         s_results_main, s_results_primary, s_moves, s_results_cost,                   # results
         s_results_types, s_hyp_main, s_examples,                                      # interpretation and error analysis
         s_cycles, s_achievements, s_conclusion)                                       # cycles, achievements, the answer
-BACKUP = (s_bk_pipeline, s_showcase, s_bk_panel, s_bk_judges, s_bk_settings,         # data, labels, systems
-          s_bk_systems, s_bk_comparisons, s_bk_robust, s_bk_sensitivity, s_calibration, s_bk_latency,   # results in full
-          s_lookalikes, s_bk_p3, s_bk_subtypes, s_bk_errors, s_interpret, s_hypotheses,  # interpretation in full
+BACKUP = (s_bk_pipeline, s_showcase, s_bk_panel, s_bk_judges, s_bk_open_weight, s_bk_settings,   # data, labels, systems
+          s_bk_systems, s_bk_comparisons, s_bk_floors, s_bk_robust, s_bk_sensitivity, s_calibration, s_bk_latency,
+          s_lookalikes, s_bk_p3, s_bk_p3_fragility, s_bk_subtypes, s_bk_errors, s_interpret, s_hypotheses,  # interpretation in full
           s_bk_examples, s_bk_demo,                                                   # examples in full, inference demo
           s_bk_cycles, s_cycles_test, s_v2, s_bk_v2, s_bk_ablations, s_bk_realdata, s_bk_variants,   # cycles in full
           s_bk_stage2, s_bk_synthetic, s_bk_bugfix, s_bk_limitations, s_bk_prior)
@@ -4880,6 +5607,7 @@ def build(root=None, out=None, final: bool = False, with_notes: bool = False, fi
     deck_figs = DECK_FIGS if official(inp) else fig_dir / "deck"
     figs.update(make_deck_figures(inp, deck_figs))
     figs["qr"] = qr_png(REPO_URL, deck_figs / "qr_repository.png")   # None without the optional qrcode package
+    figs["abstract"] = crop_abstract(inp.root / VISUAL_ABSTRACT, deck_figs / "visual_abstract_body.png")
     d = FinalDeck(with_notes=with_notes, talk=True)
     c = Ctx(inp, figs, d)
     for fn in MAIN:
@@ -4934,6 +5662,11 @@ def main(argv=None) -> None:
                                                               "visuals/pipeline.png")
     a = ap.parse_args(argv)
     rd = (Path(a.render_dir) if a.render_dir else "auto") if a.render else None
+    own = Path(a.root).resolve() == ROOT.resolve() and not a.analysis and not a.mock
+    if a.render and own and not a.no_visuals:   # first, so that slide 2 shows the current visual abstract
+        from consulttrace.report import final_visuals
+        for k, v in final_visuals.build(final=a.final).items():
+            print(f"{k}: {v}")
     r = build(a.root, a.out, final=a.final, with_notes=a.with_notes, fig_dir=a.figures, mock=a.mock or None, render_dir=rd,
               analysis=a.analysis)
     for w in r["warnings"]:
@@ -4943,10 +5676,6 @@ def main(argv=None) -> None:
     print(f"{r['pptx']}: {r['main']} main + {r['backup']} backup slides; {len(r['pending'])} placeholder(s)"
           + (" [MOCK]" if r["mock"] else "") + (" [DEV DRY RUN]" if r["dry_run"] else "")
           + (f"; PDF {r['pdf']}" if r["pdf"] else ""))
-    if a.render and r["official"] and not a.no_visuals:
-        from consulttrace.report import final_visuals
-        for k, v in final_visuals.build(final=a.final).items():
-            print(f"{k}: {v}")
 
 
 if __name__ == "__main__":

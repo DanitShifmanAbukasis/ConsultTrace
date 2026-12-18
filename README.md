@@ -782,7 +782,7 @@ export PYTHONPATH=src
 | BERT + real_dev notes (S), 2-fold cross-fit | + real_dev notes, cross-fitted (S) | 0.546 [0.441, 0.635] | 0.708 [0.592, 0.816] | 0.285 | 3.85 | 0.453 | 0.503 | — |
 | Llama-3.3-70B, 2 real_dev notes as worked examples | prompted LLM + 2 real_dev notes as worked examples | 0.534 [0.433, 0.627] | 0.646 [0.520, 0.769] | 0.316 | 3.03 | — | — | 12.437 |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 | trained on our synthetic notes (P2) | 0.520 [0.424, 0.609] | 0.646 [0.534, 0.754] | 0.293 | 3.38 | 0.420 | 0.483 | 0.495 |
-| BERT, final variant (= bert_T1) | final tuned variant | 0.508 [0.397, 0.605] | 0.600 [0.472, 0.728] | 0.315 | 2.83 | 0.422 | 0.489 | — |
+| BERT, final variant (= BERT, label smoothing) | final tuned variant | 0.508 [0.397, 0.605] | 0.600 [0.472, 0.728] | 0.315 | 2.83 | 0.422 | 0.489 | — |
 | Qwen2.5-1.5B zero-shot yes/no (matched twin) | control: the same Qwen, untrained (P1) | 0.508 [0.419, 0.591] | 0.723 [0.623, 0.816] | 0.232 | 5.20 | 0.363 | 0.488 | 1.193 |
 | LoRA + Llama-labelled unlabelled real consults (D), seed ensemble | + Llama-labelled unlabelled real consults (D) | 0.497 [0.370, 0.607] | 0.500 [0.362, 0.629] | 0.485 | 1.15 | 0.525 | 0.426 | — |
 
@@ -810,7 +810,7 @@ export PYTHONPATH=src
 
 60 notes, 3,336 statements, 130 CRITICAL by the `panel` labels. Trained scorers: one max-F2 threshold on the real_dev notes; seed ensembles = mean score of seeds 13–15; prompted LLMs: their answers (no threshold, no PR-AUC). [95% CI] = note-level bootstrap (2,000 resamples, seed 0). False alarms / note = statements wrongly flagged CRITICAL per note. PR-AUC = area under the precision–recall curve of the scores (threshold-free). ★ = highest F2 among the headline systems (the deck's rule); baseline = Llama-3.3-70B zero-shot (the registered off-the-shelf comparator). Thresholds: [`results/final/tables/thresholds.csv`](results/final/tables/thresholds.csv); every metric of every system: [`results/final/tables/systems.csv`](results/final/tables/systems.csv). Seconds / note: [`results/final/latency.json`](results/final/latency.json) (real_dev notes, local hardware).
 
-Not repeated (same prediction files as a row above): LoRA, final variant (= lora) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT-T1 (label smoothing 0.1), seed ensemble = BERT, final variant (= bert_T1); LoRA R0 (full training set = v1 adapters, float32 scores) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT R0 (full training set = v1 seeds) = Bio_ClinicalBERT (v1), seed ensemble 13-15.
+Not repeated (same prediction files as a row above): LoRA, final variant (= LoRA-Qwen) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT-T1 (label smoothing 0.1), seed ensemble = BERT, final variant (= BERT, label smoothing); LoRA R0 (full training set = v1 adapters, float32 scores) = Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15; BERT R0 (full training set = v1 seeds) = Bio_ClinicalBERT (v1), seed ensemble 13-15.
 
 Not available in this analysis — registered but not run (no prediction folders): LoRA R1, LoRA R2.
 <!-- results:main_table:end -->
@@ -905,9 +905,9 @@ real_dev (BERT: label smoothing; LoRA: v1). The AI-panel labels agree with the s
 
 | A − B | F2 A | F2 B | ΔF2 [95% CI] | Δrecall [95% CI] | ΔPR-AUC [95% CI] | Direction |
 |---|---|---|---|---|---|---|
-| LoRA, final variant (= lora) − Llama-3.3-70B zero-shot | 0.576 | 0.569 | +0.008 [-0.092, +0.108] | +0.154 [+0.048, +0.266] | — | no significant difference detected |
-| BERT, final variant (= bert_T1) − Bio_ClinicalBERT (v1), seed ensemble 13-15 | 0.508 | 0.520 | -0.013 [-0.056, +0.027] | -0.046 [-0.096, +0.000] | +0.002 [-0.031, +0.030] | no significant difference detected |
-| BERT, final variant (= bert_T1) − Llama-3.3-70B zero-shot | 0.508 | 0.569 | -0.061 [-0.160, +0.034] | +0.046 [-0.077, +0.173] | — | no significant difference detected |
+| LoRA, final variant (= LoRA-Qwen) − Llama-3.3-70B zero-shot | 0.576 | 0.569 | +0.008 [-0.092, +0.108] | +0.154 [+0.048, +0.266] | — | no significant difference detected |
+| BERT, final variant (= BERT, label smoothing) − Bio_ClinicalBERT (v1), seed ensemble 13-15 | 0.508 | 0.520 | -0.013 [-0.056, +0.027] | -0.046 [-0.096, +0.000] | +0.002 [-0.031, +0.030] | no significant difference detected |
+| BERT, final variant (= BERT, label smoothing) − Llama-3.3-70B zero-shot | 0.508 | 0.569 | -0.061 [-0.160, +0.034] | +0.046 [-0.077, +0.173] | — | no significant difference detected |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 − gpt-oss-120b zero-shot | 0.520 | 0.645 | -0.125 [-0.208, -0.039] | +0.008 [-0.080, +0.101] | — | gpt-oss-120b better |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − gpt-oss-120b zero-shot | 0.576 | 0.645 | -0.069 [-0.158, +0.022] | +0.069 [-0.017, +0.161] | — | no significant difference detected |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − Llama-3.3-70B zero-shot | 0.576 | 0.569 | +0.008 [-0.092, +0.108] | +0.154 [+0.048, +0.266] | — | no significant difference detected |
@@ -932,8 +932,8 @@ Not available in this analysis — the same system on both sides (the v1 version
 
 | Final variant | Candidates: real_dev PR-AUC of the seed ensemble | Chosen |
 |---|---|---|
-| BERT, final variant | v1 0.430; T1 0.444; T2 0.426 | T1 (bert_T1) |
-| LoRA, final variant | v1 0.543; T1 0.499; T2 0.470 | v1 (lora) |
+| BERT, final variant | v1 0.430; label smoothing 0.444; weighted in-hospital look-alikes 0.426 | label smoothing (bert_T1) |
+| LoRA, final variant | v1 0.543; two epochs 0.499; 3× in-hospital look-alikes 0.470 | v1 (lora) |
 
 **Reference labels vs the midterm silver labels** (the registered 'human–silver agreement' secondary, now AI panel vs silver):
 
@@ -969,7 +969,7 @@ ranks in-hospital orders higher, not lower, than the untrained model does.
 | BERT + real_dev notes (S), 2-fold cross-fit | 231 | 91 / 172 | 42 / 2,070 | 65 / 768 | 33 / 158 | 0 / 38 | 38 of 130 |
 | Llama-3.3-70B, 2 real_dev notes as worked examples | 182 | 114 / 172 | 37 / 2,070 | 7 / 768 | 23 / 158 | 1 / 38 | 46 of 130 |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 | 203 | 93 / 172 | 47 / 2,070 | 48 / 768 | 15 / 158 | 0 / 38 | 46 of 130 |
-| BERT, final variant (= bert_T1) | 170 | 98 / 172 | 30 / 2,070 | 25 / 768 | 15 / 158 | 2 / 38 | 52 of 130 |
+| BERT, final variant (= BERT, label smoothing) | 170 | 98 / 172 | 30 / 2,070 | 25 / 768 | 15 / 158 | 2 / 38 | 52 of 130 |
 | Qwen2.5-1.5B zero-shot yes/no (matched twin) | 312 | 100 / 172 | 76 / 2,070 | 85 / 768 | 48 / 158 | 3 / 38 | 36 of 130 |
 | LoRA + Llama-labelled unlabelled real consults (D), seed ensemble | 69 | 54 / 172 | 8 / 2,070 | 5 / 768 | 2 / 158 | 0 / 38 | 65 of 130 |
 
@@ -987,7 +987,7 @@ In-hospital plans are 172 of the 3,336 statements.
 | BERT + real_dev notes (S), 2-fold cross-fit | 42 / 56 | 15 / 17 | 13 / 18 | 14 / 23 | 1 / 1 | 7 / 15 | 22 / 42 notes |
 | Llama-3.3-70B, 2 real_dev notes as worked examples | 39 / 56 | 14 / 17 | 14 / 18 | 14 / 23 | 1 / 1 | 2 / 15 | 18 / 42 notes |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 | 35 / 56 | 14 / 17 | 13 / 18 | 14 / 23 | 1 / 1 | 7 / 15 | 18 / 42 notes |
-| BERT, final variant (= bert_T1) | 33 / 56 | 13 / 17 | 11 / 18 | 14 / 23 | 1 / 1 | 6 / 15 | 17 / 42 notes |
+| BERT, final variant (= BERT, label smoothing) | 33 / 56 | 13 / 17 | 11 / 18 | 14 / 23 | 1 / 1 | 6 / 15 | 17 / 42 notes |
 | Qwen2.5-1.5B zero-shot yes/no (matched twin) | 46 / 56 | 15 / 17 | 10 / 18 | 15 / 23 | 1 / 1 | 7 / 15 | 20 / 42 notes |
 | LoRA + Llama-labelled unlabelled real consults (D), seed ensemble | 23 / 56 | 11 / 17 | 9 / 18 | 16 / 23 | 1 / 1 | 5 / 15 | 10 / 42 notes |
 
@@ -1030,7 +1030,7 @@ Every model runs locally (no API cost); the benchmark times each final system on
 | untrained Qwen | the same Qwen2.5-1.5B yes/no score without training (matched zero-shot twin) | mps (MLX), float32 scoring, batch 16 | 1.193 | 53.5 | 7.40 | 2.88 | 2.8 |
 | Llama-70B | Llama-3.3-70B prompted zero-shot | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 9.237 | 6.9 | 38.90 | 36.96 | 6.1 |
 | gpt-oss-120b | gpt-oss-120b prompted zero-shot (reasoning effort low) | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 2.796 | 22.9 | 59.95 | 59.03 | 9.9 |
-| Llama-70B 2-shot | Llama-3.3-70B with two real_dev notes as worked examples | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 12.437 | 5.1 | 42.63 | 36.96 | 6.8 |
+| Llama-70B, 2 real examples | Llama-3.3-70B with two real_dev notes as worked examples | mps (MLX), as stored (4-bit / MXFP4 quantised weights) | 12.437 | 5.1 | 42.63 | 36.96 | 6.8 |
 <!-- results:latency:end -->
 
 ![F2 on real_test against seconds per note (log scale); marker area ~ peak memory](visuals/result_figures/fig_latency_vs_f2.png)
