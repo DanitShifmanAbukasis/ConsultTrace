@@ -89,7 +89,9 @@ five-judge **AI panel** (LLM judges with clinical roles), checked first on synth
 gpt-oss-120b had the highest F2 (0.645). P1 and P2: no significant difference detected (98.33%; not equivalence). P3: at
 the operating points set on real_dev, the LoRA arm trained on a look-alike-rich set (72% of its negatives planted
 look-alikes) had lower F2 than the matched arm without them — it flagged less and missed more — while its threshold-free
-ranking was not worse; the registered LoRA (42% look-alikes) scored like the look-alike-free arm. Exploratory, not
+ranking was not significantly different; ranked to the same number of flags on real_dev the two arms find similar numbers
+of action items, so the gap lies mainly in where the threshold falls, and one of its three training runs diverged. The
+registered LoRA (42% look-alikes) is close to the look-alike-free arm (F2 0.576 vs 0.580). Exploratory, not
 registered decisions: training raised the small model's precision (+0.099) and PR-AUC (0.528 vs 0.363) with no detectable
 change in recall, and the fine-tuned BERT runs 18.7× faster than Llama-70B with an F2 not significantly different, though
 with about five times its false alarms (3.38 vs 0.68 per note).
@@ -101,18 +103,21 @@ In-hospital orders that read like discharge orders are the largest source of fal
 1. *The AI panel changing its mind* — on a real_dev statement two of the five judges convinced the other three over three
    rounds of argument, overturning the first-round majority ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel),
    [`panel_deliberation_showcase.json`](results/final/showcase/panel_deliberation_showcase.json)). It shows the process,
-   not its accuracy: on synthetic notes with known labels, deliberation did not improve agreement.
-2. *The look-alike surprise* — at its real_dev threshold, the model trained on a look-alike-rich set found 21 of the 56 new
-   drugs where the matched look-alike-free arm (and the registered LoRA) found 39, while cutting every kind of false alarm
-   ([§6.9](#69-interpretation-and-error-analysis), P3; exploratory counts).
+   not its accuracy: on the 15 synthetic statements with known labels that went to deliberation, the final label was right
+   for 6 and the round-0 majority for 7, and every label the deliberation changed moved to the round-0 minority's view.
+2. *A threshold, not a blind spot* — at its real_dev threshold the model trained on a look-alike-rich set found 21 of the 56
+   new drugs where the matched look-alike-free arm found 39. Ranked to the same number of flags on real_dev, the two arms
+   find similar numbers of action items (24 vs 21 of 39 at 51 flags; 28 vs 31 at 105): the gap is mostly where its threshold
+   falls, a calibration effect ([§6.9](#69-interpretation-and-error-analysis), P3; [`posthoc_dev_checks.md`](results/final/posthoc_dev_checks.md); exploratory).
 3. *The bottleneck* — in-hospital ward orders are the main false alarm of every system, the best prompted LLM included
    ([Figure 6.4a](#64-per-class-analysis-false-alarms-and-misses)).
 4. *An improvement we rejected* — data v2 failed its own pre-registered realism test twice, so it never trained a model
    ([§4.5](#45-synthetic-data-v2-tested-and-rejected), [§6.10](#610-improvement-cycles)).
 5. *Speed vs quality* — BERT runs 18.7× faster than Llama-70B with 1/17 of its memory, at an F2 not significantly
    different but with about five times the false alarms (3.38 vs 0.68 per note; [Figure 6.5](#65-latency-and-cost)).
-6. *The audit trail* — amendments, label freezes and the systems freeze hashed and third-party timestamped in the order
-   they happened, with every exception disclosed ([`logs/preregistration.log`](logs/preregistration.log),
+6. *The audit trail* — amendments, label freezes and the systems freeze hashed and third-party timestamped (Bitcoin
+   attestations in five time bins; the order within a bin rests on the log and the git history), with every exception
+   disclosed ([`logs/preregistration.log`](logs/preregistration.log),
    [§5.3](#53-registration-test-lock-and-test-set-reuse)).
 
 ### Quick links
@@ -468,8 +473,9 @@ construction of the synthetic notes. Figure: `python -m consulttrace.report.fina
 
 **Does deliberation make the labels more accurate?** Not measurably. On the 30 synthetic notes, deliberation changed 3
 final labels relative to the round-0 majority (none between CRITICAL and not) and did not improve agreement with the
-labels known by construction: on the 15 deliberated statements six-way agreement is 40.0% for the final labels against
-46.7% for the round-0 majority, binary agreement 100% for both
+labels known by construction: on the 15 deliberated statements the final label agrees six-way with the known label for 6
+(40.0%) against 7 (46.7%) for the round-0 majority, binary 15 of 15 for both. Every label the deliberation changed moved
+to the view of the round-0 minority (synthetic notes 3 of 3, real_dev 6 of 6, real_test 19 of 19)
 ([`data/synthetic/panel_validation/final/stats.md`](data/synthetic/panel_validation/final/stats.md)). Deliberation
 settles disputes and leaves an auditable trail of arguments; the deliberation example above illustrates that process, not
 its accuracy, and the round-0 majority labels are a registered sensitivity analysis
@@ -813,8 +819,10 @@ exist. *Test notes, silver labels:* at the midterm, a rule that flags every stat
 predicting the majority class scores 0 ([`results/metrics/summary.csv`](results/metrics/summary.csv), split
 `real_test`); the registered sensitivity analysis scored the final systems on the same silver labels: Llama-70B 0.611,
 LoRA-Qwen 0.589, the untrained twin 0.508 and BERT 0.495 ([`final_analysis.json`](results/final/final_analysis.json),
-`sensitivity.label_sets.silver`). LoRA-Qwen and Llama-70B clear the plan-section rule by 0.07–0.10 (no interval
-computed); BERT and the twin do not. *Real_dev notes, AI-panel labels (thresholds in-sample):* the rule 0.458 and TF-IDF
+`sensitivity.label_sets.silver.thresholds_fixed`). LoRA-Qwen and Llama-70B exceed the rule's point estimate by 0.07–0.10,
+below the ≈ 0.1 difference these 60 notes can detect; BERT, the P2 system, and the untrained twin are at the rule's level
+(at the midterm, single seed: BERT − rule ΔF2 −0.055 [−0.147, +0.040], 95%,
+[`comparisons_real_test.json`](results/metrics/comparisons_real_test.json)). *Real_dev notes, AI-panel labels (thresholds in-sample):* the rule 0.458 and TF-IDF
 + logistic regression 0.596 (its threshold set on these notes with the silver labels), against LoRA-Qwen 0.628, BERT 0.640
 and the twin 0.442 ([`notebooks/02_baseline.ipynb`](notebooks/02_baseline.ipynb) shows the floors with synthetic-dev
 thresholds). At about 4% prevalence F2 separates systems poorly; false alarms per note carry much of the practical
@@ -841,7 +849,7 @@ Reported next to the primaries (95%, never the decision):
 
 P3 model choice (registered rule: the trained model whose with-look-alikes arm ensemble has the higher real_dev PR-AUC (reference labels; out-of-fold when cross-fitted); tie: lora; labels `panel_dev`): lora: with-arm PR-AUC 0.429; bert: with-arm PR-AUC 0.420 → **lora**.
 
-**Sensitivity analyses of the primaries** (registered; they never change a decision). Cells: Δ = A − B of the metric, 98.33% interval → decision at that level; 95% intervals in [`results/final/tables/sensitivity.csv`](results/final/tables/sensitivity.csv).
+**Sensitivity analyses of the primaries** (registered; by the registration they cannot overturn a primary decision — what changes under each is shown). Cells: Δ = A − B of the metric, 98.33% interval → decision at that level; 95% intervals in [`results/final/tables/sensitivity.csv`](results/final/tables/sensitivity.csv).
 
 | Analysis | Metric | n statements (CRITICAL) | P1 | P2 | P3 |
 |---|---|---|---|---|---|
@@ -924,9 +932,10 @@ Not available in this analysis — the same system on both sides (the v1 version
 
 ### 6.4 Per-class analysis: false alarms and misses
 
-In short (exploratory): in-hospital plans are the largest source of false alarms of every system, training on the
-synthetic notes removes most of the other false-alarm types but few in-hospital-plan ones, and restrictions are the
-hardest action item (Figures 6.4a–c below; the tables give every count).
+In short (exploratory): in-hospital plans are the largest source of false alarms of every system and restrictions the
+hardest action item (Figures 6.4a–c below; the tables give every count). The counts compare systems at their own
+operating points, which flag different numbers of statements; at the same number of flags (real_dev, [`posthoc_dev_checks.md`](results/final/posthoc_dev_checks.md)) training
+ranks in-hospital orders higher, not lower, than the untrained model does.
 
 <details><summary><b>False alarms by reference type and recall by action-item subtype — tables</b> (click to expand)</summary>
 
@@ -975,9 +984,9 @@ Per-type rates with 95% intervals: [`results/final/tables/fp_by_type.csv`](resul
 ![False alarms on real_test by the reference type of the wrongly flagged statement, per system](visuals/result_figures/fig_fp_by_type.png)
 
 *Figure 6.4a — false alarms on the 60 real_test notes split by the reference type of the statement wrongly flagged
-CRITICAL. In-hospital plans (blue; 172 of 3,336 statements) are the largest share for every system; training on synthetic
-notes removes most history, done-in-hospital and other false alarms (compare the untrained Qwen with LoRA-Qwen) but few
-in-hospital-plan ones.*
+CRITICAL. In-hospital plans (blue; 172 of 3,336 statements) are the largest share for every system. Bars compare systems
+at their own operating points (the untrained Qwen flags 406 statements, LoRA-Qwen 278), so the drop in the other types
+from the untrained Qwen to LoRA-Qwen is partly the number of flags (§6.9).*
 
 ![Confusion of the best system (gpt-oss-120b): reference type × flagged CRITICAL / not](visuals/result_figures/fig_confusion_best.png)
 
@@ -1103,7 +1112,7 @@ exploratory support.
   3.10 per note, and the threshold-free ranking improves (PR-AUC 0.528 vs 0.363, +0.165 [+0.059, +0.266] at 95%). ΔF2 is
   positive in all eight F2-based sensitivity analyses (which share notes and most labels, so they are not independent)
   and significant in two (silver labels with re-chosen thresholds; without the A1-decided statements). Per seed, the P1
-  difference is +0.131, +0.056 and +0.034 (seeds 13, 14, 15 vs the twin). At the synthetic-dev thresholds the difference
+  difference is +0.132, +0.057 and +0.035 (seeds 13, 14, 15 vs the twin). At the synthetic-dev thresholds the difference
   disappears (ΔF2 −0.025, n.s.).
 * *P2 — no significant difference detected between the fine-tuned BERT and the prompted Llama-3.3-70B* (F2 0.520 vs
   0.569; ΔF2 −0.048, interval −0.168 to +0.065; not equivalence). Exploratory: BERT's recall point estimate is higher
@@ -1116,13 +1125,15 @@ exploratory support.
   BERT 0.4204). F2 0.474 vs 0.580, ΔF2 −0.105 (interval −0.205 to −0.017). What it means, and what it does not:
   * *Composition.* The arms are size- and prior-matched (≈ 10,880 examples, 34.4% positives), so 72% of the with-arm's
     negatives are planted look-alikes (5,133 of 7,135) against none in the without-arm; the registered v1 LoRA has 42%
-    (5,133 of 12,268) and scores like the without-arm (F2 0.576 vs 0.580; new-drug recall 39 of 56 in both)
+    (5,133 of 12,268) and is close to the without-arm (F2 0.576 vs 0.580; new-drug recall 39 of 56 in both)
     ([`reviews/agent_reports/code-train.md`](reviews/agent_reports/code-train.md) §5). The result is about a
     look-alike-*rich* training set, not about look-alikes as such.
   * *Operating point, not ranking.* The with-arm flagged less (recall −0.254, precision +0.173, false alarms 1.03 vs 3.28
-    per note) but ranked no worse (PR-AUC 0.455 vs 0.415, n.s.), and at the synthetic-dev thresholds the sign reverses
-    (+0.062, n.s.). On real_dev the arms were tied in-sample (0.580 vs 0.594); the with-arm's real_dev threshold (0.315)
-    equals its synthetic-dev one (0.3125), and its recall fell from 0.615 on real_dev to 0.469 on real_test.
+    per note) with no significant difference in ranking (PR-AUC 0.455 vs 0.415, n.s.), and at the synthetic-dev thresholds
+    the sign reverses (+0.062, n.s.). Ranked to the same number of flags on real_dev, the arms find similar numbers of
+    action items (24 vs 21 of 39 at 51 flags, 28 vs 31 at 105; [`posthoc_dev_checks.md`](results/final/posthoc_dev_checks.md)). On real_dev the arms were close in-sample (F2 0.580
+    vs 0.594); the with-arm's real_dev threshold (0.315) is almost the same as its synthetic-dev one (0.3125), and its
+    recall fell from 0.615 on real_dev to 0.469 on real_test.
   * *Robustness.* The decision holds in 3 of the 8 F2-based sensitivity analyses (round-0 majority labels, both threshold
     variants; unanimous statements), with a negative sign in all 8; with silver labels it is not significant. The BERT
     arms agree on F2 (0.483 vs 0.513) but not on PR-AUC (0.419 vs 0.347) or at the synthetic-dev thresholds (0.472 vs
@@ -1131,11 +1142,17 @@ exploratory support.
     60 test notes (silver labels) had shown the same direction (ΔF2 −0.087 [−0.141, −0.036],
     [`results/metrics/comparisons_real_test.json`](results/metrics/comparisons_real_test.json)); the final P3 replicates
     that direction with matched arms on reused data.
-  * *Hypothesis (not tested):* at its real_dev threshold the look-alike-rich arm missed mostly new drugs (found 21 vs 39
-    of 56) and restrictions (4 vs 7 of 15) ([`tables/recall_by_subtype.csv`](results/final/tables/recall_by_subtype.csv)).
-    With most of its negatives entity-matched look-alikes — the same drug as history, as treatment given and as an
-    action — the model may have learned to distrust a drug mention without an explicit start or after-discharge cue,
-    while real notes often state new drugs in medication lists or narrative without one (rule A1).
+  * *A threshold, not a blind spot.* At its real_dev threshold the look-alike-rich arm found 21 of the 56 new drugs and 4
+    of the 15 restrictions where the other arm found 39 and 7
+    ([`tables/recall_by_subtype.csv`](results/final/tables/recall_by_subtype.csv)), but it flagged far fewer statements
+    (123 vs 291 on the test notes). Ranked to the same number of flags on real_dev it finds 7 vs 8 and 10 vs 14 of the 19
+    real_dev new drugs — a smaller, inconsistent gap — so most of the difference is where its threshold falls, not a
+    learned distrust of drug mentions (an earlier hypothesis of ours, withdrawn).
+  * *Training instability.* One with-arm LoRA run (seed 15) diverged late in training (training loss up to 0.84 at
+    iteration 650; synthetic-dev PR-AUC 0.368 against 0.978 and 0.909 for seeds 13 and 14; real_dev PR-AUC 0.175 against
+    0.461 and 0.331), and the without-arm run of seed 13 also scored low on synthetic dev (PR-AUC 0.504 against 0.852 and
+    0.850) ([`posthoc_dev_checks.md`](results/final/posthoc_dev_checks.md) §2). Both were visible before the freeze; no run-health rule was registered, so the registered seed
+    ensembles include them.
 
 **Why the best system wins, and where every system still fails** (exploratory).
 
@@ -1147,12 +1164,14 @@ exploratory support.
   items — its misses outnumber its false alarms (40).
 * *In-hospital plans are the largest source of false alarms of every system* (Figure 6.4a): LoRA-Qwen 94 of its 186 false
   alarms, BERT 93 of 203, the untrained Qwen 100 of 312, Llama-70B 32 of 41, gpt-oss-120b 29 of 40 (172 in-hospital plans
-  among the 3,336 statements). Training on synthetic notes cut the other look-alike false alarms (LoRA vs its untrained
-  twin: history 85 → 42, done in hospital 48 → 13, other 76 → 36) but not the in-hospital-plan ones (100 → 94). This is
-  consistent with, but does not single out, the synthetic timing-cue shortcut of §4.1: the untrained twin and the prompted
-  LLMs show the same pattern, and CRITICAL vs in-hospital plan is also the largest disagreement between the panel and the
-  silver labels (8 of their 19 binary disagreements) — the ambiguity of ward orders and the uncertainty of the reference
-  labels explain it equally well.
+  among the 3,336 statements). These counts compare systems at their own operating points, which flag different numbers
+  of statements (the untrained Qwen 406 on the test notes, LoRA-Qwen 278). Ranked to the same number of flags on
+  real_dev, training pushes done-in-hospital and other statements down but in-hospital orders up (in-hospital-plan false
+  alarms 40 for LoRA-Qwen vs 32 for the untrained Qwen at 91 flags, 57 vs 41 at 138; [`posthoc_dev_checks.md`](results/final/posthoc_dev_checks.md)) — consistent with synthetic
+  notes in which an order is an action item unless a timing cue says otherwise (§4.1), but not proof of it: the prompted
+  LLMs also flag in-hospital plans most, and CRITICAL vs in-hospital plan is also the largest disagreement between the
+  panel and the silver labels (8 of their 19 binary disagreements) — the ambiguity of ward orders and the uncertainty of
+  the reference labels explain it equally well.
 * *Restrictions are the hardest action item* (15 statements: recall LoRA 9, BERT 7, gpt-oss 5, Llama-70B 4); "avoid X",
   "no driving" and "not a candidate for Y" read like history or advice rather than orders.
 * *Calibration:* at the synthetic-dev threshold LoRA's recall falls from 0.708 to 0.454 (F2 0.576 → 0.463); across the
@@ -1162,9 +1181,11 @@ exploratory support.
   0.48 for LoRA-Qwen, 0.017 for BERT), while every other statement stays near 0 in both; a cut-off set on synthetic notes
   passes only 54% (LoRA-Qwen) and 56% (BERT) of the 39 real_dev action items, the real-dev cut-off 79%.
 * *Uncertainty the intervals leave out:* the bootstrap resamples test notes only; training seeds and the real_dev
-  thresholds (20 notes, 39 action items) are held fixed. Single-seed F2 spans about 0.1 (LoRA 0.542–0.639, BERT
-  0.488–0.569; Figure 6.1b), and in-sample real_dev F2 exceeds real_test F2 for every system except the untrained twin
-  (median +0.10).
+  thresholds (20 notes, 39 action items) are held fixed; P3, decided at those thresholds, is the decision most exposed to
+  their uncertainty. Single-seed F2 of the v1 systems spans about 0.1 (LoRA 0.542–0.639, BERT 0.488–0.569; Figure 6.1b);
+  the P3 arm runs vary more (one diverged). In-sample real_dev F2 exceeds real_test F2 for 25 of the 26 distinct systems
+  (all but the untrained twin; median +0.11), the prompted LLMs included (Llama-70B 0.721 → 0.569 with no threshold), so
+  the gap is not only threshold optimism.
 
 **Did the dev findings hold on real_test?** (the bullets below were written from the 20 real_dev notes before the test
 AI-panel labels existed; the verdict in bold is from the registered analysis)
@@ -1205,7 +1226,7 @@ AI-panel labels existed; the verdict in bold is from the registered analysis)
 | S: adding the 20 real dev notes to training helps (exploratory) | not supported | BERT +0.025 [−0.019, +0.079]; LoRA −0.002 [−0.066, +0.059] ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
 | D: training on Llama's labels of 113 unlabelled real notes helps (exploratory) | not supported; LoRA-D borderline worse (interval touches 0) | BERT +0.032 [−0.012, +0.076]; LoRA −0.079 [−0.165, −0.000] ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
 | Two real worked examples help the prompted Llama (exploratory) | not supported | −0.034 [−0.122, +0.055]; false alarms 0.68 → 3.03 per note ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
-| The AI panel gives usable reference labels | plausible, not independently validated (no human gold; no acceptance threshold registered; one base model) | recall 0.990, precision 0.915 (six-way κ 0.849) on synthetic notes with known labels; test κ 0.960 and consensus on every dispute measure self-consistency, not accuracy; every registered decision changes under the silver labels ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel), [§6.2](#62-the-registered-primary-comparisons)) |
+| The AI panel gives usable reference labels | plausible, not independently validated (no human gold; no acceptance threshold registered; one base model) | recall 0.990, precision 0.915 (six-way κ 0.849) on synthetic notes with known labels; test κ 0.960 and consensus on every dispute measure self-consistency, not accuracy; under the silver labels every registered decision changes with re-chosen thresholds, two of three with the thresholds kept ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel), [§6.2](#62-the-registered-primary-comparisons)) |
 
 **Conclusion and specific future work.**
 
@@ -1223,14 +1244,16 @@ Llama is significantly better under the silver labels. With 60 notes, F2 differe
 ruled out, done in hospital, in-hospital plan) and labelling rules; (2) an 80-note real benchmark with public, text-free
 AI-panel labels and every judge's vote; (3) a pre-registered negative result: synthetic training with planted look-alikes
 did not produce a model significantly better than prompted LLMs on real notes; (4) a diagnosis: in-hospital orders are the
-largest source of false alarms of every system, prompted or trained — the bottleneck any next attempt has to address. These conclusions rest on AI-made labels (every registered decision changes under the silver labels),
+largest source of false alarms of every system, prompted or trained — the bottleneck any next attempt has to address. These conclusions rest on AI-made labels (with the silver labels and thresholds re-chosen on them every registered
+decision changes; with the thresholds kept, two of three),
 60 notes and the second use of those notes ([§10](#10-limitations)).
 
 *What we would do differently.* (1) Make the synthetic plan sections and medication lists look like real dictation —
 first-person ward orders without timing words, new drugs inside lists — the two places where our notes and real notes
-diverge (C5; the new-drug recall lost with look-alikes). (2) Treat the share of look-alikes as a precision–recall knob
+diverge (C5). (2) Treat the share of look-alikes as a precision–recall knob
 (e.g. 0%, 25%, 50% of the negatives) chosen on real dev notes, instead of all-or-none. (3) Reserve a fresh, never-seen
-test set from the start instead of reusing the midterm's.
+test set from the start instead of reusing the midterm's. (4) Register a run-health check (e.g. a minimum synthetic-dev
+PR-AUC) before a seed enters an ensemble.
 
 *Next steps.* (1) Human-label a stratified sample of real_test statements (e.g. 300: every CRITICAL and in-hospital-plan
 candidate plus a random sample) to calibrate the AI panel against clinicians. (2) Add an in-hospital-plan filter (a second
@@ -1703,8 +1726,9 @@ analyses and documentation were produced with AI agents under the team's directi
   ([§6.8](#68-midterm-results-silver-labels)).
 * **Limited target-domain calibration, and uncertainty outside the intervals.** The main operating points use thresholds
   fitted on 20 real_dev notes (39 action items), which are in-sample on real_dev and may not transfer (real_dev F2 exceeds
-  real_test F2 for every system except the untrained twin, median +0.10); the synthetic-dev thresholds are reported next
-  to them. The bootstrap intervals hold the seeds and these thresholds fixed; single-seed F2 varies by about 0.1.
+  real_test F2 for 25 of the 26 distinct systems, median +0.11, the prompted LLMs included); the synthetic-dev thresholds
+  are reported next to them. The bootstrap intervals hold the seeds and these thresholds fixed; single-seed F2 of the v1
+  systems varies by about 0.1, the P3 arm runs more (one with-arm run diverged; no run-health rule was registered).
 * **Synthetic-to-real gap.** The synthetic notes are easy to tell from real ones (§4.1); their quality checks are LLM-based
   and partly made by the model family that wrote the knowledge base; a few percent of notes carry generation noise.
 * **MTSamples is not a hospital sample.** Curated, transcribed sample notes; some specialties are nearly absent; the

@@ -156,7 +156,7 @@ def check_real_dev(note_id: str, splits: dict[str, str]) -> None:
 
 
 def named_test_notes(strings, splits: dict[str, str]) -> list[str]:
-    """The real_test note ids named anywhere in `strings` (mts-118 matches mts-118 and mts-118#5, not mts-1180)."""
+    """The real_test note ids named anywhere in `strings` (an id mts-N matches "mts-N" and "mts-N#5", not "mts-N0")."""
     text = "\n".join(strings)
     return sorted(i for i, sp in splits.items() if sp == "real_test" and re.search(rf"(?<![\w-]){re.escape(i)}(?!\w)", text))
 

@@ -913,7 +913,7 @@ def block_primaries(S: Sources) -> str:
             cells[p.get("id")] = (f"{s3(v)} {ci(c, True)} → {DECISION.get(p.get('decision'), '—').format(a='A', b='B')}")
         rows.append((title, metric or "—", n or "—", cells))
     if rows:
-        L += ["", f"**{tag}Sensitivity analyses of the primaries** (registered; they never change a decision). Cells: Δ = A − B "
+        L += ["", f"**{tag}Sensitivity analyses of the primaries** (registered; by the registration they cannot overturn a primary decision — what changes under each is shown). Cells: Δ = A − B "
               f"of the metric, {lvl} interval → decision at that level; 95% intervals in "
               f"{link(rel(Path(S.analysis_rel).parent / 'tables' / 'sensitivity.csv', S.root))}.", "",
               "| Analysis | Metric | n statements (CRITICAL) | P1 | P2 | P3 |", "|---|---|---|---|---|---|"]
