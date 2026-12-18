@@ -123,6 +123,7 @@ In-hospital orders that read like discharge orders are the largest source of fal
 | check a result number | [`results/final/`](results/final/) (the registered final analysis: [`final_analysis.json`](results/final/final_analysis.json), [`summary.md`](results/final/summary.md), [`tables/*.csv`](results/final/tables/); its pre-freeze dev dry run: [`results/final/dev_dry_run/`](results/final/dev_dry_run/)) |
 | read the registered analysis plan | [`configs/primary_comparisons.yaml`](configs/primary_comparisons.yaml) (amendments 1–6), [`logs/preregistration.log`](logs/preregistration.log), [`docs/research_protocol_v2_1.md`](docs/research_protocol_v2_1.md) |
 | see how the reference labels were made | [`docs/panel_protocol.md`](docs/panel_protocol.md), [`prompts/panel/`](prompts/panel/), [`docs/annotation_guidelines.md`](docs/annotation_guidelines.md) (v1.2.1) |
+| run a trained model on a note | [`examples/README.md`](examples/README.md) (`python -m consulttrace.predict NOTE.txt`; needs the checkpoints, [§7](#7-reproducibility)) |
 | run the notebooks | [`notebooks/README.md`](notebooks/README.md): `01_data_exploration`, `02_baseline`, `03_experiments` (the registered final analysis) |
 | know why a decision was taken, and what failed | [`docs/decisions_log.md`](docs/decisions_log.md) (D1–D46), [`docs/run_log.md`](docs/run_log.md) |
 | see the previous work (14 papers compared) | [`docs/literature_review.md`](docs/literature_review.md), [`docs/literature_table.csv`](docs/literature_table.csv) |
@@ -1458,8 +1459,39 @@ bash scripts/generate_v2.sh pilot 96 && bash scripts/audit_and_finalize_v2.sh pi
 
 **Training and evaluation:** the commands of [§5.1](#51-training) and [§5.2](#52-evaluation-and-metrics).
 
-**Inference example** (level 1: no model is loaded; the stored scores of the seed-13 BERT for the plan of the synthetic dev
-note of [§6.11](#611-concrete-examples)):
+**Inference example: the frozen final systems on a note** (level 2; needs the git-ignored checkpoints):
+
+```bash
+PYTHONPATH=src .venv/bin/python -m consulttrace.predict examples/demo_consult_note.txt   # bert, bert_T1 and lora (--system …)
+```
+
+[`consulttrace.predict`](src/consulttrace/predict.py) splits the note into statements with the project's segmenter, scores
+each with every seed's checkpoint through the training code, averages the seeds as the final analysis does and flags the
+statements whose mean reaches the system's frozen real-dev threshold (read from
+[`final_analysis.json`](results/final/final_analysis.json)). On a short note written by hand around the proposal's example
+statements ([`examples/`](examples/); not part of any evaluation), each of the three systems returns the same four action
+items:
+
+```text
+Action items: the statements flagged CRITICAL (seed-ensemble score >= threshold), in note order
+  lora: 4 of 20
+     15  Start Eliquis 5 mg twice daily.
+     17  Repeat echocardiogram in 3 months.
+     18  Check a basic metabolic panel 1 week after discharge.
+     19  Follow up in cardiology clinic in 2 weeks.
+```
+
+No look-alike is flagged — not the history ("Known hypertension, treated with amlodipine."), the ruled-out diagnosis, the
+furosemide given on admission, nor the in-hospital order "Continue telemetry while inpatient." (for the label-smoothed BERT-T1
+only 0.011 below its threshold). This plainly worded note is easier than the real ones, where in-hospital
+plans remain the main false alarm ([§6.4](#64-per-class-analysis-false-alarms-and-misses)). Full output, every score and
+the intended labels: [`examples/README.md`](examples/README.md). The command reproduces the stored scores of the final
+systems on two real_dev notes (identical flags; largest score difference 1.4e-5, CPU vs MPS). It takes about 20 s on an
+Apple M5 Max; the LoRA system needs MLX (Apple silicon). Without the checkpoints, the level-1 example below reads the stored
+scores instead.
+
+<details><summary><b>Level 1, without the checkpoints</b>: the stored scores of the seed-13 BERT for the plan of the synthetic dev note of §6.11 (click to expand)</summary>
+
 
 ```python
 import json
@@ -1497,7 +1529,9 @@ threshold (synthetic dev, max F2): 0.000551
 0.000189  -         [HISTORY]  Aspirin 81 mg daily, added by another provider years ago.
 ```
 
-To re-run the model instead (level 2), rebuild the checkpoint with the training command of [§5.1](#51-training) and score
+</details>
+
+To re-score every split (level 2), rebuild the checkpoint with the training command of [§5.1](#51-training) and score
 every split again with `python -m consulttrace.models.bert_classifier --name bioclinicalbert --predict-only`; for the
 LoRA model, `python -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora
 --seed 13` scores with an existing adapter in float32. A one-minute end-to-end check of training and inference on ~300
@@ -1558,6 +1592,7 @@ ConsultTrace/
 ├── results/                 predictions/, metrics/ (midterm), final/ (final analysis, dev dry run, showcase), experiment_logs/,
 │                            error_analysis/, stage2/, qa/
 ├── notebooks/               01_data_exploration, 02_baseline, 03_experiments (the registered final analysis); README.md
+├── examples/                a hand-written demo note and the expected output of `consulttrace.predict` (inference example)
 ├── reports/                 eda/ (EDA report, public version, figures), results/ (midterm result figures)
 ├── visuals/                 README figures: visual abstract, pipeline, examples; result_figures/ (final figures); README.md (index)
 ├── docs/                    guidelines, panel protocol, research protocols v2 / v2.1, decisions log, run log, literature
@@ -1577,6 +1612,7 @@ Git-ignored and rebuilt on demand: `build/` (renders, smoke runs), `results/chec
 | Package | What it does | Entry points |
 |---|---|---|
 | `segment.py`, `kb.py` | statement segmentation shared by synthetic and real notes; knowledge-base loader and validator | `consulttrace.kb validate` |
+| `predict.py` | inference: runs the frozen final systems (BERT, BERT-T1, LoRA seed ensembles at their frozen thresholds) on any note | `consulttrace.predict NOTE.txt` ([`examples/`](examples/)) |
 | `gen/` | synthetic data: plan and splits, scenario sampler (labels first), versioned prompts (`note_v3`–`note_v5`), batched MLX generation, validation, cross-family audit, KB corrections, finalize, Stage-2 letters, data-v2 acceptance check (`v2_acceptance`) and public text-free copies (`public_v2`) | `scripts/generate_v1.sh`, `scripts/generate_v2.sh`, `scripts/audit_and_finalize_v{1,2}.sh` |
 | `real/` | real notes: MTSamples de-duplication and segmentation, selection, silver labels, re-segmentation, the systems-freeze manifest, text-free copies, public versions of the reports | `consulttrace.real.mtsamples build`, `consulttrace.real.systems_freeze` |
 | `panel/` | the AI judge panel: synthetic sample, prompts, packets, validation of answers, aggregation per round, statistics, transcripts | `docs/panel_protocol.md` §10 |
