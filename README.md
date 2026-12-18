@@ -95,7 +95,9 @@ registered LoRA (42% look-alikes) is close to the look-alike-free arm (F2 0.576 
 registered decisions: training raised the small model's precision (+0.099) and PR-AUC (0.528 vs 0.363) with no detectable
 change in recall, and the fine-tuned BERT runs 18.7× faster than Llama-70B with an F2 not significantly different, though
 with about five times its false alarms (3.38 vs 0.68 per note).
-In-hospital orders that read like discharge orders are the largest source of false alarms of every system. Numbers:
+In-hospital orders that read like discharge orders are the largest source of false alarms of every system. All of it is
+measured against AI-panel labels that a panel of another model family reproduces only moderately (real_dev binary κ 0.67,
+[§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)): the reference labels are the largest uncertainty. Numbers:
 [`results/final/summary.md`](results/final/summary.md); interpretation and error analysis:
 [§6.9](#69-interpretation-and-error-analysis).
 
@@ -492,6 +494,19 @@ quote MTSamples text and stay outside the repository.
 certainty; there is no human ground truth for the real notes; the silver labels came from the same model family, so
 panel–silver agreement is partly an upper bound; the synthetic validation measures agreement with labels produced by our own
 pipeline ([`docs/panel_protocol.md`](docs/panel_protocol.md) §12).
+
+**Does another model family agree? Only moderately** (the registered optional check, amendment 2; run on the 20 real_dev
+notes after the systems freeze — the protocol had planned it before the freeze if time allowed — so it changes no frozen
+system or decision; [`panel_open_weight_check.md`](results/final/panel_open_weight_check.md)). The same five judge prompts and packets, answered round 0 only by the open-weight
+Mistral-Small-3.2-24B (4-bit, local, greedy, one note per call), agree with the final panel labels at binary κ 0.674
+[0.401, 0.820] and six-way κ 0.536 [0.405, 0.643] (note-level 95% intervals), against within-panel round-0 binary κ 0.864
+for the Mistral judges and 0.981 for ours. The two panels call 39 and 37 statements CRITICAL, 26 of them the same; 18 of
+the 24 binary disagreements are on the action-item vs in-hospital-plan boundary; most of the six-way gap is a convention
+(250 statements are OTHER for our panel and HISTORY for Mistral's) that does not touch the binary target. The silver labels,
+also made with Claude, side with our panel (binary κ 0.959 vs 0.676). This does not show which panel is right — Mistral's
+is a smaller, quantised model without deliberation, on prompts tuned with Claude — but it shows that the panel's high
+agreement measures one model family's self-consistency more than reliability: scores against these labels, the CRITICAL
+ones above all, carry uncertainty that no reported interval includes.
 
 ### 4.5 Synthetic data v2 (tested and rejected)
 
@@ -1226,7 +1241,7 @@ AI-panel labels existed; the verdict in bold is from the registered analysis)
 | S: adding the 20 real dev notes to training helps (exploratory) | not supported | BERT +0.025 [−0.019, +0.079]; LoRA −0.002 [−0.066, +0.059] ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
 | D: training on Llama's labels of 113 unlabelled real notes helps (exploratory) | not supported; LoRA-D borderline worse (interval touches 0) | BERT +0.032 [−0.012, +0.076]; LoRA −0.079 [−0.165, −0.000] ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
 | Two real worked examples help the prompted Llama (exploratory) | not supported | −0.034 [−0.122, +0.055]; false alarms 0.68 → 3.03 per note ([§6.3](#63-secondary-comparisons-final-variants-and-label-agreement)) |
-| The AI panel gives usable reference labels | plausible, not independently validated (no human gold; no acceptance threshold registered; one base model) | recall 0.990, precision 0.915 (six-way κ 0.849) on synthetic notes with known labels; test κ 0.960 and consensus on every dispute measure self-consistency, not accuracy; under the silver labels every registered decision changes with re-chosen thresholds, two of three with the thresholds kept ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel), [§6.2](#62-the-registered-primary-comparisons)) |
+| The AI panel gives usable reference labels | plausible, not independently validated (no human gold; no acceptance threshold registered; one base model; another model family agrees only moderately) | recall 0.990, precision 0.915 (six-way κ 0.849) on synthetic notes with known labels; test κ 0.960 and consensus on every dispute measure self-consistency, not accuracy; under the silver labels every registered decision changes with re-chosen thresholds, two of three with the thresholds kept ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel), [§6.2](#62-the-registered-primary-comparisons)); an open-weight panel (Mistral-Small-3.2-24B) agrees at binary κ 0.674 on real_dev |
 
 **Conclusion and specific future work.**
 
@@ -1245,7 +1260,7 @@ ruled out, done in hospital, in-hospital plan) and labelling rules; (2) an 80-no
 AI-panel labels and every judge's vote; (3) a pre-registered negative result: synthetic training with planted look-alikes
 did not produce a model significantly better than prompted LLMs on real notes; (4) a diagnosis: in-hospital orders are the
 largest source of false alarms of every system, prompted or trained — the bottleneck any next attempt has to address. These conclusions rest on AI-made labels (with the silver labels and thresholds re-chosen on them every registered
-decision changes; with the thresholds kept, two of three),
+decision changes; with the thresholds kept, two of three; an open-weight panel agrees only moderately, binary κ 0.674),
 60 notes and the second use of those notes ([§10](#10-limitations)).
 
 *What we would do differently.* (1) Make the synthetic plan sections and medication lists look like real dictation —
@@ -1534,8 +1549,10 @@ No look-alike is flagged — not the history ("Known hypertension, treated with 
 furosemide given on admission, nor the in-hospital order "Continue telemetry while inpatient." (for the label-smoothed BERT-T1
 only 0.011 below its threshold). This plainly worded note is easier than the real ones, where in-hospital
 plans remain the main false alarm ([§6.4](#64-per-class-analysis-false-alarms-and-misses)). Full output, every score and
-the intended labels: [`examples/README.md`](examples/README.md). The command reproduces the stored scores of the final
-systems on two real_dev notes (identical flags; largest score difference 1.4e-5, CPU vs MPS). It takes about 20 s on an
+the intended labels: [`examples/README.md`](examples/README.md). Run on all 1,256 real_dev statements, the command reproduces the
+stored scores of the final systems bit for bit on the device each seed was scored on (LoRA everywhere); across CPU and MPS a
+BERT seed differs by up to 2e-5, which flipped 1 of the 1,256 near-threshold flags
+([`examples/predict_check_real_dev.json`](examples/predict_check_real_dev.json)). It takes about 20 s on an
 Apple M5 Max; the LoRA system needs MLX (Apple silicon). Without the checkpoints, the level-1 example below reads the stored
 scores instead.
 
@@ -1665,7 +1682,7 @@ Git-ignored and rebuilt on demand: `build/` (renders, smoke runs), `results/chec
 | `predict.py` | inference: runs the frozen final systems (BERT, BERT-T1, LoRA seed ensembles at their frozen thresholds) on any note | `consulttrace.predict NOTE.txt` ([`examples/`](examples/)) |
 | `gen/` | synthetic data: plan and splits, scenario sampler (labels first), versioned prompts (`note_v3`–`note_v5`), batched MLX generation, validation, cross-family audit, KB corrections, finalize, Stage-2 letters, data-v2 acceptance check (`v2_acceptance`) and public text-free copies (`public_v2`) | `scripts/generate_v1.sh`, `scripts/generate_v2.sh`, `scripts/audit_and_finalize_v{1,2}.sh` |
 | `real/` | real notes: MTSamples de-duplication and segmentation, selection, silver labels, re-segmentation, the systems-freeze manifest, text-free copies, public versions of the reports | `consulttrace.real.mtsamples build`, `consulttrace.real.systems_freeze` |
-| `panel/` | the AI judge panel: synthetic sample, prompts, packets, validation of answers, aggregation per round, statistics, transcripts | `docs/panel_protocol.md` §10 |
+| `panel/` | the AI judge panel: synthetic sample, prompts, packets, validation of answers, aggregation per round, statistics, transcripts, the open-weight cross-check (`open_weight_check`) | `docs/panel_protocol.md` §10 |
 | `data/` | statement datasets (`build`); training sets of the ablations, tuning, S and D (`ablation`) | `consulttrace.data.build`, `consulttrace.data.ablation counts` |
 | `distill/` | experiment D: the unlabelled pool and the teacher's pseudo-labels | `consulttrace.distill.pool`, `consulttrace.distill.labels` |
 | `baselines/` | majority and rules R1/R2, TF-IDF + logistic regression, prompted LLMs (zero-, few-, real-dev-shot) | `consulttrace.baselines.run_classic`, `consulttrace.baselines.llm_prompt` |
@@ -1710,10 +1727,11 @@ analyses and documentation were produced with AI agents under the team's directi
 * **Reference labels are AI-made, and the decisions depend on them.** Five judges of one base model: correlated errors, no
   human ground truth for the real notes; the synthetic check had no registered acceptance threshold and its construction
   labels come from a knowledge base drafted with the same model family; agreement (κ, consensus) measures
-  self-consistency, not accuracy; panel–silver agreement is partly an upper bound (same family). Every registered decision
-  changes under the silver labels (P1 A better, P2 B better, P3 not significant; [§6.2](#62-the-registered-primary-comparisons)),
-  so the reference standard matters as much as the effects. The registered optional open-weight panel check
-  (Mistral-Small-3.2-24B on real_dev, amendment 2) was not run. The judges were instructed to open only their prompt and
+  self-consistency, not accuracy; panel–silver agreement is partly an upper bound (same family). With the silver labels
+  and thresholds re-chosen on them every registered decision changes (P1 A better, P2 B better, P3 not significant; with
+  the real-dev thresholds kept, P2 and P3 change; [§6.2](#62-the-registered-primary-comparisons)), so the reference standard matters as much as the effects. The registered optional open-weight panel check
+  (Mistral-Small-3.2-24B, real_dev, after the freeze) agrees with these labels only moderately (binary κ 0.674; 26 of the
+  39 CRITICAL statements in common; [`panel_open_weight_check.md`](results/final/panel_open_weight_check.md)). The judges were instructed to open only their prompt and
   packet; this was not technically enforced or audited. The judges ran on a cloud LLM (Claude via GitHub Copilot) over
   the MTSamples text; every evaluated model ran locally
   ([§4.4](#44-reference-labels-of-the-real-notes-the-ai-judge-panel)).

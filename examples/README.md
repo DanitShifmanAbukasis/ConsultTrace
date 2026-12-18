@@ -35,8 +35,8 @@ seed, about 30 min of training per LoRA seed, on the machine below).
 ## Expected output
 
 stdout of the command above, run on 2026-12-18 on an Apple M5 Max (128 GB unified memory, macOS 27.2.1; PyTorch 2.15 on
-MPS for BERT, MLX 0.32.4 for LoRA); progress and timings go to stderr. BERT on CPU or MPS may differ in the last digits
-(on a machine without MPS the device line reads `cpu`).
+MPS for BERT, MLX 0.32.4 for LoRA); progress and timings go to stderr. BERT scores differ by up to about 2e-5 between CPU and MPS — enough to flip a statement that lies that close to a threshold (see the check below); on a machine without MPS the
+device line reads `cpu`.
 
 ```text
 ConsultTrace inference: the frozen final systems on examples/demo_consult_note.txt
@@ -136,21 +136,24 @@ the `bert_T1` one (0.327 vs 0.338), whose label-smoothed scores of all 16 non-cr
 
 ## Check: the command reproduces the frozen systems
 
-The command was run with `--statements` on every statement of two real_dev notes, mts-1790 and mts-3133 (195 statements:
-their rows of `data/processed/real_statements_silver.jsonl`, with `--no-text`; no real_test note), and each per-seed and
-ensemble score was compared with the stored scores of the final systems (the `real_dev.jsonl` files of the systems'
-`@realdev` prediction folders; ensemble = `final_analysis.mean_scores` of those). Largest absolute difference over the 195
-statements (0 = bit-identical for all):
+The command was run with `--statements` on every real_dev statement (1,256 statements of the 20 real_dev notes: their rows
+of `data/processed/real_statements_silver.jsonl`, with `--no-text`; no real_test row), and each per-seed and ensemble score
+was compared with the stored scores of the final systems (the `real_dev.jsonl` files of the systems' `@realdev` prediction
+folders; ensemble = `final_analysis.mean_scores` of those). Summary:
+[`predict_check_real_dev.json`](predict_check_real_dev.json). Largest absolute difference over the 1,256 statements
+(0 = bit-identical for all):
 
-| System | Seed 13 | Seed 14 | Seed 15 | Ensemble | Flags (score ≥ frozen threshold) |
+| System, device | Seed 13 | Seed 14 | Seed 15 | Ensemble | Flags (score ≥ frozen threshold) |
 |---|---|---|---|---|---|
-| `bert` | 1.4e-5 | 0 | 0 | 4.5e-6 | identical (19 flagged) |
-| `bert_T1` | 0 | 0 | 0 | 0 | identical (19 flagged) |
-| `lora` | 2.3e-6 | 7.2e-7 | 5.4e-8 | 7.8e-7 | identical (20 flagged) |
+| `lora`, MLX (float32) | 0 | 0 | 0 | 0 | 91 = registered 91 |
+| `bert`, CPU | 0 | 7.7e-6 | 1.9e-5 | 6.3e-6 | 86 = registered 86 |
+| `bert`, MPS | 1.4e-5 | 0 | 0 | 4.5e-6 | 85 (1 statement differs) |
+| `bert_T1`, MPS | 0 | 0 | 0 | 0 | 83 = registered 83 |
+| `bert_T1`, CPU | 6.4e-6 | 1.8e-6 | 4.5e-6 | 4.3e-6 | 82 (1 statement differs) |
 
-The one non-zero BERT difference is the device: the stored seed-13 scores were computed on CPU (`--predict-only --device
-cpu`, [`docs/run_log.md`](../docs/run_log.md)), and with `--device cpu` the command reproduces them bit for bit. LoRA
-differs by float32 rounding between batch compositions (the documented batch-invariance check,
-`results/experiment_logs/invariance_fp32.json`: up to 5e-6). The command's note mode (`predict.note_rows`), applied to the
-raw text of the same two notes (`data/real/real80.jsonl`), gives exactly the 195 statements, sections and neighbours that
-the systems were scored on.
+Every seed is reproduced bit for bit on the device its stored scores were computed on (`bert` seed 13 on CPU after a
+crash, every other BERT seed on MPS; [`docs/run_log.md`](../docs/run_log.md)); LoRA reproduces exactly. On the other
+device a BERT seed differs by up to about 2e-5 — about 15% of the `bert` threshold (1.29e-4) — which flipped one of the
+1,256 statements for each BERT system, a statement lying that close to its threshold. The command's note mode
+(`predict.note_rows`), applied to the raw text of two of these notes (mts-1790 and mts-3133, `data/real/real80.jsonl`),
+gives exactly the 195 statements, sections and neighbours that the systems were scored on.
