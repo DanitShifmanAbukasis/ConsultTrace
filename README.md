@@ -798,12 +798,19 @@ zero-shot). Trained systems use the threshold chosen on the real_dev notes; prom
 0.542–0.639, BERT 0.488–0.569), as large as most differences between systems; the registered systems are the seed
 ensembles (bars).*
 
-**Floors (context, not part of the registered analysis).** The registered final analysis has no trivial baseline. At the
-midterm, on these 60 notes against the silver labels (single seeds), a rule that flags every statement of the plan
-sections reached F2 0.516 (recall 0.817, 5.93 false alarms per note) — about the level of the trained BERT — while
-predicting the majority class scores 0 ([`results/metrics/summary.csv`](results/metrics/summary.csv), rows `rules_section`
-and `majority`, split `real_test`). At about 4% prevalence F2 separates systems poorly; false alarms per note carry much of
-the practical difference.
+**Floors on the same labels (context, not part of the registered analysis).** The registered final analysis has no
+trivial baseline, and no extra read of the test labels was spent on one: the floors below reuse numbers that already
+exist. *Test notes, silver labels:* at the midterm, a rule that flags every statement of the plan sections reached F2
+0.516 (recall 0.817, 5.93 false alarms per note) and TF-IDF + logistic regression 0.483 (threshold on real_dev), while
+predicting the majority class scores 0 ([`results/metrics/summary.csv`](results/metrics/summary.csv), split
+`real_test`); the registered sensitivity analysis scored the final systems on the same silver labels: Llama-70B 0.611,
+LoRA-Qwen 0.589, the untrained twin 0.508 and BERT 0.495 ([`final_analysis.json`](results/final/final_analysis.json),
+`sensitivity.label_sets.silver`). LoRA-Qwen and Llama-70B clear the plan-section rule by 0.07–0.10 (no interval
+computed); BERT and the twin do not. *Real_dev notes, AI-panel labels (thresholds in-sample):* the rule 0.458 and TF-IDF
++ logistic regression 0.596 (its threshold set on these notes with the silver labels), against LoRA-Qwen 0.628, BERT 0.640
+and the twin 0.442 ([`notebooks/02_baseline.ipynb`](notebooks/02_baseline.ipynb) shows the floors with synthetic-dev
+thresholds). At about 4% prevalence F2 separates systems poorly; false alarms per note carry much of the practical
+difference.
 
 ### 6.2 The registered primary comparisons
 
