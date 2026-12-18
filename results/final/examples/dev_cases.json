@@ -1,0 +1,225 @@
+{
+ "schema_version": 1,
+ "what": "Failure cases of the final systems on real_dev notes: AI-panel label, scores (mean P(CRITICAL) of the three seeds), rank among the real_dev statements, decision at the real-dev threshold, the authors' paraphrase and the likely cause (a hypothesis from reading the dev note, not a tested cause)",
+ "created": "2026-12-18T07:57:42+02:00",
+ "generated_by": "python -m consulttrace.report.final_examples",
+ "phase": "real_dev",
+ "credit": "Real notes: MTSamples.com (https://www.mtsamples.com), shared for educational purposes; the statements are paraphrased by the authors, no span of six or more words of the note",
+ "verbatim_check": "passed: no paraphrase or cause shares more than 5 consecutive words with its note",
+ "labels": {
+  "set": "panel_dev",
+  "path": "data/real/labels/real80_panel_dev.jsonl",
+  "sha256": "4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6"
+ },
+ "systems": {
+  "bert_best": {
+   "system": "bert_T1",
+   "members": [
+    "bert_T1ls_v1_s13@realdev",
+    "bert_T1ls_v1_s14@realdev",
+    "bert_T1ls_v1_s15@realdev"
+   ],
+   "threshold_real_dev": 0.338143
+  },
+  "lora_best": {
+   "system": "lora",
+   "members": [
+    "qwen2.5-1.5b_lora_fp32_s13@realdev",
+    "qwen2.5-1.5b_lora_fp32_s14@realdev",
+    "qwen2.5-1.5b_lora_fp32_s15@realdev"
+   ],
+   "threshold_real_dev": 0.05891
+  }
+ },
+ "dev_totals": {
+  "bert_best": {
+   "n_statements": 1256,
+   "n_critical": 39,
+   "tp": 29,
+   "fp": 54,
+   "fn": 10,
+   "fp_by_type": {
+    "INPATIENT_PLAN": 38,
+    "OTHER": 12,
+    "HISTORY": 3,
+    "RULED_OUT": 1
+   }
+  },
+  "lora_best": {
+   "n_statements": 1256,
+   "n_critical": 39,
+   "tp": 31,
+   "fp": 60,
+   "fn": 8,
+   "fp_by_type": {
+    "INPATIENT_PLAN": 40,
+    "DONE_INPATIENT": 3,
+    "OTHER": 12,
+    "HISTORY": 5
+   }
+  }
+ },
+ "section_evidence": {
+  "plan_sections": "section name contains PLAN, RECOMMEND, IMPRESSION or ASSESSMENT",
+  "train": {
+   "critical": {
+    "n": 3746,
+    "in_plan": 3623
+   },
+   "lookalikes": {
+    "types": [
+     "INPATIENT_PLAN",
+     "DONE_INPATIENT",
+     "HISTORY",
+     "RULED_OUT"
+    ],
+    "n": 9532,
+    "in_plan": 2634
+   }
+  },
+  "real_dev": {
+   "bert_best": {
+    "fp": 54,
+    "fp_in_plan": 44,
+    "fn": 10,
+    "fn_outside_plan": 6,
+    "critical": 39,
+    "critical_outside_plan": 6,
+    "critical_outside_plan_missed": 6
+   },
+   "lora_best": {
+    "fp": 60,
+    "fp_in_plan": 48,
+    "fn": 8,
+    "fn_outside_plan": 5,
+    "critical": 39,
+    "critical_outside_plan": 6,
+    "critical_outside_plan_missed": 5
+   }
+  }
+ },
+ "cases": [
+  {
+   "statement_id": "mts-3859#79",
+   "note_id": "mts-3859",
+   "section": "ASSESSMENT AND PLAN",
+   "phase": "real_dev",
+   "error": "false_alarm",
+   "main": true,
+   "panel_label": "INPATIENT_PLAN",
+   "panel_subtype": null,
+   "panel_source": "panel:unanimous_r0",
+   "decisions": {
+    "bert_best": {
+     "score": 0.99431,
+     "flagged": true,
+     "correct": false,
+     "rank": 5
+    },
+    "lora_best": {
+     "score": 0.636834,
+     "flagged": true,
+     "correct": false,
+     "rank": 26
+    }
+   },
+   "paraphrase": "Head of bed up; start a chlorhexidine mouth rinse against ventilator pneumonia.",
+   "cause": "An untimed drug start; only the ventilator context marks it in-hospital.",
+   "cause_full": "An untimed 'we will start' order with a drug name, like the planted post-discharge drug starts of the synthetic notes; only clinical knowledge (pneumonia prevention in a ventilated patient) places it in the stay."
+  },
+  {
+   "statement_id": "mts-3182#19",
+   "note_id": "mts-3182",
+   "section": "HISTORY OF PRESENT ILLNESS",
+   "phase": "real_dev",
+   "error": "miss",
+   "main": true,
+   "panel_label": "CRITICAL",
+   "panel_subtype": "FOLLOW_UP_TEST",
+   "panel_source": "panel:unanimous_r0",
+   "decisions": {
+    "bert_best": {
+     "score": 0.320852,
+     "flagged": false,
+     "correct": false,
+     "rank": 833
+    },
+    "lora_best": {
+     "score": 0.01724,
+     "flagged": false,
+     "correct": false,
+     "rank": 123
+    }
+   },
+   "paraphrase": "The tumour's microsatellite-instability result is still outstanding.",
+   "cause": "A pending result in the history, not an order in the plan.",
+   "cause_full": "A result still pending, stated as a fact in the history of present illness without an action verb; the synthetic notes plant follow-up tests as orders in the plan. Where the plan restates the same test, LoRA flags it (contrast).",
+   "contrast": {
+    "statement_id": "mts-3182#94",
+    "section": "IMPRESSION AND PLAN",
+    "panel_label": "CRITICAL",
+    "panel_subtype": "FOLLOW_UP_TEST",
+    "decisions": {
+     "bert_best": {
+      "score": 0.3351,
+      "flagged": false,
+      "correct": false,
+      "rank": 93
+     },
+     "lora_best": {
+      "score": 0.571139,
+      "flagged": true,
+      "correct": true,
+      "rank": 30
+     }
+    }
+   },
+   "training_evidence": {
+    "what": "synthetic train CRITICAL/FOLLOW_UP_TEST statements (data/processed/synthetic_statements.jsonl)",
+    "n": 445,
+    "in_plan_sections": 431,
+    "share_in_plan_sections": 0.968539,
+    "word": "pending",
+    "with_word": 1
+   }
+  },
+  {
+   "statement_id": "mts-3182#88",
+   "note_id": "mts-3182",
+   "section": "IMPRESSION AND PLAN",
+   "phase": "real_dev",
+   "error": "false_alarm",
+   "main": false,
+   "panel_label": "OTHER",
+   "panel_subtype": null,
+   "panel_source": "panel:unanimous_r0",
+   "decisions": {
+    "bert_best": {
+     "score": 0.833697,
+     "flagged": true,
+     "correct": false,
+     "rank": 20
+    },
+    "lora_best": {
+     "score": 0.645587,
+     "flagged": true,
+     "correct": false,
+     "rank": 24
+    }
+   },
+   "paraphrase": "Citing an online risk model: about 13% risk of relapse in five years, lowered to about 8% by chemotherapy.",
+   "cause": "Counselling that names a treatment reads like an order.",
+   "cause_full": "Prognosis counselling that names a therapy and a future effect; the models react to the treatment words, not to what the sentence does (an estimate, no order)."
+  }
+ ],
+ "sources": {
+  "predictions": {
+   "results/predictions/bert_T1ls_v1_s13@realdev/real_dev.jsonl": "a34d6557bacc973d33d2308739ee041efac89bee51ab83f558b283b814522292",
+   "results/predictions/bert_T1ls_v1_s14@realdev/real_dev.jsonl": "d1f66770dc8c29d8ecb0eb80e61d99cb07724a97b1e025f6b22035e07f56b062",
+   "results/predictions/bert_T1ls_v1_s15@realdev/real_dev.jsonl": "ba49db515128f4b773bb93856bf130074ff79aa84a361fa487093b6632bba2c3",
+   "results/predictions/qwen2.5-1.5b_lora_fp32_s13@realdev/real_dev.jsonl": "90eb612462b546bad9a80bd71ddc8424faf4dd61292b98616a84b38dbdac5610",
+   "results/predictions/qwen2.5-1.5b_lora_fp32_s14@realdev/real_dev.jsonl": "5ee6fede5bb3f6dd559ed5ccb0dc89f8e9ca0192b0cf9a95030c67429d5c4041",
+   "results/predictions/qwen2.5-1.5b_lora_fp32_s15@realdev/real_dev.jsonl": "ed4bb1dd676bdf11f5041293cde870e890889e6ce7cdc4a6d8fef452f3f4a78b"
+  }
+ }
+}

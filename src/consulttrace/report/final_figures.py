@@ -16,6 +16,9 @@ Inputs (paths relative to --root, default: the repository root; `REL` below):
   data/real/distill/pool_manifest.json, teacher_summary.json   distillation (D) pool and teacher (consulttrace.distill)
   results/qa/v2_exemplar_pool_vs_real_test.json  near-duplicate check of the v2 style exemplars against the test notes
   results/stage2/stage2_results.json           Stage 2, exploratory (stage2.run)
+  results/final/variant_choice.json, ablation_model_choice.json   the registered dev-only choices (final variants, primary-3
+                                               model), read until the final analysis carries them
+  results/final/examples/{syn_example,dev_cases}.json   concrete examples (consulttrace.report.final_examples)
   + the midterm files the deck also reads (results/metrics/, results/experiment_logs/, reports/eda/eda_stats.json, ...)
 
 Usage:
@@ -64,6 +67,13 @@ REL = {
     "mtsamples": "data/real/mtsamples_stats.json",
     "errors": "results/error_analysis/error_taxonomy.json",
     "silver_agreement": "data/real/annotation/agreement.json",
+    # the registered dev-only choices, recorded before the final run (final_analysis --choose-variants /
+    # --choose-ablation-model); used until the final analysis carries them itself
+    "variant_record": "results/final/variant_choice.json",
+    "p3_record": "results/final/ablation_model_choice.json",
+    # concrete examples (consulttrace.report.final_examples): one synthetic note and real_dev failure cases, text-free
+    "ex_syn": "results/final/examples/syn_example.json",
+    "ex_dev": "results/final/examples/dev_cases.json",
 }
 METRICS_DIR, EXPLOG_DIR = "results/metrics", "results/experiment_logs"
 READ_LEDGER = "logs/test_label_reads.jsonl"
@@ -224,8 +234,17 @@ class Inputs:
             return "control"
         return "trained" if name in ("lora", "bert", "lora_best", "bert_best") else "variant"
 
+    def variant_choice(self) -> dict:
+        """{best_of system: {rule, labels, candidates {system: {pr_auc_real_dev}}, chosen}}: the final analysis' block or,
+        before it exists, the registered dev-only record (results/final/variant_choice.json `details`)."""
+        return (self.fa or {}).get("variant_choice") or dict((self["variant_record"] or {}).get("details") or {})
+
+    def p3_choice(self) -> dict:
+        """The registered primary-3 model choice {rule, candidates, chosen, ...}: the final analysis' block or the record."""
+        return (self.fa or {}).get("primary_3_model_choice") or dict(self["p3_record"] or {})
+
     def chosen_variant(self, name: str) -> str | None:
-        return (((self.fa or {}).get("variant_choice") or {}).get(name) or {}).get("chosen")
+        return (self.variant_choice().get(name) or {}).get("chosen")
 
     def label(self, name: str) -> str:
         base = DISPLAY.get(name, (None,))[0] or (((self.fa or {}).get("systems") or {}).get(name) or {}).get("label") or name
@@ -361,6 +380,18 @@ def _style() -> None:
                          "axes.labelcolor": DARK, "xtick.color": DARK, "ytick.color": DARK, "xtick.labelsize": 11.5,
                          "ytick.labelsize": 12, "legend.fontsize": 11, "legend.frameon": False,
                          "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 100, "savefig.dpi": 200})
+
+
+def pct_label(x, nd: int = 0) -> str:
+    """A share as a percentage; one decimal near 100% (and near 0%), so that 1,253 of 1,256 reads 99.8%, not 100%."""
+    if x is None:
+        return "—"
+    v = 100 * x
+    if 95 <= v < 100:
+        nd = max(nd, 1)
+    while nd < 3 and ((v < 100 and float(f"{v:.{nd}f}") >= 100) or (v > 0 and float(f"{v:.{nd}f}") <= 0)):
+        nd += 1
+    return f"{v:.{nd}f}%"
 
 
 def _skip(path: Path) -> None:
@@ -708,12 +739,12 @@ def fig_panel(inp: Inputs, out: Path, size=(7.4, 4.48)) -> Path | None:
         u6, u2 = s["round0"]["unanimous_6way"]["rate"] or 0, s["round0"]["unanimous_binary"]["rate"] or 0
         ax.barh(i - 0.19, u6, 0.36, color=TEAL)
         ax.barh(i + 0.19, u2, 0.36, color=NAVY)
-        ax.text(u6 + 0.02, i - 0.19, f"{100 * u6:.0f}%", va="center", fontsize=10.5)
-        ax.text(u2 + 0.02, i + 0.19, f"{100 * u2:.0f}%", va="center", fontsize=10.5)
+        ax.text(u6 + 0.02, i - 0.19, pct_label(u6), va="center", fontsize=11)
+        ax.text(u2 + 0.02, i + 0.19, pct_label(u2), va="center", fontsize=11)
     ax.set_yticks(range(len(phases)))
     ax.set_yticklabels(ylab, fontsize=11)
     ax.set_ylim(len(phases) - 0.45, -0.55)
-    ax.set_xlim(0, 1.22)
+    ax.set_xlim(0, 1.3)
     ax.set_xticks([0, 0.5, 1])
     ax.set_xticklabels(["0", "50%", "100%"])
     ax.set_title("Round 0: all five judges agree", loc="left", fontsize=12)
@@ -739,8 +770,11 @@ def fig_panel(inp: Inputs, out: Path, size=(7.4, 4.48)) -> Path | None:
     ax.set_title("Final label decided by", loc="left", fontsize=12)
     present = [(lab, col) for key, lab, col in PANEL_SEGS
                if any(((s.get("resolution") or {}).get("by_source") or {}).get(key) for _, s in phases)]
-    ax.legend(handles=[Patch(color=c, label=lab) for lab, c in present], loc="upper left", bbox_to_anchor=(-0.3, -0.24),
-              ncol=3, fontsize=10.5, handlelength=1, columnspacing=0.7)
+    ncol = 3 if len(present) > 4 else 2
+    rows_ = -(-len(present) // ncol)
+    order = [present[r * ncol + k] for k in range(ncol) for r in range(rows_) if r * ncol + k < len(present)]
+    ax.legend(handles=[Patch(color=c, label=lab) for lab, c in order], loc="upper left", bbox_to_anchor=(-0.3, -0.24),
+              ncol=ncol, fontsize=10.5, handlelength=1, columnspacing=0.7)   # reads row by row
     # (c) synthetic validation
     ax = fig.add_subplot(gs[:, 1])
     syn = inp.panel("syn")
@@ -1346,6 +1380,56 @@ def _mock_showcase() -> dict:
             "why_interesting": "MOCK: a minority view convinced the panel by citing a guideline rule."}
 
 
+def _mock_examples() -> tuple[dict, dict]:
+    """Fake concrete examples (syn_example.json, dev_cases.json) in the schema of consulttrace.report.final_examples."""
+    systems = {"bert_best": {"system": "bert_T2", "members": [f"bert_T2hn_v1_s{s}@realdev" for s in (13, 14, 15)],
+                             "threshold_real_dev": 0.5, "threshold_synthetic_dev": 0.9},
+               "lora_best": {"system": "lora_T1", "members": [f"lora_T1ep2_v1_s{s}@realdev" for s in (13, 14, 15)],
+                             "threshold_real_dev": 0.5, "threshold_synthetic_dev": 0.9}}
+
+    def dec(truth, b, lo, rank=None):
+        out = {}
+        for role, v in (("bert_best", b), ("lora_best", lo)):
+            out[role] = {"score": v, "flagged": v >= 0.5, "correct": (v >= 0.5) == bool(truth)}
+            if rank:
+                out[role]["rank"] = rank
+        return out
+
+    stmts = [("mock-syn-0001#5", "c1", "CRITICAL", "MED_START", None, True, "MOCK: start drug X 5 mg daily.", 0.9, 0.9),
+             ("mock-syn-0001#7", "d1", "HISTORY", None, True, True, "MOCK: drug X 5 mg daily for years.", 0.1, 0.1),
+             ("mock-syn-0001#9", "d2", "INPATIENT_PLAN", None, False, True, "MOCK: repeat the lab test tonight.", 0.7, 0.8),
+             ("mock-syn-0001#3", "d3", "DONE_INPATIENT", None, False, False, "MOCK: drug Y given on admission.", 0.2, 0.1)]
+    syn = {"schema_version": 1, "what": _MOCK_NOTE, "generated_by": "MOCK",
+           "note": {"note_id": "mock-syn-0001", "split": "dev", "specialty": "mockology", "archetype_title": "MOCK archetype",
+                    "generator": "MOCK", "n_statements": 20},
+           "systems": systems,
+           "statements": [{"statement_id": sid, "item_id": it, "section": "ASSESSMENT AND PLAN", "text": t, "label": lab,
+                           "subtype": sub, "matched_entity": me, "scenario_content": "MOCK scenario item", "phrasing": "MOCK",
+                           "main": main, "decisions": dec(lab == "CRITICAL", b, lo)}
+                          for sid, it, lab, sub, me, main, t, b, lo in stmts],
+           "note_summary": {r: {"n_statements": 20, "n_critical": 1, "tp": 1, "fp": 1, "fn": 0,
+                                "false_alarms": [{"statement_id": "mock-syn-0001#9", "label": "INPATIENT_PLAN", "item_id": "d2"}]}
+                            for r in systems},
+           "sources": {}}
+    cases = [("mock-0001#5", "mock-0001", "PLAN", "false_alarm", True, "INPATIENT_PLAN", None, 0.9, 0.8, 3),
+             ("mock-0002#9", "mock-0002", "HISTORY OF PRESENT ILLNESS", "miss", True, "CRITICAL", "FOLLOW_UP_TEST", 0.2, 0.1, 400),
+             ("mock-0003#2", "mock-0003", "IMPRESSION", "false_alarm", False, "OTHER", None, 0.7, 0.6, 20)]
+    dev = {"schema_version": 1, "what": _MOCK_NOTE, "generated_by": "MOCK", "phase": "real_dev",
+           "credit": "MOCK credit line", "verbatim_check": "MOCK", "labels": {"set": "panel_dev"}, "systems": systems,
+           "dev_totals": {r: {"n_statements": 1200, "n_critical": 40, "tp": 30, "fp": 50, "fn": 10,
+                              "fp_by_type": {"INPATIENT_PLAN": 35, "OTHER": 10, "HISTORY": 5}} for r in systems},
+           "cases": [{"statement_id": sid, "note_id": nid, "section": sec, "phase": "real_dev", "error": err, "main": main,
+                      "panel_label": lab, "panel_subtype": sub, "panel_source": "panel:unanimous_r0",
+                      "decisions": dec(lab == "CRITICAL", b, lo, rank), "paraphrase": f"MOCK paraphrase of {sid}.",
+                      "cause": "MOCK likely cause.", "cause_full": "MOCK likely cause, in full."}
+                     for sid, nid, sec, err, main, lab, sub, b, lo, rank in cases]}
+    dev["cases"][1]["contrast"] = {"statement_id": "mock-0002#20", "section": "PLAN", "panel_label": "CRITICAL",
+                                   "panel_subtype": "FOLLOW_UP_TEST", "decisions": dec(True, 0.4, 0.6, 50)}
+    dev["cases"][1]["training_evidence"] = {"what": "MOCK", "n": 400, "in_plan_sections": 380, "share_in_plan_sections": 0.95,
+                                            "word": "pending", "with_word": 2}
+    return syn, dev
+
+
 _MOCK_V2_CRIT = [("C1", "explicit post-discharge cue rate on CRITICAL <= 15%", 0.15),
                  ("C2", "in-hospital cue rate on INPATIENT_PLAN <= 20%", 0.2),
                  ("C3", "planted INPATIENT_PLAN per CRITICAL >= 1.2", 1.2),
@@ -1425,6 +1509,9 @@ def write_mock(root, marker: bool = True) -> Path:
     _w(root, REL["final"], _mock_final())
     _w(root, REL["latency"], _mock_latency())
     _w(root, REL["showcase"], _mock_showcase())
+    ex_syn, ex_dev = _mock_examples()
+    _w(root, REL["ex_syn"], ex_syn)
+    _w(root, REL["ex_dev"], ex_dev)
     for ph, n in (("syn", 1000), ("dev", 1200), ("test", 3000)):
         _w(root, REL[f"panel_{ph}"], _mock_panel(ph, n))
     _w(root, REL["v2"], _mock_acceptance())

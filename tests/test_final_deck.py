@@ -2,8 +2,10 @@
 figures drawn with its design (consulttrace.report.final_visuals), on toy inputs in temporary folders only: the fake input
 tree that follows the documented result schemas (final_figures.write_mock), a root without any result file (every input
 missing), PENDING placeholders and --final, MOCK watermarking, a dev dry run, hidden backup slides, speaker notes, the
-showcase schema, the data-v2 decision with its pilot history, the distillation (D) and real-dev-shot rows and the layout
-checker. No real result file is read and nothing is written to slides/ or visuals/."""
+showcase schema, the data-v2 decision with its pilot history, the distillation (D) and real-dev-shot rows, the concrete
+examples (consulttrace.report.final_examples: schema checks and the six-word rule), the registered dev-only choice records,
+the test-use wording, percentages near 100% and the layout checker. No real result file is read and nothing is written to
+slides/ or visuals/."""
 from __future__ import annotations
 
 import json
@@ -13,6 +15,7 @@ import pytest
 from pptx import Presentation
 
 from consulttrace.report import final_deck as FD
+from consulttrace.report import final_examples as E
 from consulttrace.report import final_figures as F
 from consulttrace.report import final_visuals as V
 
@@ -35,7 +38,7 @@ def test_complete_mock_inputs_build_without_placeholders(mock_root, mock_build):
     r = mock_build
     prs = Presentation(str(r["pptx"]))
     assert r["pptx"].parent == mock_root and r["mock"]
-    assert r["main"] == len(FD.MAIN) and 16 <= r["main"] <= 18
+    assert r["main"] == len(FD.MAIN) and 16 <= r["main"] <= 19
     assert r["pending"] == [] and FD.placeholders(prs) == []
     shown = [s._element.get("show") for s in prs.slides]
     assert shown[:r["main"]] == [None] * r["main"] and set(shown[r["main"]:]) == {"0"}   # backups hidden, main shown
@@ -179,7 +182,7 @@ def test_distillation_and_real_example_rows(mock_root, mock_build):
     names = [r.name for r in inp.main_rows()]
     assert "bert_D" in names and "lora_D" not in names                # D is a headline system; LoRA-D was not run
     c = FD.Ctx(inp, {}, FD.FinalDeck())
-    assert FD.d_phrase(c) == "D: BERT-D +0.10 F2 vs BERT"
+    assert FD.d_phrase(c) == "D: BERT-D +0.10 F2 vs BERT v1"
     assert FD.shot_finding(c)[0]["t"].startswith("Two real dev notes as examples did not change Llama-70B's F2 (0.60 → 0.60")
     prs = Presentation(str(mock_build["pptx"]))
     hyp = _slide_texts(prs, "s_hypotheses")
@@ -215,8 +218,10 @@ def test_readme_figures_follow_the_deck_design(tmp_path, mock_root):
     for want in ("1 · INPUT: A CONSULT NOTE", "2 · PROCESSING", "3 · MODEL", "4 · OUTPUT: ACTION ITEMS", "5 · USE"):
         assert want in abstract
     for want in ("Data v2 · EDA fix", "2 pilots: 5 of 6 criteria → rejected", "Label · 5 AI judges", "Teacher · Llama-3.3-70B",
-                 "Freeze", "Test once", "Stage 2"):
+                 "Freeze", "Test", "Stage 2", f"60 notes, {FD.TEST_USE}"):
         assert want in pipeline
+    every = " ".join(abstract + pipeline)
+    assert FD.TEST_USE in every and "test once" not in every.lower() and "evaluated once" not in every.lower()
     with pytest.raises(SystemExit, match="MOCK"):
         V.build(mock_root, out_dir=V.VIS)
     root = F.write_mock(tmp_path / "dry_only", marker=False)
@@ -238,3 +243,75 @@ def test_memory_incidents_from_the_run_log(tmp_path):
     inc = FD.memory_incidents(tmp_path)
     assert [(x["run"], FD._clause(x["what"], ":"), FD._clause(x["recovery"])) for x in inc] == \
         [("Scoring (`x`)", "grew to 9 GB", "cache capped")]
+
+
+def test_examples_slide_from_the_example_files(mock_root, mock_build, tmp_path):
+    inp = F.Inputs(mock_root)
+    assert FD.examples_problems(inp["ex_syn"], inp["ex_dev"]) == []
+    prs = Presentation(str(mock_build["pptx"]))
+    ex = _slide_texts(prs, "s_examples")
+    assert ex[0] == "Input → output: both final models flag the in-hospital plan"     # the look-alike both models flag
+    assert {"BERT-T2", "LoRA-T1", "FALSE ALARM", "MISSED ACTION", "“MOCK paraphrase of mock-0001#5.”"} <= {
+        x.split("\n")[0] for x in ex}
+    assert FD.NUM["s_examples"] == FD.NUM["s_results_main"] + 1
+    assert "Causes from dev errors (cases: slide 12); test errors only counted" in _slide_texts(prs, "s_interpret")
+    full = _slide_texts(prs, "s_bk_examples")
+    assert "mock-0002#9\x0bHPI" in full and any(t.startswith("Contrast: mock-0002#20") for t in full)   # \x0b: line break
+    dev = inp["ex_dev"]
+    bad = {**dev, "cases": [{**dev["cases"][0], "phase": "real_test"}]}
+    assert "only real_dev cases may be shown (D35: no real_test statement or id)" in FD.examples_problems(inp["ex_syn"], bad)
+    leak = {**dev, "cases": [{**dev["cases"][0], "text": "the note's own words"}]}
+    assert "a real case carries note text (paraphrase only)" in FD.examples_problems(inp["ex_syn"], leak)
+    r = FD.build(root=tmp_path, out=tmp_path / "deck.pptx")                       # no example file: a visible placeholder
+    assert any("concrete examples" in x for x in r["pending"])
+
+
+def test_paraphrase_check_counts_shared_consecutive_words():
+    note = ["We will keep the head of bed elevated and start chlorhexidine for prevention."]
+    assert E.longest_shared_span("Head of bed up; start a chlorhexidine rinse.", note[0]) == 3
+    assert E.longest_shared_span("keep the head of bed elevated, please", note[0]) == 6
+    assert E.paraphrase_problems({"statement_id": "x#1", "paraphrase": "Keep the head of bed elevated now."}, note) == [
+        "x#1: its paraphrase repeats 6 consecutive words of the note"]
+    assert E.paraphrase_problems({"statement_id": "x#1", "paraphrase": "Bed head up; chlorhexidine started."}, note) == []
+    for case in E.DEV_CASES:                                                       # the authors' cases: dev ids, a cause each
+        assert case["statement_id"].startswith("mts-") and case["error"] in ("false_alarm", "miss") and case["cause"]
+
+
+def test_registered_choice_records_fill_the_choices_before_the_final_analysis(tmp_path):
+    (tmp_path / "results" / "final").mkdir(parents=True)
+    (tmp_path / F.REL["variant_record"]).write_text(json.dumps({"choices": {"bert_best": "bert_T1", "lora_best": "lora"},
+        "details": {"bert_best": {"chosen": "bert_T1", "candidates": {"bert": {}, "bert_T1": {}}},
+                    "lora_best": {"chosen": "lora", "candidates": {"lora": {}}}}}))
+    (tmp_path / F.REL["p3_record"]).write_text(json.dumps({"chosen": "lora", "candidates": {"lora": {}, "bert": {}}}))
+    inp = F.Inputs(tmp_path)
+    assert inp.fa is None and inp.chosen_variant("bert_best") == "bert_T1" and inp.p3_choice()["chosen"] == "lora"
+    c = FD.Ctx(inp, {}, FD.FinalDeck())
+    assert FD.variant_tags(c) == "BERT T1, LoRA v1"
+    assert FD.variant_names(c) == "BERT-T1 (label smoothing), LoRA v1"
+    r = FD.build(root=tmp_path, out=tmp_path / "deck.pptx")
+    assert not any("variant choice" in x for x in r["pending"])                    # the record fills it; the rest stays pending
+    cycles = _slide_texts(Presentation(str(r["pptx"])), "s_cycles")
+    assert "dev PR-AUC → BERT T1, LoRA v1" in cycles and any(t.startswith("★3 on LoRA (dev rule): PENDING") for t in cycles)
+
+
+def test_percentages_near_100_keep_a_decimal_and_panel_notation(mock_root, mock_build):
+    assert [F.pct_label(x) for x in (1253 / 1256, 0.9785, 0.5, 1.0, 0.0)] == ["99.8%", "97.9%", "50%", "100%", "0%"]
+    assert F.pct_label(0.99996) == "99.996%" and FD.pc(0.999) == "99.9%"
+    rows = _slide_texts(Presentation(str(mock_build["pptx"])), "s_bk_panel")
+    i = rows.index("Final label ≠ round-0 majority (of which CRITICAL ↔ not)")
+    assert rows[i + 1:i + 4] == ["50 (20)", "60 (24)", "150 (60)"]                  # changed_by_deliberation (binary_changed)
+    j = rows.index("… won by a round-0 minority / by a label absent in round 0")
+    assert rows[j + 1] == "40 / 0"
+
+
+def test_stage2_contribution_names_the_best_detector(mock_root):
+    c = FD.Ctx(F.Inputs(mock_root), {}, FD.FinalDeck())
+    best = FD.stage2_best(c)
+    assert (best["detector"], best["setting"]) == ("lexical", "oracle")           # ties on recall: fewer false alarms first
+    assert FD.stage2_name(c, best) == "Lexical match (token-set ratio)"
+    assert FD.stage2_name(c, {**best, "detector": "llm"}) == "LLM judge"            # the mock repo names no model size
+
+
+def test_interpretation_shows_s_and_d_from_the_analysis(mock_root):
+    c = FD.Ctx(F.Inputs(mock_root), {}, FD.FinalDeck())
+    assert FD.real_training_finding(c) == [{"t": "In training (ΔF2): S BERT +0.10, LoRA +0.10; D +0.10 vs BERT v1: helped."}]

@@ -5,7 +5,8 @@ boxes and numbers) and rendered with LibreOffice exactly like the deck:
                                 final analysis (results/final/final_analysis.json, mode "final") exists, the headline result
   visuals/pipeline.png          the final pipeline: the diagram of the deck's slide 3 (final_deck.draw_pipeline): synthetic
                                 notes (data v2 tested and rejected), real notes with the AI-panel labels, the unlabelled real
-                                notes of the distillation experiment D, the registered evaluation and Stage 2
+                                notes of the distillation experiment D, the registered evaluation (the test notes scored once
+                                after the freeze: their second, disclosed use) and Stage 2
 
 Every number comes from the result files through final_figures.Inputs, as on the slides; without the final analysis the
 visual abstract shows no result number (a dev dry run is never shown). A mock input tree (final_figures --write-mock)
@@ -71,7 +72,7 @@ def headline(c: FD.Ctx) -> list[dict] | None:
 def draw_abstract(d: FD.FinalDeck, c: FD.Ctx) -> None:
     s = _figure_slide(d, "visual_abstract", "ConsultTrace: find the post-discharge action items, not their look-alikes",
                       "A statement classifier for hospital consultation notes, trained on controlled synthetic notes and "
-                      "evaluated once on real ones")
+                      "evaluated on real ones")
     top, h = 1.45, 3.72
     cols = [("input", 3.6), ("processing", 1.5), ("model", 2.55), ("output", 2.25), ("use", 1.6)]
     gap = (12.33 - sum(w for _, w in cols)) / (len(cols) - 1)
@@ -144,23 +145,23 @@ def draw_abstract(d: FD.FinalDeck, c: FD.Ctx) -> None:
         {"t": "Evaluation: ", "bold": True, "color": D.NAVY},
         {"t": f"reference labels from an AI panel of {n_j} LLM judges in clinical roles, validated on synthetic notes with "
               f"known labels · metric F2 of CRITICAL (β = 2) · thresholds on {c.v(c.real_split('real_dev'), 'dev notes')} "
-              f"dev notes → systems frozen → {c.v(c.real_split('real_test'), 'test notes')} test notes scored once "
-              "(registered analysis)."}]], size=11.5, anchor="m")
+              f"dev notes → systems frozen → {c.v(c.real_split('real_test'), 'test notes')} test notes {FD.TEST_USE}; "
+              "registered analysis."}]], size=11.5, anchor="m")
     y += 0.86
     res = headline(c)
     d.rect(s, 0.5, y, 12.33, 0.86, fill=D.PANEL_TEAL if res else D.WHITE, border=D.BORDER_TEAL if res else D.BORDER)
     body = res or [{"t": "Research question: ", "bold": True, "color": D.NAVY},
                    {"t": "does training on synthetic notes with look-alikes beat a prompted off-the-shelf LLM on real "
-                         "notes? The registered answer comes from the test notes, scored once after the systems freeze."}]
+                         f"notes? The registered answer comes from the test notes, {FD.TEST_USE}."}]
     d.text(s, 0.68, y + 0.03, 12.0, 0.8, [body], size=11.5, anchor="m")
 
 
 def draw_pipeline_figure(d: FD.FinalDeck, c: FD.Ctx) -> None:
     n_dev, n_test = c.real_split("real_dev"), c.real_split("real_test")
-    s = _figure_slide(d, "pipeline", "ConsultTrace pipeline: train on synthetic notes, test once on real ones",
-                      f"Synthetic labels are fixed before the text exists · real notes: {c.v(n_dev, 'dev notes')} dev "
-                      f"(thresholds), {c.v(n_test, 'test notes')} test (scored once) · reference labels: an AI judge panel")
-    FD.draw_pipeline(d, s, c, top=1.45, x0=0.5, width=12.33, detail=True)
+    s = _figure_slide(d, "pipeline", "ConsultTrace pipeline: train on synthetic notes, evaluate on real ones",
+                      f"Synthetic labels fixed before the text · real notes: {c.v(n_dev, 'dev notes')} dev (thresholds), "
+                      f"{c.v(n_test, 'test notes')} test, {FD.TEST_USE} · AI-panel labels")
+    FD.draw_pipeline(d, s, c, top=1.42, x0=0.5, width=12.33, detail=True)
 
 
 def draw(root=None) -> tuple[FD.FinalDeck, FD.Ctx]:
