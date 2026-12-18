@@ -2,7 +2,7 @@
  "schema_version": 1,
  "what": "ConsultTrace final analysis — DEV DRY RUN (in-sample, real_dev only)",
  "mode": "dev_dry_run",
- "created": "2026-12-17T23:41:53+02:00",
+ "created": "2026-12-18T07:29:08+02:00",
  "registered": "configs/primary_comparisons.yaml: final_analysis + final_analysis_amendment_1 (reference labels: 5-judge AI panel)",
  "evaluation_split": "real_dev",
  "in_sample": true,
@@ -29,7 +29,7 @@
    "path": "configs/final_analysis.yaml",
    "sha256": "928836cb85d82357bce7b7aa7621dbf8f2ebc2eddf0102a723021b74b4304bfb"
   },
-  "git_head": "369011b4398a6c0e393df2b39bd608fecebac1a8",
+  "git_head": "c3e6bb406d8b0235ece132f7ea691ac8648962d6",
   "labels": {
    "dev": {
     "set": "panel_dev",
@@ -89,6 +89,12 @@
    }
   },
   "prediction_files": {
+   "results/predictions/bert_D_s13/dev.jsonl": "cd1a43cce38e62cc98d86cd4955f30bd60b7e364529aaf6da5413cd5059a7cf2",
+   "results/predictions/bert_D_s13@realdev/real_dev.jsonl": "86fd0e590fc34ad4c338f17023c6d61073c21a60faa61150d512679c0ec88a09",
+   "results/predictions/bert_D_s14/dev.jsonl": "0f43fdd705f201b29b3c208959a82d23afefd97b84952fd96683758ffdb1260a",
+   "results/predictions/bert_D_s14@realdev/real_dev.jsonl": "16be367ef0db9df0f67f1783c82c5979c6861fb9ee93feb0a7c92a2c1f42f8ac",
+   "results/predictions/bert_D_s15/dev.jsonl": "7ee8cf2c59e29f1213d72f3d16cabc7927b4f2de8e9f3687b291d3b4a701a3e0",
+   "results/predictions/bert_D_s15@realdev/real_dev.jsonl": "5e53ecc1e182b88c89ba7612ca61bcb842891fe21bc0b4654c4897a509e84c3d",
    "results/predictions/bert_Lwith_v1_s13/dev.jsonl": "b3c8917117335baae62c69038ec82829ebb0fca4f188a4a79346c291ebb77a10",
    "results/predictions/bert_Lwith_v1_s13@realdev/real_dev.jsonl": "070b2a6f5a3cca8b64676b025c23fa771d48ee96f45a4379b0262467a35cbded",
    "results/predictions/bert_Lwith_v1_s14/dev.jsonl": "afba4f23af6c91883fb5eb1005d7e149bac71447687de99c7ad52516ed67a637",
@@ -101,6 +107,24 @@
    "results/predictions/bert_Lwithout_v1_s14@realdev/real_dev.jsonl": "0dd6b9f106c95bd1db2b3eac6132b331e7a789951d8dc72cae73f9146671f155",
    "results/predictions/bert_Lwithout_v1_s15/dev.jsonl": "253724e6569594ef4b1f85fc0326976130fbaa10f02824b331baf1b1dc0649c4",
    "results/predictions/bert_Lwithout_v1_s15@realdev/real_dev.jsonl": "bd2242fbbb7cb701caf0f98736a6cda2ea1fae2b31c247a4884888a13092b375",
+   "results/predictions/bert_R1_s13/dev.jsonl": "374371fcd3f182c4f608395d481b893f9f6ba5840d6fb89d5a861f48e3a60755",
+   "results/predictions/bert_R1_s13@realdev/real_dev.jsonl": "d5b849edb8ac244693b07f0547a69ecc12d4ad8edf620ef94b1228f977d98d8b",
+   "results/predictions/bert_R1_s14/dev.jsonl": "82aa60a4f08e781c7c365dc74b25b8617aef7b807227a8dcf1f150b201a9b2f1",
+   "results/predictions/bert_R1_s14@realdev/real_dev.jsonl": "8d953c830045cb42e68d38adc89175805c790290d3501d4ebcf8308772e82d67",
+   "results/predictions/bert_R1_s15/dev.jsonl": "128ba484115a86d48e16a7a92da7b15d588317e6cad654201953bccc2da24496",
+   "results/predictions/bert_R1_s15@realdev/real_dev.jsonl": "3aeddfb7f9e1281ed9470583dc1e42ecab7da9d1ebfcb8c06aa0905724af464c",
+   "results/predictions/bert_S_f1_s13/dev.jsonl": "9c756b51cae04c337b57f2448f10b7f2a572842e07365b97f2c72ee8caccde03",
+   "results/predictions/bert_S_f1_s13@realdev/real_dev.jsonl": "3ed5760c0762e843d6b655af837257dc72434ab6c195cbe349b6858d244464a6",
+   "results/predictions/bert_S_f1_s14/dev.jsonl": "1f5fadd71189e9accd6ecbee9457482988aa27a81e22e512ddb67c84ed3f71be",
+   "results/predictions/bert_S_f1_s14@realdev/real_dev.jsonl": "2585e892de40eaef6e9dbee7f4b2852675ea447fc8fb0e148561bb66bb693fca",
+   "results/predictions/bert_S_f1_s15/dev.jsonl": "aa90898236093edd1a706a2b542e5bd7dbca5f1cdb44bf9fe6edfd70a91d03f4",
+   "results/predictions/bert_S_f1_s15@realdev/real_dev.jsonl": "1b8b0d0b289ca19d5a1f92ab0d156445beba28d4c577337a2014ffc2dcc4250b",
+   "results/predictions/bert_S_f2_s13/dev.jsonl": "10500bd77a1d74d9039658e52bb3e40926d665224da4f15a0a6c3703b9ae90c7",
+   "results/predictions/bert_S_f2_s13@realdev/real_dev.jsonl": "21afc8f1a4ee3953365460e7f8ac897a12d9110eb4725208563e4e04b62f6d41",
+   "results/predictions/bert_S_f2_s14/dev.jsonl": "f0b5c053e114ebcab702f915d6ed606af38c868e505ae4169d02a9217795f11a",
+   "results/predictions/bert_S_f2_s14@realdev/real_dev.jsonl": "af72ef3f8f45c4f001e7bf23b7e56f7d69682fde7a0e26379372adabf20ba029",
+   "results/predictions/bert_S_f2_s15/dev.jsonl": "e2d17293b20de0c6b0a42814f7e2026f744635735eafa1300d79d4a8c280fad2",
+   "results/predictions/bert_S_f2_s15@realdev/real_dev.jsonl": "8f349fe32ab3f923206f253152e830ee604ad465bb559a69a8299e637a9eb7aa",
    "results/predictions/bert_T1ls_v1_s13/dev.jsonl": "be3442995449e742e0790ff5f5699bfb17a072c72ef44c999d470ff40ab758a5",
    "results/predictions/bert_T1ls_v1_s13@realdev/real_dev.jsonl": "a34d6557bacc973d33d2308739ee041efac89bee51ab83f558b283b814522292",
    "results/predictions/bert_T1ls_v1_s14/dev.jsonl": "fb2803565aa2565a4ed807300ea5c1c0228fd4e2ac0722cc024095cf66a558c7",
@@ -134,6 +158,30 @@
    "results/predictions/lora_Lwithout_v1_s14@realdev/real_dev.jsonl": "e9e29880163bb52c7242e04e3e175671741950115fad8d1fad9072a19e3cf990",
    "results/predictions/lora_Lwithout_v1_s15/dev.jsonl": "c80bac7f2db04cf1f77e65c78a4b33e779eefa1c8d357418b190f5c1fc1f3ff6",
    "results/predictions/lora_Lwithout_v1_s15@realdev/real_dev.jsonl": "f5a594253300cb8a26cab085dcb8fa01e63f41d99018c29cc56a503524700dfe",
+   "results/predictions/lora_S_f1_s13/dev.jsonl": "967f458b7ff127f9ec34e26e1bda31f19ebafe4b716bf2898e36c08e728106e0",
+   "results/predictions/lora_S_f1_s13@realdev/real_dev.jsonl": "06000ab971a9503f80d6fc17019fcf5aec45a4c55745b032e7a2a9d926ea5227",
+   "results/predictions/lora_S_f1_s14/dev.jsonl": "bec83003efa266ed82c8f3976e772132ed1b33d9b39c1af4f2ec2c12da04b88a",
+   "results/predictions/lora_S_f1_s14@realdev/real_dev.jsonl": "6c53bac50bb43c8fbee9e1b6e616215fb21755954a642996311421e8a8a71132",
+   "results/predictions/lora_S_f1_s15/dev.jsonl": "02e2ba51f08b28be55cdce9bec7e4d9fc37c981de432475ccc05355e195543d4",
+   "results/predictions/lora_S_f1_s15@realdev/real_dev.jsonl": "6bbf5c4b3c1e55f7ab9fc4dc43938fe3802e0bcddc7265550767d69524458c16",
+   "results/predictions/lora_S_f2_s13/dev.jsonl": "dddadc152c71fa45a6e89ebf7cf389c799d9bb324284569f8dc381aa9c5f54d6",
+   "results/predictions/lora_S_f2_s13@realdev/real_dev.jsonl": "040f4e85d0978354d9a36b8733cbb74135e49bea746d306d9eb93d396cfa321c",
+   "results/predictions/lora_S_f2_s14/dev.jsonl": "6f45b27ef4edc26c86cb75ba6c033bd745a2523c41013488f56e95ff018aafab",
+   "results/predictions/lora_S_f2_s14@realdev/real_dev.jsonl": "3150c8b771ab37d90fa81f1bc531768dc8d9bf12feeda8f1af6e6a9f9c1ccb13",
+   "results/predictions/lora_S_f2_s15/dev.jsonl": "96c6c31539fe60b38d319f57131d46d36b61eb36c4e52b2e9c79134db814b146",
+   "results/predictions/lora_S_f2_s15@realdev/real_dev.jsonl": "6819c59677f4b449cd88ea6a41e7062e8c372f68e871ccf82a2c8d53a984d942",
+   "results/predictions/lora_T1ep2_v1_s13/dev.jsonl": "7e4c77da3aeba33dc2a93a454c7140c2fd31a1015aef18afb6d626851945dbf9",
+   "results/predictions/lora_T1ep2_v1_s13@realdev/real_dev.jsonl": "5732b558f65d93830f8e3012da169bb2921f765fb7599cb13ad6fe5032253026",
+   "results/predictions/lora_T1ep2_v1_s14/dev.jsonl": "d0f9b404babbab4ba1b180a6962bd00db8a426b8d5ad0965a5329269a955501e",
+   "results/predictions/lora_T1ep2_v1_s14@realdev/real_dev.jsonl": "834dbf1d6a9a45d6aa2e63b21beee3b551e2e39450b7b772b84e0a7439734cec",
+   "results/predictions/lora_T1ep2_v1_s15/dev.jsonl": "66ec075fa660a79507abb2a1e62192c200f490d55bf57d6efe455cc5610ce543",
+   "results/predictions/lora_T1ep2_v1_s15@realdev/real_dev.jsonl": "4ad924607490ac781db775cafe65be39f189cf031278537877ae6c2d4a99d324",
+   "results/predictions/lora_T2os_v1_s13/dev.jsonl": "7d75e5238de565bafbc033df11276556c06224252290eee740c7b1d5abea94b8",
+   "results/predictions/lora_T2os_v1_s13@realdev/real_dev.jsonl": "2d4b93b19e50b6c3c002d3604d5aec29e675b43fe7dcda17b4f5243e20ee2f52",
+   "results/predictions/lora_T2os_v1_s14/dev.jsonl": "e51957ebe8087f3be3c88e5acb1941ccacf25cc6c653d0044c48ec4efb06ba05",
+   "results/predictions/lora_T2os_v1_s14@realdev/real_dev.jsonl": "5f10f7f07a8cf6839697c4b6b3078b826ff822364f563772d13e338b9ec9ba2b",
+   "results/predictions/lora_T2os_v1_s15/dev.jsonl": "77193118761c3bbbb52c5b38c856b27a3b171ab4a13d8b5d93b4e44bb820c11c",
+   "results/predictions/lora_T2os_v1_s15@realdev/real_dev.jsonl": "c1491a2c48d1c7a88b4e16f359a7144af6807ea88ad020b2c662fd1c1980651b",
    "results/predictions/qwen2.5-1.5b_lora_fp32_s13/dev.jsonl": "c7092c1ba568921d5373d6b8c813b39338ea49c5c7e1e617209a1bf7ce2b741f",
    "results/predictions/qwen2.5-1.5b_lora_fp32_s13@realdev/real_dev.jsonl": "90eb612462b546bad9a80bd71ddc8424faf4dd61292b98616a84b38dbdac5610",
    "results/predictions/qwen2.5-1.5b_lora_fp32_s14/dev.jsonl": "801c7f69c07fb12b69152ff67e412c26e9b1d2f95f815d4f1c1a9a05c9982f50",
@@ -146,7 +194,9 @@
   "synthetic_files": {
    "data/processed/synthetic_statements.jsonl": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8"
   },
-  "fold_files": {},
+  "fold_files": {
+   "configs/real_dev_folds.json": "894238555231e5d7c886e35f836e7403317de19a72f12d68a838873af381a5f4"
+  },
   "freeze_manifest": null,
   "test_lock": null
  },
@@ -4120,13 +4170,372 @@
     "results/predictions/lora_T1ep2_v1_s14@realdev",
     "results/predictions/lora_T1ep2_v1_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.3543810198704402,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.5131522245064843,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.4991079707638672,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 57,
+       "tp": 26,
+       "fp": 31,
+       "fn": 13,
+       "precision": 0.45614035087719296,
+       "recall": 0.6666666666666666,
+       "f1": 0.5416666666666666,
+       "f2": 0.6103286384976526,
+       "pr_auc": 0.4991079707638672,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 3,
+         "n": 236,
+         "rate": 0.012711864406779662,
+         "ci95": [
+          0.004332426604470464,
+          0.03670075809679005
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 25,
+         "n": 79,
+         "rate": 0.31645569620253167,
+         "ci95": [
+          0.22445285903526113,
+          0.4254808771444184
+         ]
+        },
+        "OTHER": {
+         "fp": 3,
+         "n": 837,
+         "rate": 0.0035842293906810036,
+         "ci95": [
+          0.0012196940672045105,
+          0.010484603785079847
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.38461538461538464,
+       "fp_per_note": 1.55,
+       "ci95": {
+        "recall": [
+         0.42105263157894735,
+         0.8301886792452831
+        ],
+        "precision": [
+         0.22217514124293786,
+         0.7358490566037735
+        ],
+        "f1": [
+         0.3055555555555556,
+         0.7250068681318681
+        ],
+        "f2": [
+         0.3759163533834587,
+         0.7615926376241722
+        ]
+       },
+       "f3": 0.6372549019607843,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 5,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 9,
+         "recall": 0.47368421052631576,
+         "ci95": [
+          0.27329805032541393,
+          0.6829219089514051
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 26,
+         "pred_not_critical": 13
+        },
+        "HISTORY": {
+         "pred_critical": 3,
+         "pred_not_critical": 233
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 25,
+         "pred_not_critical": 54
+        },
+        "OTHER": {
+         "pred_critical": 3,
+         "pred_not_critical": 834
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 37,
+       "tp": 17,
+       "fp": 20,
+       "fn": 22,
+       "precision": 0.4594594594594595,
+       "recall": 0.4358974358974359,
+       "f1": 0.4473684210526316,
+       "f2": 0.44041450777202074,
+       "pr_auc": 0.4991079707638672,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 19,
+         "n": 79,
+         "rate": 0.24050632911392406,
+         "ci95": [
+          0.15972180044727322,
+          0.345356930013653
+         ]
+        },
+        "OTHER": {
+         "fp": 1,
+         "n": 837,
+         "rate": 0.0011947431302270011,
+         "ci95": [
+          0.00021093263847957134,
+          0.006736225853286301
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.23076923076923078,
+       "fp_per_note": 1.0,
+       "ci95": {
+        "recall": [
+         0.21423160173160172,
+         0.6
+        ],
+        "precision": [
+         0.16948500651890483,
+         0.807738095238095
+        ],
+        "f1": [
+         0.19992957746478873,
+         0.6407766990291262
+        ],
+        "f2": [
+         0.20833333333333334,
+         0.6060764549258274
+        ]
+       },
+       "f3": 0.4381443298969072,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 3,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 5,
+         "recall": 0.2631578947368421,
+         "ci95": [
+          0.1180641227208778,
+          0.4879155107704944
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 6,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.35420213352505864,
+          0.8794161825659264
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 1,
+         "recall": 0.25,
+         "ci95": [
+          0.04558726029536886,
+          0.6993581599030918
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 17,
+         "pred_not_critical": 22
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 19,
+         "pred_not_critical": 60
+        },
+        "OTHER": {
+         "pred_critical": 1,
+         "pred_not_critical": 836
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "lora_T2": {
    "label": "LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble",
@@ -4136,13 +4545,372 @@
     "results/predictions/lora_T2os_v1_s14@realdev",
     "results/predictions/lora_T2os_v1_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.05381236535807451,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.5726860761642456,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.4699171939886508,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 120,
+       "tp": 35,
+       "fp": 85,
+       "fn": 4,
+       "precision": 0.2916666666666667,
+       "recall": 0.8974358974358975,
+       "f1": 0.44025157232704404,
+       "f2": 0.6340579710144928,
+       "pr_auc": 0.4699171939886508,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 15,
+         "n": 236,
+         "rate": 0.0635593220338983,
+         "ci95": [
+          0.038892595549956534,
+          0.1022066916172594
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 5,
+         "n": 53,
+         "rate": 0.09433962264150944,
+         "ci95": [
+          0.04097264123795227,
+          0.20253727482879752
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 49,
+         "n": 79,
+         "rate": 0.620253164556962,
+         "ci95": [
+          0.5100187115645267,
+          0.7193350474901661
+         ]
+        },
+        "OTHER": {
+         "fp": 16,
+         "n": 837,
+         "rate": 0.019115890083632018,
+         "ci95": [
+          0.011800236993084618,
+          0.030825466702569894
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.6923076923076923,
+       "fp_per_note": 4.25,
+       "ci95": {
+        "recall": [
+         0.7804878048780488,
+         0.9722409909909909
+        ],
+        "precision": [
+         0.15442073170731707,
+         0.43637687555163274
+        ],
+        "f1": [
+         0.2585034013605442,
+         0.5904793863854266
+        ],
+        "f2": [
+         0.43979505420054193,
+         0.7541916432192909
+        ]
+       },
+       "f3": 0.7430997876857749,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 9,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 17,
+         "recall": 0.8947368421052632,
+         "ci95": [
+          0.6860591708809097,
+          0.9706414399668032
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 35,
+         "pred_not_critical": 4
+        },
+        "HISTORY": {
+         "pred_critical": 15,
+         "pred_not_critical": 221
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 5,
+         "pred_not_critical": 48
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 49,
+         "pred_not_critical": 30
+        },
+        "OTHER": {
+         "pred_critical": 16,
+         "pred_not_critical": 821
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 32,
+       "tp": 17,
+       "fp": 15,
+       "fn": 22,
+       "precision": 0.53125,
+       "recall": 0.4358974358974359,
+       "f1": 0.47887323943661975,
+       "f2": 0.45212765957446804,
+       "pr_auc": 0.4699171939886508,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 15,
+         "n": 79,
+         "rate": 0.189873417721519,
+         "ci95": [
+          0.11858230735135199,
+          0.2899264192970719
+         ]
+        },
+        "OTHER": {
+         "fp": 0,
+         "n": 837,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.0045685888115066286
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.15384615384615385,
+       "fp_per_note": 0.75,
+       "ci95": {
+        "recall": [
+         0.21736192714453584,
+         0.6129215542521993
+        ],
+        "precision": [
+         0.2067241379310345,
+         0.8518518518518519
+        ],
+        "f1": [
+         0.2222222222222222,
+         0.6666666666666666
+        ],
+        "f2": [
+         0.22433659217877097,
+         0.6276432490667199
+        ]
+       },
+       "f3": 0.44386422976501305,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 2,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 8,
+         "recall": 0.42105263157894735,
+         "ci95": [
+          0.23141891166171535,
+          0.637240966168742
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 2,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.2076595988078242,
+          0.9385080559790691
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 1,
+         "recall": 0.25,
+         "ci95": [
+          0.04558726029536886,
+          0.6993581599030918
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 5,
+         "recall": 0.5555555555555556,
+         "ci95": [
+          0.26665129180087416,
+          0.8112214802294544
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 1,
+         "recall": 0.25,
+         "ci95": [
+          0.04558726029536886,
+          0.6993581599030918
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 17,
+         "pred_not_critical": 22
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 15,
+         "pred_not_critical": 64
+        },
+        "OTHER": {
+         "pred_critical": 0,
+         "pred_not_critical": 837
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "bert_S": {
    "label": "BERT + real_dev notes (S), 2-fold cross-fit",
@@ -4155,13 +4923,382 @@
     "results/predictions/bert_S_f2_s14@realdev",
     "results/predictions/bert_S_f2_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
-   "checks": [],
-   "metrics": {},
+   "thresholds": {
+    "real_dev": null,
+    "real_dev_by_fold": {
+     "1": 0.00013051409041509032,
+     "2": 0.0005854449409525841
+    },
+    "real_test_applied": null,
+    "synthetic_dev": 0.011590057494080005,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
+   "checks": [
+    "bert_S_f1_s13@realdev: trained on none of fold 1's held-out notes (config.json)",
+    "bert_S_f1_s14@realdev: trained on none of fold 1's held-out notes (config.json)",
+    "bert_S_f1_s15@realdev: trained on none of fold 1's held-out notes (config.json)",
+    "bert_S_f2_s13@realdev: trained on none of fold 2's held-out notes (config.json)",
+    "bert_S_f2_s14@realdev: trained on none of fold 2's held-out notes (config.json)",
+    "bert_S_f2_s15@realdev: trained on none of fold 2's held-out notes (config.json)"
+   ],
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.46463774560560395,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 96,
+       "tp": 33,
+       "fp": 63,
+       "fn": 6,
+       "precision": 0.34375,
+       "recall": 0.8461538461538461,
+       "f1": 0.4888888888888889,
+       "f2": 0.6547619047619048,
+       "pr_auc": 0.46463774560560395,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 10,
+         "n": 236,
+         "rate": 0.0423728813559322,
+         "ci95": [
+          0.023176352088112244,
+          0.07622872571828893
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 2,
+         "n": 12,
+         "rate": 0.16666666666666666,
+         "ci95": [
+          0.04696514175692082,
+          0.4480308646118111
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 4,
+         "n": 53,
+         "rate": 0.07547169811320754,
+         "ci95": [
+          0.029739554880261795,
+          0.17858477588726707
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 32,
+         "n": 79,
+         "rate": 0.4050632911392405,
+         "ci95": [
+          0.303662781902849,
+          0.5152684609487094
+         ]
+        },
+        "OTHER": {
+         "fp": 15,
+         "n": 837,
+         "rate": 0.017921146953405017,
+         "ci95": [
+          0.010890056122232629,
+          0.029357077893162643
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.5384615384615384,
+       "fp_per_note": 3.15,
+       "ci95": {
+        "recall": [
+         0.6666666666666666,
+         0.9444696969696968
+        ],
+        "precision": [
+         0.1717099567099567,
+         0.5176470588235295
+        ],
+        "f1": [
+         0.27448159119763016,
+         0.6543209876543211
+        ],
+        "f2": [
+         0.43043818307398524,
+         0.7849897720311543
+        ]
+       },
+       "f3": 0.738255033557047,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 7,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 16,
+         "recall": 0.8421052631578947,
+         "ci95": [
+          0.6243452453548595,
+          0.9447952840464915
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 7,
+         "recall": 0.7777777777777778,
+         "ci95": [
+          0.4525889666922117,
+          0.9367748934594303
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 33,
+         "pred_not_critical": 6
+        },
+        "HISTORY": {
+         "pred_critical": 10,
+         "pred_not_critical": 226
+        },
+        "RULED_OUT": {
+         "pred_critical": 2,
+         "pred_not_critical": 10
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 4,
+         "pred_not_critical": 49
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 32,
+         "pred_not_critical": 47
+        },
+        "OTHER": {
+         "pred_critical": 15,
+         "pred_not_critical": 822
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 49,
+       "tp": 22,
+       "fp": 27,
+       "fn": 17,
+       "precision": 0.4489795918367347,
+       "recall": 0.5641025641025641,
+       "f1": 0.5,
+       "f2": 0.5365853658536585,
+       "pr_auc": 0.46463774560560395,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 3,
+         "n": 236,
+         "rate": 0.012711864406779662,
+         "ci95": [
+          0.004332426604470464,
+          0.03670075809679005
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 1,
+         "n": 53,
+         "rate": 0.018867924528301886,
+         "ci95": [
+          0.003338453351346228,
+          0.09942912151851982
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 18,
+         "n": 79,
+         "rate": 0.22784810126582278,
+         "ci95": [
+          0.1492677463583001,
+          0.33166848314950054
+         ]
+        },
+        "OTHER": {
+         "fp": 5,
+         "n": 837,
+         "rate": 0.005973715651135006,
+         "ci95": [
+          0.0025542336498404527,
+          0.013907203562962395
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.3076923076923077,
+       "fp_per_note": 1.35,
+       "ci95": {
+        "recall": [
+         0.34782608695652173,
+         0.7143530997304579
+        ],
+        "precision": [
+         0.21052631578947367,
+         0.6379549808429118
+        ],
+        "f1": [
+         0.26666666666666666,
+         0.6534923492349234
+        ],
+        "f2": [
+         0.3125,
+         0.6829476756306023
+        ]
+       },
+       "f3": 0.55,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 4,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 9,
+         "recall": 0.47368421052631576,
+         "ci95": [
+          0.27329805032541393,
+          0.6829219089514051
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 6,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.35420213352505864,
+          0.8794161825659264
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 22,
+         "pred_not_critical": 17
+        },
+        "HISTORY": {
+         "pred_critical": 3,
+         "pred_not_critical": 233
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 1,
+         "pred_not_critical": 52
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 18,
+         "pred_not_critical": 61
+        },
+        "OTHER": {
+         "pred_critical": 5,
+         "pred_not_critical": 832
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   },
    "folds": {
     "1": [
      "bert_S_f1_s13@realdev",
@@ -4187,13 +5324,382 @@
     "results/predictions/lora_S_f2_s14@realdev",
     "results/predictions/lora_S_f2_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
-   "checks": [],
-   "metrics": {},
+   "thresholds": {
+    "real_dev": null,
+    "real_dev_by_fold": {
+     "1": 0.31379671146472293,
+     "2": 0.26971862620363635
+    },
+    "real_test_applied": null,
+    "synthetic_dev": 0.46780560522650677,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
+   "checks": [
+    "lora_S_f1_s13@realdev: trained on none of fold 1's held-out notes (config.json)",
+    "lora_S_f1_s14@realdev: trained on none of fold 1's held-out notes (config.json)",
+    "lora_S_f1_s15@realdev: trained on none of fold 1's held-out notes (config.json)",
+    "lora_S_f2_s13@realdev: trained on none of fold 2's held-out notes (config.json)",
+    "lora_S_f2_s14@realdev: trained on none of fold 2's held-out notes (config.json)",
+    "lora_S_f2_s15@realdev: trained on none of fold 2's held-out notes (config.json)"
+   ],
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.5761665019191302,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 64,
+       "tp": 30,
+       "fp": 34,
+       "fn": 9,
+       "precision": 0.46875,
+       "recall": 0.7692307692307693,
+       "f1": 0.5825242718446603,
+       "f2": 0.6818181818181819,
+       "pr_auc": 0.5761665019191302,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 4,
+         "n": 236,
+         "rate": 0.01694915254237288,
+         "ci95": [
+          0.006610431797982916,
+          0.04276159477544056
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 2,
+         "n": 53,
+         "rate": 0.03773584905660377,
+         "ci95": [
+          0.01041028718205747,
+          0.12754287298702952
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 26,
+         "n": 79,
+         "rate": 0.3291139240506329,
+         "ci95": [
+          0.23554200316906546,
+          0.4385342339637395
+         ]
+        },
+        "OTHER": {
+         "fp": 2,
+         "n": 837,
+         "rate": 0.0023894862604540022,
+         "ci95": [
+          0.0006555280738825787,
+          0.008670200098142535
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.46153846153846156,
+       "fp_per_note": 1.7,
+       "ci95": {
+        "recall": [
+         0.5666304347826087,
+         0.8958512931034482
+        ],
+        "precision": [
+         0.2360906862745098,
+         0.6754226905170296
+        ],
+        "f1": [
+         0.33698501872659176,
+         0.7518861255703362
+        ],
+        "f2": [
+         0.45454545454545453,
+         0.8182014106583071
+        ]
+       },
+       "f3": 0.7228915662650602,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 6,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 14,
+         "recall": 0.7368421052631579,
+         "ci95": [
+          0.5120844892295056,
+          0.8819358772791221
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 30,
+         "pred_not_critical": 9
+        },
+        "HISTORY": {
+         "pred_critical": 4,
+         "pred_not_critical": 232
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 2,
+         "pred_not_critical": 51
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 26,
+         "pred_not_critical": 53
+        },
+        "OTHER": {
+         "pred_critical": 2,
+         "pred_not_critical": 835
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 28,
+       "tp": 18,
+       "fp": 10,
+       "fn": 21,
+       "precision": 0.6428571428571429,
+       "recall": 0.46153846153846156,
+       "f1": 0.537313432835821,
+       "f2": 0.48913043478260865,
+       "pr_auc": 0.5761665019191302,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 0,
+         "n": 12,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.2424940095530979
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 10,
+         "n": 79,
+         "rate": 0.12658227848101267,
+         "ci95": [
+          0.07023263437252188,
+          0.21756358751027433
+         ]
+        },
+        "OTHER": {
+         "fp": 0,
+         "n": 837,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.0045685888115066286
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.23076923076923078,
+       "fp_per_note": 0.5,
+       "ci95": {
+        "recall": [
+         0.25477941176470587,
+         0.6190714285714285
+        ],
+        "precision": [
+         0.2962418300653595,
+         0.9285714285714286
+        ],
+        "f1": [
+         0.2950219912035185,
+         0.6987951807228915
+        ],
+        "f2": [
+         0.2688081835895216,
+         0.6451612903225806
+        ]
+       },
+       "f3": 0.47493403693931396,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 3,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 6,
+         "recall": 0.3157894736842105,
+         "ci95": [
+          0.15364378998470052,
+          0.5398959249530334
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 6,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.35420213352505864,
+          0.8794161825659264
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 1,
+         "recall": 0.25,
+         "ci95": [
+          0.04558726029536886,
+          0.6993581599030918
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 18,
+         "pred_not_critical": 21
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 0,
+         "pred_not_critical": 12
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 10,
+         "pred_not_critical": 69
+        },
+        "OTHER": {
+         "pred_critical": 0,
+         "pred_not_critical": 837
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   },
    "folds": {
     "1": [
      "lora_S_f1_s13@realdev",
@@ -4591,13 +6097,372 @@
     "results/predictions/bert_R1_s14@realdev",
     "results/predictions/bert_R1_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.007766764455785354,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.0037606271410671375,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.43820647772335786,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 59,
+       "tp": 29,
+       "fp": 30,
+       "fn": 10,
+       "precision": 0.4915254237288136,
+       "recall": 0.7435897435897436,
+       "f1": 0.5918367346938775,
+       "f2": 0.6744186046511628,
+       "pr_auc": 0.43820647772335786,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 1,
+         "n": 12,
+         "rate": 0.08333333333333333,
+         "ci95": [
+          0.014865094239669363,
+          0.35387991372124555
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 23,
+         "n": 79,
+         "rate": 0.2911392405063291,
+         "ci95": [
+          0.20251993253726616,
+          0.39912880173616216
+         ]
+        },
+        "OTHER": {
+         "fp": 6,
+         "n": 837,
+         "rate": 0.007168458781362007,
+         "ci95": [
+          0.003289389382829972,
+          0.015550617510232116
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.5384615384615384,
+       "fp_per_note": 1.5,
+       "ci95": {
+        "recall": [
+         0.5526088929219601,
+         0.8947368421052632
+        ],
+        "precision": [
+         0.27419354838709675,
+         0.680875241779497
+        ],
+        "f1": [
+         0.3880356283100626,
+         0.7310381905821283
+        ],
+        "f2": [
+         0.48605510752688175,
+         0.8015573569577699
+        ]
+       },
+       "f3": 0.7073170731707317,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 7,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 12,
+         "recall": 0.631578947368421,
+         "ci95": [
+          0.4103953300354444,
+          0.8085048735804599
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 29,
+         "pred_not_critical": 10
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 1,
+         "pred_not_critical": 11
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 23,
+         "pred_not_critical": 56
+        },
+        "OTHER": {
+         "pred_critical": 6,
+         "pred_not_critical": 831
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 64,
+       "tp": 29,
+       "fp": 35,
+       "fn": 10,
+       "precision": 0.453125,
+       "recall": 0.7435897435897436,
+       "f1": 0.5631067961165049,
+       "f2": 0.6590909090909091,
+       "pr_auc": 0.43820647772335786,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 1,
+         "n": 12,
+         "rate": 0.08333333333333333,
+         "ci95": [
+          0.014865094239669363,
+          0.35387991372124555
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 1,
+         "n": 53,
+         "rate": 0.018867924528301886,
+         "ci95": [
+          0.003338453351346228,
+          0.09942912151851982
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 25,
+         "n": 79,
+         "rate": 0.31645569620253167,
+         "ci95": [
+          0.22445285903526113,
+          0.4254808771444184
+         ]
+        },
+        "OTHER": {
+         "fp": 8,
+         "n": 837,
+         "rate": 0.009557945041816009,
+         "ci95": [
+          0.00485095665061466,
+          0.018746189602965917
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.5384615384615384,
+       "fp_per_note": 1.75,
+       "ci95": {
+        "recall": [
+         0.5526088929219601,
+         0.8947368421052632
+        ],
+        "precision": [
+         0.25580158337456704,
+         0.6333333333333333
+        ],
+        "f1": [
+         0.37108643933386204,
+         0.6911810094408133
+        ],
+        "f2": [
+         0.46979865771812085,
+         0.778816199376947
+        ]
+       },
+       "f3": 0.6987951807228916,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 7,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 12,
+         "recall": 0.631578947368421,
+         "ci95": [
+          0.4103953300354444,
+          0.8085048735804599
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 29,
+         "pred_not_critical": 10
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 1,
+         "pred_not_critical": 11
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 1,
+         "pred_not_critical": 52
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 25,
+         "pred_not_critical": 54
+        },
+        "OTHER": {
+         "pred_critical": 8,
+         "pred_not_critical": 829
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "bert_R2": {
    "label": "BERT R2 (without random positives)",
@@ -4608,7 +6473,7 @@
     "results/predictions/bert_R2_s15@realdev"
    ],
    "available": false,
-   "reason": "prediction folder(s) not found: ['bert_R2_s13@realdev', 'bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
+   "reason": "prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
    "thresholds": null,
@@ -5030,13 +6895,372 @@
     "results/predictions/bert_D_s14@realdev",
     "results/predictions/bert_D_s15@realdev"
    ],
-   "available": false,
-   "reason": "prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']",
+   "available": true,
+   "reason": null,
    "excluded_dev_notes": [],
    "excluded_dev_notes_source": null,
-   "thresholds": null,
+   "thresholds": {
+    "real_dev": 0.0007314036386863639,
+    "real_dev_by_fold": null,
+    "real_test_applied": null,
+    "synthetic_dev": 0.0027219081918398538,
+    "synthetic_dev_config": null,
+    "synthetic_dev_note": null
+   },
    "checks": [],
-   "metrics": {}
+   "metrics": {
+    "real_dev": {
+     "in_sample_threshold": true,
+     "n_notes": 20,
+     "n_statements": 1256,
+     "n_critical": 39,
+     "pr_auc": 0.5272684018623445,
+     "operating_points": {
+      "real_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 84,
+       "tp": 33,
+       "fp": 51,
+       "fn": 6,
+       "precision": 0.39285714285714285,
+       "recall": 0.8461538461538461,
+       "f1": 0.5365853658536585,
+       "f2": 0.6875,
+       "pr_auc": 0.5272684018623445,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 1,
+         "n": 12,
+         "rate": 0.08333333333333333,
+         "ci95": [
+          0.014865094239669363,
+          0.35387991372124555
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 4,
+         "n": 53,
+         "rate": 0.07547169811320754,
+         "ci95": [
+          0.029739554880261795,
+          0.17858477588726707
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 38,
+         "n": 79,
+         "rate": 0.4810126582278481,
+         "ci95": [
+          0.3742973037417242,
+          0.5894889448285875
+         ]
+        },
+        "OTHER": {
+         "fp": 8,
+         "n": 837,
+         "rate": 0.009557945041816009,
+         "ci95": [
+          0.00485095665061466,
+          0.018746189602965917
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.6153846153846154,
+       "fp_per_note": 2.55,
+       "ci95": {
+        "recall": [
+         0.7435714285714285,
+         0.9473911070780398
+        ],
+        "precision": [
+         0.2360906862745098,
+         0.5384615384615384
+        ],
+        "f1": [
+         0.3651778656126482,
+         0.6620689655172413
+        ],
+        "f2": [
+         0.5434782608695653,
+         0.7818200523756079
+        ]
+       },
+       "f3": 0.7586206896551724,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 8,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 15,
+         "recall": 0.7894736842105263,
+         "ci95": [
+          0.5666572136911628,
+          0.9149232342638266
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 3,
+         "recall": 1.0,
+         "ci95": [
+          0.43850296436068037,
+          1.0
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 8,
+         "recall": 0.8888888888888888,
+         "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 4,
+         "recall": 1.0,
+         "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 33,
+         "pred_not_critical": 6
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 1,
+         "pred_not_critical": 11
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 4,
+         "pred_not_critical": 49
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 38,
+         "pred_not_critical": 41
+        },
+        "OTHER": {
+         "pred_critical": 8,
+         "pred_not_critical": 829
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      },
+      "synthetic_dev_threshold": {
+       "n_statements": 1256,
+       "n_critical": 39,
+       "n_pred_critical": 47,
+       "tp": 24,
+       "fp": 23,
+       "fn": 15,
+       "precision": 0.5106382978723404,
+       "recall": 0.6153846153846154,
+       "f1": 0.558139534883721,
+       "f2": 0.5911330049261083,
+       "pr_auc": 0.5272684018623445,
+       "fp_by_type": {
+        "HISTORY": {
+         "fp": 0,
+         "n": 236,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.016016659084771664
+         ]
+        },
+        "RULED_OUT": {
+         "fp": 1,
+         "n": 12,
+         "rate": 0.08333333333333333,
+         "ci95": [
+          0.014865094239669363,
+          0.35387991372124555
+         ]
+        },
+        "DONE_INPATIENT": {
+         "fp": 0,
+         "n": 53,
+         "rate": 0.0,
+         "ci95": [
+          0.0,
+          0.06758198957064511
+         ]
+        },
+        "INPATIENT_PLAN": {
+         "fp": 19,
+         "n": 79,
+         "rate": 0.24050632911392406,
+         "ci95": [
+          0.15972180044727322,
+          0.345356930013653
+         ]
+        },
+        "OTHER": {
+         "fp": 3,
+         "n": 837,
+         "rate": 0.0035842293906810036,
+         "ci95": [
+          0.0012196940672045105,
+          0.010484603785079847
+         ]
+        }
+       },
+       "n_notes": 20,
+       "note_complete_capture": 0.3076923076923077,
+       "fp_per_note": 1.15,
+       "ci95": {
+        "recall": [
+         0.37491071428571426,
+         0.7714285714285715
+        ],
+        "precision": [
+         0.23684210526315788,
+         0.7222222222222222
+        ],
+        "f1": [
+         0.30303030303030304,
+         0.709090909090909
+        ],
+        "f2": [
+         0.3542865435089844,
+         0.729616633801183
+        ]
+       },
+       "f3": 0.6030150753768844,
+       "n_notes_with_critical": 13,
+       "n_notes_complete": 4,
+       "recall_by_subtype": {
+        "MED_START": {
+         "n": 19,
+         "tp": 11,
+         "recall": 0.5789473684210527,
+         "ci95": [
+          0.362759033831258,
+          0.7685810883382846
+         ]
+        },
+        "MED_CHANGE": {
+         "n": 3,
+         "tp": 2,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.2076595988078242,
+          0.9385080559790691
+         ]
+        },
+        "FOLLOW_UP_TEST": {
+         "n": 4,
+         "tp": 2,
+         "recall": 0.5,
+         "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+         ]
+        },
+        "FOLLOW_UP_VISIT": {
+         "n": 9,
+         "tp": 6,
+         "recall": 0.6666666666666666,
+         "ci95": [
+          0.35420213352505864,
+          0.8794161825659264
+         ]
+        },
+        "MONITORING": {
+         "n": 0,
+         "tp": 0,
+         "recall": null,
+         "ci95": [
+          null,
+          null
+         ]
+        },
+        "RESTRICTION": {
+         "n": 4,
+         "tp": 3,
+         "recall": 0.75,
+         "ci95": [
+          0.3006418400969081,
+          0.954412739704631
+         ]
+        }
+       },
+       "confusion": {
+        "CRITICAL": {
+         "pred_critical": 24,
+         "pred_not_critical": 15
+        },
+        "HISTORY": {
+         "pred_critical": 0,
+         "pred_not_critical": 236
+        },
+        "RULED_OUT": {
+         "pred_critical": 1,
+         "pred_not_critical": 11
+        },
+        "DONE_INPATIENT": {
+         "pred_critical": 0,
+         "pred_not_critical": 53
+        },
+        "INPATIENT_PLAN": {
+         "pred_critical": 19,
+         "pred_not_critical": 60
+        },
+        "OTHER": {
+         "pred_critical": 3,
+         "pred_not_critical": 834
+        }
+       },
+       "bootstrap": {
+        "unit": "note",
+        "n": 2000,
+        "seed": 0
+       }
+      }
+     }
+    }
+   }
   },
   "lora_D": {
    "label": "LoRA + Llama-labelled unlabelled real consults (D), seed ensemble",
@@ -8092,7 +10316,11 @@
     }
    },
    "chosen": "bert_T1",
-   "record": null
+   "record": {
+    "path": "results/final/variant_choice.json",
+    "chosen": "bert_T1",
+    "matches": true
+   }
   },
   "lora_best": {
    "rule": "highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)",
@@ -8103,16 +10331,20 @@
      "reason": null
     },
     "lora_T1": {
-     "pr_auc_real_dev": null,
-     "reason": "unavailable: prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']"
+     "pr_auc_real_dev": 0.4991079707638672,
+     "reason": null
     },
     "lora_T2": {
-     "pr_auc_real_dev": null,
-     "reason": "unavailable: prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']"
+     "pr_auc_real_dev": 0.4699171939886508,
+     "reason": null
     }
    },
    "chosen": "lora",
-   "record": null
+   "record": {
+    "path": "results/final/variant_choice.json",
+    "chosen": "lora",
+    "matches": true
+   }
   }
  },
  "primary": [
@@ -9177,11 +11409,73 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "bert_S: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
-   "result": null,
-   "direction": null,
-   "pr_auc": null
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.8461538461538461,
+     "precision": 0.34375,
+     "f1": 0.4888888888888889,
+     "f2": 0.6547619047619048
+    },
+    "b": {
+     "recall": 0.7948717948717948,
+     "precision": 0.36046511627906974,
+     "f1": 0.49599999999999994,
+     "f2": 0.640495867768595
+    },
+    "delta": {
+     "recall": {
+      "value": 0.05128205128205132,
+      "ci95": [
+       -0.08339285714285717,
+       0.14000877192982453
+      ],
+      "p_a_not_better": 0.2885
+     },
+     "precision": {
+      "value": -0.01671511627906974,
+      "ci95": [
+       -0.0707661140078223,
+       0.028179684165599617
+      ],
+      "p_a_not_better": 0.772
+     },
+     "f1": {
+      "value": -0.007111111111111068,
+      "ci95": [
+       -0.0767385671265494,
+       0.05129876270222863
+      ],
+      "p_a_not_better": 0.587
+     },
+     "f2": {
+      "value": 0.01426603699330975,
+      "ci95": [
+       -0.08503362966613583,
+       0.0881861802878639
+      ],
+      "p_a_not_better": 0.3865
+     }
+    }
+   },
+   "direction": "no_significant_difference",
+   "pr_auc": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "a_pr_auc": 0.46463774560560395,
+    "b_pr_auc": 0.430045518128379,
+    "delta_pr_auc": {
+     "value": 0.03459222747722496,
+     "ci95": [
+      -0.05567897007384168,
+      0.0964950727803204
+     ]
+    }
+   }
   },
   {
    "a": "lora_S",
@@ -9192,11 +11486,73 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "lora_S: prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']",
-   "result": null,
-   "direction": null,
-   "pr_auc": null
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.7692307692307693,
+     "precision": 0.46875,
+     "f1": 0.5825242718446603,
+     "f2": 0.6818181818181819
+    },
+    "b": {
+     "recall": 0.7948717948717948,
+     "precision": 0.34065934065934067,
+     "f1": 0.47692307692307695,
+     "f2": 0.6275303643724697
+    },
+    "delta": {
+     "recall": {
+      "value": -0.02564102564102555,
+      "ci95": [
+       -0.1875,
+       0.07999999999999996
+      ],
+      "p_a_not_better": 0.762
+     },
+     "precision": {
+      "value": 0.12809065934065933,
+      "ci95": [
+       0.03261742261006971,
+       0.24429447761374137
+      ],
+      "p_a_not_better": 0.002
+     },
+     "f1": {
+      "value": 0.10560119492158332,
+      "ci95": [
+       0.012431116172433856,
+       0.19153500047361946
+      ],
+      "p_a_not_better": 0.0115
+     },
+     "f2": {
+      "value": 0.054287817445712205,
+      "ci95": [
+       -0.0477865446578211,
+       0.13343060632940887
+      ],
+      "p_a_not_better": 0.1175
+     }
+    }
+   },
+   "direction": "no_significant_difference",
+   "pr_auc": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "a_pr_auc": 0.5761665019191302,
+    "b_pr_auc": 0.5430940866375934,
+    "delta_pr_auc": {
+     "value": 0.033072415281536816,
+     "ci95": [
+      -0.0922871610236497,
+      0.14965859616918306
+     ]
+    }
+   }
   },
   {
    "a": "bert_S",
@@ -9207,10 +11563,60 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "bert_S: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
-   "result": null,
-   "direction": null,
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.8461538461538461,
+     "precision": 0.34375,
+     "f1": 0.4888888888888889,
+     "f2": 0.6547619047619048
+    },
+    "b": {
+     "recall": 0.7692307692307693,
+     "precision": 0.5769230769230769,
+     "f1": 0.6593406593406593,
+     "f2": 0.721153846153846
+    },
+    "delta": {
+     "recall": {
+      "value": 0.07692307692307687,
+      "ci95": [
+       -0.09090909090909094,
+       0.21569952305246418
+      ],
+      "p_a_not_better": 0.191
+     },
+     "precision": {
+      "value": -0.23317307692307687,
+      "ci95": [
+       -0.363891077361177,
+       -0.1021018886552616
+      ],
+      "p_a_not_better": 1.0
+     },
+     "f1": {
+      "value": -0.17045177045177046,
+      "ci95": [
+       -0.2955740740740741,
+       -0.051929938478851766
+      ],
+      "p_a_not_better": 0.9975
+     },
+     "f2": {
+      "value": -0.06639194139194127,
+      "ci95": [
+       -0.21896662488468543,
+       0.0490205680742093
+      ],
+      "p_a_not_better": 0.8425
+     }
+    }
+   },
+   "direction": "no_significant_difference",
    "pr_auc": null
   },
   {
@@ -9222,10 +11628,60 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "lora_S: prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']",
-   "result": null,
-   "direction": null,
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.7692307692307693,
+     "precision": 0.46875,
+     "f1": 0.5825242718446603,
+     "f2": 0.6818181818181819
+    },
+    "b": {
+     "recall": 0.7692307692307693,
+     "precision": 0.5769230769230769,
+     "f1": 0.6593406593406593,
+     "f2": 0.721153846153846
+    },
+    "delta": {
+     "recall": {
+      "value": 0.0,
+      "ci95": [
+       -0.190521978021978,
+       0.1471057571964954
+      ],
+      "p_a_not_better": 0.555
+     },
+     "precision": {
+      "value": -0.10817307692307687,
+      "ci95": [
+       -0.26111111111111107,
+       0.07120754761234636
+      ],
+      "p_a_not_better": 0.888
+     },
+     "f1": {
+      "value": -0.07681638749599906,
+      "ci95": [
+       -0.21932320828667415,
+       0.07963155878514522
+      ],
+      "p_a_not_better": 0.8435
+     },
+     "f2": {
+      "value": -0.039335664335664156,
+      "ci95": [
+       -0.20267093757252433,
+       0.09541400137838833
+      ],
+      "p_a_not_better": 0.7035
+     }
+    }
+   },
+   "direction": "no_significant_difference",
    "pr_auc": null
   },
   {
@@ -9238,7 +11694,7 @@
    "in_sample": true,
    "level": 0.95,
    "available": false,
-   "reason": "bert_R1: prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']; bert_R2: prediction folder(s) not found: ['bert_R2_s13@realdev', 'bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
+   "reason": "bert_R2: prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
    "result": null,
    "direction": null,
    "pr_auc": null
@@ -9252,11 +11708,73 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "bert_R1: prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']",
-   "result": null,
-   "direction": null,
-   "pr_auc": null
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.7435897435897436,
+     "precision": 0.4915254237288136,
+     "f1": 0.5918367346938775,
+     "f2": 0.6744186046511628
+    },
+    "b": {
+     "recall": 0.7948717948717948,
+     "precision": 0.36046511627906974,
+     "f1": 0.49599999999999994,
+     "f2": 0.640495867768595
+    },
+    "delta": {
+     "recall": {
+      "value": -0.05128205128205121,
+      "ci95": [
+       -0.13636363636363635,
+       0.0
+      ],
+      "p_a_not_better": 1.0
+     },
+     "precision": {
+      "value": 0.13106030744974384,
+      "ci95": [
+       0.07655510669562557,
+       0.17789246729152844
+      ],
+      "p_a_not_better": 0.0
+     },
+     "f1": {
+      "value": 0.0958367346938776,
+      "ci95": [
+       0.04468932939549359,
+       0.13935701639419648
+      ],
+      "p_a_not_better": 0.0025
+     },
+     "f2": {
+      "value": 0.03392273688256775,
+      "ci95": [
+       -0.03029580954484562,
+       0.09268877813959767
+      ],
+      "p_a_not_better": 0.139
+     }
+    }
+   },
+   "direction": "no_significant_difference",
+   "pr_auc": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "a_pr_auc": 0.43820647772335786,
+    "b_pr_auc": 0.430045518128379,
+    "delta_pr_auc": {
+     "value": 0.008160959594978867,
+     "ci95": [
+      -0.04042359462534382,
+      0.06154907834816547
+     ]
+    }
+   }
   },
   {
    "a": "lora_R1",
@@ -9297,11 +11815,73 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "bert_D: prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']",
-   "result": null,
-   "direction": null,
-   "pr_auc": null
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.8461538461538461,
+     "precision": 0.39285714285714285,
+     "f1": 0.5365853658536585,
+     "f2": 0.6875
+    },
+    "b": {
+     "recall": 0.7948717948717948,
+     "precision": 0.36046511627906974,
+     "f1": 0.49599999999999994,
+     "f2": 0.640495867768595
+    },
+    "delta": {
+     "recall": {
+      "value": 0.05128205128205132,
+      "ci95": [
+       0.0,
+       0.1428571428571428
+      ],
+      "p_a_not_better": 0.1075
+     },
+     "precision": {
+      "value": 0.03239202657807311,
+      "ci95": [
+       -0.05429662132514262,
+       0.09831549203651166
+      ],
+      "p_a_not_better": 0.2205
+     },
+     "f1": {
+      "value": 0.04058536585365852,
+      "ci95": [
+       -0.035834364722518934,
+       0.11251570776964853
+      ],
+      "p_a_not_better": 0.162
+     },
+     "f2": {
+      "value": 0.04700413223140498,
+      "ci95": [
+       -0.0172959939332571,
+       0.12330593399638114
+      ],
+      "p_a_not_better": 0.0855
+     }
+    }
+   },
+   "direction": "no_significant_difference",
+   "pr_auc": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "a_pr_auc": 0.5272684018623445,
+    "b_pr_auc": 0.430045518128379,
+    "delta_pr_auc": {
+     "value": 0.09722288373396548,
+     "ci95": [
+      -0.002444339563477525,
+      0.1583184795684183
+     ]
+    }
+   }
   },
   {
    "a": "bert_D",
@@ -9312,10 +11892,60 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "bert_D: prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']",
-   "result": null,
-   "direction": null,
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.8461538461538461,
+     "precision": 0.39285714285714285,
+     "f1": 0.5365853658536585,
+     "f2": 0.6875
+    },
+    "b": {
+     "recall": 0.7692307692307693,
+     "precision": 0.5769230769230769,
+     "f1": 0.6593406593406593,
+     "f2": 0.721153846153846
+    },
+    "delta": {
+     "recall": {
+      "value": 0.07692307692307687,
+      "ci95": [
+       -0.06253324468085106,
+       0.270331695331695
+      ],
+      "p_a_not_better": 0.19
+     },
+     "precision": {
+      "value": -0.18406593406593402,
+      "ci95": [
+       -0.32561459166017637,
+       -0.04599108518600055
+      ],
+      "p_a_not_better": 0.997
+     },
+     "f1": {
+      "value": -0.12275529348700087,
+      "ci95": [
+       -0.23265022307257083,
+       0.004920684222857994
+      ],
+      "p_a_not_better": 0.968
+     },
+     "f2": {
+      "value": -0.033653846153846034,
+      "ci95": [
+       -0.15075270482967082,
+       0.11383506597406719
+      ],
+      "p_a_not_better": 0.685
+     }
+    }
+   },
+   "direction": "no_significant_difference",
    "pr_auc": null
   },
   {
@@ -9327,11 +11957,73 @@
    "split": "real_dev",
    "in_sample": true,
    "level": 0.95,
-   "available": false,
-   "reason": "bert_D: prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']; bert_S: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
-   "result": null,
-   "direction": null,
-   "pr_auc": null
+   "available": true,
+   "reason": null,
+   "result": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "n_critical": 39,
+    "a": {
+     "recall": 0.8461538461538461,
+     "precision": 0.39285714285714285,
+     "f1": 0.5365853658536585,
+     "f2": 0.6875
+    },
+    "b": {
+     "recall": 0.8461538461538461,
+     "precision": 0.34375,
+     "f1": 0.4888888888888889,
+     "f2": 0.6547619047619048
+    },
+    "delta": {
+     "recall": {
+      "value": 0.0,
+      "ci95": [
+       -0.10529115341545352,
+       0.16000000000000003
+      ],
+      "p_a_not_better": 0.536
+     },
+     "precision": {
+      "value": 0.04910714285714285,
+      "ci95": [
+       -0.03651291690765373,
+       0.1172268907563025
+      ],
+      "p_a_not_better": 0.1395
+     },
+     "f1": {
+      "value": 0.047696476964769585,
+      "ci95": [
+       -0.044251630582480286,
+       0.139095415857736
+      ],
+      "p_a_not_better": 0.174
+     },
+     "f2": {
+      "value": 0.03273809523809523,
+      "ci95": [
+       -0.0633547339744194,
+       0.1538721804511277
+      ],
+      "p_a_not_better": 0.265
+     }
+    }
+   },
+   "direction": "no_significant_difference",
+   "pr_auc": {
+    "n_notes": 20,
+    "n_statements": 1256,
+    "a_pr_auc": 0.5272684018623445,
+    "b_pr_auc": 0.46463774560560395,
+    "delta_pr_auc": {
+     "value": 0.06263065625674052,
+     "ci95": [
+      -0.002619167778488756,
+      0.12073623927715603
+     ]
+    }
+   }
   },
   {
    "a": "lora_D",
@@ -12091,15 +14783,9 @@
  },
  "dev_label_consistency": null,
  "warnings": [
-  "system lora_T1 unavailable: prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']",
-  "system lora_T2 unavailable: prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']",
-  "system bert_S unavailable: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']",
-  "system lora_S unavailable: prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']",
-  "system bert_R1 unavailable: prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']",
-  "system bert_R2 unavailable: prediction folder(s) not found: ['bert_R2_s13@realdev', 'bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
+  "system bert_R2 unavailable: prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']",
   "system lora_R1 unavailable: prediction folder(s) not found: ['lora_R1_s13@realdev', 'lora_R1_s14@realdev', 'lora_R1_s15@realdev']",
   "system lora_R2 unavailable: prediction folder(s) not found: ['lora_R2_s13@realdev', 'lora_R2_s14@realdev', 'lora_R2_s15@realdev']",
-  "system bert_D unavailable: prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']",
   "system lora_D unavailable: prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']"
  ]
 }

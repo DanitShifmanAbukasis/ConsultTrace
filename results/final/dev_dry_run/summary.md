@@ -2,7 +2,7 @@
 
 > **DEV DRY RUN — not the final analysis.** Thresholds, the primary-3 model choice and every number below use the same 20 real_dev notes (in-sample: optimistic for every thresholded system). No real_test file or label was read.
 
-Created 2026-12-17T23:41:53+02:00 · evaluation split **real_dev** · reference labels: dev = `panel_dev` · config `configs/final_analysis.yaml` (sha256 928836cb85d8…) · git 369011b439
+Created 2026-12-18T07:29:08+02:00 · evaluation split **real_dev** · reference labels: dev = `panel_dev` · config `configs/final_analysis.yaml` (sha256 928836cb85d8…) · git c3e6bb406d
 
 ## Primary comparisons (registered; decided on F2 with the 98.33% Bonferroni interval)
 
@@ -20,7 +20,7 @@ Reported next to it (95%, not the decision): ΔF2 with synthetic-dev thresholds;
 
 Primary-3 model choice (the trained model whose with-look-alikes arm ensemble has the higher real_dev PR-AUC (reference labels; out-of-fold when cross-fitted); tie: lora; labels `panel_dev`): lora 0.4285, bert 0.4204 → **lora** (recorded choice: lora, matches: True)
 Final variant `bert_best` (highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)): bert 0.4300, bert_T1 0.4441, bert_T2 0.4257 → **bert_T1**
-Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)): lora 0.5431, lora_T1 —, lora_T2 — → **lora**
+Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)): lora 0.5431, lora_T1 0.4991, lora_T2 0.4699 → **lora**
 
 ## Systems on real_dev (thresholds chosen on these notes: in-sample)
 
@@ -47,10 +47,22 @@ Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (referen
 | BERT-T1 (label smoothing 0.1), seed ensemble | synthetic dev threshold | 0.3666 | 0.564 [0.294, 0.750] | 0.440 [0.187, 0.625] | 0.494 | 0.534 [0.269, 0.702] | 0.549 | 0.444 | 0.308 | 1.40 |
 | BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble | real dev threshold | 0.000352 | 0.744 [0.543, 0.894] | 0.439 [0.237, 0.608] | 0.552 | 0.653 [0.444, 0.781] | 0.695 | 0.426 | 0.538 | 1.85 |
 | BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble | synthetic dev threshold | 0.0008674 | 0.590 [0.324, 0.815] | 0.442 [0.212, 0.629] | 0.505 | 0.553 [0.298, 0.732] | 0.571 | 0.426 | 0.462 | 1.45 |
+| LoRA-T1 (2 epochs), seed ensemble | real dev threshold | 0.3544 | 0.667 [0.421, 0.830] | 0.456 [0.222, 0.736] | 0.542 | 0.610 [0.376, 0.762] | 0.637 | 0.499 | 0.385 | 1.55 |
+| LoRA-T1 (2 epochs), seed ensemble | synthetic dev threshold | 0.5132 | 0.436 [0.214, 0.600] | 0.459 [0.169, 0.808] | 0.447 | 0.440 [0.208, 0.606] | 0.438 | 0.499 | 0.231 | 1.00 |
+| LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble | real dev threshold | 0.05381 | 0.897 [0.780, 0.972] | 0.292 [0.154, 0.436] | 0.440 | 0.634 [0.440, 0.754] | 0.743 | 0.470 | 0.692 | 4.25 |
+| LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble | synthetic dev threshold | 0.5727 | 0.436 [0.217, 0.613] | 0.531 [0.207, 0.852] | 0.479 | 0.452 [0.224, 0.628] | 0.444 | 0.470 | 0.154 | 0.75 |
+| BERT + real_dev notes (S), 2-fold cross-fit | real dev threshold | folds 0.000131, 0.000585 | 0.846 [0.667, 0.944] | 0.344 [0.172, 0.518] | 0.489 | 0.655 [0.430, 0.785] | 0.738 | 0.465 | 0.538 | 3.15 |
+| BERT + real_dev notes (S), 2-fold cross-fit | synthetic dev threshold | 0.01159 | 0.564 [0.348, 0.714] | 0.449 [0.211, 0.638] | 0.500 | 0.537 [0.312, 0.683] | 0.550 | 0.465 | 0.308 | 1.35 |
+| LoRA + real_dev notes (S), 2-fold cross-fit | real dev threshold | folds 0.314, 0.27 | 0.769 [0.567, 0.896] | 0.469 [0.236, 0.675] | 0.583 | 0.682 [0.455, 0.818] | 0.723 | 0.576 | 0.462 | 1.70 |
+| LoRA + real_dev notes (S), 2-fold cross-fit | synthetic dev threshold | 0.4678 | 0.462 [0.255, 0.619] | 0.643 [0.296, 0.929] | 0.537 | 0.489 [0.269, 0.645] | 0.475 | 0.576 | 0.231 | 0.50 |
 | BERT R0 (full training set = v1 seeds) | real dev threshold | 0.0001292 | 0.795 [0.667, 0.912] | 0.360 [0.194, 0.537] | 0.496 | 0.640 [0.474, 0.754] | 0.709 | 0.430 | 0.538 | 2.75 |
 | BERT R0 (full training set = v1 seeds) | synthetic dev threshold | 0.002756 | 0.564 [0.294, 0.750] | 0.468 [0.205, 0.672] | 0.512 | 0.542 [0.278, 0.710] | 0.553 | 0.430 | 0.308 | 1.25 |
+| BERT R1 (without the A1-relabelled positives) | real dev threshold | 0.007767 | 0.744 [0.553, 0.895] | 0.492 [0.274, 0.681] | 0.592 | 0.674 [0.486, 0.802] | 0.707 | 0.438 | 0.538 | 1.50 |
+| BERT R1 (without the A1-relabelled positives) | synthetic dev threshold | 0.003761 | 0.744 [0.553, 0.895] | 0.453 [0.256, 0.633] | 0.563 | 0.659 [0.470, 0.779] | 0.699 | 0.438 | 0.538 | 1.75 |
 | LoRA R0 (full training set = v1 adapters, float32 scores) | real dev threshold | 0.05891 | 0.795 [0.674, 0.889] | 0.341 [0.189, 0.494] | 0.477 | 0.628 [0.463, 0.730] | 0.701 | 0.543 | 0.462 | 3.00 |
 | LoRA R0 (full training set = v1 adapters, float32 scores) | synthetic dev threshold | 0.3778 | 0.538 [0.304, 0.722] | 0.488 [0.231, 0.743] | 0.512 | 0.528 [0.294, 0.686] | 0.533 | 0.543 | 0.231 | 1.10 |
+| BERT + Llama-labelled unlabelled real consults (D), seed ensemble | real dev threshold | 0.0007314 | 0.846 [0.744, 0.947] | 0.393 [0.236, 0.538] | 0.537 | 0.688 [0.543, 0.782] | 0.759 | 0.527 | 0.615 | 2.55 |
+| BERT + Llama-labelled unlabelled real consults (D), seed ensemble | synthetic dev threshold | 0.002722 | 0.615 [0.375, 0.771] | 0.511 [0.237, 0.722] | 0.558 | 0.591 [0.354, 0.730] | 0.603 | 0.527 | 0.308 | 1.15 |
 | BERT v1, seed 13 | real dev threshold | 0.0001208 | 0.795 [0.611, 0.933] | 0.323 [0.175, 0.463] | 0.459 | 0.615 [0.429, 0.737] | 0.694 | 0.396 | 0.615 | 3.25 |
 | BERT v1, seed 13 | synthetic dev threshold | 0.0005509 | 0.590 [0.342, 0.790] | 0.397 [0.167, 0.605] | 0.474 | 0.537 [0.294, 0.717] | 0.562 | 0.396 | 0.385 | 1.75 |
 | BERT v1, seed 14 | real dev threshold | 6.225e-05 | 0.795 [0.667, 0.895] | 0.330 [0.176, 0.500] | 0.466 | 0.620 [0.446, 0.736] | 0.697 | 0.426 | 0.462 | 3.15 |
@@ -82,17 +94,17 @@ Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (referen
 | Llama-3.3-70B, 2 real_dev notes as worked examples − Llama-3.3-70B zero-shot | 0.535 | 0.675 | -0.140 [-0.248, -0.053] | — | b better |
 | Bio_ClinicalBERT (v1), seed ensemble 13-15 − Llama-3.3-70B, 2 real_dev notes as worked examples | 0.618 | 0.535 | +0.083 [-0.035, +0.224] | — | no significant difference |
 | Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 − Llama-3.3-70B, 2 real_dev notes as worked examples | 0.625 | 0.535 | +0.090 [-0.029, +0.211] | — | no significant difference |
-| bert_S − bert | | | | | not available |
-| lora_S − lora | | | | | not available |
-| bert_S − llama | | | | | not available |
-| lora_S − llama | | | | | not available |
+| BERT + real_dev notes (S), 2-fold cross-fit − Bio_ClinicalBERT (v1), seed ensemble 13-15 | 0.655 | 0.640 | +0.014 [-0.085, +0.088] | +0.035 [-0.056, +0.096] | no significant difference |
+| LoRA + real_dev notes (S), 2-fold cross-fit − Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15 | 0.682 | 0.628 | +0.054 [-0.048, +0.133] | +0.033 [-0.092, +0.150] | no significant difference |
+| BERT + real_dev notes (S), 2-fold cross-fit − Llama-3.3-70B zero-shot | 0.655 | 0.721 | -0.066 [-0.219, +0.049] | — | no significant difference |
+| LoRA + real_dev notes (S), 2-fold cross-fit − Llama-3.3-70B zero-shot | 0.682 | 0.721 | -0.039 [-0.203, +0.095] | — | no significant difference |
 | bert_R1 − bert_R2 | | | | | not available |
-| bert_R1 − bert_R0 | | | | | not available |
+| BERT R1 (without the A1-relabelled positives) − BERT R0 (full training set = v1 seeds) | 0.674 | 0.640 | +0.034 [-0.030, +0.093] | +0.008 [-0.040, +0.062] | no significant difference |
 | lora_R1 − lora_R2 | | | | | not available |
 | lora_R1 − lora_R0 | | | | | not available |
-| bert_D − bert | | | | | not available |
-| bert_D − llama | | | | | not available |
-| bert_D − bert_S | | | | | not available |
+| BERT + Llama-labelled unlabelled real consults (D), seed ensemble − Bio_ClinicalBERT (v1), seed ensemble 13-15 | 0.688 | 0.640 | +0.047 [-0.017, +0.123] | +0.097 [-0.002, +0.158] | no significant difference |
+| BERT + Llama-labelled unlabelled real consults (D), seed ensemble − Llama-3.3-70B zero-shot | 0.688 | 0.721 | -0.034 [-0.151, +0.114] | — | no significant difference |
+| BERT + Llama-labelled unlabelled real consults (D), seed ensemble − BERT + real_dev notes (S), 2-fold cross-fit | 0.688 | 0.655 | +0.033 [-0.063, +0.154] | +0.063 [-0.003, +0.121] | no significant difference |
 | lora_D − lora | | | | | not available |
 | lora_D − llama | | | | | not available |
 
@@ -144,13 +156,7 @@ Final variant `lora_best` (highest real_dev PR-AUC of the seed ensemble (referen
 
 ## Warnings
 
-* system lora_T1 unavailable: prediction folder(s) not found: ['lora_T1ep2_v1_s13@realdev', 'lora_T1ep2_v1_s14@realdev', 'lora_T1ep2_v1_s15@realdev']
-* system lora_T2 unavailable: prediction folder(s) not found: ['lora_T2os_v1_s14@realdev', 'lora_T2os_v1_s15@realdev']
-* system bert_S unavailable: prediction folder(s) not found: ['bert_S_f1_s15@realdev', 'bert_S_f2_s14@realdev', 'bert_S_f2_s15@realdev']
-* system lora_S unavailable: prediction folder(s) not found: ['lora_S_f1_s13@realdev', 'lora_S_f1_s14@realdev', 'lora_S_f1_s15@realdev', 'lora_S_f2_s13@realdev', 'lora_S_f2_s14@realdev', 'lora_S_f2_s15@realdev']
-* system bert_R1 unavailable: prediction folder(s) not found: ['bert_R1_s13@realdev', 'bert_R1_s14@realdev', 'bert_R1_s15@realdev']
-* system bert_R2 unavailable: prediction folder(s) not found: ['bert_R2_s13@realdev', 'bert_R2_s14@realdev', 'bert_R2_s15@realdev']
+* system bert_R2 unavailable: prediction folder(s) not found: ['bert_R2_s14@realdev', 'bert_R2_s15@realdev']
 * system lora_R1 unavailable: prediction folder(s) not found: ['lora_R1_s13@realdev', 'lora_R1_s14@realdev', 'lora_R1_s15@realdev']
 * system lora_R2 unavailable: prediction folder(s) not found: ['lora_R2_s13@realdev', 'lora_R2_s14@realdev', 'lora_R2_s15@realdev']
-* system bert_D unavailable: prediction folder(s) not found: ['bert_D_s13@realdev', 'bert_D_s14@realdev', 'bert_D_s15@realdev']
 * system lora_D unavailable: prediction folder(s) not found: ['lora_D_s13@realdev', 'lora_D_s14@realdev', 'lora_D_s15@realdev']
