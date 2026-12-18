@@ -506,9 +506,9 @@ def fig_main_results(inp: Inputs, out: Path, size=(12.0, 4.45)) -> Path | None:
         ax.grid(axis="x", color="#E5EAEE", lw=0.8)
         ax.set_axisbelow(True)
     ours = next((r.name for r in rows if r.family in ("trained", "variant")), None)   # rows are sorted by F2
-    tag = {best: "  ★ best", base: " · baseline"}
+    tag = {best: "  ★ highest F2", base: " · baseline"}
     if ours and ours != best:
-        tag[ours] = " · our best"
+        tag[ours] = " · our main"
     labels = [r.label + tag.get(r.name, "") for r in rows]
     axes[0].set_yticks(range(len(rows)))
     axes[0].set_yticklabels(labels)
@@ -556,7 +556,8 @@ def fig_primary_forest(inp: Inputs, out: Path, size=(12.0, 2.75)) -> Path | None
                 if v is not None:
                     lim = max(lim, abs(v))
     lim = math.ceil((lim + 0.06) * 10) / 10
-    for ax, (m, title) in zip(axes, (("f2", "Δ F2 (decides)"), ("recall", "Δ recall"), ("precision", "Δ precision"))):
+    for ax, (m, title) in zip(axes, (("f2", "Δ F2 (decides)"), ("recall", "Δ recall (exploratory)"),
+                                     ("precision", "Δ precision (exploratory)"))):
         for i, r in enumerate(rows):
             d = (((r["p"].get("result") or {}).get("delta") or {}).get(m))
             if not d:
@@ -851,7 +852,10 @@ def fig_seed_variation(inp: Inputs, out: Path, size=(5.6, 3.3)) -> Path | None:
         for k, (seed, v) in enumerate(pts[e]):
             y = i + (k - (len(pts[e]) - 1) / 2) * 0.24
             ax.plot([v], [y], "o", color=TEAL, ms=8.5, mec="white", zorder=3)
-            ax.text(v, y, f"   s{seed}", va="center", fontsize=10.5, color=SLATE)
+            ens_v = (inp.op(e) or {}).get("f2")
+            right = ens_v is None or v >= ens_v or (ens_v - v) > 0.05   # keep the label clear of the ensemble bar
+            ax.text(v, y, f"   s{seed}" if right else f"s{seed}   ", va="center", fontsize=10.5, color=SLATE,
+                    ha="left" if right else "right")
     ax.set_yticks(range(len(names)))
     ax.set_yticklabels([inp.short(e) for e in names])
     ax.set_ylim(len(names) - 0.5, -0.5)

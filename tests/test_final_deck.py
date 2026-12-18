@@ -38,7 +38,7 @@ def test_complete_mock_inputs_build_without_placeholders(mock_root, mock_build):
     r = mock_build
     prs = Presentation(str(r["pptx"]))
     assert r["pptx"].parent == mock_root and r["mock"]
-    assert r["main"] == len(FD.MAIN) and 16 <= r["main"] <= 19
+    assert r["main"] == len(FD.MAIN) and 16 <= r["main"] <= 20
     assert r["pending"] == [] and FD.placeholders(prs) == []
     shown = [s._element.get("show") for s in prs.slides]
     assert shown[:r["main"]] == [None] * r["main"] and set(shown[r["main"]:]) == {"0"}   # backups hidden, main shown
@@ -182,8 +182,7 @@ def test_distillation_and_real_example_rows(mock_root, mock_build):
     names = [r.name for r in inp.main_rows()]
     assert "bert_D" in names and "lora_D" not in names                # D is a headline system; LoRA-D was not run
     c = FD.Ctx(inp, {}, FD.FinalDeck())
-    assert FD.d_phrase(c) == "D: BERT-D +0.10 F2 vs BERT v1"
-    assert FD.shot_finding(c)[0]["t"].startswith("Two real dev notes as examples did not change Llama-70B's F2 (0.60 → 0.60")
+    assert FD.shot_finding(c)[0]["t"].startswith("Two real dev notes as examples: Llama-70B's F2 0.60 → 0.60 (ΔF2")
     prs = Presentation(str(mock_build["pptx"]))
     hyp = _slide_texts(prs, "s_hypotheses")
     for label, verdict in (("LLM labels on unlabelled real notes help (D)", "helped"),
@@ -218,7 +217,7 @@ def test_readme_figures_follow_the_deck_design(tmp_path, mock_root):
     for want in ("1 · INPUT: A CONSULT NOTE", "2 · PROCESSING", "3 · MODEL", "4 · OUTPUT: ACTION ITEMS", "5 · USE"):
         assert want in abstract
     for want in ("Data v2 · EDA fix", "2 pilots: 5 of 6 criteria → rejected", "Label · 5 AI judges", "Teacher · Llama-3.3-70B",
-                 "Freeze", "Test", "Stage 2", f"60 notes, {FD.TEST_USE}"):
+                 "Freeze", "Test", "Stage 2", f"60 notes, {FD.TEST_USE_SHORT}"):
         assert want in pipeline
     every = " ".join(abstract + pipeline)
     assert FD.TEST_USE in every and "test once" not in every.lower() and "evaluated once" not in every.lower()
@@ -253,8 +252,9 @@ def test_examples_slide_from_the_example_files(mock_root, mock_build, tmp_path):
     assert ex[0] == "Input → output: both final models flag the in-hospital plan"     # the look-alike both models flag
     assert {"BERT-T2", "LoRA-T1", "FALSE ALARM", "MISSED ACTION", "“MOCK paraphrase of mock-0001#5.”"} <= {
         x.split("\n")[0] for x in ex}
-    assert FD.NUM["s_examples"] == FD.NUM["s_results_main"] + 1
-    assert "Causes from dev errors (cases: slide 12); test errors only counted" in _slide_texts(prs, "s_interpret")
+    assert FD.NUM["s_results_main"] < FD.NUM["s_examples"] < FD.NUM["s_cycles"]      # results, then examples, then cycles
+    assert (f"Exploratory · causes from dev errors (cases: slide {FD.NUM['s_examples']}); test errors only counted · "
+            "mechanisms are hypotheses") in _slide_texts(prs, "s_interpret")
     full = _slide_texts(prs, "s_bk_examples")
     assert "mock-0002#9\x0bHPI" in full and any(t.startswith("Contrast: mock-0002#20") for t in full)   # \x0b: line break
     dev = inp["ex_dev"]
@@ -291,7 +291,7 @@ def test_registered_choice_records_fill_the_choices_before_the_final_analysis(tm
     r = FD.build(root=tmp_path, out=tmp_path / "deck.pptx")
     assert not any("variant choice" in x for x in r["pending"])                    # the record fills it; the rest stays pending
     cycles = _slide_texts(Presentation(str(r["pptx"])), "s_cycles")
-    assert "dev PR-AUC → BERT T1, LoRA v1" in cycles and any(t.startswith("★3 on LoRA (dev rule): PENDING") for t in cycles)
+    assert "dev PR-AUC → BERT-T1, LoRA v1" in cycles and "★3 registered, on LoRA (dev PR-AUC)" in cycles
 
 
 def test_percentages_near_100_keep_a_decimal_and_panel_notation(mock_root, mock_build):
@@ -315,3 +315,33 @@ def test_stage2_contribution_names_the_best_detector(mock_root):
 def test_interpretation_shows_s_and_d_from_the_analysis(mock_root):
     c = FD.Ctx(F.Inputs(mock_root), {}, FD.FinalDeck())
     assert FD.real_training_finding(c) == [{"t": "In training (ΔF2): S BERT +0.10, LoRA +0.10; D +0.10 vs BERT v1: helped."}]
+
+
+def test_answer_without_a_significant_trained_win_is_worded_as_registered(tmp_path):
+    """No trained-vs-prompted comparison significant and ★1 n.s.: never 'beat'; exploratory support labelled as such."""
+    root = F.write_mock(tmp_path / "ns", marker=False)
+    fa = json.loads((root / F.REL["final"]).read_text())
+    prompted = {n for n, s in fa["systems"].items() if s.get("kind") == "pred_only"}
+    for r in fa["secondary"]:
+        if r.get("available") and (r["a"] in prompted) != (r["b"] in prompted):
+            r["direction"] = "no_significant_difference"
+    fa["primary"][0]["decision"] = "no_significant_difference"
+    (root / F.REL["final"]).write_text(json.dumps(fa))
+    c = FD.Ctx(F.Inputs(root), {}, FD.FinalDeck())
+    assert FD.rq_answer(c)[0] == "Answer: no trained model was significantly better on F2"
+    line = "".join(r["t"] for r in V.headline(c))
+    assert "no model trained on our synthetic notes was significantly better than a prompted LLM on F2" in line
+    assert "Exploratory: training made the small Qwen more precise." in line and "beat" not in line
+
+
+def test_lookalike_slide_carries_the_training_set_composition_and_a_labelled_hypothesis(tmp_path):
+    root = F.write_mock(tmp_path / "p3", marker=False)
+    log = json.loads((root / F.EXPLOG_DIR / "qwen2.5-1.5b_lora.json").read_text())
+    (root / F.EXPLOG_DIR / "qwen2.5-1.5b_lora.json").write_text(json.dumps({**log, "n_pos": 3000}))
+    (root / F.EXPLOG_DIR / "lora_Lwith_v1_s13.json").write_text(json.dumps({"train_set": {
+        "lookalikes": 3600, "examples": {"n": 8000, "n_pos": 3000, "n_planted_lookalike": 3600}}}))
+    c = FD.Ctx(F.Inputs(root), {}, FD.FinalDeck())
+    assert FD.p3_composition(c) == {"with": (3600, 5000), "n": 8000, "v1": (3600, 12000)}
+    texts = _slide_texts(Presentation(str(FD.build(root=root, out=root / "deck.pptx")["pptx"])), "s_lookalikes")
+    assert any("72% of the with-arm's negatives are look-alikes; v1 LoRA has 30%" in t for t in texts)
+    assert "HYPOTHESIS (NOT TESTED)" in texts

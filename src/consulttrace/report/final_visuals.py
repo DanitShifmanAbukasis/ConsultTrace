@@ -6,7 +6,7 @@ boxes and numbers) and rendered with LibreOffice exactly like the deck:
   visuals/pipeline.png          the final pipeline: the diagram of the deck's slide 3 (final_deck.draw_pipeline): synthetic
                                 notes (data v2 tested and rejected), real notes with the AI-panel labels, the unlabelled real
                                 notes of the distillation experiment D, the registered evaluation (the test notes scored once
-                                after the freeze: their second, disclosed use) and Stage 2
+                                by the frozen final systems: their second use) and Stage 2
 
 Every number comes from the result files through final_figures.Inputs, as on the slides; without the final analysis the
 visual abstract shows no result number (a dev dry run is never shown). A mock input tree (final_figures --write-mock)
@@ -55,18 +55,36 @@ def _figure_slide(d: FD.FinalDeck, key: str, title: str, subtitle: str):
 
 
 def headline(c: FD.Ctx) -> list[dict] | None:
-    """The result line of the abstract: only for the registered final analysis (mode "final"), never for a dry run."""
+    """The result line of the abstract: only for the registered final analysis (mode "final"), never for a dry run. Every
+    number comes from the analysis: the answer on the registered metric F2 (highest system; best trained system vs the
+    baseline, with the comparison's verdict), then, labelled exploratory, what training did besides F2 (★1's precision
+    and PR-AUC). A non-significant point difference is never stated as a direction."""
     if not c.fa or c.inp.dry_run:
         return None
     ans, best, bt, base = FD.rq_answer(c), c.best(), c.best_trained(), c.inp.baseline()
     if not (ans and best):
         return None
     sh, f = c.inp.short, c.f2_of
+    lead = [{"t": f"Result on the {c.n_eval_notes()} real test notes (AI-panel labels): ", "bold": True, "color": D.TEAL}]
+    if c.trained_beat_prompted() is False and c.inp.family(best) == "prompted" and bt and f(bt) is not None:
+        r = c.sec(bt, base)
+        ns = bool(r and r.get("direction") == "no_significant_difference")
+        first = (f"no model trained on our synthetic notes was significantly better than a prompted LLM on F2 (highest: "
+                 f"{sh(best)} {FD.f3(f(best))}; {sh(bt)} {FD.f3(f(bt))} vs {sh(base)} {FD.f3(f(base))}"
+                 + (", n.s." if ns else "") + "). ")
+        eff = [x for x in FD.training_effects(c) if x.startswith("training made")]
+        out = lead + [{"t": first}]
+        if eff:
+            out += [{"t": "Exploratory: ", "bold": True, "color": D.NAVY}, {"t": eff[0] + ".", "color": D.NAVY}]
+        return out
     nums = f"Best F2: {sh(best)} {FD.f2(f(best))}" + (f"; best trained: {sh(bt)} {FD.f2(f(bt))}" if bt and bt != best else "")
     if base and f(base) is not None and base != best:
         nums += f"; baseline {sh(base)} {FD.f2(f(base))}"
-    return [{"t": f"Result on the {c.n_eval_notes()} real test notes (AI-panel labels): ", "bold": True, "color": D.TEAL},
-            {"t": f"{ans[1]} {nums}."}]
+    return lead + [{"t": f"{ans[1]} {nums}."}]
+
+
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:] if s else s
 
 
 def draw_abstract(d: FD.FinalDeck, c: FD.Ctx) -> None:
@@ -143,10 +161,11 @@ def draw_abstract(d: FD.FinalDeck, c: FD.Ctx) -> None:
     d.rect(s, 0.5, y, 12.33, 0.74, fill=D.PANEL, border=D.BORDER)
     d.text(s, 0.68, y + 0.03, 12.0, 0.68, [[
         {"t": "Evaluation: ", "bold": True, "color": D.NAVY},
-        {"t": f"reference labels from an AI panel of {n_j} LLM judges in clinical roles, validated on synthetic notes with "
-              f"known labels · metric F2 of CRITICAL (β = 2) · thresholds on {c.v(c.real_split('real_dev'), 'dev notes')} "
-              f"dev notes → systems frozen → {c.v(c.real_split('real_test'), 'test notes')} test notes {FD.TEST_USE}; "
-              "registered analysis."}]], size=11.5, anchor="m")
+        {"t": f"reference labels from an AI panel of {n_j} LLM judges in clinical roles, checked on "
+              f"{c.v((c.panel('syn') or {}).get('n_notes'), 'synthetic check')} synthetic notes with known labels · metric "
+              f"F2 of CRITICAL (β = 2) · thresholds on {c.v(c.real_split('real_dev'), 'dev notes')} "
+              f"dev notes → registered analysis → {c.v(c.real_split('real_test'), 'test notes')} test notes "
+              f"{FD.TEST_USE}."}]], size=11.5, anchor="m")
     y += 0.86
     res = headline(c)
     d.rect(s, 0.5, y, 12.33, 0.86, fill=D.PANEL_TEAL if res else D.WHITE, border=D.BORDER_TEAL if res else D.BORDER)
@@ -159,8 +178,8 @@ def draw_abstract(d: FD.FinalDeck, c: FD.Ctx) -> None:
 def draw_pipeline_figure(d: FD.FinalDeck, c: FD.Ctx) -> None:
     n_dev, n_test = c.real_split("real_dev"), c.real_split("real_test")
     s = _figure_slide(d, "pipeline", "ConsultTrace pipeline: train on synthetic notes, evaluate on real ones",
-                      f"Synthetic labels fixed before the text · real notes: {c.v(n_dev, 'dev notes')} dev (thresholds), "
-                      f"{c.v(n_test, 'test notes')} test, {FD.TEST_USE} · AI-panel labels")
+                      f"Real notes: {c.v(n_dev, 'dev notes')} dev (thresholds), {c.v(n_test, 'test notes')} test, "
+                      f"{FD.TEST_USE} · AI-panel labels")
     FD.draw_pipeline(d, s, c, top=1.42, x0=0.5, width=12.33, detail=True)
 
 
