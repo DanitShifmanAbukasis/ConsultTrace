@@ -51,5 +51,17 @@
    "statements": 1256,
    "critical": 37
   }
+ },
+ "real_panel": {
+  "real_dev": {
+   "notes": 20,
+   "statements": 1256,
+   "critical": 39
+  },
+  "real_test": {
+   "notes": 60,
+   "statements": 3336,
+   "critical": 130
+  }
  }
 }
