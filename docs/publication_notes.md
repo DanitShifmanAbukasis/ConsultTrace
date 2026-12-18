@@ -1,7 +1,8 @@
 # Publication notes
 
-What this public repository leaves out or shortens, and why (decisions D34–D36). Nothing here changes a reported number:
-every metric can be recomputed from the published files (README §7).
+What this public repository leaves out or shortens, and why (decisions D34–D36; final-milestone additions: the AI judge
+panel, data v2 and experiment D, below). Nothing here changes a reported number: every metric can be recomputed from the
+published files (README §7).
 
 ## 1. MTSamples text
 
@@ -26,17 +27,57 @@ https://www.mtsamples.com; republishing them in a public repository is not addre
   | [`../data/real/annotation/adjudicated/adjudication_report_public.md`](../data/real/annotation/adjudicated/adjudication_report_public.md) | `data/real/annotation/adjudicated/adjudication_report.md` |
   | [`../data/real/annotation/guideline_issues_public.md`](../data/real/annotation/guideline_issues_public.md) | `data/real/annotation/{A,B}/batch_{1..4}_guideline_issues.md` |
 
-* **Published unchanged, as short illustrations:** a few statements of four real dev notes on slides 7, 10 and 16 of the
-  midterm talk (with a source line and link on each of those slides) and in two README figures
-  (`visuals/example_real_note_before_after.png`, `visuals/example_input_output.png`), credited to MTSamples in the
-  README. Generic phrases such as "no known drug allergies" also occur in the synthetic notes.
+  *Known hash mismatch.* `SHA256SUMS_withheld` lists `results/error_analysis/error_analysis.md` with the SHA-256 of the
+  copy Danit edited for the midterm v3 package (2026-12-02/03: review identifiers and wording; [`run_log.md`](run_log.md)),
+  from which the committed public version was written (its notice quotes the same hash). The build machine kept the
+  earlier copy of 2026-11-29, so there `shasum -a 256 -c data/real/SHA256SUMS_withheld` fails for this one file (the
+  other eleven match) and `python -m consulttrace.real.public_versions --check` reports this public version and the hash
+  list as out of date. Both files are left as they are; only `public_versions` reads this original (no metric depends on it).
+
+* **Published unchanged, as short illustrations (midterm only):** a few statements of four real dev notes on slides 7, 10
+  and 16 of the midterm talk, with a source line and link on each of those slides (the talk as presented; kept as a
+  record). Since the final milestone, real_dev text appears only paraphrased or cut to fewer than six words: the README
+  figures `visuals/example_real_note_before_after.png` (statements cut to five words) and
+  `visuals/example_input_output.png` (a paraphrase), the README examples, the final talk and the paper, each credited to
+  MTSamples. Generic phrases such as "no known drug allergies" also occur in the synthetic notes.
 * **Text-free copies for the metrics:** `data/processed/real_statements_silver_notext.jsonl` and
   `data/processed/real80_notes_meta.jsonl` (`python -m consulttrace.real.text_free`) hold every id, split, label and
   metadata field of the git-ignored files, without their text.
 
+**Final milestone: the same rule for the new data** (`.gitignore`, MTSamples block):
+
+* **AI judge panel on the real notes** ([`panel_protocol.md`](panel_protocol.md) §11). The packets, every round's answers
+  (the judges' reasons and arguments quote the notes), the deliberation packets and the transcripts of the real phases
+  (`data/real/panel/<phase>/`) contain MTSamples text and stay local. Public: each phase's `final/` folder — labels,
+  round-0 majority labels, votes, statistics and manifest, ids and labels only — and the label files
+  `data/real/labels/real80_panel*.jsonl` (later with `real80_panel.manifest.json`). The statement files built from the
+  panel labels (`data/processed/real_statements_panel*.jsonl`) repeat the statement text and stay local. The synthetic
+  validation (`data/synthetic/panel_validation/`) is public in full (synthetic text). The deliberation showcase
+  `results/final/showcase/panel_deliberation_showcase.json`, made for the final talk's deliberation slide (which carries
+  the MTSamples source line), quotes one real_dev statement and condenses the judges' arguments; it is a short
+  illustration in the sense of the bullet above, from a real_dev note only. Real_test statements and their ids are never
+  quoted.
+* **Data v2.** The scenario plan stores the MTSamples style-exemplar excerpts given to the generators
+  (`style_exemplars[].text`) and the raw generation records store the rendered prompts that contain them; both stay local
+  (`data/synthetic/v2*/scenarios.jsonl`, `raw/`). `python -m consulttrace.gen.public_v2` writes the public, text-free
+  copies — `scenarios_public.jsonl` (each exemplar kept as source note id, section, length and SHA-1) and `raw_public/`
+  (each exemplar block replaced by a placeholder naming it) — and `public_check.json`, a word 6-gram check that the public
+  files and the generated notes do not carry exemplar text beyond stock clinical phrases. The generated notes are published
+  like v1 (synthetic text).
+* **Experiment D.** The unlabelled pool notes and statements, the teacher-labelled statement files and the teacher's raw
+  replies hold MTSamples text and stay local. Public: `data/real/distill/pool_manifest.json` (filters, counts, note ids,
+  near-duplicate checks), `teacher_summary.json` and the teacher's text-free prediction file and configuration
+  (`teacher/llama70b_zero_pool/pool.jsonl`, `config.json`).
+
 Whether the team may publish more of the MTSamples text is an open decision; until it is made, the rule above applies.
 
 ## 2. The pending human labels
+
+> **Status (final milestone, 2026-12-17): superseded.** The human checks described below were replaced by a five-judge
+> AI panel that labels every real statement (decision D37, registered as amendment 2; approved by the course instructor,
+> D41; [`panel_protocol.md`](panel_protocol.md)); the real_test notes were labelled by the panel after the systems
+> freeze (packets built 2026-12-18 09:14:56, labels frozen 10:52:36, `logs/registration/test_panel_labels.sha256`). The public versions of §1 stay as they are: they keep withholding the ids of the 60 test notes and of the 10
+> former blind-check notes. The rest of this section is the record of the midterm plan.
 
 Two human checks are still to come (`annotation_tool/human_annotation_quickstart.md`): the blind check of 10 real dev
 notes, and the gold labels of the 60 real test notes after every final system is frozen (decision D30).
@@ -84,6 +125,7 @@ snapshot of the submission. Files described as being "in the git history" are ke
 ## 5. Prompts and agent instructions
 
 Every prompt and LLM-agent instruction behind data, labels and results is indexed in
-[`../prompts/README.md`](../prompts/README.md). Two instructions of the same agent session are not included because they
+[`../prompts/README.md`](../prompts/README.md), including the AI judge panel's prompts (`prompts/panel/`, frozen in
+amendment 4). Two instructions of the same agent session are not included because they
 are not part of the method: the literature search (its result is `docs/literature_review.md`, drafted by an LLM research
 agent) and the build of the annotation tool.

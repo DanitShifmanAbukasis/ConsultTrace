@@ -1,0 +1,21 @@
+
+=== 2026-12-17 17:04:10 START .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode zero --data data/processed/pool_statements.jsonl --splits pool --name llama70b_zero_pool --out-root data/real/distill/teacher --batch-size 8
+llama70b_zero_pool: 113 notes to run (llama-3.3-70b, zero-shot, 0 shots)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 4387.70it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[17:06:19] 8/113  batch 123s  eta 27 min
+[17:07:42] 16/113  batch 83s  eta 21 min
+[17:10:42] 24/113  batch 179s  eta 24 min
+[17:13:17] 32/113  batch 155s  eta 23 min
+[17:14:55] 40/113  batch 99s  eta 19 min
+[17:17:36] 48/113  batch 161s  eta 18 min
+[17:19:25] 56/113  batch 109s  eta 15 min
+[17:21:27] 64/113  batch 122s  eta 13 min
+[17:23:30] 72/113  batch 123s  eta 11 min
+[17:25:34] 80/113  batch 124s  eta 9 min
+[17:27:37] 88/113  batch 123s  eta 7 min
+[17:30:24] 96/113  batch 167s  eta 5 min
+[17:32:07] 104/113  batch 103s  eta 2 min
+[17:34:11] 112/113  batch 124s  eta 0 min
+[17:34:18] 113/113  batch 7s  eta 0 min
+=== 2026-12-17 17:34:19 END rc=0 (30.1 min)

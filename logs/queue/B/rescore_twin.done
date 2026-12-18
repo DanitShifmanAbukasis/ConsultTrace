@@ -1,0 +1,1 @@
+{"job": "rescore_twin", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_yesno_zero_fp32 --no-adapter", "rc": 0, "minutes": 28.5, "ended": "2026-12-17 14:32:04"}

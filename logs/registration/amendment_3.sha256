@@ -1,0 +1,5 @@
+# ConsultTrace amendment 3 — 2026-12-17 11:53:03 IST
+bce887d38a5583eb65a18acdb8b4abeb9a4f4fc5d7dcf44293006036c825a959  configs/primary_comparisons.yaml
+2268279eca8754c53e18daf7a8ad92752b56489588b5f6530d4d846ac971716c  configs/generation_v2.yaml
+bbce6fb8a45807cd3572ac43beafab32b56019f4b9253946aa0af59a3c34c392  src/consulttrace/gen/prompts.py
+1bf6c9d71b9b63eeb383dcb1ac3365bac7580a2103161dc040a6274066ba32ee  src/consulttrace/gen/v2_acceptance.py

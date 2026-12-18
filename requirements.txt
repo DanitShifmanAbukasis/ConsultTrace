@@ -10,8 +10,8 @@ tqdm
 rapidfuzz
 openai
 httpx
-mlx
-mlx-lm
+mlx ; sys_platform == "darwin" and platform_machine == "arm64"
+mlx-lm ; sys_platform == "darwin" and platform_machine == "arm64"
 torch
 transformers
 datasets

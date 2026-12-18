@@ -44,11 +44,13 @@ def best_f2_threshold(scores: np.ndarray, gold: np.ndarray) -> float:
 
 
 def write_preds(name: str, rows_by_split: dict, scores_by_split: dict, thr_syn: float, thr_real: float | None,
-                config: dict) -> None:
+                config: dict, pred_root: Path | None = None) -> None:
+    """Writes <pred_root>/<name>/<split>.jsonl (+ the "@realdev" variant) and config.json; pred_root defaults to
+    results/predictions (smoke runs pass their own root)."""
     for variant, thr_r in ((name, thr_syn), (f"{name}@realdev", thr_real)):
         if thr_r is None:
             continue
-        d = PRED / variant
+        d = (PRED if pred_root is None else Path(pred_root)) / variant
         d.mkdir(parents=True, exist_ok=True)
         for sp, rows in rows_by_split.items():
             if variant.endswith("@realdev") and sp not in REAL_SPLITS:
@@ -67,7 +69,12 @@ def main() -> None:
     ap.add_argument("--real-labels", default="silver")
     a = ap.parse_args()
     syn = [json.loads(l) for l in open(ROOT / "data" / "processed" / "synthetic_statements.jsonl")]
-    real = [json.loads(l) for l in open(ROOT / "data" / "processed" / f"real_statements_{a.real_labels}.jsonl")]
+    real_path = ROOT / "data" / "processed" / f"real_statements_{a.real_labels}.jsonl"
+    if not real_path.exists():
+        raise SystemExit(f"{real_path.relative_to(ROOT)} not found: the real statements hold MTSamples text and are withheld "
+                         "from the public repository; rebuild them first (README §4.8). The committed baseline predictions "
+                         "in results/predictions/ are the ones this command wrote.")
+    real = [json.loads(l) for l in open(real_path)]
     train = [r for r in syn if r["split"] == "train"]
     by_split = {sp: [r for r in syn if r["split"] == sp] for sp in SYN_SPLITS}
     by_split.update({sp: [r for r in real if r["split"] == sp] for sp in REAL_SPLITS})

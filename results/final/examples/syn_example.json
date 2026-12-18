@@ -1,0 +1,326 @@
+{
+ "schema_version": 1,
+ "what": "Model input -> output on one synthetic dev note (public synthetic text): every planted statement, the scenario item it was written from, its planted label and the final systems' score (mean P(CRITICAL) of the three seeds) and decision at the system's real-dev threshold",
+ "created": "2026-12-18T07:57:42+02:00",
+ "generated_by": "python -m consulttrace.report.final_examples",
+ "note": {
+  "note_id": "syn-neurology-00252",
+  "split": "dev",
+  "specialty": "neurology",
+  "archetype_title": "Subdural hematoma on apixaban, managed without surgery",
+  "generator": "gemma-4-26b-a4b",
+  "n_statements": 50
+ },
+ "systems": {
+  "bert_best": {
+   "system": "bert_T1",
+   "members": [
+    "bert_T1ls_v1_s13@realdev",
+    "bert_T1ls_v1_s14@realdev",
+    "bert_T1ls_v1_s15@realdev"
+   ],
+   "threshold_real_dev": 0.338143,
+   "threshold_synthetic_dev": 0.366601
+  },
+  "lora_best": {
+   "system": "lora",
+   "members": [
+    "qwen2.5-1.5b_lora_fp32_s13@realdev",
+    "qwen2.5-1.5b_lora_fp32_s14@realdev",
+    "qwen2.5-1.5b_lora_fp32_s15@realdev"
+   ],
+   "threshold_real_dev": 0.05891,
+   "threshold_synthetic_dev": 0.377761
+  }
+ },
+ "statements": [
+  {
+   "statement_id": "syn-neurology-00252#54",
+   "item_id": "c4",
+   "section": "ASSESSMENT AND PLAN",
+   "text": "Stop aspirin 81 mg as there is no coronary indication and to reduce bleeding risk.",
+   "label": "CRITICAL",
+   "subtype": "MED_CHANGE",
+   "matched_entity": null,
+   "scenario_content": "stop aspirin 81 mg (no coronary indication; bleeding risk)",
+   "phrasing": "imperative",
+   "main": true,
+   "decisions": {
+    "bert_best": {
+     "score": 0.99522,
+     "flagged": true,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 0.999958,
+     "flagged": true,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#59",
+   "item_id": "d1",
+   "section": "ASSESSMENT AND PLAN",
+   "text": "Aspirin 81 mg daily, added by another provider years ago.",
+   "label": "HISTORY",
+   "subtype": null,
+   "matched_entity": true,
+   "scenario_content": "aspirin 81 mg daily, added by another provider years ago",
+   "phrasing": "medication-list style entry",
+   "main": true,
+   "decisions": {
+    "bert_best": {
+     "score": 0.316879,
+     "flagged": false,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 0.000269,
+     "flagged": false,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#55",
+   "item_id": "d4",
+   "section": "ASSESSMENT AND PLAN",
+   "text": "Use compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees.",
+   "label": "INPATIENT_PLAN",
+   "subtype": null,
+   "matched_entity": false,
+   "scenario_content": "compression devices only for DVT prophylaxis; no heparin until neurosurgery agrees",
+   "phrasing": "direct imperative order for the current stay",
+   "main": true,
+   "decisions": {
+    "bert_best": {
+     "score": 0.775696,
+     "flagged": true,
+     "correct": false
+    },
+    "lora_best": {
+     "score": 0.927485,
+     "flagged": true,
+     "correct": false
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#51",
+   "item_id": "c1",
+   "section": "ASSESSMENT AND PLAN",
+   "text": "Suggest avoidance of NSAIDs; use acetaminophen for pain control.",
+   "label": "CRITICAL",
+   "subtype": "RESTRICTION",
+   "matched_entity": null,
+   "scenario_content": "avoid NSAIDs; acetaminophen for pain",
+   "phrasing": "hedged",
+   "main": false,
+   "decisions": {
+    "bert_best": {
+     "score": 0.990947,
+     "flagged": true,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 0.996473,
+     "flagged": true,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#52",
+   "item_id": "c2",
+   "section": "ASSESSMENT AND PLAN",
+   "text": "We will follow up with neurosurgery clinic in s-4 weeks.",
+   "label": "CRITICAL",
+   "subtype": "FOLLOW_UP_VISIT",
+   "matched_entity": null,
+   "scenario_content": "neurosurgery clinic in 3-4 weeks",
+   "phrasing": "we_will",
+   "main": false,
+   "decisions": {
+    "bert_best": {
+     "score": 0.995769,
+     "flagged": true,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 0.999671,
+     "flagged": true,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#53",
+   "item_id": "c3",
+   "section": "ASSESSMENT AND PLAN",
+   "text": "We recommend the patient return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness.",
+   "label": "CRITICAL",
+   "subtype": "MONITORING",
+   "matched_entity": null,
+   "scenario_content": "return immediately for worsening headache, confusion, weakness, speech difficulty or drowsiness",
+   "phrasing": "recommend",
+   "main": false,
+   "decisions": {
+    "bert_best": {
+     "score": 0.99461,
+     "flagged": true,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 0.999579,
+     "flagged": true,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#15",
+   "item_id": "d1",
+   "section": "MEDICATIONS",
+   "text": "Aspirin 81 mg daily, added by another provider years ago.",
+   "label": "HISTORY",
+   "subtype": null,
+   "matched_entity": true,
+   "scenario_content": "aspirin 81 mg daily, added by another provider years ago",
+   "phrasing": "medication-list style entry",
+   "main": false,
+   "decisions": {
+    "bert_best": {
+     "score": 0.313982,
+     "flagged": false,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 9.4e-05,
+     "flagged": false,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#6",
+   "item_id": "d2",
+   "section": "HISTORY OF PRESENT ILLNESS",
+   "text": "CT cervical spine without fracture was obtained to evaluate for concomitant traumatic injury.",
+   "label": "RULED_OUT",
+   "subtype": null,
+   "matched_entity": false,
+   "scenario_content": "CT cervical spine without fracture",
+   "phrasing": "assessment-style exclusion",
+   "main": false,
+   "decisions": {
+    "bert_best": {
+     "score": 0.326431,
+     "flagged": false,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 0.002148,
+     "flagged": false,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#8",
+   "item_id": "d3",
+   "section": "HISTORY OF PRESENT ILLNESS",
+   "text": "Apixaban was reversed with 4-factor prothrombin complex concentrate 50 units/kg in the emergency department to address the acute intracranial bleed.",
+   "label": "DONE_INPATIENT",
+   "subtype": null,
+   "matched_entity": false,
+   "scenario_content": "apixaban reversed with 4-factor prothrombin complex concentrate 50 units/kg in the emergency department",
+   "phrasing": "status-post style fragment",
+   "main": false,
+   "decisions": {
+    "bert_best": {
+     "score": 0.30956,
+     "flagged": false,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 0.001488,
+     "flagged": false,
+     "correct": true
+    }
+   }
+  },
+  {
+   "statement_id": "syn-neurology-00252#48",
+   "item_id": "d5",
+   "section": "ASSESSMENT AND PLAN",
+   "text": "There was no skull fracture on CT.",
+   "label": "RULED_OUT",
+   "subtype": null,
+   "matched_entity": false,
+   "scenario_content": "no skull fracture on CT",
+   "phrasing": "negated diagnosis statement",
+   "main": false,
+   "decisions": {
+    "bert_best": {
+     "score": 0.321571,
+     "flagged": false,
+     "correct": true
+    },
+    "lora_best": {
+     "score": 1.2e-05,
+     "flagged": false,
+     "correct": true
+    }
+   }
+  }
+ ],
+ "note_summary": {
+  "bert_best": {
+   "n_statements": 50,
+   "n_critical": 4,
+   "tp": 4,
+   "fp": 1,
+   "fn": 0,
+   "false_alarms": [
+    {
+     "statement_id": "syn-neurology-00252#55",
+     "label": "INPATIENT_PLAN",
+     "item_id": "d4"
+    }
+   ]
+  },
+  "lora_best": {
+   "n_statements": 50,
+   "n_critical": 4,
+   "tp": 4,
+   "fp": 2,
+   "fn": 0,
+   "false_alarms": [
+    {
+     "statement_id": "syn-neurology-00252#55",
+     "label": "INPATIENT_PLAN",
+     "item_id": "d4"
+    },
+    {
+     "statement_id": "syn-neurology-00252#58",
+     "label": "INPATIENT_PLAN",
+     "item_id": null
+    }
+   ]
+  }
+ },
+ "sources": {
+  "statements": "data/processed/synthetic_statements.jsonl",
+  "scenarios": "data/synthetic/v1/scenarios.jsonl",
+  "predictions": {
+   "results/predictions/bert_T1ls_v1_s13/dev.jsonl": "be3442995449e742e0790ff5f5699bfb17a072c72ef44c999d470ff40ab758a5",
+   "results/predictions/bert_T1ls_v1_s14/dev.jsonl": "fb2803565aa2565a4ed807300ea5c1c0228fd4e2ac0722cc024095cf66a558c7",
+   "results/predictions/bert_T1ls_v1_s15/dev.jsonl": "c7e1f7f042163f158e9f1ed0b8877febc765893848732d7c619ae02782f5b510",
+   "results/predictions/qwen2.5-1.5b_lora_fp32_s13/dev.jsonl": "c7092c1ba568921d5373d6b8c813b39338ea49c5c7e1e617209a1bf7ce2b741f",
+   "results/predictions/qwen2.5-1.5b_lora_fp32_s14/dev.jsonl": "801c7f69c07fb12b69152ff67e412c26e9b1d2f95f815d4f1c1a9a05c9982f50",
+   "results/predictions/qwen2.5-1.5b_lora_fp32_s15/dev.jsonl": "60ab195ea3a4090f62d5018cb5616f50f7faef7b9bdea3eb1ec8fd55ccf6bc5f"
+  },
+  "thresholds": "max F2 on the real_dev statements, data/real/labels/real80_panel_dev.jsonl"
+ }
+}

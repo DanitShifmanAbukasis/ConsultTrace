@@ -1,0 +1,1 @@
+{"job": "rescore_lora_s13", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora --seed 13", "rc": 0, "minutes": 32.5, "ended": "2026-12-17 13:14:55"}

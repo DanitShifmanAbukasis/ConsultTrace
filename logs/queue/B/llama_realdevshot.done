@@ -1,0 +1,1 @@
+{"job": "llama_realdevshot", "cmd": ".venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode realdev_shot --shot-labels data/processed/real_statements_panel_dev.jsonl --data data/processed/real_statements_silver.jsonl --splits real_dev,real_test --name llm_llama70b_realdevshot --batch-size 2", "rc": 0, "minutes": 23.2, "ended": "2026-12-17 16:00:38"}

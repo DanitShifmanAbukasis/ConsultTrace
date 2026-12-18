@@ -1,0 +1,116 @@
+{
+ "what": "Deterministic 2-fold split of the 20 real_dev notes for the S cross-fit (amendment 2 crossfit_S; protocol v2.1 §8.5): a fold model adds the notes of one fold to synthetic train, its threshold is max-F2 on the other fold",
+ "rule": "notes = rows of data/processed/real80_notes_meta.jsonl with split == real_dev (note id and specialty_group only; no label is read). For each specialty_group in sorted order, its note ids are sorted and then shuffled with ONE random.Random(seed) shared across the groups (in that order); the concatenated list is dealt round-robin to folds 1, 2, 1, 2, ... and the deal continues across groups, so groups of odd size alternate their extra note. Code: consulttrace.data.ablation.make_real_dev_folds",
+ "seed": 2026,
+ "k": 2,
+ "stratified_by": "specialty_group",
+ "source": "data/processed/real80_notes_meta.jsonl",
+ "folds": {
+  "1": [
+   "mts-1777",
+   "mts-1786",
+   "mts-1896",
+   "mts-2214",
+   "mts-2944",
+   "mts-3133",
+   "mts-3198",
+   "mts-3232",
+   "mts-3336",
+   "mts-3425"
+  ],
+  "2": [
+   "mts-1790",
+   "mts-1791",
+   "mts-2766",
+   "mts-2956",
+   "mts-2983",
+   "mts-3182",
+   "mts-3426",
+   "mts-3859",
+   "mts-4182",
+   "mts-4439"
+  ]
+ },
+ "notes": {
+  "mts-1777": {
+   "fold": 1,
+   "specialty_group": "heldout"
+  },
+  "mts-1786": {
+   "fold": 1,
+   "specialty_group": "heldout"
+  },
+  "mts-1790": {
+   "fold": 2,
+   "specialty_group": "heldout"
+  },
+  "mts-1791": {
+   "fold": 2,
+   "specialty_group": "heldout"
+  },
+  "mts-1896": {
+   "fold": 1,
+   "specialty_group": "core"
+  },
+  "mts-2214": {
+   "fold": 1,
+   "specialty_group": "other"
+  },
+  "mts-2766": {
+   "fold": 2,
+   "specialty_group": "core"
+  },
+  "mts-2944": {
+   "fold": 1,
+   "specialty_group": "core"
+  },
+  "mts-2956": {
+   "fold": 2,
+   "specialty_group": "core"
+  },
+  "mts-2983": {
+   "fold": 2,
+   "specialty_group": "core"
+  },
+  "mts-3133": {
+   "fold": 1,
+   "specialty_group": "core"
+  },
+  "mts-3182": {
+   "fold": 2,
+   "specialty_group": "core"
+  },
+  "mts-3198": {
+   "fold": 1,
+   "specialty_group": "core"
+  },
+  "mts-3232": {
+   "fold": 1,
+   "specialty_group": "other"
+  },
+  "mts-3336": {
+   "fold": 1,
+   "specialty_group": "core"
+  },
+  "mts-3425": {
+   "fold": 1,
+   "specialty_group": "heldout"
+  },
+  "mts-3426": {
+   "fold": 2,
+   "specialty_group": "other"
+  },
+  "mts-3859": {
+   "fold": 2,
+   "specialty_group": "other"
+  },
+  "mts-4182": {
+   "fold": 2,
+   "specialty_group": "other"
+  },
+  "mts-4439": {
+   "fold": 2,
+   "specialty_group": "core"
+  }
+ }
+}

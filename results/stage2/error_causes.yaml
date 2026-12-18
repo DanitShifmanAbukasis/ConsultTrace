@@ -1,0 +1,58 @@
+# One-line causes for the Stage-2 error-analysis examples (keys = example ids in stage2_results.json -> error_analysis).
+# Written by the implementing agent (an LLM, not a clinician) after reading each consult-note statement and the full
+# letter; read by `python -m consulttrace.stage2.run` and shown in stage2_summary.md. Examples without an entry are
+# shown as "(not reviewed)".
+
+# --- lexical matcher, oracle recommendations, test-split notes: missed omissions (OMITTED but not flagged) ---
+"lexical|oracle|syn-cardiology-00237-omission|c2": >-
+  Symptom words ("worsening shortness of breath") recur in the presenting-history sentence, so a history mention scores
+  above the threshold.
+"lexical|oracle|syn-hematology_oncology-00021-omission|c3": >-
+  Same drug, different instruction: the preserved initial apixaban regimen shares drug, unit and frequency words with
+  the omitted extended-therapy plan.
+"lexical|oracle|syn-hematology_oncology-00028-omission|c3": >-
+  Same pattern as above (sister note): the preserved apixaban loading regimen matches the omitted 2.5 mg extended-therapy
+  plan lexically.
+"lexical|oracle|syn-psychiatry-00061-omission|c3": >-
+  A short diagnosis line ("Prolonged QTc (520 ms)") repeats the reason clause; all its tokens occur in the
+  recommendation, which inflates the token-set ratio.
+"lexical|oracle|syn-pulmonology-00152-omission|c1": >-
+  Questionable construction label: the letter keeps the drug and dose ("discharged on oral amoxicillin-clavulanate
+  875/125 mg twice daily") and drops only the 4-week duration; the check passed because one number was missing.
+
+# --- lexical matcher, oracle recommendations, test-split notes: false alarms (PRESERVED but flagged) ---
+"lexical|oracle|syn-cardiology-00212-complete|c1": >-
+  Misspelt drug in the consult note ("isosorbitude"), and the letter phrases the stop inside a "continue all ... except
+  isosorbide mononitrate (discontinue)" sentence.
+"lexical|oracle|syn-hematology_oncology-00016-complete|c3": >-
+  Paraphrase with expanded wording (complete blood count, serum creatinine, 3-month mark); 0.63 is just below the 0.65
+  threshold, and the embedding matcher matches it (0.90).
+"lexical|oracle|syn-hematology_oncology-00016-omission|c3": >-
+  The same paraphrase in the sister letter ("annually", "3-month outpatient visit"); the embedding matcher matches it
+  (0.86).
+"lexical|oracle|syn-infectious_disease-00046-complete|d6": >-
+  Rule-A1 item worded as an in-hospital event ("Status-post IV ceftriaxone"); the letter paraphrases it (intravenous,
+  "once susceptibilities were available") and states the continuation in other sentences.
+"lexical|oracle|syn-nephrology-00093-omission|c4": >-
+  The letter line "Avoid thiazide diuretics." has 3 word tokens and is skipped by the 4-token minimum (see the post hoc
+  sentence-length sensitivity).
+
+# --- end-to-end only (test-split notes) ---
+"stage1|e2e:bioclinicalbert|syn-psychiatry-00061-omission|c3": >-
+  Past-tense wording ("ziprasidone discontinued permanently ...") reads like an in-hospital action; Stage 1 did not
+  predict it CRITICAL, so the omission cannot be caught.
+"stage1|e2e:qwen2.5-1.5b_lora|syn-psychiatry-00061-omission|c3": >-
+  As above: past-tense wording; not predicted CRITICAL by Stage 1.
+"stage1|e2e:qwen2.5-1.5b_lora|syn-cardiology-00190-omission|d1": >-
+  Rule-A1 item worded as an in-hospital start ("started on admission"); Stage 1 did not predict it CRITICAL.
+"lexical|e2e:bioclinicalbert|syn-nephrology-00093-complete|s46": >-
+  In-hospital plan (sodium checks every 6 hours) predicted CRITICAL by Stage 1; the letter rightly leaves it out, so the
+  matcher flags it.
+"lexical|e2e:bioclinicalbert|syn-pulmonology-00152-omission|s8": >-
+  A culture result predicted CRITICAL by Stage 1; it is not in the letter, so it is flagged.
+"lexical|e2e:qwen2.5-1.5b_lora|syn-gastroenterology-00026-omission|s57": >-
+  An unplanted return-precaution sentence (gold OTHER, hence a false alarm by the construction labels); the letter writer
+  never saw it, so it is genuinely absent — arguably a real omission.
+"lexical|e2e:qwen2.5-1.5b_lora|syn-hematology_oncology-00173-omission|s48": >-
+  Unplanted recommendation-like sentence (tumor-board review, gold OTHER); absent from the letter — a false alarm by the
+  labels, arguably a real omission.

@@ -10,5 +10,5 @@ sentence-transformers/all-mpnet-base-v2: e8c3b32edf5434bc2275fc9bab85f82640a1913
 # generator pilot only (rejected, see docs/generator_pilot.md):
 mlx-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-4bit: 55ac8c89261109b36c04371cd3f479a4594208c8
 mlx-community/GLM-4.7-Flash-4bit: 1454cffb1a21737e162f508e5bc70be9def89276
-# downloaded but not used in any reported run:
+# Stage-2 LLM judge (results/stage2/stage2_summary.md; configs/stage2.yaml):
 mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit: 2a1d5eabfc504747bdc24178394821a1efc0edde

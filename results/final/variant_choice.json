@@ -1,0 +1,79 @@
+{
+ "what": "ConsultTrace final variant per trained model (amendment 2 'tuning', real_dev only)",
+ "created": "2026-12-18T05:42:45+02:00",
+ "choices": {
+  "bert_best": "bert_T1",
+  "lora_best": "lora"
+ },
+ "details": {
+  "bert_best": {
+   "rule": "highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)",
+   "labels": "panel_dev",
+   "candidates": {
+    "bert": {
+     "pr_auc_real_dev": 0.430045518128379,
+     "reason": null
+    },
+    "bert_T1": {
+     "pr_auc_real_dev": 0.44405918994084315,
+     "reason": null
+    },
+    "bert_T2": {
+     "pr_auc_real_dev": 0.4257247491906315,
+     "reason": null
+    }
+   },
+   "chosen": "bert_T1",
+   "record": null
+  },
+  "lora_best": {
+   "rule": "highest real_dev PR-AUC of the seed ensemble (reference labels); ties: the earlier candidate (v1, then simpler)",
+   "labels": "panel_dev",
+   "candidates": {
+    "lora": {
+     "pr_auc_real_dev": 0.5430940866375934,
+     "reason": null
+    },
+    "lora_T1": {
+     "pr_auc_real_dev": 0.4991079707638672,
+     "reason": null
+    },
+    "lora_T2": {
+     "pr_auc_real_dev": 0.4699171939886508,
+     "reason": null
+    }
+   },
+   "chosen": "lora",
+   "record": null
+  }
+ },
+ "label_file": {
+  "set": "panel_dev",
+  "path": "data/real/labels/real80_panel_dev.jsonl",
+  "sha256": "4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6"
+ },
+ "config": {
+  "path": "configs/final_analysis.yaml",
+  "sha256": "928836cb85d82357bce7b7aa7621dbf8f2ebc2eddf0102a723021b74b4304bfb"
+ },
+ "prediction_files": {
+  "results/predictions/bert_T1ls_v1_s13@realdev/real_dev.jsonl": "a34d6557bacc973d33d2308739ee041efac89bee51ab83f558b283b814522292",
+  "results/predictions/bert_T1ls_v1_s14@realdev/real_dev.jsonl": "d1f66770dc8c29d8ecb0eb80e61d99cb07724a97b1e025f6b22035e07f56b062",
+  "results/predictions/bert_T1ls_v1_s15@realdev/real_dev.jsonl": "ba49db515128f4b773bb93856bf130074ff79aa84a361fa487093b6632bba2c3",
+  "results/predictions/bert_T2hn_v1_s13@realdev/real_dev.jsonl": "686d2f6c0d5b94f4ebc90c8cda87b0df32ec5edfb55f10353e70999b60f5cc47",
+  "results/predictions/bert_T2hn_v1_s14@realdev/real_dev.jsonl": "a9dbc812f459151d700214ff067e918098c2123c60d2a34ef29bca6a104fd9e8",
+  "results/predictions/bert_T2hn_v1_s15@realdev/real_dev.jsonl": "fed0fbf49190b6d5ca6961ce2f0a44bb1dd22fa794957798015257e7c6151630",
+  "results/predictions/bioclinicalbert@realdev/real_dev.jsonl": "4e12268419a66737bcfc0e0ff64edc682ca56fdff91d35cd024110b164e35af2",
+  "results/predictions/bioclinicalbert_s14@realdev/real_dev.jsonl": "ae508f1914be1d653a7e10f7383fc3e2102b32e035eb953b95436f1aee03faaa",
+  "results/predictions/bioclinicalbert_s15@realdev/real_dev.jsonl": "fb3f77c94216c7aa4b5a4324061dd7002a39a666afeecca4b4af6a6995ca7e4c",
+  "results/predictions/lora_T1ep2_v1_s13@realdev/real_dev.jsonl": "5732b558f65d93830f8e3012da169bb2921f765fb7599cb13ad6fe5032253026",
+  "results/predictions/lora_T1ep2_v1_s14@realdev/real_dev.jsonl": "834dbf1d6a9a45d6aa2e63b21beee3b551e2e39450b7b772b84e0a7439734cec",
+  "results/predictions/lora_T1ep2_v1_s15@realdev/real_dev.jsonl": "4ad924607490ac781db775cafe65be39f189cf031278537877ae6c2d4a99d324",
+  "results/predictions/lora_T2os_v1_s13@realdev/real_dev.jsonl": "2d4b93b19e50b6c3c002d3604d5aec29e675b43fe7dcda17b4f5243e20ee2f52",
+  "results/predictions/lora_T2os_v1_s14@realdev/real_dev.jsonl": "5f10f7f07a8cf6839697c4b6b3078b826ff822364f563772d13e338b9ec9ba2b",
+  "results/predictions/lora_T2os_v1_s15@realdev/real_dev.jsonl": "c1491a2c48d1c7a88b4e16f359a7144af6807ea88ad020b2c662fd1c1980651b",
+  "results/predictions/qwen2.5-1.5b_lora_fp32_s13@realdev/real_dev.jsonl": "90eb612462b546bad9a80bd71ddc8424faf4dd61292b98616a84b38dbdac5610",
+  "results/predictions/qwen2.5-1.5b_lora_fp32_s14@realdev/real_dev.jsonl": "5ee6fede5bb3f6dd559ed5ccb0dc89f8e9ca0192b0cf9a95030c67429d5c4041",
+  "results/predictions/qwen2.5-1.5b_lora_fp32_s15@realdev/real_dev.jsonl": "ed4bb1dd676bdf11f5041293cde870e890889e6ce7cdc4a6d8fef452f3f4a78b"
+ }
+}

@@ -1,5 +1,11 @@
 # ConsultTrace — EDA (reports/eda)
 
+> **Status (final milestone, 2026-12-17).** This page is written by `consulttrace.eda.run_all` and describes the midterm
+> EDA (run on 2026-11-28 with the **silver** labels of the real notes; a re-run rewrites the page without this note). The
+> gold-label files it names below (`data/processed/real_statements_gold.jsonl`, `data/real/labels/real80_gold.jsonl`)
+> belong to the human labelling planned at the midterm, which was superseded by a five-judge AI panel (decision D37;
+> approved by the course instructor, D41; README §4.4): they do not exist. The EDA does not read the AI-panel labels.
+
 Everything in this folder is produced by one command from the data files; no number is typed by hand.
 
 ## Re-run

@@ -1,0 +1,329 @@
+{"statement_id": "syn-hematology_oncology-00024#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation narrative."}
+{"statement_id": "syn-hematology_oncology-00024#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative of presenting illness."}
+{"statement_id": "syn-hematology_oncology-00024#5", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "HPI negative risk-factor review, no action."}
+{"statement_id": "syn-hematology_oncology-00024#6", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission home medication (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#7", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Negative past history of thromboembolism; background only."}
+{"statement_id": "syn-hematology_oncology-00024#9", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history entry (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#10", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history entry (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past surgical history entry (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#14", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#17", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Symptoms in review of systems."}
+{"statement_id": "syn-hematology_oncology-00024#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#30", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding without a decision (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#31", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding without a decision (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#34", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#35", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Data status statement, no plan or decision."}
+{"statement_id": "syn-hematology_oncology-00024#36", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Risk score, data (§7)."}
+{"statement_id": "syn-hematology_oncology-00024#38", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis/impression, rule 8."}
+{"statement_id": "syn-hematology_oncology-00024#39", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression of stability, rule 8."}
+{"statement_id": "syn-hematology_oncology-00024#40", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Eligibility assessment, rule 8; the actual start is a separate statement."}
+{"statement_id": "syn-hematology_oncology-00024#41", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop home aspirin for the anticoagulation period, extends after discharge."}
+{"statement_id": "syn-hematology_oncology-00024#43", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: new oral anticoagulant meant to continue after discharge."}
+{"statement_id": "syn-hematology_oncology-00024#44", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "Thrombosis clinic visit in 3 months (A7)."}
+{"statement_id": "syn-hematology_oncology-00024#45", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "Rule 2: conditional V/Q scan and echo at 3 months, after discharge."}
+{"statement_id": "syn-hematology_oncology-00024#46", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "high", "reason": "Outpatient CBC/creatinine at 3 months, then yearly."}
+{"statement_id": "syn-hematology_oncology-00024#47", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 9: we will continue to follow."}
+{"statement_id": "syn-hematology_oncology-00024#48", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: tomorrow morning, ends in hospital."}
+{"statement_id": "syn-hematology_oncology-00024#50", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Rule 10/A4: generic counselling already delivered, no concrete action."}
+{"statement_id": "syn-hematology_oncology-00024#51", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}
+{"statement_id": "syn-pulmonology-00073#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-pulmonology-00073#4", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "HPI context: postoperative status this admission."}
+{"statement_id": "syn-pulmonology-00073#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI symptoms and imaging finding."}
+{"statement_id": "syn-pulmonology-00073#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values and vitals (§7)."}
+{"statement_id": "syn-pulmonology-00073#7", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Normal imaging finding without a decision (§7)."}
+{"statement_id": "syn-pulmonology-00073#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00073#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-pulmonology-00073#10", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values and weight (§7)."}
+{"statement_id": "syn-pulmonology-00073#11", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "IV heparin given this admission, already stopped."}
+{"statement_id": "syn-pulmonology-00073#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission medication (§7)."}
+{"statement_id": "syn-pulmonology-00073#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication list entry (§7)."}
+{"statement_id": "syn-pulmonology-00073#17", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergy history (§7)."}
+{"statement_id": "syn-pulmonology-00073#19", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social/family history (§7)."}
+{"statement_id": "syn-pulmonology-00073#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-pulmonology-00073#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-pulmonology-00073#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00073#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00073#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00073#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00073#31", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Normal echo and biomarker results without a decision (§7)."}
+{"statement_id": "syn-pulmonology-00073#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Data cross-reference."}
+{"statement_id": "syn-pulmonology-00073#34", "label": "CRITICAL", "subtype": "MED_START", "confidence": "medium", "reason": "A1: documents start of apixaban, which continues after discharge."}
+{"statement_id": "syn-pulmonology-00073#35", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Impression restating normal RV and biomarkers; finding, no action."}
+{"statement_id": "syn-pulmonology-00073#36", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Avoid NSAIDs/aspirin while anticoagulated, extends after discharge."}
+{"statement_id": "syn-pulmonology-00073#38", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: new apixaban regimen continuing at least 3 months."}
+{"statement_id": "syn-pulmonology-00073#39", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop home aspirin while on apixaban, after discharge."}
+{"statement_id": "syn-pulmonology-00073#40", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: explicitly scoped while inpatient."}
+{"statement_id": "syn-nephrology-00079#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-nephrology-00079#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-nephrology-00079#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-nephrology-00079#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-nephrology-00079#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-nephrology-00079#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-nephrology-00079#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#10", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#11", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Current inpatient postoperative PRN analgesic (§7)."}
+{"statement_id": "syn-nephrology-00079#13", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Entry of past medical history list (§7), though current admission."}
+{"statement_id": "syn-nephrology-00079#14", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-existing depression on long-term home sertraline."}
+{"statement_id": "syn-nephrology-00079#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history entry (§7)."}
+{"statement_id": "syn-nephrology-00079#17", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Pre-admission medication list (§7)."}
+{"statement_id": "syn-nephrology-00079#19", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergy history (§7)."}
+{"statement_id": "syn-nephrology-00079#21", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-nephrology-00079#22", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Family history (§7)."}
+{"statement_id": "syn-nephrology-00079#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems (§7)."}
+{"statement_id": "syn-nephrology-00079#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-nephrology-00079#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#30", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#31", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#34", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-nephrology-00079#37", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-nephrology-00079#38", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-nephrology-00079#39", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-nephrology-00079#40", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-nephrology-00079#41", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value without a decision (§7)."}
+{"statement_id": "syn-nephrology-00079#42", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal lab result (§7)."}
+{"statement_id": "syn-nephrology-00079#44", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis, rule 8."}
+{"statement_id": "syn-nephrology-00079#45", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Impression plus drugs held during admission; post-discharge stop stated elsewhere."}
+{"statement_id": "syn-nephrology-00079#46", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "Normal cortisol excludes adrenal insufficiency (§7)."}
+{"statement_id": "syn-nephrology-00079#47", "label": "RULED_OUT", "subtype": null, "confidence": "medium", "reason": "Work-up excludes hypothyroidism and renal dysfunction."}
+{"statement_id": "syn-nephrology-00079#49", "label": "CRITICAL", "subtype": "MED_START", "confidence": "medium", "reason": "Rule 5: new oral drug without inpatient-only scope."}
+{"statement_id": "syn-nephrology-00079#50", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop home sertraline; PCP/psychiatry to choose alternative after discharge."}
+{"statement_id": "syn-nephrology-00079#51", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: fluid restriction on the ward."}
+{"statement_id": "syn-nephrology-00079#53", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: q6h sodium and 12-hour BMP, in hospital."}
+{"statement_id": "syn-nephrology-00079#54", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "A7: communication with inpatient primary team."}
+{"statement_id": "syn-nephrology-00079#55", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "low", "reason": "§6/§7: sodium follow-up without timing, default in-house; conditional drug timing unclear."}
+{"statement_id": "syn-pulmonology-00151#0", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Header."}
+{"statement_id": "syn-pulmonology-00151#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-pulmonology-00151#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-pulmonology-00151#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#6", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "IV antibiotic given this admission."}
+{"statement_id": "syn-pulmonology-00151#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI clinical course."}
+{"statement_id": "syn-pulmonology-00151#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#9", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "Procedure performed this admission."}
+{"statement_id": "syn-pulmonology-00151#10", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab results (§7)."}
+{"statement_id": "syn-pulmonology-00151#11", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-pulmonology-00151#12", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Clinical status."}
+{"statement_id": "syn-pulmonology-00151#14", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-pulmonology-00151#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-pulmonology-00151#17", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication list (§7)."}
+{"statement_id": "syn-pulmonology-00151#19", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergy history (§7)."}
+{"statement_id": "syn-pulmonology-00151#21", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-pulmonology-00151#22", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-pulmonology-00151#23", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Family history (§7)."}
+{"statement_id": "syn-pulmonology-00151#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-pulmonology-00151#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Symptoms (§7)."}
+{"statement_id": "syn-pulmonology-00151#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-pulmonology-00151#30", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-pulmonology-00151#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-pulmonology-00151#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#35", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#36", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#38", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#39", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#40", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#41", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#42", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#43", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#45", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00151#46", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab results (§7)."}
+{"statement_id": "syn-pulmonology-00151#47", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-pulmonology-00151#48", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-pulmonology-00151#49", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal lab result (§7)."}
+{"statement_id": "syn-pulmonology-00151#50", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding without a decision (§7)."}
+{"statement_id": "syn-pulmonology-00151#51", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "Negative cytology excludes malignant effusion (§7)."}
+{"statement_id": "syn-pulmonology-00151#53", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis, rule 8."}
+{"statement_id": "syn-pulmonology-00151#54", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression of clinical course, rule 8."}
+{"statement_id": "syn-pulmonology-00151#55", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "Rule 3: hedged PCP office visit for suture removal after discharge."}
+{"statement_id": "syn-pulmonology-00151#56", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "Rule 2: conditional CT chest at 6-8 weeks after discharge."}
+{"statement_id": "syn-pulmonology-00151#57", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Post-discharge lifestyle instruction: smoking cessation."}
+{"statement_id": "syn-pulmonology-00151#59", "label": "CRITICAL", "subtype": "MED_START", "confidence": "medium", "reason": "v1.2.1 precedence/A1: first dose of oral antibiotic continuing after discharge."}
+{"statement_id": "syn-pulmonology-00151#60", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "Oral antibiotic to complete 4 weeks, continues after discharge."}
+{"statement_id": "syn-pulmonology-00151#61", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "low", "reason": "§7: lab trend without timing, default in-house; would be flagged uncertain."}
+{"statement_id": "syn-pulmonology-00151#63", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}
+{"statement_id": "syn-psychiatry-00054#1", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Pleasantry and consult framing."}
+{"statement_id": "syn-psychiatry-00054#3", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-psychiatry-00054#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-psychiatry-00054#6", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-existing bipolar disorder on long-term home lithium."}
+{"statement_id": "syn-psychiatry-00054#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-psychiatry-00054#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value and symptoms (§7)."}
+{"statement_id": "syn-psychiatry-00054#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-psychiatry-00054#10", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Drug stop already done this admission; permanent stop stated separately."}
+{"statement_id": "syn-psychiatry-00054#11", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab trend (§7)."}
+{"statement_id": "syn-psychiatry-00054#12", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Clinical course."}
+{"statement_id": "syn-psychiatry-00054#13", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Current clinical status."}
+{"statement_id": "syn-psychiatry-00054#14", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Embedded section header."}
+{"statement_id": "syn-psychiatry-00054#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-psychiatry-00054#16", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission medication started by PCP (§7)."}
+{"statement_id": "syn-psychiatry-00054#17", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Negative past history entry (§7)."}
+{"statement_id": "syn-psychiatry-00054#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Embedded section header."}
+{"statement_id": "syn-psychiatry-00054#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-psychiatry-00054#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Mental status exam finding (§7)."}
+{"statement_id": "syn-psychiatry-00054#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Mental status exam finding (§7)."}
+{"statement_id": "syn-psychiatry-00054#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-psychiatry-00054#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital sign (§7)."}
+{"statement_id": "syn-psychiatry-00054#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-psychiatry-00054#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-psychiatry-00054#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-psychiatry-00054#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression, rule 8."}
+{"statement_id": "syn-psychiatry-00054#30", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Drug stop already done this admission; permanent stop stated separately."}
+{"statement_id": "syn-psychiatry-00054#31", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Permanent discontinuation of HCTZ, extends after discharge."}
+{"statement_id": "syn-psychiatry-00054#32", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "medium", "reason": "Daily mood/sleep chart over lower-dose period, extends after discharge."}
+{"statement_id": "syn-psychiatry-00054#34", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission medication history despite recommendation section."}
+{"statement_id": "syn-psychiatry-00054#35", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "Nephrogenic diabetes insipidus excluded."}
+{"statement_id": "syn-psychiatry-00054#36", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Inpatient q4h neuro checks, end in hospital."}
+{"statement_id": "syn-psychiatry-00054#37", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: order restriction scoped to the ward."}
+{"statement_id": "syn-gastroenterology-00276#0", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Header."}
+{"statement_id": "syn-gastroenterology-00276#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-gastroenterology-00276#3", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-gastroenterology-00276#5", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Pre-existing stroke before admission; background."}
+{"statement_id": "syn-gastroenterology-00276#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-gastroenterology-00276#7", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Test result in HPI (§7)."}
+{"statement_id": "syn-gastroenterology-00276#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-gastroenterology-00276#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Weight and lab values (§7)."}
+{"statement_id": "syn-gastroenterology-00276#10", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Finding without a decision (§7)."}
+{"statement_id": "syn-gastroenterology-00276#12", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-gastroenterology-00276#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication (§7)."}
+{"statement_id": "syn-gastroenterology-00276#15", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00276#16", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-gastroenterology-00276#17", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00276#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00276#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Assessment, rule 8."}
+{"statement_id": "syn-gastroenterology-00276#21", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Assessment of nutritional need, rule 8; no concrete instruction."}
+{"statement_id": "syn-gastroenterology-00276#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-gastroenterology-00276#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression, rule 8."}
+{"statement_id": "syn-gastroenterology-00276#24", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "medium", "reason": "Oral-intake restriction persists after discharge until repeat swallow study."}
+{"statement_id": "syn-gastroenterology-00276#25", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "PEG placed this admission."}
+{"statement_id": "syn-gastroenterology-00276#26", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "high", "reason": "Post-discharge weekly weights by home health nurse."}
+{"statement_id": "syn-hematology_oncology-00029#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-hematology_oncology-00029#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-hematology_oncology-00029#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#7", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "HPI negative risk-factor review, no action."}
+{"statement_id": "syn-hematology_oncology-00029#8", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "One-off dose given in ED (A1 exception)."}
+{"statement_id": "syn-hematology_oncology-00029#10", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission home medication (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#14", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Family history (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#16", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values and risk score (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Weight, data (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#27", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "Negative duplex excludes right-leg DVT (§7)."}
+{"statement_id": "syn-hematology_oncology-00029#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis/impression, rule 8."}
+{"statement_id": "syn-hematology_oncology-00029#31", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Post-discharge avoidance of NSAIDs and aspirin products."}
+{"statement_id": "syn-hematology_oncology-00029#32", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "Rule 2: conditional V/Q scan and echo at 3 months."}
+{"statement_id": "syn-hematology_oncology-00029#33", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "Thrombosis clinic in 3 months (A7)."}
+{"statement_id": "syn-hematology_oncology-00029#34", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop home aspirin while anticoagulated, extends after discharge."}
+{"statement_id": "syn-hematology_oncology-00029#35", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 9: will continue to follow."}
+{"statement_id": "syn-neurology-00258#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-neurology-00258#4", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "HPI narrative including background AFib."}
+{"statement_id": "syn-neurology-00258#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-neurology-00258#6", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Pre-admission anticoagulant use; no action stated."}
+{"statement_id": "syn-neurology-00258#8", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-neurology-00258#10", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication list (§7)."}
+{"statement_id": "syn-neurology-00258#12", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-neurology-00258#13", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-neurology-00258#14", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00258#15", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00258#16", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00258#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-neurology-00258#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-neurology-00258#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression, rule 8."}
+{"statement_id": "syn-neurology-00258#22", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Inpatient surgical assessment, no post-discharge action."}
+{"statement_id": "syn-neurology-00258#23", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Repeat CT already performed this admission, stable."}
+{"statement_id": "syn-neurology-00258#24", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: blood pressure target while inpatient."}
+{"statement_id": "syn-neurology-00258#25", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop home aspirin, lasting after discharge."}
+{"statement_id": "syn-neurology-00258#26", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "Outpatient repeat CT head in 3-4 weeks."}
+{"statement_id": "syn-neurology-00258#27", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "high", "reason": "Home blood pressure monitoring with target after discharge."}
+{"statement_id": "syn-neurology-00258#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-neurology-00258#29", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Pre-existing AFib restated in assessment."}
+{"statement_id": "syn-nephrology-00078#0", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Header."}
+{"statement_id": "syn-nephrology-00078#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-nephrology-00078#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-nephrology-00078#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-nephrology-00078#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-nephrology-00078#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-nephrology-00078#9", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Long-term home medication (§7)."}
+{"statement_id": "syn-nephrology-00078#12", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-nephrology-00078#13", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-nephrology-00078#14", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-nephrology-00078#15", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-nephrology-00078#16", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-nephrology-00078#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-nephrology-00078#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis, rule 8."}
+{"statement_id": "syn-nephrology-00078#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-nephrology-00078#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression, rule 8."}
+{"statement_id": "syn-nephrology-00078#22", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Lab value without a stated decision (§7)."}
+{"statement_id": "syn-nephrology-00078#23", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Rule 10/A4: generic teaching already delivered."}
+{"statement_id": "syn-nephrology-00078#24", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: fluid restriction on the ward."}
+{"statement_id": "syn-nephrology-00078#25", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 6: IV fluids, ends in hospital."}
+{"statement_id": "syn-nephrology-00078#26", "label": "CRITICAL", "subtype": "MED_START", "confidence": "medium", "reason": "Rules 3 and 5: new oral drug, no inpatient-only scope."}
+{"statement_id": "syn-nephrology-00078#27", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "Nephrology clinic in 2-3 weeks (A7)."}
+{"statement_id": "syn-nephrology-00078#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-nephrology-00078#29", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Problem status, rule 8."}
+{"statement_id": "syn-nephrology-00078#30", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 9: daily inpatient visits."}
+{"statement_id": "syn-neurology-00265#0", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Header."}
+{"statement_id": "syn-neurology-00265#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-neurology-00265#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-neurology-00265#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-neurology-00265#6", "label": "RULED_OUT", "subtype": null, "confidence": "medium", "reason": "Delirium explicitly judged unlikely; specific diagnosis excluded."}
+{"statement_id": "syn-neurology-00265#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Test result (§7)."}
+{"statement_id": "syn-neurology-00265#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-neurology-00265#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "ECG result (§7)."}
+{"statement_id": "syn-neurology-00265#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-neurology-00265#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Rule 7: unchanged home hearing aids."}
+{"statement_id": "syn-neurology-00265#14", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Social/functional history; no recommendation stated."}
+{"statement_id": "syn-neurology-00265#16", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergy history (§7)."}
+{"statement_id": "syn-neurology-00265#18", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-neurology-00265#19", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-neurology-00265#20", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Family history (§7)."}
+{"statement_id": "syn-neurology-00265#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Positive review of systems."}
+{"statement_id": "syn-neurology-00265#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-neurology-00265#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#30", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#31", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#34", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-neurology-00265#35", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam statement, no decision."}
+{"statement_id": "syn-neurology-00265#37", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Test results (§7)."}
+{"statement_id": "syn-neurology-00265#38", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "ECG and lab values (§7)."}
+{"statement_id": "syn-neurology-00265#40", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis, rule 8."}
+{"statement_id": "syn-neurology-00265#41", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "v1.2.1 precedence/A1: first donepezil dose, drug continues after discharge."}
+{"statement_id": "syn-neurology-00265#42", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: new donepezil with post-discharge titration."}
+{"statement_id": "syn-neurology-00265#43", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "high", "reason": "Post-discharge pulse and dizziness check at 4 weeks."}
+{"statement_id": "syn-neurology-00265#44", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "Memory clinic visit in 2-3 months (A7)."}
+{"statement_id": "syn-neurology-00265#45", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: before discharge."}
+{"statement_id": "syn-neurology-00265#46", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-neurology-00265#47", "label": "DONE_INPATIENT", "subtype": null, "confidence": "low", "reason": "One-off IV dose for in-hospital agitation; given versus planned unclear."}
+{"statement_id": "syn-neurology-00265#48", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Post-discharge home safety measures with clinical rationale."}
+{"statement_id": "syn-neurology-00265#49", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-neurology-00265#50", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Rule 7: unchanged home hearing aids."}
+{"statement_id": "syn-neurology-00265#51", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-neurology-00265#52", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: before discharge."}
+{"statement_id": "syn-neurology-00265#53", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem header."}
+{"statement_id": "syn-neurology-00265#54", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "Memory clinic visit in 2-3 months (A7)."}
+{"statement_id": "syn-neurology-00265#56", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}

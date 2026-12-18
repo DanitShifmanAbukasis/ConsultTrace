@@ -1,0 +1,150 @@
+
+=== 2026-12-18 07:17:18 START .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s13 --seed 13 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
++ <repo>/.venv/bin/python -m mlx_lm lora -c <repo>/results/checkpoints/lora_D_s13/lora_config.yaml --model mlx-community/Qwen2.5-1.5B-Instruct-bf16 --train --data <repo>/results/checkpoints/lora_D_s13/data --adapter-path <repo>/results/checkpoints/lora_D_s13/adapter --iters 1095 --batch-size 16 --learning-rate 0.0001 --num-layers 16 --mask-prompt --max-seq-length 512 --seed 13 --steps-per-report 50 --steps-per-eval 219 --val-batches 25 --save-every 547
+1    val 9.319    22.31s
+50    0.376 ▼       48      3.2k
+100    0.067 ▼       53      6.4k
+150    0.025 ▼       52      9.6k
+200    0.034 ▲       52     12.8k
+219    val 0.015    17.65s
+250    0.025 ▼       51     16.0k
+300    0.022 ▼       51     19.2k
+350    0.022 ▲       45     22.4k
+400    0.015 ▼       53     25.6k
+438    val 0.386    18.51s
+450    0.203 ▲       51     28.8k
+500    0.203 ▲       49     32.0k
+save  0000547_adapters.safetensors
+550    0.043 ▼       51     35.2k
+600    0.033 ▼       51     38.4k
+650    0.014 ▼       52     41.6k
+657    val 0.005    17.84s
+700    0.019 ▲       53     44.8k
+750    0.016 ▼       52     48.0k
+800    0.010 ▼       51     51.2k
+850    0.015 ▲       50     54.4k
+876    val 0.013    18.30s
+900    0.016 ▲       51     57.6k
+950    0.009 ▼       43     60.8k
+1000    0.014 ▲       56     64.0k
+1050    0.019 ▲       50     67.2k
+save  0001094_adapters.safetensors
+1095    val 0.010    17.75s
+1095    0.010 ▼       53     70.1k
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4174.36it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "scored_splits": [
+  "dev",
+  "real_dev",
+  "real_test"
+ ],
+ "n_train_examples": 17509,
+ "n_pos": 3813,
+ "n_valid": 800,
+ "iters": 1095,
+ "save_every": 547,
+ "train_set": {
+  "construction": "v1 builder selection",
+  "train_filter": "",
+  "seed": 13,
+  "other_frac": 0.25,
+  "filter": {
+   "train_filter": "",
+   "match_seed": null,
+   "n_dropped": 0,
+   "dropped_by_type": {},
+   "dropped_positive_by_subtype": {},
+   "dropped_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "n": 37409,
+   "n_pos": 3746,
+   "prior": 0.100136,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 37409,
+   "ids_sha256": "f022bf829a19a28f19cc10f603f0f405b0699200128c333a3e25e274cb7446f2"
+  },
+  "validation": "v1 validation sample of this seed (identical across arms)",
+  "examples": {
+   "n": 17509,
+   "n_pos": 3813,
+   "prior": 0.217774,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 7135,
+   "n_kb_correction": 288,
+   "n_real": 1495,
+   "n_real_pos": 67,
+   "n_unique_statements": 17509,
+   "ids_sha256": "d57e5b0208d559ed696ea7afb8e21b4504b536ce977a77c2dbf0f6272234359b"
+  },
+  "n_valid": 800,
+  "valid_ids_sha256": "feafd2af86ca2f1154da315ffadfb9adc5f5f4636c8d4bc372f5e7c2c3193b7a"
+ },
+ "real_fold": null,
+ "pool_labels": {
+  "labels": "llama70b",
+  "label_file": "data/processed/pool_statements_llama70b.jsonl",
+  "label_sha256": "fc91e514ffc7783763bd5f018df8807e18eda0692ac8e6ec2f432f04a0982b62",
+  "n_rows": 5867,
+  "n_pos": 67,
+  "n_notes": 113,
+  "label_source": [
+   "llama-3.3-70b zero-shot (teacher)"
+  ],
+  "annotated_notes_checked": 80
+ },
+ "train_minutes": 25.08685427904129,
+ "adapter_files": [
+  "0000547_adapters.safetensors",
+  "0001094_adapters.safetensors",
+  "adapters.safetensors"
+ ],
+ "scored_adapter": {
+  "file": "results/checkpoints/lora_D_s13/adapter/adapters.safetensors",
+  "note": "final weights (as in v1)",
+  "sha256": "6d977df2f97b375e6465f1e4470c3fc066dfc97a573ddd49a8f046a1c77a2c53"
+ },
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 562
+ },
+ "score_minutes": 12.098540369669596,
+ "yes_no_probability_mass": {
+  "dev": 0.9998094397178039,
+  "real_dev": 0.9997331258028176,
+  "real_test": 0.9997317962151923
+ },
+ "threshold": 0.2672811448574066,
+ "threshold_realdev": 0.15197421610355377,
+ "dev_pr_auc": 0.9875013076204692
+}
+=== 2026-12-18 07:54:35 END rc=0 (37.3 min)

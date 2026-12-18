@@ -1,0 +1,109 @@
+{
+ "config": {
+  "name": "bert_Lwithout_v1_s14",
+  "base": "emilyalsentzer/Bio_ClinicalBERT",
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "max_len": 160,
+  "seed": 14,
+  "real_labels": "silver",
+  "train_filter": "L_without",
+  "device": "auto",
+  "predict_only": false,
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "match_seed": 2026,
+  "add_real_fold": null,
+  "real_train_labels": "panel_dev",
+  "add_pool_labels": null,
+  "label_smoothing": 0.0,
+  "hard_neg_weight": 1.0,
+  "hard_neg_types": "INPATIENT_PLAN,DONE_INPATIENT",
+  "smoke": false,
+  "out_root": null
+ },
+ "device": "mps",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "n_train": 32276,
+ "n_pos": 3746,
+ "train_set": {
+  "filter": {
+   "train_filter": "L_without",
+   "match_seed": null,
+   "n_dropped": 5133,
+   "dropped_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "dropped_positive_by_subtype": {},
+   "dropped_ids_sha256": "4c674318820e00598c6219c0380f7ce201d5e9606697c4584ed13226d8155880",
+   "n": 32276,
+   "n_pos": 3746,
+   "prior": 0.116061,
+   "n_planted_lookalike": 0,
+   "planted_lookalike_by_type": {},
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 32276,
+   "ids_sha256": "2cd350b76bec2178cd9b1698dd0bc7a66e5a1edbe1ada98607327ff2210b7a80"
+  },
+  "final": {
+   "n": 32276,
+   "n_pos": 3746,
+   "prior": 0.116061,
+   "n_planted_lookalike": 0,
+   "planted_lookalike_by_type": {},
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 32276,
+   "ids_sha256": "2cd350b76bec2178cd9b1698dd0bc7a66e5a1edbe1ada98607327ff2210b7a80"
+  }
+ },
+ "real_fold": null,
+ "w_pos": 7.616123865456487,
+ "loss": {
+  "label_smoothing": 0.0,
+  "hard_neg_weight": 1.0,
+  "hard_neg_types": [],
+  "n_hard_neg_weighted": 0
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.1281836665326694,
+   "dev_pr_auc": 0.9432604359521287,
+   "minutes": 12.438678232828776
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.013683462934064472,
+   "dev_pr_auc": 0.9553404439906589,
+   "minutes": 30.00107576449712
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.0042342485255515965,
+   "dev_pr_auc": 0.9603854142431902,
+   "minutes": 45.9917967359225
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9603854142431902,
+  "epoch": 3
+ },
+ "threshold": 0.9949416518211365,
+ "threshold_realdev": 0.00021458820265252143,
+ "minutes": 48.42084823449453
+}

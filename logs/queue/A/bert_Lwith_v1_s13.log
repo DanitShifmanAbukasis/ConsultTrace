@@ -1,0 +1,140 @@
+
+=== 2026-12-17 16:11:34 START .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s13 --seed 13 --train-filter L_with
+W1217 16:11:40.611000 60299 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 48204.82it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ep1 step 200/1009 loss 0.4610 (1.7 min)
+ep1 step 400/1009 loss 0.2943 (3.4 min)
+ep1 step 600/1009 loss 0.2276 (5.1 min)
+ep1 step 800/1009 loss 0.1872 (6.8 min)
+ep1 step 1000/1009 loss 0.1591 (8.3 min)
+epoch 1: train loss 0.1580  dev PR-AUC 0.9881
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.44it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.41it/s]
+ep2 step 200/1009 loss 0.0168 (10.4 min)
+ep2 step 400/1009 loss 0.0196 (12.0 min)
+ep2 step 600/1009 loss 0.0226 (13.6 min)
+ep2 step 800/1009 loss 0.0199 (15.1 min)
+ep2 step 1000/1009 loss 0.0189 (16.6 min)
+epoch 2: train loss 0.0188  dev PR-AUC 0.9919
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.29it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.26it/s]
+ep3 step 200/1009 loss 0.0061 (18.6 min)
+ep3 step 400/1009 loss 0.0032 (20.1 min)
+ep3 step 600/1009 loss 0.0039 (21.7 min)
+ep3 step 800/1009 loss 0.0042 (23.3 min)
+ep3 step 1000/1009 loss 0.0047 (24.8 min)
+epoch 3: train loss 0.0046  dev PR-AUC 0.9929
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.90it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.88it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 7908.73it/s]
+{
+ "device": "mps",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "n_train": 32276,
+ "n_pos": 3746,
+ "train_set": {
+  "filter": {
+   "train_filter": "L_with",
+   "match_seed": 2026,
+   "n_dropped": 5133,
+   "dropped_by_type": {
+    "HISTORY": 770,
+    "INPATIENT_PLAN": 83,
+    "OTHER": 4280
+   },
+   "dropped_positive_by_subtype": {},
+   "dropped_ids_sha256": "983e480a6da905daaf31853d300da51407c639a5c21d87df9c445c05781bc73d",
+   "n": 32276,
+   "n_pos": 3746,
+   "prior": 0.116061,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 23397,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 32276,
+   "ids_sha256": "e4575f4257a193aa35db9d3cda95c0d1b4896153e691dff8ac4c9f48488aab19"
+  },
+  "final": {
+   "n": 32276,
+   "n_pos": 3746,
+   "prior": 0.116061,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 23397,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 32276,
+   "ids_sha256": "e4575f4257a193aa35db9d3cda95c0d1b4896153e691dff8ac4c9f48488aab19"
+  }
+ },
+ "real_fold": null,
+ "w_pos": 7.616123865456487,
+ "loss": {
+  "label_smoothing": 0.0,
+  "hard_neg_weight": 1.0,
+  "hard_neg_types": [],
+  "n_hard_neg_weighted": 0
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.1580297383061244,
+   "dev_pr_auc": 0.9881023839679327,
+   "minutes": 8.779753879706066
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.018802141279647425,
+   "dev_pr_auc": 0.9919401440704889,
+   "minutes": 16.976506034533184
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.004633272531457862,
+   "dev_pr_auc": 0.9929152057519892,
+   "minutes": 25.25726815064748
+  }
+ ],
+ "best": {
+  "pr_auc": 0.9929152057519892,
+  "epoch": 3
+ },
+ "threshold": 0.0005809582653455436,
+ "threshold_realdev": 0.00031245226273313165,
+ "minutes": 26.84696824947993
+}
+=== 2026-12-17 16:38:34 END rc=0 (27.0 min)

@@ -1,0 +1,87 @@
+{
+ "what": "consulttrace.predict re-scored every real_dev statement (1,256 statements, 20 notes; --statements from data/processed/real_statements_silver.jsonl, LoRA in MLX float32; BERT once on CPU and once on MPS (Apple GPU)) and compared each per-seed and seed-ensemble score with the stored scores of the frozen final systems (results/predictions/<member>@realdev/real_dev.jsonl); no real_test row is read",
+ "created": "2026-12-18T14:12:16+02:00",
+ "command": "PYTHONPATH=src .venv/bin/python -m consulttrace.predict --statements <real_dev rows> --system all --device cpu --no-text --json OUT.json (and --system bert,bert_T1 --device mps)",
+ "n_statements": 1256,
+ "systems": {
+  "bert": {
+   "members": {
+    "bioclinicalbert": "bioclinicalbert@realdev",
+    "bioclinicalbert_s14": "bioclinicalbert_s14@realdev",
+    "bioclinicalbert_s15": "bioclinicalbert_s15@realdev"
+   },
+   "threshold": 0.0001291952818670931,
+   "cpu": {
+    "max_abs_diff_per_seed": {
+     "bioclinicalbert": 0.0,
+     "bioclinicalbert_s14": 7.68899917602539e-06,
+     "bioclinicalbert_s15": 1.9043684005737305e-05
+    },
+    "max_abs_diff_ensemble": 6.3478946685791016e-06,
+    "flags_recomputed": 86,
+    "flags_that_differ": 0,
+    "statements_within_max_diff_of_threshold": 2
+   },
+   "mps": {
+    "max_abs_diff_per_seed": {
+     "bioclinicalbert": 1.3530254364013672e-05,
+     "bioclinicalbert_s14": 0.0,
+     "bioclinicalbert_s15": 0.0
+    },
+    "max_abs_diff_ensemble": 4.5100847879953054e-06,
+    "flags_recomputed": 85,
+    "flags_that_differ": 1
+   },
+   "flags_registered": 86
+  },
+  "bert_T1": {
+   "members": {
+    "bert_T1ls_v1_s13": "bert_T1ls_v1_s13@realdev",
+    "bert_T1ls_v1_s14": "bert_T1ls_v1_s14@realdev",
+    "bert_T1ls_v1_s15": "bert_T1ls_v1_s15@realdev"
+   },
+   "threshold": 0.33814286192258197,
+   "cpu": {
+    "max_abs_diff_per_seed": {
+     "bert_T1ls_v1_s13": 6.4373016357421875e-06,
+     "bert_T1ls_v1_s14": 1.7881393432617188e-06,
+     "bert_T1ls_v1_s15": 4.5299530029296875e-06
+    },
+    "max_abs_diff_ensemble": 4.25179799390385e-06,
+    "flags_recomputed": 82,
+    "flags_that_differ": 1,
+    "statements_within_max_diff_of_threshold": 1
+   },
+   "mps": {
+    "max_abs_diff_per_seed": {
+     "bert_T1ls_v1_s13": 0.0,
+     "bert_T1ls_v1_s14": 0.0,
+     "bert_T1ls_v1_s15": 0.0
+    },
+    "max_abs_diff_ensemble": 0.0,
+    "flags_recomputed": 83,
+    "flags_that_differ": 0
+   },
+   "flags_registered": 83
+  },
+  "lora": {
+   "members": {
+    "qwen2.5-1.5b_lora": "qwen2.5-1.5b_lora_fp32_s13@realdev",
+    "qwen2.5-1.5b_lora_s14": "qwen2.5-1.5b_lora_fp32_s14@realdev",
+    "qwen2.5-1.5b_lora_s15": "qwen2.5-1.5b_lora_fp32_s15@realdev"
+   },
+   "threshold": 0.058910331300770245,
+   "max_abs_diff_per_seed": {
+    "qwen2.5-1.5b_lora": 0.0,
+    "qwen2.5-1.5b_lora_s14": 0.0,
+    "qwen2.5-1.5b_lora_s15": 0.0
+   },
+   "max_abs_diff_ensemble": 0.0,
+   "flags_recomputed": 91,
+   "flags_registered": 91,
+   "flags_that_differ": 0,
+   "statements_within_max_diff_of_threshold": 1
+  }
+ },
+ "note": "Each stored BERT score was computed on one device (seed 13 of bert on CPU after a crash, every other BERT seed on MPS; docs/run_log.md); a seed scored on the other device differs by up to ~2e-5, enough to flip a statement that lies that close to the threshold (1 of 1,256 for bert_T1 on CPU). LoRA scores are float32 in MLX and reproduce exactly."
+}

@@ -1,5 +1,13 @@
 # ConsultTrace annotation tools — human checks of the labels
 
+> **Status (final milestone, 2026-12-17): superseded, kept as the record of the midterm plan.** The human labelling
+> planned at the midterm — the blind check of 10 real_dev notes, the gold labels of the real notes and the human read of
+> the synthetic notes — was replaced by a five-judge **AI panel** that labels every statement of the 80 real notes: about
+> 4,150 human labels were not feasible for the two-person team (decision D37, registered as amendment 2 in
+> `configs/primary_comparisons.yaml`; approved by the course instructor, D41; protocol: `docs/panel_protocol.md`). The
+> tools and this guide are unchanged; the final analysis uses no output of them. Where this guide says "gold", read the
+> history of the plan, not the current reference labels (README §4.4).
+
 > **Start here for the pre-midterm exercise: [`human_annotation_quickstart.md`](human_annotation_quickstart.md)** (revision
 > v2, 2026-12-01: both raters read the *same* 15 synthetic notes in the v2 synthetic tool, which adds two per-note checks;
 > 9 blind-check statements were already shown on the slides — see `blind_check_exposed_statements.json`).

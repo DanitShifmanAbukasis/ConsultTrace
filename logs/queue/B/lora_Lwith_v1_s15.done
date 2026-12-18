@@ -1,0 +1,1 @@
+{"job": "lora_Lwith_v1_s15", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s15 --seed 15 --train-filter L_with", "rc": 0, "minutes": 49.1, "ended": "2026-12-17 20:24:08"}

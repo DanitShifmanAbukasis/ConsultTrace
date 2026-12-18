@@ -1,0 +1,117 @@
+
+=== 2026-12-17 17:59:22 START .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s13 --seed 13 --train-filter L_with
++ <repo>/.venv/bin/python -m mlx_lm lora -c <repo>/results/checkpoints/lora_Lwith_v1_s13/lora_config.yaml --model mlx-community/Qwen2.5-1.5B-Instruct-bf16 --train --data <repo>/results/checkpoints/lora_Lwith_v1_s13/data --adapter-path <repo>/results/checkpoints/lora_Lwith_v1_s13/adapter --iters 681 --batch-size 16 --learning-rate 0.0001 --num-layers 16 --mask-prompt --max-seq-length 512 --seed 13 --steps-per-report 50 --steps-per-eval 136 --val-batches 25 --save-every 340
+1    val 9.313    19.30s
+50    0.443 ▼       38      3.2k
+100    0.366 ▼       31      6.4k
+136    val 0.031    18.51s
+150    0.082 ▼       53      9.6k
+200    0.070 ▼       52     12.8k
+250    0.049 ▼       54     16.0k
+272    val 0.041    18.32s
+300    0.052 ▲       52     19.2k
+save  0000340_adapters.safetensors
+350    0.038 ▼       52     22.4k
+400    0.037 ▼       52     25.6k
+408    val 0.022    18.57s
+450    0.039 ▲       50     28.8k
+500    0.020 ▼       52     32.0k
+544    val 0.007    20.64s
+550    0.023 ▲       51     35.2k
+600    0.019 ▼       52     38.4k
+650    0.026 ▲       41     41.6k
+680    val 0.013    19.03s
+save  0000680_adapters.safetensors
+681    val 0.008    18.78s
+681    0.020 ▼       46     43.6k
+
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]
+Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2349.17it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "scored_splits": [
+  "dev",
+  "test_id",
+  "test_ood_generator",
+  "test_ood_specialty",
+  "real_dev",
+  "real_test"
+ ],
+ "n_train_examples": 10881,
+ "n_pos": 3746,
+ "n_valid": 800,
+ "iters": 681,
+ "save_every": 340,
+ "train_set": {
+  "construction": "L matched on realized examples (L_with)",
+  "train_filter": "L_with",
+  "seed": 13,
+  "other_frac": 0.25,
+  "without_arm_sampled_negatives": 7135,
+  "lookalikes": 5133,
+  "match_seed": 2026,
+  "with_arm_fill_negatives": 2002,
+  "validation": "v1 validation sample of this seed (identical across arms)",
+  "examples": {
+   "n": 10881,
+   "n_pos": 3746,
+   "prior": 0.34427,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 2002,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 10881,
+   "ids_sha256": "4038c8a4f5ea5e1c8d3d36854404ce69104d26dfd44b24e7500fcb3d5d0c6937"
+  },
+  "n_valid": 800,
+  "valid_ids_sha256": "feafd2af86ca2f1154da315ffadfb9adc5f5f4636c8d4bc372f5e7c2c3193b7a"
+ },
+ "real_fold": null,
+ "train_minutes": 17.760392530759177,
+ "adapter_files": [
+  "0000340_adapters.safetensors",
+  "0000680_adapters.safetensors",
+  "adapters.safetensors"
+ ],
+ "scored_adapter": {
+  "file": "results/checkpoints/lora_Lwith_v1_s13/adapter/adapters.safetensors",
+  "note": "final weights (as in v1)",
+  "sha256": "9280a55f8f9c96349d78cc3ea0bca6614ebfd78f58e51ce5b392674ca159b6d1"
+ },
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 562
+ },
+ "score_minutes": 30.331349233786266,
+ "yes_no_probability_mass": {
+  "dev": 0.9998855899856606,
+  "test_id": 0.9998880989053505,
+  "test_ood_generator": 0.999871111920967,
+  "test_ood_specialty": 0.9998619373961084,
+  "real_dev": 0.9998363292046414,
+  "real_test": 0.9998439186268288
+ },
+ "threshold": 0.4655037224292755,
+ "threshold_realdev": 0.3419969975948334,
+ "dev_pr_auc": 0.9781720487983108
+}
+=== 2026-12-17 18:47:33 END rc=0 (48.2 min)

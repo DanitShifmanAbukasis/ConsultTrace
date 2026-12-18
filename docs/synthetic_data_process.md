@@ -21,13 +21,16 @@ run are read from the files named in the last column (they are not repeated here
 | 10 | Make a little, then look | Pilot of 8 identical scenarios × 5 generator models read by hand before any scale-up (pass 6/8, 6/8, 2/8, 1/8, 0/8) → Gemma-4 + gpt-oss for training, Qwen3.6 held out as a test-only generator; Nemotron added unplanted recommendations; GLM broke the format. | `docs/generator_pilot.md`, `data/synthetic/pilot_v3/` |
 | 11 | Debug on a few before scaling up | Segmenter fixed twice (units ending sentences; Markdown and colon-less headers); embedded-item rule; KV-cached prefix and disabled Gemma thinking; generation then ran in 4 priority tiers (eval splits first), each with ≤3 attempts. | `segment.py`, `scripts/generate_v1.sh`, `logs/generate_v1.log`, decisions D9, D14–D15 |
 | **Phase 4** | **Check and choose** | | |
-| 12 | Look at the data with your own eyes | (a) Cross-family LLM audit of every note (labels + contamination; repairs/exclusions). (b) Testing agents: clinical audit of the KB (551 items) → label corrections; blind review of 60 final notes with an answer key. (c) EDA with 8 objectives incl. realism, leakage and shortcut probes. (d) Team reads examples in the offline annotation tool. | `reviews/testing_agents/`, `configs/kb/corrections_v1.jsonl`, `reports/eda/EDA_report_public.html`, `annotation_tool/` |
-| 13 | Try a few methods, keep the best | 5 generator models and 3 prompt versions compared on the same scenarios; data v2 changes (cue rates, more in-hospital look-alikes, longer notes) will be tested as ablations against frozen v1. | `docs/generator_pilot.md`, completion plan (deck slide "Completion plan") |
+| 12 | Look at the data with your own eyes | (a) Cross-family LLM audit of every note (labels + contamination; repairs/exclusions). (b) Testing agents: clinical audit of the KB (551 items) → label corrections; blind review of 60 final notes with an answer key. (c) EDA with 8 objectives incl. realism, leakage and shortcut probes. (d) The planned team read in the offline annotation tool was superseded by the AI judge panel, validated on 30 synthetic notes with known labels (D37). | `reviews/testing_agents/`, `configs/kb/corrections_v1.jsonl`, `reports/eda/EDA_report_public.html`, `annotation_tool/`, `data/synthetic/panel_validation/` |
+| 13 | Try a few methods, keep the best | 5 generator models and 3 prompt versions compared on the same scenarios; data v2 (cue rates, more in-hospital look-alikes, longer notes) was tested against v1 with six pre-registered acceptance criteria in two 96-note pilots and rejected (C5 failed; D43), so v1 stays the training data. | `docs/generator_pilot.md`, `data/synthetic/v2/acceptance.md` |
 
 ## Known weaknesses (from our own EDA and QA, not hidden)
 * Synthetic notes are shorter, more numeric and easy to tell from real notes (classifier two-sample AUC ≈ 1.0).
 * Timing cue words are over-signalled in synthetic text (a possible shortcut); the base rate of CRITICAL statements is
   higher than in real notes; in-hospital plans per critical statement are far fewer than in real notes.
 * KB labels contradicted the annotation rules for some drug-start statements (QA-KB audit); fixed for data v1 by
-  documented label corrections, and by rewriting the items for KB v2.
-* Real labels are silver (LLM annotators + adjudicator; κ is an upper bound) until the team's human verification.
+  documented label corrections (D18). No KB v2 was written: the data-v2 design applied the same corrections at sampling
+  (items they would relabel are never planted; amendment 3), and data v2 was rejected on its second pilot (D43).
+* Real labels: the midterm reference was silver (LLM annotators + adjudicator; κ is an upper bound); the planned human
+  verification was superseded by a five-judge AI panel (D37; approved by the course instructor, D41), whose labels are
+  the final reference — also LLM-made, so not human ground truth (README §4.4).

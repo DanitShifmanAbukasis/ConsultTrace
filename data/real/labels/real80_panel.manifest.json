@@ -1,0 +1,31 @@
+{
+ "created": "2026-12-18T10:52:17+02:00",
+ "sha256": "f918a278da1fed128c4407afc8cf0ba88968b23d9033a3b1bd8f422751518b8c",
+ "n_statements": 4592,
+ "files": {
+  "real80_panel.jsonl": "f918a278da1fed128c4407afc8cf0ba88968b23d9033a3b1bd8f422751518b8c",
+  "real80_panel_r0maj.jsonl": "3f8b4404f68061f7b4f5f0b85e8c9cbc70cfb3f41a1761e3b960deef1fcd2a0b"
+ },
+ "what": "ConsultTrace AI judge panel labels of the 80 real notes (real_dev + real_test), docs/panel_protocol.md",
+ "protocol": "panel_v1",
+ "n_by_split": {
+  "real_dev": 1256,
+  "real_test": 3336
+ },
+ "sources": {
+  "dev": {
+   "labels": "data/real/panel/dev/final/labels.jsonl",
+   "sha256": "4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6",
+   "final_manifest_sha256": "d902cb4df78cb5cc6337b7ff957e1ecdd638c3dbdfffcbc0794fa3de9eae3e25"
+  },
+  "test": {
+   "labels": "data/real/panel/test/final/labels.jsonl",
+   "sha256": "55dc64f256478b6c061b707e41eaad396552c6875e312db318cb11b920664d96"
+  }
+ },
+ "freeze_manifest": {
+  "path": "results/final_freeze_manifest.json",
+  "sha256": "737c7ded8a19d31f6eda4a8adc10de44add9d1bbcf7207b50b850313121e1da8",
+  "created_at": "2026-12-18T09:14:38+02:00"
+ }
+}

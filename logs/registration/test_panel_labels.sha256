@@ -1,0 +1,9 @@
+# ConsultTrace real_test AI-panel labels frozen — 2026-12-18 10:52:36 IST
+f918a278da1fed128c4407afc8cf0ba88968b23d9033a3b1bd8f422751518b8c  data/real/labels/real80_panel.jsonl
+3f8b4404f68061f7b4f5f0b85e8c9cbc70cfb3f41a1761e3b960deef1fcd2a0b  data/real/labels/real80_panel_r0maj.jsonl
+5e6780499e1bb362c559bd7d2b73fa9a175dc407663eb71b577b09985d5f3a31  data/real/labels/real80_panel.manifest.json
+d29c6fa4a20137800ca60a5ac852989f690a554f4c78d731ea21f2c4d2c7b9d8  data/real/panel/test/final/manifest.json
+55dc64f256478b6c061b707e41eaad396552c6875e312db318cb11b920664d96  data/real/panel/test/final/labels.jsonl
+ff36a66a428783bc3909502767b6982123e46b1f0a4f7a90fc7a636ac2228cb9  data/real/panel/test/final/labels_r0maj.jsonl
+f305c4e93c1c2661daed3a0e1b372202834b1f2ed1ea440fb0838c648679d984  data/real/panel/test/final/votes.jsonl
+292a522dd6d2920efe8f2fe1df7bdd9d872117b89100575bebac906e871ea7be  data/real/panel/test/final/stats.json

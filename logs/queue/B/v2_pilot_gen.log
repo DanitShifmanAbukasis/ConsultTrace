@@ -1,0 +1,91 @@
+
+=== 2026-12-17 13:48:15 START GPU_WAIT=60 bash scripts/generate_v2.sh pilot 96
+=== generate_v2 pilot N=96 start 2026-12-17 13:48:15 ===
+{
+ "n_scenarios": 1512,
+ "by_split": {
+  "train": 1296,
+  "dev": 216
+ },
+ "by_generator": {
+  "gemma-4-26b-a4b": 756,
+  "gpt-oss-120b": 756
+ },
+ "n_items": 16699,
+ "n_critical_items": 4553,
+ "v2": {
+  "generate_splits": [
+   "dev",
+   "train"
+  ],
+  "split_seed": 20261128,
+  "seed": 20261217,
+  "prompt_version": "note_v4",
+  "n_inpatient_plan_items": 6950,
+  "planned_inpatient_plan_per_critical": 1.5265,
+  "inpatient_plan_items_by_origin": {
+   "kb_top_up": 3429,
+   "generic": 1906,
+   "kb": 1615
+  },
+  "planned_explicit_post_discharge_cue": 0.0964,
+  "planned_explicit_inpatient_cue": 0.0984,
+  "items_per_note": 11.044,
+  "length_targets": {
+   "v2_long": 759,
+   "v2_extra_long": 753
+  },
+  "exemplar_pool": {
+   "pool_consult_like_not_real80": 242,
+   "excluded_real80_ids": 80,
+   "after_setting_and_category_filters": 113,
+   "dev_near_duplicates_dropped": 0,
+   "max_jaccard_to_real_dev": 0.0175,
+   "source_notes": 46,
+   "excerpts": 65,
+   "median_words": 71,
+   "pool_sha1": "a6923c78e9ba"
+  },
+  "exemplars_per_note": {
+   "1": 769,
+   "2": 743
+  },
+  "exemplar_sources_used": 46,
+  "config": "configs/generation_v2.yaml",
+  "config_sha256": "2268279eca8754c53e18daf7a8ad92752b56489588b5f6530d4d846ac971716c"
+ }
+}
+plan ok: 1512 scenarios match configs/generation_v2.yaml
+pilot: 96 scenarios (data/synthetic/v2/pilot_ids.txt)
+queue: 96 to generate (Counter({'gpt-oss-120b': 48, 'gemma-4-26b-a4b': 48}))
+
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]
+Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 4334.53it/s]
+loaded mlx-community/gpt-oss-120b-MXFP4-Q8 in 11s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<repo>/src/consulttrace/gen/run_generation.py", line 109, in <module>
+    main()
+  File "<repo>/src/consulttrace/gen/run_generation.py", line 91, in main
+    texts, st = llm.generate(pairs, max_tokens=params.get("max_tokens", 1600), temp=params.get("temperature", 0.8),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/src/consulttrace/gen/llm.py", line 100, in generate
+    res = batch_generate(self.model, self.tokenizer, inputs, prompt_caches=caches, max_tokens=max_tokens,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1995, in batch_generate
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1819, in _next
+    generation_responses = self._generation_batch.next()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1478, in next
+    tokens, logprobs = self._step()
+                       ^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1434, in _step
+    mx.async_eval(self._next_tokens, self._next_logprobs, token_context)
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+=== 2026-12-17 13:59:55 END rc=1 (11.7 min)

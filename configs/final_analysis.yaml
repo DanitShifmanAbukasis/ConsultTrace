@@ -1,0 +1,234 @@
+# Final analysis — configuration of `python -m consulttrace.eval.final_analysis` (written 2026-12-17 as a template; the
+# team filled in every TODO before the systems freeze; the file is hashed into the freeze manifest). Nothing in it can
+# change the registered analysis.
+#
+# The runner implements the REGISTERED final analysis — configs/primary_comparisons.yaml → `final_analysis` and
+# `final_analysis_amendment_1`, operationalised by `final_analysis_amendment_2` — with the labels of the 5-judge AI panel as
+# the reference labels. The registered settings are
+# fixed in the code, not here: metric F2 (β = 2); one max-F2 threshold per scored system on the 20 real_dev notes
+# (reference labels), reported next to the synthetic-dev threshold and the threshold-free PR-AUC; note-level (paired)
+# bootstrap, 2,000 resamples, seed 0; Bonferroni over the 3 primaries → 98.33% intervals, "better" only when the interval
+# excludes 0; 95% intervals for every other comparison (exploratory).
+#
+# Run (see the module docstring for the output schema):
+#   PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis --dev-dry-run          # before the freeze, dev only
+#   PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis --choose-ablation-model # primary-3 model (dev only)
+#   PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis --choose-variants       # final variants (dev only)
+#   PYTHONPATH=src .venv/bin/python -m consulttrace.eval.final_analysis                         # the final analysis (test lock)
+
+labels:
+  dev: panel_dev    # data/real/labels/real80_panel_dev.jsonl — thresholds, primary-3 model choice and real_dev metrics (both
+                    # modes; the systems are frozen with thresholds chosen on these labels)
+  test: panel       # data/real/labels/real80_panel.jsonl, its real_test rows — final mode only (test lock: freeze manifest +
+                    # data/real/labels/real80_panel.manifest.json)
+
+synthetic_statements: data/processed/synthetic_statements.jsonl   # synthetic dev labels for the synthetic-dev thresholds
+                                                                  # (a system can name its own file: `synthetic:`)
+fold_file: configs/real_dev_folds.json   # the 2 folds of the 20 real_dev notes for the cross-fitted (S) systems:
+                                         # {"folds": {"1": [note ids], "2": [note ids]}} (or {"1": [...], "2": [...]})
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Systems. One entry per system with exactly one of
+#   scored: <folder>            a model with a `score` per statement; its threshold = max F2 on real_dev (labels.dev)
+#   members: [<folder>, ...]    seed ensemble: per-statement MEAN of the members' scores (seeds 13, 14, 15), one threshold
+#   pred_only: <folder>         prompted LLM: its `pred` answers as they are (no threshold, no PR-AUC)
+#   crossfit:                   trained on synthetic + real_dev notes (S): 2-fold cross-fitting
+#     folds: {1: [<folder>, ...], 2: [<folder>, ...]}   fold k's members (seeds) = the runs with `--add-real-fold k`,
+#                               i.e. trained ON fold k's notes of the fold file; they score the other fold's notes
+#     fold_file: <path>         optional, default: fold_file above
+#     fold_notes_are: training  default (the convention of the fold file and of data.ablation); `held_out` if fold k's
+#                               members were instead trained WITHOUT fold k's notes
+#   best_of: [<system>, ...]    amendment 2 'tuning': the candidate with the highest real_dev PR-AUC (reference labels);
+#                               ties: the earlier candidate, so list them simplest first (v1, then simpler)
+#   -> real_dev score of a statement = mean of the members of the fold that held its note out (out-of-fold); each fold's
+#      threshold = max F2 on its held-out notes with that fold's ensemble; real_test score = mean over ALL fold members;
+#      real_test threshold = mean of the two fold thresholds. The members' config.json records (real_dev_in_training_notes,
+#      threshold_realdev_notes) are checked against the fold file.
+# Optional keys: label (display name); exclude_notes_dev (note ids left out of this system's real_dev evaluation; default:
+# the notes its prediction folders' config.json record as "excluded_note_ids": {"real_dev": [...]}); synthetic (the
+# synthetic statement file of the system's training data, e.g. data/processed/synthetic_statements_v2.jsonl).
+# <folder> = results/predictions/<folder> with real_dev.jsonl / real_test.jsonl rows {statement_id, note_id, score, pred};
+# synthetic-dev scores come from <folder>/dev.jsonl or, for "<name>@realdev", from <name>/dev.jsonl.
+# An empty value (null, [] or empty folds) = not configured yet: the system is reported as unavailable (the final mode
+# stops if a system of primary 1 or 2 is unavailable).
+systems:
+  # Amendment 2, bug fix (1): every LoRA / Qwen-twin score of the final analysis is the float32 (batch-invariant) re-score of
+  # the v1 adapters / base model (*_fp32 folders); the midterm (bf16) folders stay unchanged and are not used here.
+  lora:
+    label: "Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15"
+    members: [qwen2.5-1.5b_lora_fp32_s13@realdev, qwen2.5-1.5b_lora_fp32_s14@realdev, qwen2.5-1.5b_lora_fp32_s15@realdev]
+  lora_twin:
+    label: "Qwen2.5-1.5B zero-shot yes/no (matched twin)"
+    scored: qwen2.5-1.5b_yesno_zero_fp32@realdev
+  bert:
+    label: "Bio_ClinicalBERT (v1), seed ensemble 13-15"
+    members: [bioclinicalbert@realdev, bioclinicalbert_s14@realdev, bioclinicalbert_s15@realdev]
+  llama:                                  # the midterm run, unchanged (the parser fix changed none of its predictions;
+    label: "Llama-3.3-70B zero-shot"      # the `_p2` re-parse folders are not used)
+    pred_only: llm_llama70b_zero
+  gptoss:
+    label: "gpt-oss-120B zero-shot"
+    pred_only: llm_gptoss120b_zero
+  llama_realdev_shot:
+    label: "Llama-3.3-70B, 2 real_dev notes as worked examples"
+    pred_only: llm_llama70b_realdevshot
+    # exclude_notes_dev: by default the notes its config.json records as "excluded_note_ids" -> real_dev, i.e. its worked
+    # examples mts-3133 and mts-3859 (amendment 1), which it does not predict and is not evaluated on. A value given here
+    # is used instead (a difference from config.json is reported in the system's `checks`).
+
+  # Primary 3 — look-alike arms: with vs without look-alikes in training, size- and prior-matched, 3 seeds each (seed
+  # ensembles). Data v2 if v2 passed its acceptance check by the freeze, else v1 (training runs: <model>_L{with,without}_v{1,2}_s<seed>;
+  # the "@realdev" folder or the one without it: same scores, every threshold is recomputed here).
+  lora_lookalikes_with:
+    label: "LoRA, with look-alikes (matched arm), seed ensemble"
+    members: [lora_Lwith_v1_s13@realdev, lora_Lwith_v1_s14@realdev, lora_Lwith_v1_s15@realdev]   # v1: data v2 rejected (D43)
+  lora_lookalikes_without:
+    label: "LoRA, without look-alikes (matched arm), seed ensemble"
+    members: [lora_Lwithout_v1_s13@realdev, lora_Lwithout_v1_s14@realdev, lora_Lwithout_v1_s15@realdev]
+  bert_lookalikes_with:
+    label: "BERT, with look-alikes (matched arm), seed ensemble"
+    members: [bert_Lwith_v1_s13@realdev, bert_Lwith_v1_s14@realdev, bert_Lwith_v1_s15@realdev]   # v1: data v2 rejected (D43)
+  bert_lookalikes_without:
+    label: "BERT, without look-alikes (matched arm), seed ensemble"
+    members: [bert_Lwithout_v1_s13@realdev, bert_Lwithout_v1_s14@realdev, bert_Lwithout_v1_s15@realdev]
+
+  # Amendment 2 'tuning' (secondary): the final variant per trained model among {v1, T1, T2} (v2 rejected, D43), by the
+  # real_dev PR-AUC of the seed ensemble (ties: v1, then simpler) — `best_of` below, recorded with --choose-variants.
+  bert_T1:
+    label: "BERT-T1 (label smoothing 0.1), seed ensemble"
+    members: [bert_T1ls_v1_s13@realdev, bert_T1ls_v1_s14@realdev, bert_T1ls_v1_s15@realdev]
+  bert_T2:
+    label: "BERT-T2 (loss weight 3 on in-hospital look-alikes), seed ensemble"
+    members: [bert_T2hn_v1_s13@realdev, bert_T2hn_v1_s14@realdev, bert_T2hn_v1_s15@realdev]
+  lora_T1:
+    label: "LoRA-T1 (2 epochs), seed ensemble"
+    members: [lora_T1ep2_v1_s13@realdev, lora_T1ep2_v1_s14@realdev, lora_T1ep2_v1_s15@realdev]
+  lora_T2:
+    label: "LoRA-T2 (3x oversampled in-hospital look-alikes), seed ensemble"
+    members: [lora_T2os_v1_s13@realdev, lora_T2os_v1_s14@realdev, lora_T2os_v1_s15@realdev]
+  bert_best:
+    label: "BERT, final variant"
+    best_of: [bert, bert_T1, bert_T2]   # bert_v2 dropped: data v2 rejected on its second pilot (D43)
+  lora_best:
+    label: "LoRA, final variant"
+    best_of: [lora, lora_T1, lora_T2]   # lora_v2 dropped: data v2 rejected on its second pilot (D43)
+
+  # S — synthetic + the real_dev notes of one fold (2-fold cross-fitting). <model>_S_f<k>_s<seed> was trained ON fold k of
+  # configs/real_dev_folds.json (--add-real-fold k, panel_dev labels): it scores and thresholds the other fold; its real_dev
+  # file holds all 20 notes, of which only the other fold's are used here.
+  bert_S:
+    label: "BERT + real_dev notes (S), 2-fold cross-fit"
+    crossfit:
+      folds:
+        1: [bert_S_f1_s13@realdev, bert_S_f1_s14@realdev, bert_S_f1_s15@realdev]
+        2: [bert_S_f2_s13@realdev, bert_S_f2_s14@realdev, bert_S_f2_s15@realdev]
+      fold_notes_are: training            # the default, stated: fold k's members were trained on fold k's notes
+  lora_S:
+    label: "LoRA + real_dev notes (S), 2-fold cross-fit"
+    crossfit:
+      folds:
+        1: [lora_S_f1_s13@realdev, lora_S_f1_s14@realdev, lora_S_f1_s15@realdev]
+        2: [lora_S_f2_s13@realdev, lora_S_f2_s14@realdev, lora_S_f2_s15@realdev]
+      fold_notes_are: training
+
+  # R — A1-relabelling ablation (R0 full training set; R1 without the 288 relabelled positives; R2 without 288 random
+  # positives), 3 seeds each, same training budget. R0 = the v1 models (amendment 2; for LoRA the float32 re-scores, as for
+  # every LoRA score of the final analysis).
+  bert_R0:
+    label: "BERT R0 (full training set = v1 seeds)"
+    members: [bioclinicalbert@realdev, bioclinicalbert_s14@realdev, bioclinicalbert_s15@realdev]
+  bert_R1:
+    label: "BERT R1 (without the A1-relabelled positives)"
+    members: [bert_R1_s13@realdev, bert_R1_s14@realdev, bert_R1_s15@realdev]
+  bert_R2:
+    label: "BERT R2 (without random positives)"
+    members: [bert_R2_s13@realdev, bert_R2_s14@realdev, bert_R2_s15@realdev]
+  lora_R0:
+    label: "LoRA R0 (full training set = v1 adapters, float32 scores)"
+    members: [qwen2.5-1.5b_lora_fp32_s13@realdev, qwen2.5-1.5b_lora_fp32_s14@realdev, qwen2.5-1.5b_lora_fp32_s15@realdev]
+  lora_R1:
+    label: "LoRA R1 (without the A1-relabelled positives)"
+    members: [lora_R1_s13@realdev, lora_R1_s14@realdev, lora_R1_s15@realdev]
+  lora_R2:
+    label: "LoRA R2 (without random positives)"
+    members: [lora_R2_s13@realdev, lora_R2_s14@realdev, lora_R2_s15@realdev]
+
+  # D — LLM distillation (amendment 5, exploratory): synthetic v1 train + the unlabelled in-scope MTSamples consults labelled
+  # by Llama-3.3-70B zero-shot (the teacher, registered prompt); 3 seeds. LoRA-D only if compute allows before the freeze
+  # (otherwise its folders do not exist and it is reported as unavailable).
+  bert_D:
+    label: "BERT + Llama-labelled unlabelled real consults (D), seed ensemble"
+    members: [bert_D_s13@realdev, bert_D_s14@realdev, bert_D_s15@realdev]
+  lora_D:
+    label: "LoRA + Llama-labelled unlabelled real consults (D), seed ensemble"
+    members: [lora_D_s13@realdev, lora_D_s14@realdev, lora_D_s15@realdev]
+
+  # Single seeds of the v1 ensembles (exploratory; only the seed-variation figure uses them, no comparison does).
+  bert_s13: {label: "BERT v1, seed 13", scored: bioclinicalbert@realdev}
+  bert_s14: {label: "BERT v1, seed 14", scored: bioclinicalbert_s14@realdev}
+  bert_s15: {label: "BERT v1, seed 15", scored: bioclinicalbert_s15@realdev}
+  lora_s13: {label: "LoRA v1, seed 13 (float32 scores)", scored: qwen2.5-1.5b_lora_fp32_s13@realdev}
+  lora_s14: {label: "LoRA v1, seed 14 (float32 scores)", scored: qwen2.5-1.5b_lora_fp32_s14@realdev}
+  lora_s15: {label: "LoRA v1, seed 15 (float32 scores)", scored: qwen2.5-1.5b_lora_fp32_s15@realdev}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The 3 registered primaries (amendment 1). A − B; decided on F2 with the 98.33% note-level paired bootstrap interval.
+primary:
+  - id: P1
+    a: lora
+    b: lora_twin
+    question: "LoRA seed ensemble vs the same Qwen zero-shot (both thresholds on real_dev)"
+  - id: P2
+    a: bert
+    b: llama
+    question: "BERT seed ensemble vs Llama-3.3-70B zero-shot"
+  - id: P3
+    question: "Look-alikes: with vs without look-alikes in training (seed ensembles), for the trained model whose
+      with-look-alikes arm has the higher real_dev PR-AUC (tie: LoRA)"
+    look_alikes:
+      lora: {with: lora_lookalikes_with, without: lora_lookalikes_without}
+      bert: {with: bert_lookalikes_with, without: bert_lookalikes_without}
+    tie: lora
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Secondary comparisons (95% intervals, exploratory). Every variant is compared with its v1 version and with `comparator`.
+secondary:
+  comparator: llama
+  variants:
+    lora_best: lora
+    bert_best: bert
+  pairs:                                  # [A, B]: A − B
+    - [bert, gptoss]
+    - [lora, gptoss]
+    - [lora, llama]
+    - [llama_realdev_shot, llama]
+    - [bert, llama_realdev_shot]          # the same real-dev budget for both (review L3-09)
+    - [lora, llama_realdev_shot]
+    - [bert_S, bert]
+    - [lora_S, lora]
+    - [bert_S, llama]
+    - [lora_S, llama]
+    - [bert_R1, bert_R2]                  # isolates the relabelled positives from the loss of positives
+    - [bert_R1, bert_R0]
+    - [lora_R1, lora_R2]
+    - [lora_R1, lora_R0]
+    - [bert_D, bert]                      # amendment 5: does LLM-labelled real data help?
+    - [bert_D, llama]                     # student vs its teacher
+    - [bert_D, bert_S]                    # many LLM labels vs a few panel labels
+    - [lora_D, lora]
+    - [lora_D, llama]
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Sensitivity analyses of the 3 primaries (reported next to them; they never change the primary decision).
+sensitivity:
+  label_sets:                             # (a), (b): the primaries rerun with these labels (thresholds re-chosen on their
+    silver: {dev: silver, test: silver}   # real_dev labels; also reported with the main thresholds kept)
+    panel_r0maj: {dev: panel_dev_r0maj, test: panel_r0maj}   # first-round panel majority, no deliberation
+  unanimous_r0: true                      # (c): only the statements whose first-round panel vote was unanimous
+  d25_subsets:                            # registered D25 subsets: membership from the silver provenance, scored against
+    - without_a1_decided                  # the reference labels; 95% intervals
+    - both_annotators_critical
+    - adjudication_decided_positives
+    - screened_yes_notes
+    - without_uncertain

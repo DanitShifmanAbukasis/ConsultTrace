@@ -16,7 +16,7 @@ reports/eda/cache/
 # raw MTSamples CSV: re-download (README §7) and check data/raw/mtsamples/SHA256SUMS
 data/raw/mtsamples/mtsamples.csv
 # full de-duplicated MTSamples corpus and the 198 screening candidates: rebuilt from the CSV by
-# `python -m consulttrace.real.mtsamples build --force` (same notes and ids; hashes of the originals: data/real/SHA256SUMS_corpus)
+# `python -m consulttrace.real.mtsamples build --corpus-only` (README §7; same notes and ids; hashes of the originals: data/real/SHA256SUMS_corpus)
 data/real/mtsamples_unique.jsonl
 data/real/candidates.jsonl
 # build outputs: slide renders (PNG per slide + PDF), the visual-abstract PPTX (scripts/render_slides.sh,
@@ -50,8 +50,9 @@ slides/midterm/ConsultTrace_Midterm_short_v2.pptx
 slides/midterm/ConsultTrace_Midterm_short_v2.pdf
 slides/midterm/ConsultTrace_Midterm_short_v3.pptx
 slides/midterm/ConsultTrace_Midterm_short_v3.pdf
-# the v1 visual abstract, which export_visuals still writes (the README shows visuals/visual_abstract_v2.png)
-visuals/visual_abstract.png
+# the v1 (midterm) visual abstract, which export_visuals still writes; the README shows visuals/visual_abstract.png, the
+# final visual abstract (report/final_visuals)
+visuals/visual_abstract_v1.png
 # ---------------------------------------------------------------------------------------------------------------------
 # MTSamples text: these files contain the text of the 80 MTSamples notes or statement-level excerpts of them. MTSamples'
 # current terms allow users to "print, share, or link to these sample reports for educational purposes"; republishing them
@@ -74,3 +75,26 @@ results/error_analysis/error_taxonomy.json
 data/real/annotation/adjudicated/adjudication_report.md
 data/real/annotation/A/batch_*_guideline_issues.md
 data/real/annotation/B/batch_*_guideline_issues.md
+# AI judge panel on the REAL notes (docs/panel_protocol.md): packets, round answers, deliberation packets and transcripts
+# quote MTSamples text, so only the final label files (ids, labels, votes; no text) are public. The synthetic validation
+# (data/synthetic/panel_validation/) is fully public.
+data/real/panel/*/*
+!data/real/panel/*/final/
+# statement files built from the panel labels repeat the MTSamples statement text (like real_statements_silver.jsonl)
+data/processed/real_statements_panel*.jsonl
+
+# data v2: the scenario plan carries MTSamples style-exemplar excerpts (style_exemplars[].text); a text-free copy is published
+# instead (data/synthetic/v2/scenarios_public.jsonl). Raw generation records stay local until checked for exemplar text.
+data/synthetic/v2*/scenarios.jsonl
+data/synthetic/v2*/raw/
+
+# experiment D, LLM distillation (amendment 5): the unlabelled pool notes and statements, every processed pool statement
+# file (pool_statements.jsonl and the teacher-labelled pool_statements_<name>.jsonl) and the teacher's raw replies (they may
+# quote statements) hold MTSamples text. Public: data/real/distill/pool_manifest.json, teacher_summary.json and the
+# teacher's text-free prediction files (ids and 0/1 predictions) and config.json.
+data/real/distill/pool_notes.jsonl
+data/real/distill/pool_statements.jsonl
+data/real/distill/teacher/*/raw_responses.jsonl
+data/processed/pool_statements*.jsonl
+# midterm pipeline figure re-exported by report.export_visuals (the README shows the final visuals/pipeline.png)
+visuals/pipeline_midterm.png

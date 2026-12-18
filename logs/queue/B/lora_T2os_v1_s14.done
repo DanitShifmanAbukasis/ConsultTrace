@@ -1,0 +1,1 @@
+{"job": "lora_T2os_v1_s14", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s14 --seed 14 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test", "rc": 0, "minutes": 41.4, "ended": "2026-12-18 00:14:08"}

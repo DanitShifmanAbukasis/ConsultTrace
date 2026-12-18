@@ -1,0 +1,2866 @@
+{
+ "what": "ConsultTrace AI judge panel: open-weight check of round 0 (Mistral-Small-3.2-24B) on real_dev vs the frozen Claude-panel labels (text-free)",
+ "scope": "exploratory, post-hoc, real_dev only; changes no registered decision",
+ "registration": "configs/primary_comparisons.yaml, final_analysis_amendment_2.other: \"optional exploratory open-weight panel check (Mistral-Small-3.2-24B, same prompts, real_dev only)\"",
+ "version": "panel_open_weight_check_v1",
+ "created_at": "2026-12-18T14:08:40+02:00",
+ "date": "2026-12-18",
+ "model": {
+  "key": "mistral-small-3.2-24b",
+  "repo": "mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit",
+  "revision": "2a1d5eabfc504747bdc24178394821a1efc0edde",
+  "id": "mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit@2a1d5eabfc504747bdc24178394821a1efc0edde",
+  "family": "Mistral (Mistral AI), dense 24B, instruction-tuned, 4-bit MLX quantization (group size 64)",
+  "loader": "consulttrace.gen.llm.LocalLLM (mlx_lm.load); path from consulttrace.stage2.llm_judge.resolve_model_path (offline, pinned snapshot)"
+ },
+ "decoding": {
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_tokens_per_answer_line": 100,
+  "max_tokens_extra": 400,
+  "completion_batch_size": 16,
+  "prefill_batch_size": 4,
+  "prefill_step_size": 2048,
+  "prefix_cache": false,
+  "retries": 1,
+  "job_order": "most statements first, then packet order, then panel judge order"
+ },
+ "procedure": {
+  "same_as_panel_round0": [
+   "judge prompts prompts/panel/judge_<role>.md verbatim (system message; SHA-256 = round-0 key)",
+   "the real_dev round-0 packets (SHA-256 = packets/key.json; each note re-checked against the key's note SHA-256)",
+   "answer format and panel validator (consulttrace.panel.validate)",
+   "round-0 decision rule consulttrace.panel.common.decide (no deliberation)"
+  ],
+  "differences": [
+   "chat model without tools: the launch message is adapted (templates in 'Messages'); the judge cannot open files or run the validator itself",
+   "one note per call (a five-note packet needs one 264-353-line answer, ~15-20k output tokens, in a single greedy pass): one-note packets rendered by consulttrace.panel.packets.render_packet with the packet's batch number",
+   "one retry with the validator's report for missing / invalid / duplicate ids; ids still missing are unanswered (never imputed); statements without five answers get no open-weight panel label and are left out of every comparison",
+   "4-bit quantized open-weight model, greedy decoding, continuous batching (outputs can depend on the batch composition; the job order is fixed)"
+  ],
+  "launch_template": "You are the {title} judge (judge id `{judge}`) of the ConsultTrace AI judge panel; this is round 0 (independent labelling). Your instructions are the system prompt above ({prompt}); follow them exactly. In this session you have no files and no tools: your packet is in this message (packet {packet}, sent one note at a time) and your reply is your output file. Reply with exactly one JSON line per statement id of the packet, in packet order, and nothing else: no code fences, no comments, no final message. The validator is run on your reply, and you will be told about any problem.",
+  "reminder_template": "Now write your output: {n} JSON lines, one per statement id from {first} to {last}, in packet order, and nothing else.",
+  "retry_template": "The validator reported problems with your output:\n\n{report}\n\nWrite your answers to exactly the {k} statement ids listed after RERUN, one JSON line each in the same format, and nothing else. Your other answers are kept.",
+  "pilot": "before the run, a one-note technical pilot (the first note of packet b01, five calls; outputs in build/panel_open_weight/pilot/, not used) checked the reply format: all 125 answers were valid and nothing (prompt, messages, parsing or decoding) was changed after it",
+  "claude_panel": "GitHub Copilot sub-agents running claude-opus-5.5: five judges, round 0 blind, then up to three deliberation rounds (docs/panel_protocol.md); labels frozen 2026-12-17"
+ },
+ "inputs": {
+  "data/real/panel/dev/packets/key.json": "99b69fdae5fb323b818b5dd764d64a71f6f616b8c80de74661c07f9af7e911ab",
+  "data/real/panel/dev/packets/batch_01.md": "3981cdd23bb3669ad80a5379e1a671b789ccbdf26a93e860830347fee4ff1191",
+  "data/real/panel/dev/packets/batch_02.md": "57fe217d4af09259a50f80462f8b48a7cee7188e26a123429b2f7a0a35e4c54d",
+  "data/real/panel/dev/packets/batch_03.md": "af2b8a62ac520df87996e50d08d5009ae0765e02de96a754a6b8de51884c30ed",
+  "data/real/panel/dev/packets/batch_04.md": "ddc7f3666135f21d9bfbdd2aef5176c1ae772f6c6bd607a126809e6216e0a8bf",
+  "prompts/panel/judge_hospitalist.md": "a39ce0e3facb79c3c4be29500430a5678247c365c0c12e776e48a4344a3367c3",
+  "prompts/panel/judge_pcp.md": "dad28725dbc4468dd8882e066b3a48d39db37adcd947e90df4dc58a8073695a4",
+  "prompts/panel/judge_consultant.md": "d7b124e5c78c47e61c0fca16a50f529b2e66f128f96531c7c542efa2ca9ce248",
+  "prompts/panel/judge_pharmacist.md": "9dbe8c1e1ad1d9983756620b148b8eabc27a2e4d851d882ea7bbc18af25af7ce",
+  "prompts/panel/judge_toc_nurse.md": "296fd0a7ee48619a94dafbc048b60459d65b18451267f4fc00337d936d234a9f",
+  "data/real/panel/dev/final/labels.jsonl": "4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6",
+  "data/real/panel/dev/final/labels_r0maj.jsonl": "dd9c9aa6cf8bc80be20b4b1e5402a66a454fa70ece192d92768b6eb96d4e5825",
+  "data/real/panel/dev/final/votes.jsonl": "464cbd7ba7bea3d930fd6b0fd2a08b1ae810c20d6a17ce448560c45f92eac1be",
+  "data/real/labels/real80_silver.jsonl": "2a88946dff8c2d08cef766dca9cccbfd17af6d9444fd92b32ce6e7c3f2a567e4"
+ },
+ "runtime": {
+  "total_seconds": 5443.6,
+  "total_minutes": 90.7,
+  "passes": [
+   {
+    "started": "2026-12-18T12:36:58+02:00",
+    "finished": "2026-12-18T14:07:14+02:00",
+    "jobs": 100,
+    "wall_seconds": 5416.5,
+    "prompt_tokens": 682015,
+    "generation_tokens": 297754,
+    "prompt_seconds": 1529.7,
+    "decode_seconds": 3868.4,
+    "generation_tokens_per_second": 76.6,
+    "peak_memory_gb": 94.9,
+    "prompts_tokenized_differently_with_fix_mistral_regex": 0,
+    "pass": 1,
+    "model": "mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit@2a1d5eabfc504747bdc24178394821a1efc0edde",
+    "load_seconds": 2.2
+   },
+   {
+    "started": "2026-12-18T14:07:14+02:00",
+    "finished": "2026-12-18T14:07:39+02:00",
+    "jobs": 1,
+    "wall_seconds": 24.9,
+    "prompt_tokens": 9681,
+    "generation_tokens": 62,
+    "prompt_seconds": 18.7,
+    "decode_seconds": 6.1,
+    "generation_tokens_per_second": 10.1,
+    "peak_memory_gb": 94.9,
+    "prompts_tokenized_differently_with_fix_mistral_regex": 0,
+    "pass": 2,
+    "model": "mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit@2a1d5eabfc504747bdc24178394821a1efc0edde",
+    "load_seconds": 0.0
+   }
+  ],
+  "generation_tokens": 297816,
+  "prompt_tokens": 691696,
+  "environment": {
+   "python": "3.12.13",
+   "machine": "arm64",
+   "mlx": "0.32.4",
+   "mlx-lm": "0.32.2",
+   "transformers": "5.23.0",
+   "device": "Apple M5 Max, 128 GiB"
+  }
+ },
+ "completeness": {
+  "notes": 20,
+  "statements": 1256,
+  "calls": 100,
+  "retried_calls": 1,
+  "judge_answers_expected": 6280,
+  "judge_answers_unanswered": 0,
+  "per_judge": {
+   "hospitalist": {
+    "answered": 1256,
+    "unanswered": 0,
+    "calls": 20,
+    "retried_calls": 0,
+    "first_reply": {
+     "valid": 1256,
+     "missing": 0,
+     "invalid": 0,
+     "duplicate": 0,
+     "unknown": 0,
+     "unreadable_lines": 0,
+     "reason_warnings": 0
+    },
+    "first_replies_cut_at_max_tokens": 0,
+    "recovered_by_retry": 0,
+    "label_counts": {
+     "CRITICAL": 32,
+     "HISTORY": 531,
+     "RULED_OUT": 3,
+     "DONE_INPATIENT": 47,
+     "INPATIENT_PLAN": 91,
+     "OTHER": 552
+    },
+    "confidence_counts": {
+     "high": 1256
+    }
+   },
+   "pcp": {
+    "answered": 1256,
+    "unanswered": 0,
+    "calls": 20,
+    "retried_calls": 0,
+    "first_reply": {
+     "valid": 1256,
+     "missing": 0,
+     "invalid": 0,
+     "duplicate": 0,
+     "unknown": 0,
+     "unreadable_lines": 0,
+     "reason_warnings": 0
+    },
+    "first_replies_cut_at_max_tokens": 0,
+    "recovered_by_retry": 0,
+    "label_counts": {
+     "CRITICAL": 42,
+     "HISTORY": 504,
+     "RULED_OUT": 3,
+     "DONE_INPATIENT": 27,
+     "INPATIENT_PLAN": 76,
+     "OTHER": 604
+    },
+    "confidence_counts": {
+     "high": 1256
+    }
+   },
+   "consultant": {
+    "answered": 1256,
+    "unanswered": 0,
+    "calls": 20,
+    "retried_calls": 0,
+    "first_reply": {
+     "valid": 1256,
+     "missing": 0,
+     "invalid": 0,
+     "duplicate": 0,
+     "unknown": 0,
+     "unreadable_lines": 0,
+     "reason_warnings": 0
+    },
+    "first_replies_cut_at_max_tokens": 0,
+    "recovered_by_retry": 0,
+    "label_counts": {
+     "CRITICAL": 34,
+     "HISTORY": 473,
+     "RULED_OUT": 4,
+     "DONE_INPATIENT": 34,
+     "INPATIENT_PLAN": 90,
+     "OTHER": 621
+    },
+    "confidence_counts": {
+     "high": 1256
+    }
+   },
+   "pharmacist": {
+    "answered": 1256,
+    "unanswered": 0,
+    "calls": 20,
+    "retried_calls": 1,
+    "first_reply": {
+     "valid": 1255,
+     "missing": 0,
+     "invalid": 1,
+     "duplicate": 0,
+     "unknown": 0,
+     "unreadable_lines": 0,
+     "reason_warnings": 0
+    },
+    "first_replies_cut_at_max_tokens": 0,
+    "recovered_by_retry": 1,
+    "label_counts": {
+     "CRITICAL": 46,
+     "HISTORY": 536,
+     "RULED_OUT": 3,
+     "DONE_INPATIENT": 11,
+     "INPATIENT_PLAN": 75,
+     "OTHER": 585
+    },
+    "confidence_counts": {
+     "high": 1256
+    }
+   },
+   "toc_nurse": {
+    "answered": 1256,
+    "unanswered": 0,
+    "calls": 20,
+    "retried_calls": 0,
+    "first_reply": {
+     "valid": 1256,
+     "missing": 0,
+     "invalid": 0,
+     "duplicate": 0,
+     "unknown": 0,
+     "unreadable_lines": 0,
+     "reason_warnings": 0
+    },
+    "first_replies_cut_at_max_tokens": 0,
+    "recovered_by_retry": 0,
+    "label_counts": {
+     "CRITICAL": 39,
+     "HISTORY": 506,
+     "RULED_OUT": 3,
+     "DONE_INPATIENT": 14,
+     "INPATIENT_PLAN": 85,
+     "OTHER": 609
+    },
+    "confidence_counts": {
+     "high": 1256
+    }
+   }
+  },
+  "answer_files": {
+   "hospitalist/batch_01": {
+    "expected": 264,
+    "valid": 264,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pcp/batch_01": {
+    "expected": 264,
+    "valid": 264,
+    "unanswered": 0,
+    "ok": true
+   },
+   "consultant/batch_01": {
+    "expected": 264,
+    "valid": 264,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pharmacist/batch_01": {
+    "expected": 264,
+    "valid": 264,
+    "unanswered": 0,
+    "ok": true
+   },
+   "toc_nurse/batch_01": {
+    "expected": 264,
+    "valid": 264,
+    "unanswered": 0,
+    "ok": true
+   },
+   "hospitalist/batch_02": {
+    "expected": 353,
+    "valid": 353,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pcp/batch_02": {
+    "expected": 353,
+    "valid": 353,
+    "unanswered": 0,
+    "ok": true
+   },
+   "consultant/batch_02": {
+    "expected": 353,
+    "valid": 353,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pharmacist/batch_02": {
+    "expected": 353,
+    "valid": 353,
+    "unanswered": 0,
+    "ok": true
+   },
+   "toc_nurse/batch_02": {
+    "expected": 353,
+    "valid": 353,
+    "unanswered": 0,
+    "ok": true
+   },
+   "hospitalist/batch_03": {
+    "expected": 339,
+    "valid": 339,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pcp/batch_03": {
+    "expected": 339,
+    "valid": 339,
+    "unanswered": 0,
+    "ok": true
+   },
+   "consultant/batch_03": {
+    "expected": 339,
+    "valid": 339,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pharmacist/batch_03": {
+    "expected": 339,
+    "valid": 339,
+    "unanswered": 0,
+    "ok": true
+   },
+   "toc_nurse/batch_03": {
+    "expected": 339,
+    "valid": 339,
+    "unanswered": 0,
+    "ok": true
+   },
+   "hospitalist/batch_04": {
+    "expected": 300,
+    "valid": 300,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pcp/batch_04": {
+    "expected": 300,
+    "valid": 300,
+    "unanswered": 0,
+    "ok": true
+   },
+   "consultant/batch_04": {
+    "expected": 300,
+    "valid": 300,
+    "unanswered": 0,
+    "ok": true
+   },
+   "pharmacist/batch_04": {
+    "expected": 300,
+    "valid": 300,
+    "unanswered": 0,
+    "ok": true
+   },
+   "toc_nurse/batch_04": {
+    "expected": 300,
+    "valid": 300,
+    "unanswered": 0,
+    "ok": true
+   }
+  },
+  "statements_with_open_weight_label": 1256,
+  "statements_without_open_weight_label": 0,
+  "statements_without_label_ids": []
+ },
+ "panel_rule": {
+  "by_kind": {
+   "unanimous": 1085,
+   "majority": 166,
+   "majority_tiebreak": 5
+  },
+  "precedence_used": 4
+ },
+ "round0_agreement": {
+  "open_weight": {
+   "n": 1256,
+   "fleiss_kappa_6way": 0.8921774460744851,
+   "fleiss_kappa_binary": 0.8636863918773623,
+   "unanimous_6way": {
+    "n": 1085,
+    "rate": 0.8638535031847133
+   },
+   "unanimous_binary": {
+    "n": 1235,
+    "rate": 0.98328025477707
+   },
+   "mean_pairwise_kappa_6way": 0.8923222953599952,
+   "mean_pairwise_kappa_binary": 0.8638883181250214,
+   "pairs": [
+    {
+     "a": "hospitalist",
+     "b": "pcp",
+     "kappa_6way": 0.8934895332410859,
+     "kappa_binary": 0.8330083318560539
+    },
+    {
+     "a": "hospitalist",
+     "b": "consultant",
+     "kappa_6way": 0.8902428618279354,
+     "kappa_binary": 0.9377601585728443
+    },
+    {
+     "a": "hospitalist",
+     "b": "pharmacist",
+     "kappa_6way": 0.8667134149069318,
+     "kappa_binary": 0.8149520121232521
+    },
+    {
+     "a": "hospitalist",
+     "b": "toc_nurse",
+     "kappa_6way": 0.8734912235522807,
+     "kappa_binary": 0.8406091370558382
+    },
+    {
+     "a": "pcp",
+     "b": "consultant",
+     "kappa_6way": 0.8881932677182671,
+     "kappa_binary": 0.8643628509719212
+    },
+    {
+     "a": "pcp",
+     "b": "pharmacist",
+     "kappa_6way": 0.9230029362212164,
+     "kappa_binary": 0.9528988224705618
+    },
+    {
+     "a": "pcp",
+     "b": "toc_nurse",
+     "kappa_6way": 0.9309737674528715,
+     "kappa_binary": 0.8596790574852737
+    },
+    {
+     "a": "consultant",
+     "b": "pharmacist",
+     "kappa_6way": 0.8720283018372456,
+     "kappa_binary": 0.8451803763661765
+    },
+    {
+     "a": "consultant",
+     "b": "toc_nurse",
+     "kappa_6way": 0.877114707878112,
+     "kappa_binary": 0.8730401186037106
+    },
+    {
+     "a": "pharmacist",
+     "b": "toc_nurse",
+     "kappa_6way": 0.9079729389640053,
+     "kappa_binary": 0.8173923157445823
+    }
+   ]
+  },
+  "claude_same_statements": {
+   "n": 1256,
+   "fleiss_kappa_6way": 0.9786962214293491,
+   "fleiss_kappa_binary": 0.9807089927864959,
+   "unanimous_6way": {
+    "n": 1229,
+    "rate": 0.9785031847133758
+   },
+   "unanimous_binary": {
+    "n": 1253,
+    "rate": 0.9976114649681529
+   },
+   "mean_pairwise_kappa_6way": 0.978712574803008,
+   "mean_pairwise_kappa_binary": 0.9807549885173362,
+   "pairs": [
+    {
+     "a": "hospitalist",
+     "b": "pcp",
+     "kappa_6way": 0.9859353478898667,
+     "kappa_binary": 0.986602380850791
+    },
+    {
+     "a": "hospitalist",
+     "b": "consultant",
+     "kappa_6way": 0.9736842753932199,
+     "kappa_binary": 0.9721532458318543
+    },
+    {
+     "a": "hospitalist",
+     "b": "pharmacist",
+     "kappa_6way": 0.9828140821033097,
+     "kappa_binary": 0.9862564012780667
+    },
+    {
+     "a": "hospitalist",
+     "b": "toc_nurse",
+     "kappa_6way": 0.9829075901384614,
+     "kappa_binary": 0.9862564012780667
+    },
+    {
+     "a": "pcp",
+     "b": "consultant",
+     "kappa_6way": 0.9720812026026917,
+     "kappa_binary": 0.9587710084033618
+    },
+    {
+     "a": "pcp",
+     "b": "pharmacist",
+     "kappa_6way": 0.9843447544332637,
+     "kappa_binary": 0.972863778762017
+    },
+    {
+     "a": "pcp",
+     "b": "toc_nurse",
+     "kappa_6way": 0.9750887871030923,
+     "kappa_binary": 0.972863778762017
+    },
+    {
+     "a": "consultant",
+     "b": "pharmacist",
+     "kappa_6way": 0.9720867523193132,
+     "kappa_binary": 0.985891445003594
+    },
+    {
+     "a": "consultant",
+     "b": "toc_nurse",
+     "kappa_6way": 0.9768623135721445,
+     "kappa_binary": 0.985891445003594
+    },
+    {
+     "a": "pharmacist",
+     "b": "toc_nurse",
+     "kappa_6way": 0.9813206424747174,
+     "kappa_binary": 1.0
+    }
+   ]
+  }
+ },
+ "vs_claude_final": {
+  "n": 1256,
+  "accuracy_6way": 0.7197452229299363,
+  "kappa_6way": 0.535562488838465,
+  "accuracy_binary": 0.9808917197452229,
+  "kappa_binary": 0.6743653451442154,
+  "critical": {
+   "reference_critical": 39,
+   "panel_critical": 37,
+   "tp": 26,
+   "fp": 11,
+   "fn": 13,
+   "precision": 0.7027027027027027,
+   "recall": 0.6666666666666666,
+   "f1": 0.6842105263157895,
+   "f2": 0.6735751295336788
+  },
+  "subtype_agreement_both_critical": {
+   "n": 26,
+   "same": 23,
+   "rate": 0.8846153846153846
+  },
+  "confusion": {
+   "rows": "reference",
+   "cols": "panel",
+   "labels": [
+    "CRITICAL",
+    "HISTORY",
+    "RULED_OUT",
+    "DONE_INPATIENT",
+    "INPATIENT_PLAN",
+    "OTHER"
+   ],
+   "matrix": [
+    [
+     26,
+     4,
+     0,
+     2,
+     7,
+     0
+    ],
+    [
+     0,
+     232,
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     0,
+     3,
+     2,
+     1,
+     1,
+     5
+    ],
+    [
+     0,
+     21,
+     0,
+     13,
+     6,
+     13
+    ],
+    [
+     11,
+     0,
+     0,
+     0,
+     64,
+     4
+    ],
+    [
+     0,
+     250,
+     2,
+     10,
+     8,
+     567
+    ]
+   ]
+  },
+  "binary_confusion": {
+   "rows": "Claude final",
+   "cols": "open-weight panel",
+   "labels": [
+    "CRITICAL",
+    "NOT"
+   ],
+   "matrix": [
+    [
+     26,
+     13
+    ],
+    [
+     11,
+     1206
+    ]
+   ]
+  },
+  "bootstrap_95": {
+   "kappa_binary": {
+    "lo": 0.4006339094730535,
+    "hi": 0.8195554813793174,
+    "defined_in": 2000
+   },
+   "kappa_6way": {
+    "lo": 0.40460488910313497,
+    "hi": 0.6425086797499827,
+    "defined_in": 2000
+   },
+   "accuracy_binary": {
+    "lo": 0.9717665707253994,
+    "hi": 0.988918435211689,
+    "defined_in": 2000
+   },
+   "accuracy_6way": {
+    "lo": 0.6221748533436025,
+    "hi": 0.7957364448056583,
+    "defined_in": 2000
+   },
+   "critical_precision": {
+    "lo": 0.45454545454545453,
+    "hi": 0.8751249999999993,
+    "defined_in": 2000
+   },
+   "critical_recall": {
+    "lo": 0.36357323232323235,
+    "hi": 0.8695652173913043,
+    "defined_in": 2000
+   },
+   "critical_f1": {
+    "lo": 0.41267507002801124,
+    "hi": 0.8260959396334892,
+    "defined_in": 2000
+   }
+  }
+ },
+ "vs_claude_r0maj": {
+  "n": 1256,
+  "accuracy_6way": 0.7205414012738853,
+  "kappa_6way": 0.5362905431274955,
+  "accuracy_binary": 0.982484076433121,
+  "kappa_binary": 0.6936789127109052,
+  "critical": {
+   "reference_critical": 37,
+   "panel_critical": 37,
+   "tp": 26,
+   "fp": 11,
+   "fn": 11,
+   "precision": 0.7027027027027027,
+   "recall": 0.7027027027027027,
+   "f1": 0.7027027027027027,
+   "f2": 0.7027027027027027
+  },
+  "subtype_agreement_both_critical": {
+   "n": 26,
+   "same": 23,
+   "rate": 0.8846153846153846
+  },
+  "confusion": {
+   "rows": "reference",
+   "cols": "panel",
+   "labels": [
+    "CRITICAL",
+    "HISTORY",
+    "RULED_OUT",
+    "DONE_INPATIENT",
+    "INPATIENT_PLAN",
+    "OTHER"
+   ],
+   "matrix": [
+    [
+     26,
+     3,
+     0,
+     2,
+     6,
+     0
+    ],
+    [
+     0,
+     232,
+     0,
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     2,
+     0,
+     1,
+     5
+    ],
+    [
+     0,
+     22,
+     0,
+     13,
+     6,
+     13
+    ],
+    [
+     11,
+     0,
+     0,
+     0,
+     64,
+     4
+    ],
+    [
+     0,
+     250,
+     2,
+     11,
+     9,
+     568
+    ]
+   ]
+  }
+ },
+ "per_role": {
+  "hospitalist": {
+   "n": 1256,
+   "vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.6998407643312102,
+    "kappa_6way": 0.5164455409953924,
+    "accuracy_binary": 0.98328025477707,
+    "kappa_binary": 0.6957083525611442,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 32,
+     "tp": 25,
+     "fp": 7,
+     "fn": 14,
+     "precision": 0.78125,
+     "recall": 0.6410256410256411,
+     "f1": 0.7042253521126761,
+     "f2": 0.6648936170212767
+    },
+    "subtype_agreement_both_critical": {
+     "n": 25,
+     "same": 22,
+     "rate": 0.88
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       25,
+       4,
+       0,
+       2,
+       8,
+       0
+      ],
+      [
+       0,
+       232,
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       3,
+       1,
+       1,
+       1,
+       6
+      ],
+      [
+       0,
+       20,
+       0,
+       20,
+       5,
+       8
+      ],
+      [
+       7,
+       0,
+       0,
+       0,
+       69,
+       3
+      ],
+      [
+       0,
+       272,
+       2,
+       24,
+       7,
+       532
+      ]
+     ]
+    }
+   },
+   "vs_claude_same_role_r0": {
+    "n": 1256,
+    "accuracy_6way": 0.6982484076433121,
+    "kappa_6way": 0.5135906744910586,
+    "accuracy_binary": 0.9840764331210191,
+    "kappa_binary": 0.7061575893692684,
+    "critical": {
+     "reference_critical": 38,
+     "panel_critical": 32,
+     "tp": 25,
+     "fp": 7,
+     "fn": 13,
+     "precision": 0.78125,
+     "recall": 0.6578947368421053,
+     "f1": 0.7142857142857143,
+     "f2": 0.6793478260869565
+    },
+    "subtype_agreement_both_critical": {
+     "n": 25,
+     "same": 22,
+     "rate": 0.88
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       25,
+       3,
+       0,
+       2,
+       8,
+       0
+      ],
+      [
+       0,
+       230,
+       0,
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       3,
+       1,
+       0,
+       1,
+       7
+      ],
+      [
+       0,
+       21,
+       0,
+       20,
+       4,
+       8
+      ],
+      [
+       7,
+       0,
+       0,
+       0,
+       69,
+       3
+      ],
+      [
+       0,
+       274,
+       2,
+       25,
+       8,
+       532
+      ]
+     ]
+    }
+   },
+   "vs_silver": {
+    "n": 1256,
+    "accuracy_6way": 0.7046178343949044,
+    "kappa_6way": 0.5235589728383953,
+    "accuracy_binary": 0.9840764331210191,
+    "kappa_binary": 0.6977281478629191,
+    "critical": {
+     "reference_critical": 36,
+     "panel_critical": 32,
+     "tp": 24,
+     "fp": 8,
+     "fn": 12,
+     "precision": 0.75,
+     "recall": 0.6666666666666666,
+     "f1": 0.7058823529411765,
+     "f2": 0.6818181818181819
+    },
+    "subtype_agreement_both_critical": {
+     "n": 24,
+     "same": 21,
+     "rate": 0.875
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       24,
+       3,
+       0,
+       2,
+       7,
+       0
+      ],
+      [
+       0,
+       240,
+       0,
+       0,
+       1,
+       6
+      ],
+      [
+       0,
+       4,
+       1,
+       1,
+       1,
+       5
+      ],
+      [
+       0,
+       21,
+       0,
+       23,
+       4,
+       8
+      ],
+      [
+       8,
+       0,
+       0,
+       0,
+       66,
+       2
+      ],
+      [
+       0,
+       263,
+       2,
+       21,
+       12,
+       531
+      ]
+     ]
+    }
+   },
+   "claude_same_role_r0_vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.9944267515923567,
+    "kappa_6way": 0.9891182058406717,
+    "accuracy_binary": 0.9992038216560509,
+    "kappa_binary": 0.986602380850791,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 38,
+     "tp": 38,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.9743589743589743,
+     "f1": 0.9870129870129869,
+     "f2": 0.9793814432989689
+    },
+    "subtype_agreement_both_critical": {
+     "n": 38,
+     "same": 38,
+     "rate": 1.0
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       38,
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       233,
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       11,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       52,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       79,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       836
+      ]
+     ]
+    }
+   }
+  },
+  "pcp": {
+   "n": 1256,
+   "vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.714171974522293,
+    "kappa_6way": 0.522314566151271,
+    "accuracy_binary": 0.981687898089172,
+    "kappa_binary": 0.7066016656510264,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 42,
+     "tp": 29,
+     "fp": 13,
+     "fn": 10,
+     "precision": 0.6904761904761905,
+     "recall": 0.7435897435897436,
+     "f1": 0.7160493827160495,
+     "f2": 0.7323232323232324
+    },
+    "subtype_agreement_both_critical": {
+     "n": 29,
+     "same": 25,
+     "rate": 0.8620689655172413
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       29,
+       4,
+       0,
+       2,
+       2,
+       2
+      ],
+      [
+       0,
+       230,
+       0,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       3,
+       1,
+       1,
+       1,
+       6
+      ],
+      [
+       0,
+       20,
+       0,
+       14,
+       6,
+       13
+      ],
+      [
+       13,
+       0,
+       0,
+       0,
+       56,
+       10
+      ],
+      [
+       0,
+       247,
+       2,
+       10,
+       11,
+       567
+      ]
+     ]
+    }
+   },
+   "vs_claude_same_role_r0": {
+    "n": 1256,
+    "accuracy_6way": 0.7125796178343949,
+    "kappa_6way": 0.5184990102710924,
+    "accuracy_binary": 0.981687898089172,
+    "kappa_binary": 0.7066016656510264,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 42,
+     "tp": 29,
+     "fp": 13,
+     "fn": 10,
+     "precision": 0.6904761904761905,
+     "recall": 0.7435897435897436,
+     "f1": 0.7160493827160495,
+     "f2": 0.7323232323232324
+    },
+    "subtype_agreement_both_critical": {
+     "n": 29,
+     "same": 25,
+     "rate": 0.8620689655172413
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       29,
+       4,
+       0,
+       2,
+       2,
+       2
+      ],
+      [
+       0,
+       228,
+       0,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       3,
+       1,
+       1,
+       1,
+       6
+      ],
+      [
+       1,
+       20,
+       0,
+       14,
+       6,
+       13
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       54,
+       8
+      ],
+      [
+       0,
+       249,
+       2,
+       10,
+       13,
+       569
+      ]
+     ]
+    }
+   },
+   "vs_silver": {
+    "n": 1256,
+    "accuracy_6way": 0.7165605095541401,
+    "kappa_6way": 0.5260859611487488,
+    "accuracy_binary": 0.982484076433121,
+    "kappa_binary": 0.7089652847994601,
+    "critical": {
+     "reference_critical": 36,
+     "panel_critical": 42,
+     "tp": 28,
+     "fp": 14,
+     "fn": 8,
+     "precision": 0.6666666666666666,
+     "recall": 0.7777777777777778,
+     "f1": 0.717948717948718,
+     "f2": 0.7526881720430108
+    },
+    "subtype_agreement_both_critical": {
+     "n": 28,
+     "same": 22,
+     "rate": 0.7857142857142857
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       28,
+       3,
+       0,
+       2,
+       1,
+       2
+      ],
+      [
+       0,
+       238,
+       0,
+       0,
+       0,
+       9
+      ],
+      [
+       0,
+       3,
+       1,
+       1,
+       1,
+       6
+      ],
+      [
+       0,
+       21,
+       0,
+       16,
+       5,
+       14
+      ],
+      [
+       14,
+       0,
+       0,
+       0,
+       53,
+       9
+      ],
+      [
+       0,
+       239,
+       2,
+       8,
+       16,
+       564
+      ]
+     ]
+    }
+   },
+   "claude_same_role_r0_vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.9936305732484076,
+    "kappa_6way": 0.9875388789951733,
+    "accuracy_binary": 1.0,
+    "kappa_binary": 1.0,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 39,
+     "tp": 39,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "f2": 1.0
+    },
+    "subtype_agreement_both_critical": {
+     "n": 39,
+     "same": 39,
+     "rate": 1.0
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       39,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       234,
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       12,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       52,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       2,
+       74,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       837
+      ]
+     ]
+    }
+   }
+  },
+  "consultant": {
+   "n": 1256,
+   "vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.7523885350318471,
+    "kappa_6way": 0.582606093957867,
+    "accuracy_binary": 0.981687898089172,
+    "kappa_binary": 0.6755469697650397,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 34,
+     "tp": 25,
+     "fp": 9,
+     "fn": 14,
+     "precision": 0.7352941176470589,
+     "recall": 0.6410256410256411,
+     "f1": 0.6849315068493151,
+     "f2": 0.6578947368421054
+    },
+    "subtype_agreement_both_critical": {
+     "n": 25,
+     "same": 21,
+     "rate": 0.84
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       25,
+       4,
+       0,
+       2,
+       8,
+       0
+      ],
+      [
+       0,
+       232,
+       0,
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       3,
+       2,
+       1,
+       1,
+       5
+      ],
+      [
+       0,
+       20,
+       0,
+       19,
+       6,
+       8
+      ],
+      [
+       9,
+       0,
+       0,
+       0,
+       66,
+       4
+      ],
+      [
+       0,
+       214,
+       2,
+       12,
+       8,
+       601
+      ]
+     ]
+    }
+   },
+   "vs_claude_same_role_r0": {
+    "n": 1256,
+    "accuracy_6way": 0.7539808917197452,
+    "kappa_6way": 0.5854891732724978,
+    "accuracy_binary": 0.982484076433121,
+    "kappa_binary": 0.6767128416323466,
+    "critical": {
+     "reference_critical": 36,
+     "panel_critical": 34,
+     "tp": 24,
+     "fp": 10,
+     "fn": 12,
+     "precision": 0.7058823529411765,
+     "recall": 0.6666666666666666,
+     "f1": 0.6857142857142857,
+     "f2": 0.6741573033707865
+    },
+    "subtype_agreement_both_critical": {
+     "n": 24,
+     "same": 20,
+     "rate": 0.8333333333333334
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       24,
+       3,
+       0,
+       2,
+       7,
+       0
+      ],
+      [
+       0,
+       236,
+       0,
+       1,
+       1,
+       5
+      ],
+      [
+       0,
+       3,
+       2,
+       1,
+       1,
+       5
+      ],
+      [
+       0,
+       21,
+       0,
+       19,
+       7,
+       8
+      ],
+      [
+       10,
+       0,
+       0,
+       0,
+       66,
+       3
+      ],
+      [
+       0,
+       210,
+       2,
+       11,
+       8,
+       600
+      ]
+     ]
+    }
+   },
+   "vs_silver": {
+    "n": 1256,
+    "accuracy_6way": 0.7579617834394905,
+    "kappa_6way": 0.5920160704363808,
+    "accuracy_binary": 0.982484076433121,
+    "kappa_binary": 0.6767128416323466,
+    "critical": {
+     "reference_critical": 36,
+     "panel_critical": 34,
+     "tp": 24,
+     "fp": 10,
+     "fn": 12,
+     "precision": 0.7058823529411765,
+     "recall": 0.6666666666666666,
+     "f1": 0.6857142857142857,
+     "f2": 0.6741573033707865
+    },
+    "subtype_agreement_both_critical": {
+     "n": 24,
+     "same": 20,
+     "rate": 0.8333333333333334
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       24,
+       3,
+       0,
+       2,
+       7,
+       0
+      ],
+      [
+       0,
+       240,
+       0,
+       0,
+       1,
+       6
+      ],
+      [
+       0,
+       3,
+       2,
+       1,
+       1,
+       5
+      ],
+      [
+       0,
+       21,
+       0,
+       22,
+       5,
+       8
+      ],
+      [
+       10,
+       0,
+       0,
+       0,
+       64,
+       2
+      ],
+      [
+       0,
+       206,
+       2,
+       9,
+       12,
+       600
+      ]
+     ]
+    }
+   },
+   "claude_same_role_r0_vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.9888535031847133,
+    "kappa_6way": 0.9783963623720264,
+    "accuracy_binary": 0.9976114649681529,
+    "kappa_binary": 0.9587710084033618,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 36,
+     "tp": 36,
+     "fp": 0,
+     "fn": 3,
+     "precision": 1.0,
+     "recall": 0.9230769230769231,
+     "f1": 0.9600000000000001,
+     "f2": 0.9375
+    },
+    "subtype_agreement_both_critical": {
+     "n": 36,
+     "same": 36,
+     "rate": 1.0
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       36,
+       0,
+       0,
+       1,
+       2,
+       0
+      ],
+      [
+       0,
+       235,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       12,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       53,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       77,
+       1
+      ],
+      [
+       0,
+       8,
+       0,
+       0,
+       0,
+       829
+      ]
+     ]
+    }
+   }
+  },
+  "pharmacist": {
+   "n": 1256,
+   "vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.7046178343949044,
+    "kappa_6way": 0.5110722653524397,
+    "accuracy_binary": 0.9785031847133758,
+    "kappa_binary": 0.6713061683402477,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 46,
+     "tp": 29,
+     "fp": 17,
+     "fn": 10,
+     "precision": 0.6304347826086957,
+     "recall": 0.7435897435897436,
+     "f1": 0.6823529411764706,
+     "f2": 0.7178217821782179
+    },
+    "subtype_agreement_both_critical": {
+     "n": 29,
+     "same": 25,
+     "rate": 0.8620689655172413
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       29,
+       5,
+       0,
+       1,
+       4,
+       0
+      ],
+      [
+       0,
+       233,
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       5,
+       1,
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       23,
+       0,
+       10,
+       6,
+       14
+      ],
+      [
+       16,
+       0,
+       0,
+       0,
+       56,
+       7
+      ],
+      [
+       1,
+       270,
+       2,
+       0,
+       8,
+       556
+      ]
+     ]
+    }
+   },
+   "vs_claude_same_role_r0": {
+    "n": 1256,
+    "accuracy_6way": 0.7054140127388535,
+    "kappa_6way": 0.511006870020971,
+    "accuracy_binary": 0.9800955414012739,
+    "kappa_binary": 0.6886279798500652,
+    "critical": {
+     "reference_critical": 37,
+     "panel_critical": 46,
+     "tp": 29,
+     "fp": 17,
+     "fn": 8,
+     "precision": 0.6304347826086957,
+     "recall": 0.7837837837837838,
+     "f1": 0.6987951807228915,
+     "f2": 0.7474226804123711
+    },
+    "subtype_agreement_both_critical": {
+     "n": 29,
+     "same": 25,
+     "rate": 0.8620689655172413
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       29,
+       4,
+       0,
+       1,
+       3,
+       0
+      ],
+      [
+       0,
+       233,
+       0,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       4,
+       1,
+       0,
+       0,
+       4
+      ],
+      [
+       0,
+       24,
+       0,
+       10,
+       7,
+       14
+      ],
+      [
+       16,
+       0,
+       0,
+       0,
+       55,
+       6
+      ],
+      [
+       1,
+       271,
+       2,
+       0,
+       10,
+       558
+      ]
+     ]
+    }
+   },
+   "vs_silver": {
+    "n": 1256,
+    "accuracy_6way": 0.7046178343949044,
+    "kappa_6way": 0.5106173155872211,
+    "accuracy_binary": 0.9792993630573248,
+    "kappa_binary": 0.6723916532905289,
+    "critical": {
+     "reference_critical": 36,
+     "panel_critical": 46,
+     "tp": 28,
+     "fp": 18,
+     "fn": 8,
+     "precision": 0.6086956521739131,
+     "recall": 0.7777777777777778,
+     "f1": 0.6829268292682927,
+     "f2": 0.736842105263158
+    },
+    "subtype_agreement_both_critical": {
+     "n": 28,
+     "same": 24,
+     "rate": 0.8571428571428571
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       28,
+       4,
+       0,
+       1,
+       3,
+       0
+      ],
+      [
+       0,
+       241,
+       0,
+       0,
+       0,
+       6
+      ],
+      [
+       0,
+       5,
+       1,
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       25,
+       0,
+       10,
+       5,
+       16
+      ],
+      [
+       17,
+       0,
+       0,
+       0,
+       53,
+       6
+      ],
+      [
+       1,
+       261,
+       2,
+       0,
+       13,
+       552
+      ]
+     ]
+    }
+   },
+   "claude_same_role_r0_vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.9936305732484076,
+    "kappa_6way": 0.987541799074314,
+    "accuracy_binary": 0.9984076433121019,
+    "kappa_binary": 0.972863778762017,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 37,
+     "tp": 37,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.9487179487179487,
+     "f1": 0.9736842105263158,
+     "f2": 0.9585492227979274
+    },
+    "subtype_agreement_both_critical": {
+     "n": 37,
+     "same": 37,
+     "rate": 1.0
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       37,
+       0,
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       236,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       9,
+       0,
+       0,
+       3
+      ],
+      [
+       0,
+       0,
+       0,
+       53,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       76,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       837
+      ]
+     ]
+    }
+   }
+  },
+  "toc_nurse": {
+   "n": 1256,
+   "vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.7221337579617835,
+    "kappa_6way": 0.5333653404983963,
+    "accuracy_binary": 0.9808917197452229,
+    "kappa_binary": 0.6824473800644716,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 39,
+     "tp": 27,
+     "fp": 12,
+     "fn": 12,
+     "precision": 0.6923076923076923,
+     "recall": 0.6923076923076923,
+     "f1": 0.6923076923076923,
+     "f2": 0.6923076923076923
+    },
+    "subtype_agreement_both_critical": {
+     "n": 27,
+     "same": 22,
+     "rate": 0.8148148148148148
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       27,
+       3,
+       0,
+       2,
+       5,
+       2
+      ],
+      [
+       0,
+       229,
+       0,
+       0,
+       2,
+       5
+      ],
+      [
+       0,
+       4,
+       2,
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       23,
+       0,
+       11,
+       9,
+       10
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       59,
+       8
+      ],
+      [
+       0,
+       247,
+       1,
+       1,
+       9,
+       579
+      ]
+     ]
+    }
+   },
+   "vs_claude_same_role_r0": {
+    "n": 1256,
+    "accuracy_6way": 0.7253184713375797,
+    "kappa_6way": 0.5385416544642677,
+    "accuracy_binary": 0.982484076433121,
+    "kappa_binary": 0.7015015663821965,
+    "critical": {
+     "reference_critical": 37,
+     "panel_critical": 39,
+     "tp": 27,
+     "fp": 12,
+     "fn": 10,
+     "precision": 0.6923076923076923,
+     "recall": 0.7297297297297297,
+     "f1": 0.7105263157894737,
+     "f2": 0.7219251336898396
+    },
+    "subtype_agreement_both_critical": {
+     "n": 27,
+     "same": 22,
+     "rate": 0.8148148148148148
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       27,
+       2,
+       0,
+       2,
+       4,
+       2
+      ],
+      [
+       0,
+       232,
+       0,
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       2,
+       0,
+       1,
+       5
+      ],
+      [
+       0,
+       25,
+       0,
+       11,
+       9,
+       10
+      ],
+      [
+       12,
+       0,
+       0,
+       0,
+       59,
+       8
+      ],
+      [
+       0,
+       244,
+       1,
+       1,
+       10,
+       580
+      ]
+     ]
+    }
+   },
+   "vs_silver": {
+    "n": 1256,
+    "accuracy_6way": 0.7292993630573248,
+    "kappa_6way": 0.5452226762469794,
+    "accuracy_binary": 0.981687898089172,
+    "kappa_binary": 0.6839110644257707,
+    "critical": {
+     "reference_critical": 36,
+     "panel_critical": 39,
+     "tp": 26,
+     "fp": 13,
+     "fn": 10,
+     "precision": 0.6666666666666666,
+     "recall": 0.7222222222222222,
+     "f1": 0.6933333333333334,
+     "f2": 0.7103825136612021
+    },
+    "subtype_agreement_both_critical": {
+     "n": 26,
+     "same": 19,
+     "rate": 0.7307692307692307
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       26,
+       2,
+       0,
+       2,
+       4,
+       2
+      ],
+      [
+       0,
+       237,
+       0,
+       0,
+       2,
+       8
+      ],
+      [
+       0,
+       4,
+       3,
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       25,
+       0,
+       12,
+       9,
+       10
+      ],
+      [
+       13,
+       0,
+       0,
+       0,
+       58,
+       5
+      ],
+      [
+       0,
+       238,
+       0,
+       0,
+       11,
+       580
+      ]
+     ]
+    }
+   },
+   "claude_same_role_r0_vs_claude_final": {
+    "n": 1256,
+    "accuracy_6way": 0.9904458598726115,
+    "kappa_6way": 0.9814133591481126,
+    "accuracy_binary": 0.9984076433121019,
+    "kappa_binary": 0.972863778762017,
+    "critical": {
+     "reference_critical": 39,
+     "panel_critical": 37,
+     "tp": 37,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.9487179487179487,
+     "f1": 0.9736842105263158,
+     "f2": 0.9585492227979274
+    },
+    "subtype_agreement_both_critical": {
+     "n": 37,
+     "same": 37,
+     "rate": 1.0
+    },
+    "confusion": {
+     "rows": "reference",
+     "cols": "panel",
+     "labels": [
+      "CRITICAL",
+      "HISTORY",
+      "RULED_OUT",
+      "DONE_INPATIENT",
+      "INPATIENT_PLAN",
+      "OTHER"
+     ],
+     "matrix": [
+      [
+       37,
+       0,
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       0,
+       234,
+       0,
+       0,
+       0,
+       2
+      ],
+      [
+       0,
+       0,
+       11,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       52,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       78,
+       0
+      ],
+      [
+       0,
+       4,
+       0,
+       1,
+       0,
+       832
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "silver": {
+  "open_weight_panel": {
+   "n": 1256,
+   "accuracy_6way": 0.7221337579617835,
+   "kappa_6way": 0.5392400273295843,
+   "accuracy_binary": 0.981687898089172,
+   "kappa_binary": 0.6755032350826748,
+   "critical": {
+    "reference_critical": 36,
+    "panel_critical": 37,
+    "tp": 25,
+    "fp": 12,
+    "fn": 11,
+    "precision": 0.6756756756756757,
+    "recall": 0.6944444444444444,
+    "f1": 0.684931506849315,
+    "f2": 0.6906077348066297
+   },
+   "subtype_agreement_both_critical": {
+    "n": 25,
+    "same": 22,
+    "rate": 0.88
+   },
+   "confusion": {
+    "rows": "reference",
+    "cols": "panel",
+    "labels": [
+     "CRITICAL",
+     "HISTORY",
+     "RULED_OUT",
+     "DONE_INPATIENT",
+     "INPATIENT_PLAN",
+     "OTHER"
+    ],
+    "matrix": [
+     [
+      25,
+      3,
+      0,
+      2,
+      6,
+      0
+     ],
+     [
+      0,
+      240,
+      0,
+      0,
+      1,
+      6
+     ],
+     [
+      0,
+      3,
+      2,
+      1,
+      1,
+      5
+     ],
+     [
+      0,
+      22,
+      0,
+      15,
+      5,
+      14
+     ],
+     [
+      12,
+      0,
+      0,
+      0,
+      61,
+      3
+     ],
+     [
+      0,
+      242,
+      2,
+      8,
+      13,
+      564
+     ]
+    ]
+   }
+  },
+  "claude_final": {
+   "n": 1256,
+   "accuracy_6way": 0.9769108280254777,
+   "kappa_6way": 0.9552998032769181,
+   "accuracy_binary": 0.9976114649681529,
+   "kappa_binary": 0.9587710084033618,
+   "critical": {
+    "reference_critical": 36,
+    "panel_critical": 39,
+    "tp": 36,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.9230769230769231,
+    "recall": 1.0,
+    "f1": 0.9600000000000001,
+    "f2": 0.9836065573770493
+   },
+   "subtype_agreement_both_critical": {
+    "n": 36,
+    "same": 34,
+    "rate": 0.9444444444444444
+   },
+   "confusion": {
+    "rows": "reference",
+    "cols": "panel",
+    "labels": [
+     "CRITICAL",
+     "HISTORY",
+     "RULED_OUT",
+     "DONE_INPATIENT",
+     "INPATIENT_PLAN",
+     "OTHER"
+    ],
+    "matrix": [
+     [
+      36,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      234,
+      0,
+      0,
+      0,
+      13
+     ],
+     [
+      0,
+      0,
+      11,
+      0,
+      0,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      52,
+      0,
+      3
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      74,
+      0
+     ],
+     [
+      0,
+      2,
+      1,
+      1,
+      5,
+      820
+     ]
+    ]
+   }
+  },
+  "claude_r0maj": {
+   "n": 1256,
+   "accuracy_6way": 0.9769108280254777,
+   "kappa_6way": 0.9551781295261486,
+   "accuracy_binary": 0.9992038216560509,
+   "kappa_binary": 0.985891445003594,
+   "critical": {
+    "reference_critical": 36,
+    "panel_critical": 37,
+    "tp": 36,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.972972972972973,
+    "recall": 1.0,
+    "f1": 0.9863013698630138,
+    "f2": 0.994475138121547
+   },
+   "subtype_agreement_both_critical": {
+    "n": 36,
+    "same": 34,
+    "rate": 0.9444444444444444
+   },
+   "confusion": {
+    "rows": "reference",
+    "cols": "panel",
+    "labels": [
+     "CRITICAL",
+     "HISTORY",
+     "RULED_OUT",
+     "DONE_INPATIENT",
+     "INPATIENT_PLAN",
+     "OTHER"
+    ],
+    "matrix": [
+     [
+      36,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      233,
+      0,
+      0,
+      0,
+      14
+     ],
+     [
+      0,
+      0,
+      10,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      53,
+      0,
+      3
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      74,
+      0
+     ],
+     [
+      0,
+      2,
+      1,
+      0,
+      5,
+      821
+     ]
+    ]
+   }
+  },
+  "bootstrap_95": {
+   "open_weight_panel": {
+    "kappa_binary": {
+     "lo": 0.41090542930508117,
+     "hi": 0.819208256815195,
+     "defined_in": 2000
+    },
+    "kappa_6way": {
+     "lo": 0.4078964752765059,
+     "hi": 0.6453596617370247,
+     "defined_in": 2000
+    },
+    "accuracy_binary": {
+     "lo": 0.9734277281552876,
+     "hi": 0.989114872840264,
+     "defined_in": 2000
+    },
+    "accuracy_6way": {
+     "lo": 0.625157475181524,
+     "hi": 0.7977836023997156,
+     "defined_in": 2000
+    },
+    "critical_precision": {
+     "lo": 0.42857142857142855,
+     "hi": 0.8461538461538461,
+     "defined_in": 2000
+    },
+    "critical_recall": {
+     "lo": 0.38452380952380955,
+     "hi": 0.8909189723320157,
+     "defined_in": 2000
+    },
+    "critical_f1": {
+     "lo": 0.4229651162790698,
+     "hi": 0.826095939633489,
+     "defined_in": 2000
+    }
+   },
+   "claude_final": {
+    "kappa_binary": {
+     "lo": 0.8959923910873854,
+     "hi": 1.0,
+     "defined_in": 2000
+    },
+    "kappa_6way": {
+     "lo": 0.931759406259844,
+     "hi": 0.9745823579964773,
+     "defined_in": 2000
+    },
+    "accuracy_binary": {
+     "lo": 0.9949873638946866,
+     "hi": 1.0,
+     "defined_in": 2000
+    },
+    "accuracy_6way": {
+     "lo": 0.9640282140484795,
+     "hi": 0.9873626936153331,
+     "defined_in": 2000
+    },
+    "critical_precision": {
+     "lo": 0.8157894736842105,
+     "hi": 1.0,
+     "defined_in": 2000
+    },
+    "critical_recall": {
+     "lo": 1.0,
+     "hi": 1.0,
+     "defined_in": 2000
+    },
+    "critical_f1": {
+     "lo": 0.898550724637681,
+     "hi": 1.0,
+     "defined_in": 2000
+    }
+   }
+  }
+ },
+ "label_counts": {
+  "open_weight_panel": {
+   "CRITICAL": 37,
+   "HISTORY": 510,
+   "RULED_OUT": 4,
+   "DONE_INPATIENT": 26,
+   "INPATIENT_PLAN": 87,
+   "OTHER": 592
+  },
+  "claude_final": {
+   "CRITICAL": 39,
+   "HISTORY": 236,
+   "RULED_OUT": 12,
+   "DONE_INPATIENT": 53,
+   "INPATIENT_PLAN": 79,
+   "OTHER": 837
+  },
+  "claude_r0maj": {
+   "CRITICAL": 37,
+   "HISTORY": 235,
+   "RULED_OUT": 11,
+   "DONE_INPATIENT": 54,
+   "INPATIENT_PLAN": 79,
+   "OTHER": 840
+  },
+  "silver": {
+   "CRITICAL": 36,
+   "HISTORY": 247,
+   "RULED_OUT": 12,
+   "DONE_INPATIENT": 56,
+   "INPATIENT_PLAN": 76,
+   "OTHER": 829
+  }
+ },
+ "bootstrap": {
+  "n": 2000,
+  "seed": 2026,
+  "unit": "note",
+  "interval": "percentile 2.5-97.5"
+ }
+}

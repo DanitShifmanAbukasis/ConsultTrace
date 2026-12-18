@@ -1,0 +1,414 @@
+{
+ "what": "post-hoc checks on the real_dev notes only (exploratory; added after the methodology review); no real_test label or prediction is read",
+ "labels": "data/real/labels/real80_panel_dev.jsonl",
+ "analysis": "results/final/final_analysis.json",
+ "pairs": [
+  {
+   "id": "P1",
+   "a": "lora",
+   "b": "lora_twin",
+   "a_label": "Qwen2.5-1.5B + LoRA (v1), seed ensemble 13-15",
+   "b_label": "Qwen2.5-1.5B zero-shot yes/no (matched twin)",
+   "flags_at_real_dev_threshold": {
+    "lora": 91,
+    "lora_twin": 138
+   },
+   "pr_auc": {
+    "lora": 0.5430940866375934,
+    "lora_twin": 0.28107366029481623
+   },
+   "matched": [
+    {
+     "k": 91,
+     "a": {
+      "flagged": 91,
+      "tp": 31,
+      "fp": 60,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 40,
+       "HISTORY": 5,
+       "DONE_INPATIENT": 3,
+       "RULED_OUT": 0,
+       "OTHER": 12
+      },
+      "found_by_subtype": {
+       "MED_START": "13 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "3 of 4",
+       "FOLLOW_UP_VISIT": "8 of 9",
+       "RESTRICTION": "4 of 4"
+      }
+     },
+     "b": {
+      "flagged": 91,
+      "tp": 18,
+      "fp": 73,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 32,
+       "HISTORY": 7,
+       "DONE_INPATIENT": 10,
+       "RULED_OUT": 0,
+       "OTHER": 24
+      },
+      "found_by_subtype": {
+       "MED_START": "9 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "2 of 4",
+       "FOLLOW_UP_VISIT": "3 of 9",
+       "RESTRICTION": "1 of 4"
+      }
+     }
+    },
+    {
+     "k": 138,
+     "a": {
+      "flagged": 138,
+      "tp": 35,
+      "fp": 103,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 57,
+       "HISTORY": 17,
+       "DONE_INPATIENT": 7,
+       "RULED_OUT": 0,
+       "OTHER": 22
+      },
+      "found_by_subtype": {
+       "MED_START": "15 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "4 of 4",
+       "FOLLOW_UP_VISIT": "9 of 9",
+       "RESTRICTION": "4 of 4"
+      }
+     },
+     "b": {
+      "flagged": 138,
+      "tp": 26,
+      "fp": 112,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 41,
+       "HISTORY": 14,
+       "DONE_INPATIENT": 18,
+       "RULED_OUT": 0,
+       "OTHER": 39
+      },
+      "found_by_subtype": {
+       "MED_START": "14 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "2 of 4",
+       "FOLLOW_UP_VISIT": "5 of 9",
+       "RESTRICTION": "2 of 4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "P3 (LoRA, registered)",
+   "a": "lora_lookalikes_with",
+   "b": "lora_lookalikes_without",
+   "a_label": "LoRA, with look-alikes (matched arm), seed ensemble",
+   "b_label": "LoRA, without look-alikes (matched arm), seed ensemble",
+   "flags_at_real_dev_threshold": {
+    "lora_lookalikes_with": 51,
+    "lora_lookalikes_without": 105
+   },
+   "pr_auc": {
+    "lora_lookalikes_with": 0.42850345665747497,
+    "lora_lookalikes_without": 0.5037521676341261
+   },
+   "matched": [
+    {
+     "k": 51,
+     "a": {
+      "flagged": 51,
+      "tp": 24,
+      "fp": 27,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 23,
+       "HISTORY": 0,
+       "DONE_INPATIENT": 0,
+       "RULED_OUT": 0,
+       "OTHER": 4
+      },
+      "found_by_subtype": {
+       "MED_START": "7 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "2 of 4",
+       "FOLLOW_UP_VISIT": "8 of 9",
+       "RESTRICTION": "4 of 4"
+      }
+     },
+     "b": {
+      "flagged": 51,
+      "tp": 21,
+      "fp": 30,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 25,
+       "HISTORY": 0,
+       "DONE_INPATIENT": 1,
+       "RULED_OUT": 0,
+       "OTHER": 4
+      },
+      "found_by_subtype": {
+       "MED_START": "8 of 19",
+       "MED_CHANGE": "2 of 3",
+       "FOLLOW_UP_TEST": "2 of 4",
+       "FOLLOW_UP_VISIT": "7 of 9",
+       "RESTRICTION": "2 of 4"
+      }
+     }
+    },
+    {
+     "k": 105,
+     "a": {
+      "flagged": 105,
+      "tp": 28,
+      "fp": 77,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 48,
+       "HISTORY": 7,
+       "DONE_INPATIENT": 4,
+       "RULED_OUT": 0,
+       "OTHER": 18
+      },
+      "found_by_subtype": {
+       "MED_START": "10 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "3 of 4",
+       "FOLLOW_UP_VISIT": "8 of 9",
+       "RESTRICTION": "4 of 4"
+      }
+     },
+     "b": {
+      "flagged": 105,
+      "tp": 31,
+      "fp": 74,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 52,
+       "HISTORY": 1,
+       "DONE_INPATIENT": 8,
+       "RULED_OUT": 0,
+       "OTHER": 13
+      },
+      "found_by_subtype": {
+       "MED_START": "14 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "3 of 4",
+       "FOLLOW_UP_VISIT": "8 of 9",
+       "RESTRICTION": "3 of 4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "P3 arms (BERT, exploratory)",
+   "a": "bert_lookalikes_with",
+   "b": "bert_lookalikes_without",
+   "a_label": "BERT, with look-alikes (matched arm), seed ensemble",
+   "b_label": "BERT, without look-alikes (matched arm), seed ensemble",
+   "flags_at_real_dev_threshold": {
+    "bert_lookalikes_with": 62,
+    "bert_lookalikes_without": 102
+   },
+   "pr_auc": {
+    "bert_lookalikes_with": 0.4203971273699635,
+    "bert_lookalikes_without": 0.36968993976653947
+   },
+   "matched": [
+    {
+     "k": 62,
+     "a": {
+      "flagged": 62,
+      "tp": 28,
+      "fp": 34,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 21,
+       "HISTORY": 2,
+       "DONE_INPATIENT": 0,
+       "RULED_OUT": 1,
+       "OTHER": 10
+      },
+      "found_by_subtype": {
+       "MED_START": "12 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "2 of 4",
+       "FOLLOW_UP_VISIT": "7 of 9",
+       "RESTRICTION": "4 of 4"
+      }
+     },
+     "b": {
+      "flagged": 62,
+      "tp": 23,
+      "fp": 39,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 29,
+       "HISTORY": 1,
+       "DONE_INPATIENT": 1,
+       "RULED_OUT": 0,
+       "OTHER": 8
+      },
+      "found_by_subtype": {
+       "MED_START": "10 of 19",
+       "MED_CHANGE": "2 of 3",
+       "FOLLOW_UP_TEST": "2 of 4",
+       "FOLLOW_UP_VISIT": "6 of 9",
+       "RESTRICTION": "3 of 4"
+      }
+     }
+    },
+    {
+     "k": 102,
+     "a": {
+      "flagged": 102,
+      "tp": 32,
+      "fp": 70,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 42,
+       "HISTORY": 8,
+       "DONE_INPATIENT": 2,
+       "RULED_OUT": 1,
+       "OTHER": 17
+      },
+      "found_by_subtype": {
+       "MED_START": "14 of 19",
+       "MED_CHANGE": "3 of 3",
+       "FOLLOW_UP_TEST": "3 of 4",
+       "FOLLOW_UP_VISIT": "8 of 9",
+       "RESTRICTION": "4 of 4"
+      }
+     },
+     "b": {
+      "flagged": 102,
+      "tp": 31,
+      "fp": 71,
+      "fp_by_type": {
+       "INPATIENT_PLAN": 44,
+       "HISTORY": 6,
+       "DONE_INPATIENT": 3,
+       "RULED_OUT": 1,
+       "OTHER": 17
+      },
+      "found_by_subtype": {
+       "MED_START": "15 of 19",
+       "MED_CHANGE": "2 of 3",
+       "FOLLOW_UP_TEST": "3 of 4",
+       "FOLLOW_UP_VISIT": "7 of 9",
+       "RESTRICTION": "4 of 4"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "p3_arm_runs": [
+  {
+   "system": "lora_lookalikes_with",
+   "run": "lora_Lwith_v1_s13",
+   "synthetic_dev_pr_auc": 0.9781720487983108,
+   "real_dev_pr_auc": 0.4610947847673702,
+   "val_loss_final": 0.008,
+   "val_loss_min": 0.007,
+   "val_loss_min_iter": 544,
+   "train_loss_max_after_iter_100": 0.366,
+   "train_loss_max_iter": 100
+  },
+  {
+   "system": "lora_lookalikes_with",
+   "run": "lora_Lwith_v1_s14",
+   "synthetic_dev_pr_auc": 0.9091010248895159,
+   "real_dev_pr_auc": 0.3307156430085974,
+   "val_loss_final": 0.02,
+   "val_loss_min": 0.02,
+   "val_loss_min_iter": 679,
+   "train_loss_max_after_iter_100": 0.616,
+   "train_loss_max_iter": 100
+  },
+  {
+   "system": "lora_lookalikes_with",
+   "run": "lora_Lwith_v1_s15",
+   "synthetic_dev_pr_auc": 0.36831300176534487,
+   "real_dev_pr_auc": 0.1746268172221676,
+   "val_loss_final": 0.089,
+   "val_loss_min": 0.012,
+   "val_loss_min_iter": 540,
+   "train_loss_max_after_iter_100": 0.84,
+   "train_loss_max_iter": 650
+  },
+  {
+   "system": "lora_lookalikes_without",
+   "run": "lora_Lwithout_v1_s13",
+   "synthetic_dev_pr_auc": 0.5036918339841422,
+   "real_dev_pr_auc": 0.37785395366985697,
+   "val_loss_final": 0.036,
+   "val_loss_min": 0.021,
+   "val_loss_min_iter": 544,
+   "train_loss_max_after_iter_100": 0.064,
+   "train_loss_max_iter": 100
+  },
+  {
+   "system": "lora_lookalikes_without",
+   "run": "lora_Lwithout_v1_s14",
+   "synthetic_dev_pr_auc": 0.8517184715278748,
+   "real_dev_pr_auc": 0.5483813216205574,
+   "val_loss_final": 0.061,
+   "val_loss_min": 0.024,
+   "val_loss_min_iter": 270,
+   "train_loss_max_after_iter_100": 1.571,
+   "train_loss_max_iter": 300
+  },
+  {
+   "system": "lora_lookalikes_without",
+   "run": "lora_Lwithout_v1_s15",
+   "synthetic_dev_pr_auc": 0.849960340303102,
+   "real_dev_pr_auc": 0.41496940658945614,
+   "val_loss_final": 0.067,
+   "val_loss_min": 0.03,
+   "val_loss_min_iter": 135,
+   "train_loss_max_after_iter_100": 0.16,
+   "train_loss_max_iter": 100
+  },
+  {
+   "system": "bert_lookalikes_with",
+   "run": "bert_Lwith_v1_s13",
+   "synthetic_dev_pr_auc": 0.9929152057519892,
+   "real_dev_pr_auc": 0.3735305446625095,
+   "best_epoch": 3
+  },
+  {
+   "system": "bert_lookalikes_with",
+   "run": "bert_Lwith_v1_s14",
+   "synthetic_dev_pr_auc": 0.9910007651581137,
+   "real_dev_pr_auc": 0.44338102480003816,
+   "best_epoch": 2
+  },
+  {
+   "system": "bert_lookalikes_with",
+   "run": "bert_Lwith_v1_s15",
+   "synthetic_dev_pr_auc": 0.9945542247607628,
+   "real_dev_pr_auc": 0.390865233149805,
+   "best_epoch": 3
+  },
+  {
+   "system": "bert_lookalikes_without",
+   "run": "bert_Lwithout_v1_s13",
+   "synthetic_dev_pr_auc": 0.9625378323577043,
+   "real_dev_pr_auc": 0.3861000134882966,
+   "best_epoch": 3
+  },
+  {
+   "system": "bert_lookalikes_without",
+   "run": "bert_Lwithout_v1_s14",
+   "synthetic_dev_pr_auc": 0.9603854142431902,
+   "real_dev_pr_auc": 0.3667482473541628,
+   "best_epoch": 3
+  },
+  {
+   "system": "bert_lookalikes_without",
+   "run": "bert_Lwithout_v1_s15",
+   "synthetic_dev_pr_auc": 0.956151047058677,
+   "real_dev_pr_auc": 0.3672403200609849,
+   "best_epoch": 3
+  }
+ ]
+}

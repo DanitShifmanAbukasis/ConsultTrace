@@ -1,0 +1,72 @@
+{
+ "config": {
+  "name": "qwen2.5-1.5b_yesno_zero_fp32",
+  "model": "qwen2.5-1.5b",
+  "epochs": 1.0,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "num_layers": 16,
+  "rank": 8,
+  "scale": 20.0,
+  "dropout": 0.0,
+  "other_frac": 0.25,
+  "n_valid": 800,
+  "seed": 13,
+  "real_labels": "silver",
+  "train_filter": "",
+  "skip_train": false,
+  "no_adapter": true,
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "match_seed": 2026,
+  "add_real_fold": null,
+  "real_train_labels": "panel_dev",
+  "add_pool_labels": null,
+  "oversample_types": "INPATIENT_PLAN,DONE_INPATIENT",
+  "oversample_factor": 1,
+  "score_dtype": "float32",
+  "score_batch_size": 16,
+  "score_splits": "dev,test_id,test_ood_generator,test_ood_specialty,real_dev,real_test",
+  "adapter_from": null,
+  "invariance_check": 0,
+  "smoke": false,
+  "out_root": null
+ },
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "scored_splits": [
+  "dev",
+  "test_id",
+  "test_ood_generator",
+  "test_ood_specialty",
+  "real_dev",
+  "real_test"
+ ],
+ "mode": "zero-shot yes/no scoring (no adapter)",
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 338
+ },
+ "score_minutes": 28.382394802570342,
+ "yes_no_probability_mass": {
+  "dev": 0.995998844992762,
+  "test_id": 0.9960491374964449,
+  "test_ood_generator": 0.9958736561825551,
+  "test_ood_specialty": 0.9958889205308634,
+  "real_dev": 0.996201315218476,
+  "real_test": 0.996151894277377
+ },
+ "threshold": 0.39182764291763306,
+ "threshold_realdev": 0.2877119183540344,
+ "dev_pr_auc": 0.5986393473115018
+}

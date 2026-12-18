@@ -1,13 +1,14 @@
-"""Export the README figures into visuals/ (repo-relative): the visual abstract, the pipeline and the 'show it' slides.
+"""Export the midterm figures into visuals/ (repo-relative): the v1 visual abstract and the midterm pipeline.
 
 Renders the decks and the visual abstract with scripts/render_slides.sh (LibreOffice, CPU only; renders go to the git-ignored
 build/render/), finds slides by the builder that made them (each slide's name inside the PPTX, set by deck_lib; robust to
 reordering and retitling) and copies the PNGs:
-  visuals/visual_abstract.png                - the one-slide visual abstract (report/visual_abstract.py)
-  visuals/pipeline.png                       - short deck, short_pipeline (data → models → evaluation)
-  visuals/example_synthetic_note.png         - full deck, s_show_it (one synthetic dev note: scenario -> labelled statements)
-  visuals/example_real_note_before_after.png - full deck, s_real_preproc (a real dev note before / after preprocessing)
-  visuals/example_input_output.png           - full deck, s_baselines (systems + one real-dev statement, input -> output)
+  visuals/visual_abstract_v1.png             - the one-slide v1 visual abstract (report/visual_abstract.py)
+  visuals/pipeline_midterm.png               - short deck, short_pipeline (midterm; the final pipeline.png comes from report.final_visuals)
+
+The README's three concrete-example figures (visuals/example_synthetic_note.png, example_real_note_before_after.png and
+example_input_output.png) were screenshots of the full midterm deck's slides s_show_it, s_real_preproc and s_baselines;
+they belong to report.example_figures now (final systems, no slide footer), and this module no longer writes them.
 
 Usage:
     PYTHONPATH=src .venv/bin/python -m consulttrace.report.export_visuals
@@ -22,11 +23,8 @@ ROOT = Path(__file__).resolve().parents[3]
 DECKS = ROOT / "slides" / "midterm"
 RENDER = ROOT / "build" / "render"
 VIS = ROOT / "visuals"
-WANT = {  # deck file -> {slide name: README figure}
-    "ConsultTrace_Midterm.pptx": {"s_show_it#1": "example_synthetic_note.png",
-                                  "s_real_preproc#1": "example_real_note_before_after.png",
-                                  "s_baselines#1": "example_input_output.png"},
-    "ConsultTrace_Midterm_short.pptx": {"short_pipeline#1": "pipeline.png"},
+WANT = {  # deck file -> {slide name: README figure}; the example figures come from report.example_figures
+    "ConsultTrace_Midterm_short.pptx": {"short_pipeline#1": "pipeline_midterm.png"},  # visuals/pipeline.png = final (report.final_visuals)
 }
 
 
@@ -47,8 +45,8 @@ def slide_names(pptx: Path) -> list[str]:
 def main() -> None:
     from consulttrace.report import visual_abstract
     VIS.mkdir(parents=True, exist_ok=True)
-    shutil.copy(render(visual_abstract.build()) / "slide_01.png", VIS / "visual_abstract.png")
-    print("visuals/visual_abstract.png")
+    shutil.copy(render(visual_abstract.build()) / "slide_01.png", VIS / "visual_abstract_v1.png")
+    print("visuals/visual_abstract_v1.png")
     missing = []
     for deck, want in WANT.items():
         pptx = DECKS / deck

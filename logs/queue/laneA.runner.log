@@ -1,0 +1,56 @@
+[2026-12-17 11:36:09] lane A started on scripts/queues/laneA.txt
+[2026-12-17 11:36:09] lane A: START bert_T1ls_v1_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s13 --seed 13 --label-smoothing 0.1
+[2026-12-17 12:36:21] lane A: DONE bert_T1ls_v1_s13 (60.2 min)
+[2026-12-17 12:36:21] lane A: START bert_T2hn_v1_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s13 --seed 13 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
+[2026-12-17 13:36:58] lane A: DONE bert_T2hn_v1_s13 (60.6 min)
+[2026-12-17 13:36:58] lane A: START bert_T1ls_v1_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s14 --seed 14 --label-smoothing 0.1
+[2026-12-17 14:21:08] lane A: DONE bert_T1ls_v1_s14 (44.2 min)
+[2026-12-17 14:21:08] lane A: START bert_T2hn_v1_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s14 --seed 14 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
+[2026-12-17 14:56:48] lane A: DONE bert_T2hn_v1_s14 (35.7 min)
+[2026-12-17 14:56:48] lane A: START bert_T1ls_v1_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s15 --seed 15 --label-smoothing 0.1
+[2026-12-17 15:27:52] lane A: DONE bert_T1ls_v1_s15 (31.1 min)
+[2026-12-17 15:27:52] lane A: START bert_T2hn_v1_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T2hn_v1_s15 --seed 15 --hard-neg-weight 3 --hard-neg-types INPATIENT_PLAN,DONE_INPATIENT
+[2026-12-17 16:11:34] lane A: DONE bert_T2hn_v1_s15 (43.7 min)
+[2026-12-17 16:11:34] lane A: START bert_Lwith_v1_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s13 --seed 13 --train-filter L_with
+[2026-12-17 16:38:34] lane A: DONE bert_Lwith_v1_s13 (27.0 min)
+[2026-12-17 16:38:34] lane A: START bert_Lwith_v1_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s14 --seed 14 --train-filter L_with
+[2026-12-17 17:04:31] lane A: DONE bert_Lwith_v1_s14 (26.0 min)
+[2026-12-17 17:04:31] lane A: START bert_Lwith_v1_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwith_v1_s15 --seed 15 --train-filter L_with
+[2026-12-17 18:03:06] lane A: DONE bert_Lwith_v1_s15 (58.6 min)
+[2026-12-17 18:03:06] lane A: START bert_Lwithout_v1_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwithout_v1_s13 --seed 13 --train-filter L_without
+[2026-12-17 18:51:17] lane A: DONE bert_Lwithout_v1_s13 (48.2 min)
+[2026-12-17 18:51:17] lane A: START bert_Lwithout_v1_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwithout_v1_s14 --seed 14 --train-filter L_without
+[2026-12-17 19:39:50] lane A: DONE bert_Lwithout_v1_s14 (48.5 min)
+[2026-12-17 19:39:50] lane A: START bert_Lwithout_v1_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_Lwithout_v1_s15 --seed 15 --train-filter L_without
+[2026-12-17 20:28:14] lane A: DONE bert_Lwithout_v1_s15 (48.4 min)
+[2026-12-17 20:28:14] lane A: START bert_S_f1_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s13 --seed 13 --add-real-fold 1 --real-train-labels panel_dev
+[2026-12-17 21:17:47] lane A: DONE bert_S_f1_s13 (49.5 min)
+[2026-12-17 21:17:47] lane A: START bert_S_f2_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s13 --seed 13 --add-real-fold 2 --real-train-labels panel_dev
+[2026-12-17 22:11:55] lane A: DONE bert_S_f2_s13 (54.1 min)
+[2026-12-17 22:11:55] lane A: START bert_S_f1_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s14 --seed 14 --add-real-fold 1 --real-train-labels panel_dev
+[2026-12-17 23:11:35] lane A: DONE bert_S_f1_s14 (59.7 min)
+[2026-12-17 23:11:35] lane A: START bert_S_f2_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev
+[2026-12-18 00:01:26] lane A: DONE bert_S_f2_s14 (49.8 min)
+[2026-12-18 00:01:26] lane A: START bert_S_f1_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev
+[2026-12-18 00:48:40] lane A: DONE bert_S_f1_s15 (47.2 min)
+[2026-12-18 00:48:40] lane A: START bert_S_f2_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_S_f2_s15 --seed 15 --add-real-fold 2 --real-train-labels panel_dev
+[2026-12-18 01:33:07] lane A: DONE bert_S_f2_s15 (44.4 min)
+[2026-12-18 01:33:07] lane A: START bert_D_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s13 --seed 13 --add-pool-labels llama70b
+[2026-12-18 02:24:27] lane A: DONE bert_D_s13 (51.3 min)
+[2026-12-18 02:24:27] lane A: START bert_D_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s14 --seed 14 --add-pool-labels llama70b
+[2026-12-18 03:15:20] lane A: DONE bert_D_s14 (50.9 min)
+[2026-12-18 03:15:21] lane A: START bert_D_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s15 --seed 15 --add-pool-labels llama70b
+[2026-12-18 04:05:53] lane A: DONE bert_D_s15 (50.5 min)
+[2026-12-18 04:05:53] lane A: START bert_R1_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R1_s13 --seed 13 --train-filter R1
+[2026-12-18 04:51:53] lane A: DONE bert_R1_s13 (46.0 min)
+[2026-12-18 04:51:53] lane A: START bert_R1_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R1_s14 --seed 14 --train-filter R1
+[2026-12-18 05:37:51] lane A: DONE bert_R1_s14 (46.0 min)
+[2026-12-18 05:37:51] lane A: START bert_R1_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R1_s15 --seed 15 --train-filter R1
+[2026-12-18 06:23:53] lane A: DONE bert_R1_s15 (46.0 min)
+[2026-12-18 06:23:53] lane A: START bert_R2_s13: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R2_s13 --seed 13 --train-filter R2
+[2026-12-18 07:09:33] lane A: DONE bert_R2_s13 (45.7 min)
+[2026-12-18 07:09:33] lane A: START bert_R2_s14: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R2_s14 --seed 14 --train-filter R2
+[2026-12-18 07:58:07] lane A: DONE bert_R2_s14 (48.6 min)
+[2026-12-18 07:58:07] lane A: START bert_R2_s15: .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_R2_s15 --seed 15 --train-filter R2
+[2026-12-18 08:44:36] lane A: DONE bert_R2_s15 (46.5 min)
+[2026-12-18 08:44:36] lane A: queue empty, idle (append jobs or create STOP)

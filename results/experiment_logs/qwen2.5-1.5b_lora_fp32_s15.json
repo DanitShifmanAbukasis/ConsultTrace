@@ -1,0 +1,103 @@
+{
+ "config": {
+  "name": "qwen2.5-1.5b_lora_fp32_s15",
+  "model": "qwen2.5-1.5b",
+  "epochs": 1.0,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "num_layers": 16,
+  "rank": 8,
+  "scale": 20.0,
+  "dropout": 0.0,
+  "other_frac": 0.25,
+  "n_valid": 800,
+  "seed": 15,
+  "real_labels": "silver",
+  "train_filter": "",
+  "skip_train": false,
+  "no_adapter": false,
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "match_seed": 2026,
+  "add_real_fold": null,
+  "real_train_labels": "panel_dev",
+  "oversample_types": "INPATIENT_PLAN,DONE_INPATIENT",
+  "oversample_factor": 1,
+  "score_dtype": "float32",
+  "score_batch_size": 16,
+  "adapter_from": "qwen2.5-1.5b_lora_s15",
+  "invariance_check": 0,
+  "smoke": false,
+  "out_root": null
+ },
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "mode": "scoring the adapter of qwen2.5-1.5b_lora_s15 (no training)",
+ "adapter_source": {
+  "adapter_from": "qwen2.5-1.5b_lora_s15",
+  "adapter_dir": "results/checkpoints/qwen2.5-1.5b_lora_s15/adapter",
+  "sha256": {
+   "adapters.safetensors": "ba3bc5e140d2ea5e5109145eb706a350565a795b7201ca52cc20a3f76bc7335c",
+   "adapter_config.json": "4677bde0622a9a67b1e130b7cf17be6b7273b401faa7ffcb3766e8807c976ba9"
+  },
+  "adapter_training": {
+   "model": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+   "iters": 1000,
+   "batch_size": 16,
+   "learning_rate": 0.0001,
+   "num_layers": 16,
+   "lora_parameters": {
+    "dropout": 0.0,
+    "rank": 8,
+    "scale": 20.0
+   },
+   "seed": 15,
+   "mask_prompt": true,
+   "max_seq_length": 512
+  },
+  "source_run_config": {
+   "name": "qwen2.5-1.5b_lora_s15",
+   "model": "qwen2.5-1.5b",
+   "epochs": 1.0,
+   "batch_size": 16,
+   "lr": 0.0001,
+   "num_layers": 16,
+   "rank": 8,
+   "scale": 20.0,
+   "dropout": 0.0,
+   "other_frac": 0.25,
+   "n_valid": 800,
+   "seed": 15,
+   "real_labels": "silver",
+   "train_filter": "",
+   "skip_train": false,
+   "no_adapter": false
+  }
+ },
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 562
+ },
+ "score_minutes": 33.223681235313414,
+ "yes_no_probability_mass": {
+  "dev": 0.9998976454655891,
+  "test_id": 0.9998848118026212,
+  "test_ood_generator": 0.9998919892661264,
+  "test_ood_specialty": 0.9998596091763065,
+  "real_dev": 0.9998834169689258,
+  "real_test": 0.9998865686089015
+ },
+ "threshold": 0.08738615363836288,
+ "threshold_realdev": 0.006206728518009186,
+ "dev_pr_auc": 0.9779771512156609
+}

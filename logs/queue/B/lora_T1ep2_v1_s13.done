@@ -1,0 +1,1 @@
+{"job": "lora_T1ep2_v1_s13", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s13 --seed 13 --epochs 2 --score-splits dev,real_dev,real_test", "rc": 0, "minutes": 56.4, "ended": "2026-12-18 01:52:33"}
