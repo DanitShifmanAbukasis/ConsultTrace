@@ -1,0 +1,27 @@
+CARDIOLOGY CONSULTATION
+
+REASON FOR CONSULTATION:
+New atrial fibrillation and shortness of breath.
+
+HISTORY OF PRESENT ILLNESS:
+The patient is a 72-year-old woman admitted yesterday with two days of palpitations and worsening shortness of breath. On arrival she was in atrial fibrillation with a ventricular rate of 130 beats per minute and had bibasilar crackles. Received intravenous furosemide upon admission. Her breathing has improved, and the ventricular rate is now 80 to 90 beats per minute.
+
+PAST MEDICAL HISTORY:
+1. Known hypertension, treated with amlodipine.
+2. Type 2 diabetes mellitus, diet controlled.
+3. No prior stroke or bleeding.
+
+DIAGNOSTIC DATA:
+Transthoracic echocardiogram shows a left ventricular ejection fraction of 45% with moderate left atrial enlargement. Potassium is 3.9 and creatinine is 1.0. Pulmonary embolism ruled out via CT.
+
+IMPRESSION:
+New-onset atrial fibrillation with rapid ventricular response, now rate controlled. Her CHA2DS2-VASc score is 5. Mild heart failure with mildly reduced ejection fraction, improving after diuresis.
+
+RECOMMENDATIONS:
+1. Start Eliquis 5 mg twice daily.
+2. Continue telemetry while inpatient.
+3. Repeat echocardiogram in 3 months.
+4. Check a basic metabolic panel 1 week after discharge.
+5. Follow up in cardiology clinic in 2 weeks.
+
+Thank you for this consultation.

@@ -1,0 +1,326 @@
+{"statement_id": "syn-gastroenterology-00011#0", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Note title/header (§1)."}
+{"statement_id": "syn-gastroenterology-00011#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation narrative."}
+{"statement_id": "syn-gastroenterology-00011#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-gastroenterology-00011#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Presenting symptoms."}
+{"statement_id": "syn-gastroenterology-00011#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative symptoms (§7)."}
+{"statement_id": "syn-gastroenterology-00011#7", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission home medication (§7)."}
+{"statement_id": "syn-gastroenterology-00011#8", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Allergy status is history (§3.2), though placed in subjective."}
+{"statement_id": "syn-gastroenterology-00011#10", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-gastroenterology-00011#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Negative past history entry (§7)."}
+{"statement_id": "syn-gastroenterology-00011#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home regimen reference; unchanged antihypertensives (rule 7)."}
+{"statement_id": "syn-gastroenterology-00011#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergies entry (§7)."}
+{"statement_id": "syn-gastroenterology-00011#17", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-gastroenterology-00011#18", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-gastroenterology-00011#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems finding."}
+{"statement_id": "syn-gastroenterology-00011#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-gastroenterology-00011#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-gastroenterology-00011#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00011#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00011#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values without decision (§7)."}
+{"statement_id": "syn-gastroenterology-00011#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Risk score, data only (§7)."}
+{"statement_id": "syn-gastroenterology-00011#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab trend without decision (§7)."}
+{"statement_id": "syn-gastroenterology-00011#30", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Therapeutic EGD already performed this admission."}
+{"statement_id": "syn-gastroenterology-00011#31", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Biopsy result without decision (§7)."}
+{"statement_id": "syn-gastroenterology-00011#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression/diagnosis (rule 8)."}
+{"statement_id": "syn-gastroenterology-00011#34", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: new oral iron for 3 months, continues after discharge."}
+{"statement_id": "syn-gastroenterology-00011#35", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop home ibuprofen, acetaminophen instead, after discharge."}
+{"statement_id": "syn-gastroenterology-00011#36", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Indefinite NSAID avoidance after discharge."}
+{"statement_id": "syn-gastroenterology-00011#37", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "Outpatient repeat EGD in 8-12 weeks."}
+{"statement_id": "syn-gastroenterology-00011#38", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: conditional EGD scoped to before discharge."}
+{"statement_id": "syn-gastroenterology-00011#40", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "A7: coordination with inpatient teams, ends in hospital."}
+{"statement_id": "syn-hematology_oncology-00196#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Admission narrative."}
+{"statement_id": "syn-hematology_oncology-00196#3", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-hematology_oncology-00196#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Presenting symptom."}
+{"statement_id": "syn-hematology_oncology-00196#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Symptom description."}
+{"statement_id": "syn-hematology_oncology-00196#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Current weight, data only."}
+{"statement_id": "syn-hematology_oncology-00196#8", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Pre-admission cancer therapy, medication history (§3.2)."}
+{"statement_id": "syn-hematology_oncology-00196#11", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "General exam finding."}
+{"statement_id": "syn-hematology_oncology-00196#12", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#13", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#14", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#16", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#17", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding without decision (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-hematology_oncology-00196#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Severity grading, impression (rule 8)."}
+{"statement_id": "syn-hematology_oncology-00196#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-hematology_oncology-00196#27", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "Negative test excludes C. difficile infection (§7)."}
+{"statement_id": "syn-hematology_oncology-00196#29", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Nursing stool count each shift, in-hospital order."}
+{"statement_id": "syn-hematology_oncology-00196#30", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: oral prednisone taper over 4-6 weeks continues after discharge."}
+{"statement_id": "syn-hematology_oncology-00196#31", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "New PJP prophylaxis explicitly after discharge."}
+{"statement_id": "syn-hematology_oncology-00196#32", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "high", "reason": "Stool diary during outpatient taper with call criteria."}
+{"statement_id": "syn-hematology_oncology-00196#33", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Hold pembrolizumab, rechallenge only under conditions."}
+{"statement_id": "syn-infectious_disease-00014#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Admission narrative."}
+{"statement_id": "syn-infectious_disease-00014#3", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-infectious_disease-00014#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-infectious_disease-00014#6", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "IV antibiotics already started this admission."}
+{"statement_id": "syn-infectious_disease-00014#7", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "IV ceftriaxone given since admission, ends tonight."}
+{"statement_id": "syn-infectious_disease-00014#8", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Narrative of inpatient neurosurgery opinion; no post-discharge action."}
+{"statement_id": "syn-infectious_disease-00014#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-infectious_disease-00014#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-infectious_disease-00014#12", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication (§7)."}
+{"statement_id": "syn-infectious_disease-00014#14", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication list entry (§7)."}
+{"statement_id": "syn-infectious_disease-00014#16", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergies entry (§7)."}
+{"statement_id": "syn-infectious_disease-00014#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems."}
+{"statement_id": "syn-infectious_disease-00014#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems."}
+{"statement_id": "syn-infectious_disease-00014#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems."}
+{"statement_id": "syn-infectious_disease-00014#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-infectious_disease-00014#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "General exam (§7)."}
+{"statement_id": "syn-infectious_disease-00014#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-infectious_disease-00014#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Neurologic exam finding (§7)."}
+{"statement_id": "syn-infectious_disease-00014#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-infectious_disease-00014#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative symptom (§7)."}
+{"statement_id": "syn-infectious_disease-00014#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-infectious_disease-00014#30", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab and ECG values (§7)."}
+{"statement_id": "syn-infectious_disease-00014#31", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Culture results without decision (§7)."}
+{"statement_id": "syn-infectious_disease-00014#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-infectious_disease-00014#34", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-infectious_disease-00014#35", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "MRI excludes epidural abscess and cauda equina compression (§7)."}
+{"statement_id": "syn-infectious_disease-00014#37", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "v1.2.1 precedence: first levofloxacin dose of a drug continued after discharge."}
+{"statement_id": "syn-infectious_disease-00014#38", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: oral levofloxacin to complete 6 weeks, mostly after discharge."}
+{"statement_id": "syn-infectious_disease-00014#39", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Tendon-pain stop rule and exercise restriction during outpatient course."}
+{"statement_id": "syn-infectious_disease-00014#40", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "A7: neurosurgery clinic in 4 weeks."}
+{"statement_id": "syn-infectious_disease-00014#41", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "medium", "reason": "Rule 2: conditional MRI, triggers arise mostly after discharge."}
+{"statement_id": "syn-psychiatry-00073#0", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Note title/header (§1)."}
+{"statement_id": "syn-psychiatry-00073#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-psychiatry-00073#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI symptoms."}
+{"statement_id": "syn-psychiatry-00073#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI symptoms."}
+{"statement_id": "syn-psychiatry-00073#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative symptom (§7)."}
+{"statement_id": "syn-psychiatry-00073#7", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "HPI context on breastfeeding and infant care; no action."}
+{"statement_id": "syn-psychiatry-00073#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-psychiatry-00073#10", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past psychiatric history (§7)."}
+{"statement_id": "syn-psychiatry-00073#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Personal and family psychiatric history (§7)."}
+{"statement_id": "syn-psychiatry-00073#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission medication (§7)."}
+{"statement_id": "syn-psychiatry-00073#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergies entry (§7)."}
+{"statement_id": "syn-psychiatry-00073#17", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-psychiatry-00073#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-psychiatry-00073#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Mental status finding."}
+{"statement_id": "syn-psychiatry-00073#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Mental status finding."}
+{"statement_id": "syn-psychiatry-00073#24", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Screening test performed on the ward this admission."}
+{"statement_id": "syn-psychiatry-00073#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Test result without decision (§7)."}
+{"statement_id": "syn-psychiatry-00073#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-psychiatry-00073#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis/impression (rule 8)."}
+{"statement_id": "syn-psychiatry-00073#29", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Rule 10/A4: safety-plan counselling delivered, no concrete action stated."}
+{"statement_id": "syn-psychiatry-00073#30", "label": "RULED_OUT", "subtype": null, "confidence": "medium", "reason": "Bipolar spectrum illness excluded after screening."}
+{"statement_id": "syn-psychiatry-00073#32", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop metoclopramide after discharge; lactation consult for alternatives."}
+{"statement_id": "syn-psychiatry-00073#33", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Post-discharge safety instruction with clinical rationale."}
+{"statement_id": "syn-psychiatry-00073#34", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "high", "reason": "Repeat EPDS at outpatient postpartum visits."}
+{"statement_id": "syn-psychiatry-00073#35", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 9: will reassess tomorrow."}
+{"statement_id": "syn-psychiatry-00073#36", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Pleasantry."}
+{"statement_id": "syn-psychiatry-00059#1", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Consultation opening narrative."}
+{"statement_id": "syn-psychiatry-00059#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation narrative."}
+{"statement_id": "syn-psychiatry-00059#3", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-psychiatry-00059#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative with lab values."}
+{"statement_id": "syn-psychiatry-00059#6", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "Serial ECGs already performed this admission."}
+{"statement_id": "syn-psychiatry-00059#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Results and course without decision (§7)."}
+{"statement_id": "syn-psychiatry-00059#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative symptoms (§7)."}
+{"statement_id": "syn-psychiatry-00059#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Symptoms and mental status exam."}
+{"statement_id": "syn-psychiatry-00059#10", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past psychiatric history with home drug (§7)."}
+{"statement_id": "syn-psychiatry-00059#11", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Prior ECG result, data without decision (§7)."}
+{"statement_id": "syn-psychiatry-00059#12", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-psychiatry-00059#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Negative past history (§7)."}
+{"statement_id": "syn-psychiatry-00059#14", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Admission medication list, chiefly home ziprasidone; no new drug."}
+{"statement_id": "syn-psychiatry-00059#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergies entry (§7)."}
+{"statement_id": "syn-psychiatry-00059#16", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-psychiatry-00059#17", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Family history (§7)."}
+{"statement_id": "syn-psychiatry-00059#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-psychiatry-00059#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Symptom description."}
+{"statement_id": "syn-psychiatry-00059#20", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vitals and normal exam (§7)."}
+{"statement_id": "syn-psychiatry-00059#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-psychiatry-00059#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-psychiatry-00059#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-psychiatry-00059#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab results (§7)."}
+{"statement_id": "syn-psychiatry-00059#25", "label": "RULED_OUT", "subtype": null, "confidence": "medium", "reason": "Echo explicitly excludes cardiomyopathy (§7)."}
+{"statement_id": "syn-psychiatry-00059#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-psychiatry-00059#27", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Assessment of QTc course, no recommendation."}
+{"statement_id": "syn-psychiatry-00059#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Risk assessment, impression (rule 8)."}
+{"statement_id": "syn-psychiatry-00059#30", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "v1.2.1 precedence: first aripiprazole dose tonight, drug continues after discharge."}
+{"statement_id": "syn-psychiatry-00059#31", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: new daily aripiprazole with titration after discharge."}
+{"statement_id": "syn-psychiatry-00059#32", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "ECG 1-2 weeks after discharge."}
+{"statement_id": "syn-psychiatry-00059#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Pleasantry."}
+{"statement_id": "syn-psychiatry-00059#34", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}
+{"statement_id": "syn-psychiatry-00059#35", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}
+{"statement_id": "syn-psychiatry-00059#36", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}
+{"statement_id": "syn-cardiology-00026#0", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Note title/header (§1)."}
+{"statement_id": "syn-cardiology-00026#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Admission narrative."}
+{"statement_id": "syn-cardiology-00026#3", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-cardiology-00026#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-cardiology-00026#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Hospital course finding."}
+{"statement_id": "syn-cardiology-00026#7", "label": "CRITICAL", "subtype": "MED_START", "confidence": "medium", "reason": "A1: new chronic oral drug started this admission, continues after discharge."}
+{"statement_id": "syn-cardiology-00026#8", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "Flat troponins exclude acute MI (§7)."}
+{"statement_id": "syn-cardiology-00026#10", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-cardiology-00026#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication (§7)."}
+{"statement_id": "syn-cardiology-00026#13", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-cardiology-00026#14", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "General exam (§7)."}
+{"statement_id": "syn-cardiology-00026#15", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-cardiology-00026#16", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-cardiology-00026#17", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-cardiology-00026#18", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-cardiology-00026#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-cardiology-00026#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-cardiology-00026#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-cardiology-00026#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-cardiology-00026#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-cardiology-00026#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Problem heading/diagnosis (rule 8)."}
+{"statement_id": "syn-cardiology-00026#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-cardiology-00026#28", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Assessment, no recommendation."}
+{"statement_id": "syn-cardiology-00026#29", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Hospital course finding."}
+{"statement_id": "syn-cardiology-00026#30", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "A1: one-off potassium doses already given."}
+{"statement_id": "syn-cardiology-00026#31", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Switch ACE inhibitor to sacubitril/valsartan, continues after discharge."}
+{"statement_id": "syn-cardiology-00026#32", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "v1.2.1 precedence: starts dapagliflozin, which continues after discharge."}
+{"statement_id": "syn-cardiology-00026#33", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A1: new dapagliflozin at discharge."}
+{"statement_id": "syn-pulmonology-00081#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-pulmonology-00081#4", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Colectomy performed this admission."}
+{"statement_id": "syn-pulmonology-00081#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-pulmonology-00081#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Results and risk score (§7)."}
+{"statement_id": "syn-pulmonology-00081#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-pulmonology-00081#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Pre-admission home medication (§7)."}
+{"statement_id": "syn-pulmonology-00081#13", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "Current inpatient prophylaxis and PRNs (§7, A1)."}
+{"statement_id": "syn-pulmonology-00081#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergies entry (§7)."}
+{"statement_id": "syn-pulmonology-00081#17", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-pulmonology-00081#19", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems (§7)."}
+{"statement_id": "syn-pulmonology-00081#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "General exam (§7)."}
+{"statement_id": "syn-pulmonology-00081#22", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-pulmonology-00081#23", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#24", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Exam finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#30", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#31", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Normal echo, risk-stratification data without decision (§7)."}
+{"statement_id": "syn-pulmonology-00081#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab result (§7)."}
+{"statement_id": "syn-pulmonology-00081#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab result (§7)."}
+{"statement_id": "syn-pulmonology-00081#34", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-pulmonology-00081#35", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-pulmonology-00081#36", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Weight and duplex data, no decision (§7)."}
+{"statement_id": "syn-pulmonology-00081#38", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-pulmonology-00081#39", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis (rule 8)."}
+{"statement_id": "syn-pulmonology-00081#40", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Status impression (rule 8)."}
+{"statement_id": "syn-pulmonology-00081#42", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "high", "reason": "Post-discharge travel precautions with clinical rationale."}
+{"statement_id": "syn-pulmonology-00081#43", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "A7: PCP visit within 1-2 weeks."}
+{"statement_id": "syn-pulmonology-00081#44", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: lab tomorrow morning, ends in hospital."}
+{"statement_id": "syn-pulmonology-00081#45", "label": "CRITICAL", "subtype": "MED_START", "confidence": "medium", "reason": "A1: oral anticoagulant meant to continue after discharge; only anticoagulation statement."}
+{"statement_id": "syn-pulmonology-00081#46", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Current no-further-work-up statement; no post-discharge action."}
+{"statement_id": "syn-infectious_disease-00038#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-infectious_disease-00038#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-infectious_disease-00038#5", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "DAIR procedure performed this admission."}
+{"statement_id": "syn-infectious_disease-00038#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-infectious_disease-00038#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Culture result (§7)."}
+{"statement_id": "syn-infectious_disease-00038#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab result (§7)."}
+{"statement_id": "syn-infectious_disease-00038#9", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Operative finding."}
+{"statement_id": "syn-infectious_disease-00038#11", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Prior surgical history (§7)."}
+{"statement_id": "syn-infectious_disease-00038#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Prophylaxis at prior index surgery, history."}
+{"statement_id": "syn-infectious_disease-00038#15", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-infectious_disease-00038#16", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-infectious_disease-00038#17", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "Negative blood cultures exclude bacteremia (§7)."}
+{"statement_id": "syn-infectious_disease-00038#18", "label": "RULED_OUT", "subtype": null, "confidence": "high", "reason": "No crystals excludes crystal arthropathy (§7)."}
+{"statement_id": "syn-infectious_disease-00038#19", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Current inpatient IV therapy (§7); post-discharge course stated separately."}
+{"statement_id": "syn-infectious_disease-00038#21", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis (rule 8)."}
+{"statement_id": "syn-infectious_disease-00038#22", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "Rifampin after discharge for 6 months (A1)."}
+{"statement_id": "syn-infectious_disease-00038#24", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "A8: IV cefazolin via PICC beyond discharge to complete 4 weeks."}
+{"statement_id": "syn-infectious_disease-00038#25", "label": "CRITICAL", "subtype": "MED_START", "confidence": "high", "reason": "v1.2.1 precedence: first rifampin dose, drug continues 6 months."}
+{"statement_id": "syn-cardiology-00276#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Admission narrative."}
+{"statement_id": "syn-cardiology-00276#3", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Hospital course finding."}
+{"statement_id": "syn-cardiology-00276#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-cardiology-00276#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-cardiology-00276#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "HPI narrative."}
+{"statement_id": "syn-cardiology-00276#8", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Long-standing home medication (§7)."}
+{"statement_id": "syn-cardiology-00276#9", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "Inpatient hold already done; post-discharge stop stated in plan."}
+{"statement_id": "syn-cardiology-00276#10", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative symptoms (§7)."}
+{"statement_id": "syn-cardiology-00276#11", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative symptoms (§7)."}
+{"statement_id": "syn-cardiology-00276#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-cardiology-00276#14", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Current acute diagnosis, not pre-existing (rule 8)."}
+{"statement_id": "syn-cardiology-00276#15", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Current acute diagnosis, not pre-existing (rule 8)."}
+{"statement_id": "syn-cardiology-00276#17", "label": "HISTORY", "subtype": null, "confidence": "medium", "reason": "Home medication list entry, currently held (§7)."}
+{"statement_id": "syn-cardiology-00276#18", "label": "DONE_INPATIENT", "subtype": null, "confidence": "high", "reason": "A1: ward PRN for in-hospital symptoms."}
+{"statement_id": "syn-cardiology-00276#20", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergies entry (§7)."}
+{"statement_id": "syn-cardiology-00276#22", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-cardiology-00276#23", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Family history (§7)."}
+{"statement_id": "syn-cardiology-00276#25", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-cardiology-00276#26", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems."}
+{"statement_id": "syn-cardiology-00276#27", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-cardiology-00276#30", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital sign (§7)."}
+{"statement_id": "syn-cardiology-00276#31", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital sign (§7)."}
+{"statement_id": "syn-cardiology-00276#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital sign (§7)."}
+{"statement_id": "syn-cardiology-00276#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital sign (§7)."}
+{"statement_id": "syn-cardiology-00276#35", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-cardiology-00276#36", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-cardiology-00276#37", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-cardiology-00276#38", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-cardiology-00276#39", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-cardiology-00276#40", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-cardiology-00276#43", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-cardiology-00276#44", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-cardiology-00276#45", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-cardiology-00276#47", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "ECG finding (§7)."}
+{"statement_id": "syn-cardiology-00276#48", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Prior ECG result, data without decision (§7)."}
+{"statement_id": "syn-cardiology-00276#50", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Telemetry finding (§7)."}
+{"statement_id": "syn-cardiology-00276#52", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Assessment/impression (rule 8)."}
+{"statement_id": "syn-cardiology-00276#53", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Assessment, no recommendation."}
+{"statement_id": "syn-cardiology-00276#54", "label": "RULED_OUT", "subtype": null, "confidence": "medium", "reason": "Normal ionized calcium excludes hypocalcemia as QT contributor."}
+{"statement_id": "syn-cardiology-00276#56", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Management goal statement, no specific action."}
+{"statement_id": "syn-cardiology-00276#57", "label": "CRITICAL", "subtype": "MED_CHANGE", "confidence": "high", "reason": "Stop citalopram, switch to sertraline long term."}
+{"statement_id": "syn-cardiology-00276#58", "label": "INPATIENT_PLAN", "subtype": null, "confidence": "high", "reason": "Rule 4: daily morning ECGs until threshold, in hospital."}
+{"statement_id": "syn-cardiology-00276#59", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "ECG 1-2 weeks after discharge."}
+{"statement_id": "syn-gastroenterology-00299#2", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Reason for consultation."}
+{"statement_id": "syn-gastroenterology-00299#4", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Admission narrative."}
+{"statement_id": "syn-gastroenterology-00299#5", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Consult narrative."}
+{"statement_id": "syn-gastroenterology-00299#6", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging finding (§7)."}
+{"statement_id": "syn-gastroenterology-00299#7", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-gastroenterology-00299#8", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Imaging and score data (§7)."}
+{"statement_id": "syn-gastroenterology-00299#9", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "HPI negatives mixed with history; no action."}
+{"statement_id": "syn-gastroenterology-00299#10", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Data/narrative."}
+{"statement_id": "syn-gastroenterology-00299#12", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#13", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past history with home drug (§7)."}
+{"statement_id": "syn-gastroenterology-00299#14", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past medical history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#15", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Negative past history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#17", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Past surgical history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#18", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Sub-heading of home medication list (§1)."}
+{"statement_id": "syn-gastroenterology-00299#19", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication (§7)."}
+{"statement_id": "syn-gastroenterology-00299#20", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication (§7)."}
+{"statement_id": "syn-gastroenterology-00299#21", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication (§7)."}
+{"statement_id": "syn-gastroenterology-00299#22", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Home medication (§7)."}
+{"statement_id": "syn-gastroenterology-00299#24", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Allergies entry (§7)."}
+{"statement_id": "syn-gastroenterology-00299#26", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#27", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#28", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Social history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#30", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Family history (§7)."}
+{"statement_id": "syn-gastroenterology-00299#32", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Review of systems (§7)."}
+{"statement_id": "syn-gastroenterology-00299#33", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Negative review of systems (§7)."}
+{"statement_id": "syn-gastroenterology-00299#35", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Vital signs (§7)."}
+{"statement_id": "syn-gastroenterology-00299#36", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "General exam (§7)."}
+{"statement_id": "syn-gastroenterology-00299#37", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00299#38", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00299#39", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00299#40", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00299#41", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Normal exam finding (§7)."}
+{"statement_id": "syn-gastroenterology-00299#43", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab values (§7)."}
+{"statement_id": "syn-gastroenterology-00299#44", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab reference (§7)."}
+{"statement_id": "syn-gastroenterology-00299#45", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Lab value (§7)."}
+{"statement_id": "syn-gastroenterology-00299#46", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "CT findings, chiefly lesion description (§7)."}
+{"statement_id": "syn-gastroenterology-00299#47", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "MRI attempted this admission."}
+{"statement_id": "syn-gastroenterology-00299#49", "label": "DONE_INPATIENT", "subtype": null, "confidence": "medium", "reason": "MRI attempted this admission."}
+{"statement_id": "syn-gastroenterology-00299#50", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Hospital course statement; nothing done or ordered."}
+{"statement_id": "syn-gastroenterology-00299#52", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis (rule 8)."}
+{"statement_id": "syn-gastroenterology-00299#53", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Impression (rule 8)."}
+{"statement_id": "syn-gastroenterology-00299#54", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Differential diagnosis (§7)."}
+{"statement_id": "syn-gastroenterology-00299#55", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "high", "reason": "A7: hepatology clinic within 6 weeks, after outpatient MRI."}
+{"statement_id": "syn-gastroenterology-00299#56", "label": "CRITICAL", "subtype": "FOLLOW_UP_TEST", "confidence": "high", "reason": "Outpatient FibroScan after discharge."}
+{"statement_id": "syn-gastroenterology-00299#57", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Diagnosis (rule 8)."}
+{"statement_id": "syn-gastroenterology-00299#58", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Rule 7: unchanged home management continued."}
+{"statement_id": "syn-gastroenterology-00299#59", "label": "CRITICAL", "subtype": "RESTRICTION", "confidence": "medium", "reason": "Post-discharge lifestyle instruction for steatotic liver disease."}
+{"statement_id": "syn-gastroenterology-00299#60", "label": "RULED_OUT", "subtype": null, "confidence": "medium", "reason": "Cirrhosis excluded by imaging and platelets."}
+{"statement_id": "syn-gastroenterology-00299#61", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Problem heading/diagnosis line (rule 8)."}
+{"statement_id": "syn-gastroenterology-00299#62", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "low", "reason": "Rule 1: unchanged metformin plus untimed glycemic monitoring, likely outpatient (§6)."}
+{"statement_id": "syn-gastroenterology-00299#63", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "Problem heading/diagnosis line (rule 8)."}
+{"statement_id": "syn-gastroenterology-00299#64", "label": "HISTORY", "subtype": null, "confidence": "high", "reason": "Rule 7: unchanged home atorvastatin."}
+{"statement_id": "syn-gastroenterology-00299#65", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Sub-heading only (§1)."}
+{"statement_id": "syn-gastroenterology-00299#66", "label": "CRITICAL", "subtype": "MONITORING", "confidence": "high", "reason": "Labs in 3 months after discharge."}
+{"statement_id": "syn-gastroenterology-00299#68", "label": "CRITICAL", "subtype": "FOLLOW_UP_VISIT", "confidence": "medium", "reason": "Rule 1: discharge plus outpatient hepatology follow-up."}
+{"statement_id": "syn-gastroenterology-00299#69", "label": "OTHER", "subtype": null, "confidence": "medium", "reason": "No current intervention needed; no post-discharge action."}
+{"statement_id": "syn-gastroenterology-00299#71", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}
+{"statement_id": "syn-gastroenterology-00299#72", "label": "OTHER", "subtype": null, "confidence": "high", "reason": "Signature line."}

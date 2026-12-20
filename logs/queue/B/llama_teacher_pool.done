@@ -1,0 +1,1 @@
+{"job": "llama_teacher_pool", "cmd": ".venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode zero --data data/processed/pool_statements.jsonl --splits pool --name llama70b_zero_pool --out-root data/real/distill/teacher --batch-size 8", "rc": 0, "minutes": 30.1, "ended": "2026-12-17 17:34:19"}

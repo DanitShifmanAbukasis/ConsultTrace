@@ -1,0 +1,63 @@
+{
+ "what": "data v2: public text-free copies (exemplar text withheld) and word 6-gram leakage checks (D35 rule)",
+ "files": {
+  "scenarios_public": "data/synthetic/v2/scenarios_public.jsonl",
+  "raw_public": {
+   "gemma-4-26b-a4b": {
+    "records": 57,
+    "exemplar_blocks_withheld": 86
+   },
+   "gpt-oss-120b": {
+    "records": 61,
+    "exemplar_blocks_withheld": 93
+   }
+  }
+ },
+ "public_files_6gram_overlap_with_real_mtsamples": {
+  "data/synthetic/v2/scenarios_public.jsonl": 33,
+  "data/synthetic/v2/raw_public/gemma-4-26b-a4b.jsonl": 468,
+  "data/synthetic/v2/raw_public/gpt-oss-120b.jsonl": 269
+ },
+ "generated_notes": {
+  "n": 96,
+  "notes_sharing_a_6gram_with_their_own_exemplars": 4,
+  "max_6grams_shared_with_own_exemplars": 19,
+  "notes_sharing_a_6gram_with_any_real_mtsamples_text": 96,
+  "max_6grams_shared_with_real_mtsamples": 59,
+  "note": "shared 6-grams with real text are mostly stock clinical phrases; the notes themselves are published like v1 (synthetic text written by the generators)"
+ },
+ "comparison_with_published_v1": {
+  "v2_notes": {
+   "n": 96,
+   "shared_6gram_positions_per_note": {
+    "median": 22,
+    "p90": 52,
+    "max": 69
+   },
+   "longest_shared_span_words": {
+    "median": 12,
+    "p90": 14,
+    "max": 24
+   }
+  },
+  "v1_notes_sample": {
+   "n": 300,
+   "shared_6gram_positions_per_note": {
+    "median": 11,
+    "p90": 30,
+    "max": 50
+   },
+   "longest_shared_span_words": {
+    "median": 9,
+    "p90": 13,
+    "max": 20
+   }
+  },
+  "note": "v1 notes are public since the midterm; the shared spans of both are stock clinical phrases (e.g. HPI openings, normal examination templates); v2 notes are longer, hence more shared positions per note"
+ },
+ "inputs_sha256": {
+  "scenarios.jsonl": "4f86b71f8e3d96d9b15827312139438ddf78704f19cb43513068fc9681b6ab07",
+  "raw/gemma-4-26b-a4b.jsonl": "bc85ad9c990c8b14ca8f14c4c5239f6b1d3824e2725808b454c27b816af14ce1",
+  "raw/gpt-oss-120b.jsonl": "86fb6c405b88c1578ec52c7b08f0ce49fe3f9399d40616290b910f1418e765ac"
+ }
+}

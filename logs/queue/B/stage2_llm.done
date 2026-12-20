@@ -1,0 +1,1 @@
+{"job": "stage2_llm", "cmd": ".venv/bin/python -u -m consulttrace.stage2.run --llm full", "rc": 0, "minutes": 25.1, "ended": "2026-12-17 17:59:22"}

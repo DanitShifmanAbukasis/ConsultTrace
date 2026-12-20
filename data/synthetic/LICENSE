@@ -1,0 +1,11 @@
+The synthetic data in this folder (data/synthetic/: generated consultation notes and discharge letters, scenario plans,
+audits, panel-validation files and their public text-free copies) and the synthetic statement files derived from it in
+data/processed/ (data/processed/synthetic_statements*.jsonl) are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/
+
+Copyright (c) 2026 Danit Shifman Abukasis and David Levin (ConsultTrace).
+
+Attribution: "ConsultTrace synthetic consultation notes, D. Shifman Abukasis and D. Levin, Bar-Ilan University, 2026".
+The notes were written by open-weight models (Gemma-4-26B-A4B, gpt-oss-120b, Qwen3.6-35B-A3B) from a knowledge base
+written with Claude; the terms of those models and services also apply (README, Licences). The source code of the
+repository is MIT-licensed (../../LICENSE). MTSamples text is not part of this folder (see README, Licences).

@@ -1,0 +1,80 @@
+[2026-12-17 11:36:09] lane B started on scripts/queues/laneB.txt
+[2026-12-17 11:36:09] lane B: START rescore_lora_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora --seed 13
+[2026-12-17 12:02:51] lane B: FAILED rescore_lora_s13 (26.7 min)
+[2026-12-17 12:02:51] lane B: waiting for PAUSE to be removed
+[2026-12-17 12:08:21] lane B: START rescore_lora_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s14 --adapter-from qwen2.5-1.5b_lora_s14 --seed 14
+[2026-12-17 12:42:25] lane B: DONE rescore_lora_s14 (34.1 min)
+[2026-12-17 12:42:25] lane B: START rescore_lora_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s13 --adapter-from qwen2.5-1.5b_lora --seed 13
+[2026-12-17 13:14:55] lane B: DONE rescore_lora_s13 (32.5 min)
+[2026-12-17 13:14:55] lane B: START rescore_lora_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_lora_fp32_s15 --adapter-from qwen2.5-1.5b_lora_s15 --seed 15
+[2026-12-17 13:48:15] lane B: DONE rescore_lora_s15 (33.3 min)
+[2026-12-17 13:48:15] lane B: START v2_pilot_gen: GPU_WAIT=60 bash scripts/generate_v2.sh pilot 96
+[2026-12-17 13:59:55] lane B: FAILED v2_pilot_gen (11.7 min)
+[2026-12-17 13:59:55] lane B: START v2_pilot_audit: GPU_WAIT=60 bash scripts/audit_and_finalize_v2.sh pilot
+[2026-12-17 14:01:37] lane B: FAILED v2_pilot_audit (1.7 min)
+[2026-12-17 14:01:37] lane B: waiting for PAUSE to be removed
+[2026-12-17 14:03:37] lane B: START rescore_twin: .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_yesno_zero_fp32 --no-adapter
+[2026-12-17 14:32:04] lane B: DONE rescore_twin (28.5 min)
+[2026-12-17 14:32:04] lane B: START v2_pilot_gen_b16: GPU_WAIT=60 BATCH=16 bash scripts/generate_v2.sh pilot 96
+[2026-12-17 15:22:11] lane B: DONE v2_pilot_gen_b16 (50.1 min)
+[2026-12-17 15:22:11] lane B: START v2_pilot_audit_2: GPU_WAIT=60 bash scripts/audit_and_finalize_v2.sh pilot
+[2026-12-17 15:36:06] lane B: DONE v2_pilot_audit_2 (13.9 min)
+[2026-12-17 15:36:06] lane B: START invariance_bf16: .venv/bin/python -u -m consulttrace.models.lora_qwen --name invariance_bf16 --adapter-from qwen2.5-1.5b_lora --invariance-check 200 --seed 13 --score-dtype bfloat16
+[2026-12-17 15:36:35] lane B: DONE invariance_bf16 (0.5 min)
+[2026-12-17 15:36:35] lane B: START invariance_fp32: .venv/bin/python -u -m consulttrace.models.lora_qwen --name invariance_fp32 --adapter-from qwen2.5-1.5b_lora --invariance-check 200 --seed 13 --score-dtype float32
+[2026-12-17 15:37:26] lane B: DONE invariance_fp32 (0.8 min)
+[2026-12-17 15:37:26] lane B: START llama_realdevshot: .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode realdev_shot --shot-labels data/processed/real_statements_panel_dev.jsonl --data data/processed/real_statements_silver.jsonl --splits real_dev,real_test --name llm_llama70b_realdevshot --batch-size 2
+[2026-12-17 16:00:38] lane B: DONE llama_realdevshot (23.2 min)
+[2026-12-17 16:00:38] lane B: START v2_pilot2_gen: GPU_WAIT=60 BATCH=16 bash scripts/generate_v2.sh pilot 96
+[2026-12-17 16:48:31] lane B: DONE v2_pilot2_gen (47.9 min)
+[2026-12-17 16:48:31] lane B: START v2_pilot2_audit: GPU_WAIT=60 bash scripts/audit_and_finalize_v2.sh pilot
+[2026-12-17 17:04:10] lane B: DONE v2_pilot2_audit (15.6 min)
+[2026-12-17 17:04:10] lane B: START llama_teacher_pool: .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode zero --data data/processed/pool_statements.jsonl --splits pool --name llama70b_zero_pool --out-root data/real/distill/teacher --batch-size 8
+[2026-12-17 17:34:19] lane B: DONE llama_teacher_pool (30.1 min)
+[2026-12-17 17:34:19] lane B: START distill_labels: .venv/bin/python -u -m consulttrace.distill.labels --teacher-dir data/real/distill/teacher/llama70b_zero_pool
+[2026-12-17 17:34:19] lane B: DONE distill_labels (0.0 min)
+[2026-12-17 17:34:19] lane B: START stage2_llm: .venv/bin/python -u -m consulttrace.stage2.run --llm full
+[2026-12-17 17:59:22] lane B: DONE stage2_llm (25.1 min)
+[2026-12-17 17:59:22] lane B: START lora_Lwith_v1_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s13 --seed 13 --train-filter L_with
+[2026-12-17 18:47:33] lane B: DONE lora_Lwith_v1_s13 (48.2 min)
+[2026-12-17 18:47:33] lane B: START lora_Lwith_v1_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s14 --seed 14 --train-filter L_with
+[2026-12-17 19:35:04] lane B: DONE lora_Lwith_v1_s14 (47.5 min)
+[2026-12-17 19:35:04] lane B: START lora_Lwith_v1_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwith_v1_s15 --seed 15 --train-filter L_with
+[2026-12-17 20:24:08] lane B: DONE lora_Lwith_v1_s15 (49.1 min)
+[2026-12-17 20:24:08] lane B: START lora_T2os_v1_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s13 --seed 13 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
+[2026-12-17 21:06:01] lane B: DONE lora_T2os_v1_s13 (41.9 min)
+[2026-12-17 21:06:01] lane B: START lora_Lwithout_v1_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s13 --seed 13 --train-filter L_without
+[2026-12-17 21:53:58] lane B: DONE lora_Lwithout_v1_s13 (48.0 min)
+[2026-12-17 21:53:58] lane B: START lora_Lwithout_v1_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s14 --seed 14 --train-filter L_without
+[2026-12-17 22:43:15] lane B: DONE lora_Lwithout_v1_s14 (49.3 min)
+[2026-12-17 22:43:15] lane B: START lora_Lwithout_v1_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_Lwithout_v1_s15 --seed 15 --train-filter L_without
+[2026-12-17 23:32:42] lane B: DONE lora_Lwithout_v1_s15 (49.4 min)
+[2026-12-17 23:32:42] lane B: START lora_T2os_v1_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s14 --seed 14 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
+[2026-12-18 00:14:08] lane B: DONE lora_T2os_v1_s14 (41.4 min)
+[2026-12-18 00:14:08] lane B: START lora_T2os_v1_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T2os_v1_s15 --seed 15 --oversample-types INPATIENT_PLAN,DONE_INPATIENT --oversample-factor 3 --score-splits dev,real_dev,real_test
+[2026-12-18 00:56:09] lane B: DONE lora_T2os_v1_s15 (42.0 min)
+[2026-12-18 00:56:09] lane B: START lora_T1ep2_v1_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s13 --seed 13 --epochs 2 --score-splits dev,real_dev,real_test
+[2026-12-18 01:52:33] lane B: DONE lora_T1ep2_v1_s13 (56.4 min)
+[2026-12-18 01:52:33] lane B: START lora_T1ep2_v1_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s14 --seed 14 --epochs 2 --score-splits dev,real_dev,real_test
+[2026-12-18 02:48:09] lane B: DONE lora_T1ep2_v1_s14 (55.6 min)
+[2026-12-18 02:48:09] lane B: START lora_T1ep2_v1_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_T1ep2_v1_s15 --seed 15 --epochs 2 --score-splits dev,real_dev,real_test
+[2026-12-18 03:43:38] lane B: DONE lora_T1ep2_v1_s15 (55.5 min)
+[2026-12-18 03:43:38] lane B: START lora_S_f1_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s13 --seed 13 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+[2026-12-18 04:19:33] lane B: DONE lora_S_f1_s13 (35.9 min)
+[2026-12-18 04:19:33] lane B: START lora_S_f2_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s13 --seed 13 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+[2026-12-18 04:54:35] lane B: DONE lora_S_f2_s13 (35.0 min)
+[2026-12-18 04:54:35] lane B: START lora_S_f1_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s14 --seed 14 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+[2026-12-18 05:29:07] lane B: DONE lora_S_f1_s14 (34.5 min)
+[2026-12-18 05:29:07] lane B: START lora_S_f2_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+[2026-12-18 06:03:38] lane B: DONE lora_S_f2_s14 (34.5 min)
+[2026-12-18 06:03:38] lane B: START lora_S_f1_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f1_s15 --seed 15 --add-real-fold 1 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+[2026-12-18 06:40:35] lane B: DONE lora_S_f1_s15 (36.9 min)
+[2026-12-18 06:40:35] lane B: START lora_S_f2_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s15 --seed 15 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test
+[2026-12-18 07:17:18] lane B: DONE lora_S_f2_s15 (36.7 min)
+[2026-12-18 07:17:18] lane B: START lora_D_s13: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s13 --seed 13 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
+[2026-12-18 07:54:35] lane B: DONE lora_D_s13 (37.3 min)
+[2026-12-18 07:54:35] lane B: START lora_D_s14: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s14 --seed 14 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
+[2026-12-18 08:33:22] lane B: DONE lora_D_s14 (38.8 min)
+[2026-12-18 08:33:22] lane B: START lora_D_s15: .venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s15 --seed 15 --add-pool-labels llama70b --score-splits dev,real_dev,real_test
+[2026-12-18 09:01:54] lane B: DONE lora_D_s15 (28.5 min)
+[2026-12-18 09:01:54] lane B: STOP file found, exiting

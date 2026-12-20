@@ -1,0 +1,28 @@
+
+=== 2026-12-17 17:34:19 START .venv/bin/python -u -m consulttrace.distill.labels --teacher-dir data/real/distill/teacher/llama70b_zero_pool
+{
+ "notes": 113,
+ "statements": 5867,
+ "positives": 67,
+ "positive_rate": 0.01142,
+ "positives_per_note": {
+  "histogram": {
+   "0": 85,
+   "1": 8,
+   "2": 9,
+   "3": 7,
+   "4": 2,
+   "5": 1,
+   "7": 1
+  },
+  "mean": 0.5929,
+  "median": 0,
+  "max": 7,
+  "notes_without_positive": 85
+ },
+ "statements_dropped": 0,
+ "notes_dropped": [],
+ "output": "data/processed/pool_statements_llama70b.jsonl",
+ "summary": "data/real/distill/teacher_summary.json"
+}
+=== 2026-12-17 17:34:19 END rc=0 (0.0 min)

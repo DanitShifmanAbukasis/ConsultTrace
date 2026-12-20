@@ -1,0 +1,11 @@
+# Conda alternative to the pip setup in README §7 (same pinned packages as requirements.lock).
+#   conda env create -f environment.yml && conda activate consulttrace
+# Tested with Python 3.12 on macOS arm64 (Apple Silicon); mlx / mlx-lm need Apple Silicon (LoRA, prompted LLMs, data generation).
+name: consulttrace
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.lock

@@ -1,0 +1,1 @@
+{"job": "bert_T1ls_v1_s13", "cmd": ".venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_T1ls_v1_s13 --seed 13 --label-smoothing 0.1", "rc": 0, "minutes": 60.2, "ended": "2026-12-17 12:36:21"}

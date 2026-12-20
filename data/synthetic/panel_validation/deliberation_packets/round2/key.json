@@ -1,0 +1,187 @@
+{
+ "what": "ConsultTrace AI judge panel: deliberation packets of round 2 (statement ids and previous votes; the reasons and arguments are in the packets)",
+ "protocol": "panel_v1",
+ "phase": "syn",
+ "round": 2,
+ "created_at": "2026-12-17T12:01:21+02:00",
+ "batch_size": 10,
+ "n_disputed": 2,
+ "n_notes": 2,
+ "status_before": {
+  "statements": 952,
+  "resolved_round0": 937,
+  "resolved_round1": 13,
+  "still_disputed": 2
+ },
+ "inputs": {
+  "data/synthetic/panel_validation/round0/hospitalist/batch_01.jsonl": "647b7cb82db8ea2625a518edee6dee8464f10f4a0514d27befb2d05ada0b72b8",
+  "data/synthetic/panel_validation/round0/pcp/batch_01.jsonl": "977dd5388f001c53864e4002f25c4417ff4c3dd5bb89394128726ed9f776805a",
+  "data/synthetic/panel_validation/round0/consultant/batch_01.jsonl": "4caebecbb94c1761be15e09e12677ada79deead4afe80433dd18d094ccf3b8e5",
+  "data/synthetic/panel_validation/round0/pharmacist/batch_01.jsonl": "e2813c54cf95b55ca12e8a72c52e32d49c267b6dc150fc7838af92d0570a1d62",
+  "data/synthetic/panel_validation/round0/toc_nurse/batch_01.jsonl": "51a6774409f110a4aa129579f73599d30df935f310a55afd93cea5f436251959",
+  "data/synthetic/panel_validation/round0/hospitalist/batch_02.jsonl": "ad23be4bb3c7c381c1056f63cb09581884cd00781b412806f2da77133f1615e9",
+  "data/synthetic/panel_validation/round0/pcp/batch_02.jsonl": "a05c6948fe8d86a79c057c82246024008a3485a0bcf5d9c8bf9664a881aa0a4a",
+  "data/synthetic/panel_validation/round0/consultant/batch_02.jsonl": "be7338ab2fc2412016ec8743651b8ee5b6b526ca9453f87861a01ac766b4bb87",
+  "data/synthetic/panel_validation/round0/pharmacist/batch_02.jsonl": "91733f514b9320157abd727c7a4d021bdd16726c5aa128a646ff378492eec8ba",
+  "data/synthetic/panel_validation/round0/toc_nurse/batch_02.jsonl": "6c03714f6aba59d7b135d2e43a5702f1efced5d21749dd5fd4fc7a729da0e868",
+  "data/synthetic/panel_validation/round0/hospitalist/batch_03.jsonl": "3247644d0b3933b300f83871ee8b8e15ed67a1e425d8a0fc9560c30cc795e4f0",
+  "data/synthetic/panel_validation/round0/pcp/batch_03.jsonl": "4e6741ed823d5a97c090adfbd58f6235afc2549541ae64dc70dab7b7a0285bcc",
+  "data/synthetic/panel_validation/round0/consultant/batch_03.jsonl": "c6b55d7aa597bb0efb4a8cef35909a5a86f9718552a122fd2c4ea276914d1a3d",
+  "data/synthetic/panel_validation/round0/pharmacist/batch_03.jsonl": "81deb19bc00c72cfef60db17cd54f96c0b40b9368c0760cf2e16969d3f5a7e8d",
+  "data/synthetic/panel_validation/round0/toc_nurse/batch_03.jsonl": "a7b4229d568fe6002177c9e7a0f59dd22dbb8384cb250ed9363291f847c408c1",
+  "data/synthetic/panel_validation/round1/hospitalist/batch_01.jsonl": "56b42081770ba0d09820f9e23c76a3b2e4e3c1ef5aa239bb12e36b254aaea73f",
+  "data/synthetic/panel_validation/round1/pcp/batch_01.jsonl": "1d15ca7b876e52b62e3a59293f2e33c171875cc3a7cbfd3e5311dbde4db3e8ae",
+  "data/synthetic/panel_validation/round1/consultant/batch_01.jsonl": "50dcdad06ef610472fb67e6e13e14d9f1bfa939b88aaa0eaaa4b5f6623d755fc",
+  "data/synthetic/panel_validation/round1/pharmacist/batch_01.jsonl": "7cd96bb7b6f89f5663a835b159f219d4f4573fda657d598141736e1de2116020",
+  "data/synthetic/panel_validation/round1/toc_nurse/batch_01.jsonl": "ddf8b037e458506214bf0550212987b1cbe011aed11a5007d3056fc0bcf7dfda",
+  "data/synthetic/panel_validation/round1/hospitalist/batch_02.jsonl": "edd83b483c06570f5dfc007d8057c5a0037fdf2db1920b901e0dce8d77832823",
+  "data/synthetic/panel_validation/round1/pcp/batch_02.jsonl": "c68ef1858e8269dcbbf0dbf0c8d855a089b17de8897ebef3db445988ae590566",
+  "data/synthetic/panel_validation/round1/consultant/batch_02.jsonl": "fcef04b2b5f0d607b508f36d549fc5d8e5b049d7e9c7c831ac7b14e8da522703",
+  "data/synthetic/panel_validation/round1/pharmacist/batch_02.jsonl": "444888c8edf349c478be9fa8b6555d380a76fa2af763218438dd8b4cf7e7eb5a",
+  "data/synthetic/panel_validation/round1/toc_nurse/batch_02.jsonl": "6a0243eff99c6331df2da70feaed8a3dfc7817dbd9efb607c66e4a77ae623139"
+ },
+ "previous_votes": {
+  "syn-neurology-00293#4": {
+   "hospitalist": {
+    "label": "DONE_INPATIENT",
+    "subtype": null
+   },
+   "pcp": {
+    "label": "OTHER",
+    "subtype": null
+   },
+   "consultant": {
+    "label": "DONE_INPATIENT",
+    "subtype": null
+   },
+   "pharmacist": {
+    "label": "DONE_INPATIENT",
+    "subtype": null
+   },
+   "toc_nurse": {
+    "label": "OTHER",
+    "subtype": null
+   }
+  },
+  "syn-hematology_oncology-00024#7": {
+   "hospitalist": {
+    "label": "OTHER",
+    "subtype": null
+   },
+   "pcp": {
+    "label": "HISTORY",
+    "subtype": null
+   },
+   "consultant": {
+    "label": "HISTORY",
+    "subtype": null
+   },
+   "pharmacist": {
+    "label": "HISTORY",
+    "subtype": null
+   },
+   "toc_nurse": {
+    "label": "HISTORY",
+    "subtype": null
+   }
+  }
+ },
+ "batches": [
+  {
+   "batch": 1,
+   "name": "b01",
+   "note_ids": [
+    "syn-neurology-00293",
+    "syn-hematology_oncology-00024"
+   ],
+   "statement_ids": [
+    "syn-neurology-00293#4",
+    "syn-hematology_oncology-00024#7"
+   ],
+   "packets": {
+    "hospitalist": {
+     "path": "data/synthetic/panel_validation/deliberation_packets/round2/hospitalist/batch_01.md",
+     "sha256": "bc8a4c015f985167ab26ae5232f110f7148292fc7367907ffc7e95eda10623d8"
+    },
+    "pcp": {
+     "path": "data/synthetic/panel_validation/deliberation_packets/round2/pcp/batch_01.md",
+     "sha256": "f1bacd83ebd1722281388e155ca8e1f3a2e9e4d9223daa5afc63ef0d36304649"
+    },
+    "consultant": {
+     "path": "data/synthetic/panel_validation/deliberation_packets/round2/consultant/batch_01.md",
+     "sha256": "00f5f526cc3eeca4cf2f3d1cc65bd830610c5aefe19993445b8b4ba972a40f04"
+    },
+    "pharmacist": {
+     "path": "data/synthetic/panel_validation/deliberation_packets/round2/pharmacist/batch_01.md",
+     "sha256": "abaef5a338b5472c23d01258e8a1e1e46c4eff99c7a52a0129b39dd084e8bee8"
+    },
+    "toc_nurse": {
+     "path": "data/synthetic/panel_validation/deliberation_packets/round2/toc_nurse/batch_01.md",
+     "sha256": "86fa8d2b5305579c5ba83e92299216c37b7c77ed5d435017bd3fe5c08d3627bc"
+    }
+   }
+  }
+ ],
+ "tasks": [
+  {
+   "judge": "hospitalist",
+   "batch": 1,
+   "prompts": [
+    "prompts/panel/judge_hospitalist.md",
+    "prompts/panel/deliberation.md"
+   ],
+   "packet": "data/synthetic/panel_validation/deliberation_packets/round2/hospitalist/batch_01.md",
+   "output": "data/synthetic/panel_validation/round2/hospitalist/batch_01.jsonl",
+   "validate": "PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/hospitalist/batch_01.jsonl",
+   "launch": "You are the Hospitalist judge (judge id `hospitalist`) of the ConsultTrace AI judge panel; this is deliberation round 2 of 3. Work in the project root (the repository folder). Read prompts/panel/judge_hospitalist.md (your role, the rules and the guidelines), then prompts/panel/deliberation.md (this round's task and output format, which replace those of round 0). Your packet: data/synthetic/panel_validation/deliberation_packets/round2/hospitalist/batch_01.md. Write your answers to data/synthetic/panel_validation/round2/hospitalist/batch_01.jsonl, then run `PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/hospitalist/batch_01.jsonl` and fix every problem it reports until it says OK. Do not open, list or search any other file."
+  },
+  {
+   "judge": "pcp",
+   "batch": 1,
+   "prompts": [
+    "prompts/panel/judge_pcp.md",
+    "prompts/panel/deliberation.md"
+   ],
+   "packet": "data/synthetic/panel_validation/deliberation_packets/round2/pcp/batch_01.md",
+   "output": "data/synthetic/panel_validation/round2/pcp/batch_01.jsonl",
+   "validate": "PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/pcp/batch_01.jsonl",
+   "launch": "You are the Primary-care physician judge (judge id `pcp`) of the ConsultTrace AI judge panel; this is deliberation round 2 of 3. Work in the project root (the repository folder). Read prompts/panel/judge_pcp.md (your role, the rules and the guidelines), then prompts/panel/deliberation.md (this round's task and output format, which replace those of round 0). Your packet: data/synthetic/panel_validation/deliberation_packets/round2/pcp/batch_01.md. Write your answers to data/synthetic/panel_validation/round2/pcp/batch_01.jsonl, then run `PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/pcp/batch_01.jsonl` and fix every problem it reports until it says OK. Do not open, list or search any other file."
+  },
+  {
+   "judge": "consultant",
+   "batch": 1,
+   "prompts": [
+    "prompts/panel/judge_consultant.md",
+    "prompts/panel/deliberation.md"
+   ],
+   "packet": "data/synthetic/panel_validation/deliberation_packets/round2/consultant/batch_01.md",
+   "output": "data/synthetic/panel_validation/round2/consultant/batch_01.jsonl",
+   "validate": "PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/consultant/batch_01.jsonl",
+   "launch": "You are the Consulting specialist judge (judge id `consultant`) of the ConsultTrace AI judge panel; this is deliberation round 2 of 3. Work in the project root (the repository folder). Read prompts/panel/judge_consultant.md (your role, the rules and the guidelines), then prompts/panel/deliberation.md (this round's task and output format, which replace those of round 0). Your packet: data/synthetic/panel_validation/deliberation_packets/round2/consultant/batch_01.md. Write your answers to data/synthetic/panel_validation/round2/consultant/batch_01.jsonl, then run `PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/consultant/batch_01.jsonl` and fix every problem it reports until it says OK. Do not open, list or search any other file."
+  },
+  {
+   "judge": "pharmacist",
+   "batch": 1,
+   "prompts": [
+    "prompts/panel/judge_pharmacist.md",
+    "prompts/panel/deliberation.md"
+   ],
+   "packet": "data/synthetic/panel_validation/deliberation_packets/round2/pharmacist/batch_01.md",
+   "output": "data/synthetic/panel_validation/round2/pharmacist/batch_01.jsonl",
+   "validate": "PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/pharmacist/batch_01.jsonl",
+   "launch": "You are the Clinical pharmacist judge (judge id `pharmacist`) of the ConsultTrace AI judge panel; this is deliberation round 2 of 3. Work in the project root (the repository folder). Read prompts/panel/judge_pharmacist.md (your role, the rules and the guidelines), then prompts/panel/deliberation.md (this round's task and output format, which replace those of round 0). Your packet: data/synthetic/panel_validation/deliberation_packets/round2/pharmacist/batch_01.md. Write your answers to data/synthetic/panel_validation/round2/pharmacist/batch_01.jsonl, then run `PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/pharmacist/batch_01.jsonl` and fix every problem it reports until it says OK. Do not open, list or search any other file."
+  },
+  {
+   "judge": "toc_nurse",
+   "batch": 1,
+   "prompts": [
+    "prompts/panel/judge_toc_nurse.md",
+    "prompts/panel/deliberation.md"
+   ],
+   "packet": "data/synthetic/panel_validation/deliberation_packets/round2/toc_nurse/batch_01.md",
+   "output": "data/synthetic/panel_validation/round2/toc_nurse/batch_01.jsonl",
+   "validate": "PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/toc_nurse/batch_01.jsonl",
+   "launch": "You are the Transitions-of-care nurse judge (judge id `toc_nurse`) of the ConsultTrace AI judge panel; this is deliberation round 2 of 3. Work in the project root (the repository folder). Read prompts/panel/judge_toc_nurse.md (your role, the rules and the guidelines), then prompts/panel/deliberation.md (this round's task and output format, which replace those of round 0). Your packet: data/synthetic/panel_validation/deliberation_packets/round2/toc_nurse/batch_01.md. Write your answers to data/synthetic/panel_validation/round2/toc_nurse/batch_01.jsonl, then run `PYTHONPATH=src .venv/bin/python -m consulttrace.panel.validate data/synthetic/panel_validation/round2/toc_nurse/batch_01.jsonl` and fix every problem it reports until it says OK. Do not open, list or search any other file."
+  }
+ ]
+}

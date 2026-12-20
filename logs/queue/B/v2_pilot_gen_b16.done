@@ -1,0 +1,1 @@
+{"job": "v2_pilot_gen_b16", "cmd": "GPU_WAIT=60 BATCH=16 bash scripts/generate_v2.sh pilot 96", "rc": 0, "minutes": 50.1, "ended": "2026-12-17 15:22:11"}

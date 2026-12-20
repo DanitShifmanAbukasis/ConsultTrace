@@ -1,0 +1,1 @@
+{"job": "lora_S_f2_s14", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_S_f2_s14 --seed 14 --add-real-fold 2 --real-train-labels panel_dev --score-splits dev,real_dev,real_test", "rc": 0, "minutes": 34.5, "ended": "2026-12-18 06:03:38"}

@@ -1,0 +1,52 @@
+{
+ "model": "qwen2.5-1.5b",
+ "base": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "name": "lora_D_s13",
+ "epochs": 1.0,
+ "batch_size": 16,
+ "lr": 0.0001,
+ "num_layers": 16,
+ "rank": 8,
+ "scale": 20.0,
+ "dropout": 0.0,
+ "other_frac": 0.25,
+ "n_valid": 800,
+ "seed": 13,
+ "real_labels": "silver",
+ "train_filter": "",
+ "skip_train": false,
+ "no_adapter": false,
+ "synthetic_data": "data/processed/synthetic_statements.jsonl",
+ "match_seed": 2026,
+ "add_real_fold": null,
+ "real_train_labels": "panel_dev",
+ "add_pool_labels": "llama70b",
+ "oversample_types": "INPATIENT_PLAN,DONE_INPATIENT",
+ "oversample_factor": 1,
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "score_splits": "dev,real_dev,real_test",
+ "adapter_from": null,
+ "invariance_check": 0,
+ "smoke": false,
+ "out_root": null,
+ "pool_labels": {
+  "labels": "llama70b",
+  "label_file": "data/processed/pool_statements_llama70b.jsonl",
+  "label_sha256": "fc91e514ffc7783763bd5f018df8807e18eda0692ac8e6ec2f432f04a0982b62",
+  "n_rows": 5867,
+  "n_pos": 67,
+  "n_notes": 113,
+  "label_source": [
+   "llama-3.3-70b zero-shot (teacher)"
+  ],
+  "annotated_notes_checked": 80
+ },
+ "scored_splits": [
+  "dev",
+  "real_dev",
+  "real_test"
+ ],
+ "threshold_synthetic_dev": 0.2672811448574066,
+ "threshold_real": 0.2672811448574066
+}

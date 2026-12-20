@@ -1,0 +1,237 @@
+{
+ "what": "ConsultTrace AI judge panel: final labels of phase dev and the hashes of every input",
+ "protocol": "panel_v1",
+ "phase": "dev",
+ "created_at": "2026-12-17T13:12:19+02:00",
+ "rules": {
+  "judges": [
+   "hospitalist",
+   "pcp",
+   "consultant",
+   "pharmacist",
+   "toc_nurse"
+  ],
+  "role_titles": {
+   "hospitalist": "Hospitalist",
+   "pcp": "Primary-care physician",
+   "consultant": "Consulting specialist",
+   "pharmacist": "Clinical pharmacist",
+   "toc_nurse": "Transitions-of-care nurse"
+  },
+  "max_rounds": 3,
+  "consensus": "all five judges give the same label (6-way; subtypes may differ)",
+  "fallback": "after round 3: a label with >= 3 of 5 votes; else the binary majority (CRITICAL vs not) and the most frequent label of the winning side, ties by label_precedence",
+  "label_precedence": [
+   "CRITICAL",
+   "INPATIENT_PLAN",
+   "HISTORY",
+   "OTHER",
+   "DONE_INPATIENT",
+   "RULED_OUT"
+  ],
+  "subtype_order": [
+   "MED_START",
+   "MED_CHANGE",
+   "FOLLOW_UP_TEST",
+   "FOLLOW_UP_VISIT",
+   "MONITORING",
+   "RESTRICTION"
+  ],
+  "subtype_rule": "plurality among the CRITICAL voters of the deciding round, ties by subtype_order",
+  "changed_by_deliberation": "final label != round-0 majority label"
+ },
+ "counts": {
+  "notes": 20,
+  "statements": 1256,
+  "rounds_run": 3,
+  "by_source": {
+   "panel:consensus_r1": 19,
+   "panel:consensus_r2": 7,
+   "panel:consensus_r3": 1,
+   "panel:unanimous_r0": 1229
+  },
+  "by_label": {
+   "CRITICAL": 39,
+   "DONE_INPATIENT": 53,
+   "HISTORY": 236,
+   "INPATIENT_PLAN": 79,
+   "OTHER": 837,
+   "RULED_OUT": 12
+  },
+  "r0maj_by_source": {
+   "panel_r0maj:majority": 27,
+   "panel_r0maj:unanimous": 1229
+  },
+  "r0maj_by_label": {
+   "CRITICAL": 37,
+   "DONE_INPATIENT": 54,
+   "HISTORY": 235,
+   "INPATIENT_PLAN": 79,
+   "OTHER": 840,
+   "RULED_OUT": 11
+  },
+  "changed_by_deliberation": 6
+ },
+ "packets": {
+  "key": {
+   "data/real/panel/dev/packets/key.json": "99b69fdae5fb323b818b5dd764d64a71f6f616b8c80de74661c07f9af7e911ab"
+  },
+  "packets": {
+   "data/real/panel/dev/packets/batch_01.md": "3981cdd23bb3669ad80a5379e1a671b789ccbdf26a93e860830347fee4ff1191",
+   "data/real/panel/dev/packets/batch_02.md": "57fe217d4af09259a50f80462f8b48a7cee7188e26a123429b2f7a0a35e4c54d",
+   "data/real/panel/dev/packets/batch_03.md": "af2b8a62ac520df87996e50d08d5009ae0765e02de96a754a6b8de51884c30ed",
+   "data/real/panel/dev/packets/batch_04.md": "ddc7f3666135f21d9bfbdd2aef5176c1ae772f6c6bd607a126809e6216e0a8bf"
+  }
+ },
+ "inputs": {
+  "data/real/real80_statements.jsonl": "f30954e249f62d1133b925e8dae2a807444bb5fec8caaebf67a96dbff6f16fc6"
+ },
+ "freeze_manifest": null,
+ "prompts_at_packets": {
+  "prompts/panel/SHA256SUMS": "4f274b7454b2950298af37294a22399b19980f35381bdea29f703a390392143d",
+  "prompts/panel/core.md": "760931e2221a76e28b750f27b28dc73d0deb26b0c93c3fb002ca6d1f9576c7c3",
+  "prompts/panel/deliberation.md": "96614ebd4a4b3b9eb073e48352a38b2509c68eaa6188d2ce00944efe383b5276",
+  "prompts/panel/judge_consultant.md": "d7b124e5c78c47e61c0fca16a50f529b2e66f128f96531c7c542efa2ca9ce248",
+  "prompts/panel/judge_hospitalist.md": "a39ce0e3facb79c3c4be29500430a5678247c365c0c12e776e48a4344a3367c3",
+  "prompts/panel/judge_pcp.md": "dad28725dbc4468dd8882e066b3a48d39db37adcd947e90df4dc58a8073695a4",
+  "prompts/panel/judge_pharmacist.md": "9dbe8c1e1ad1d9983756620b148b8eabc27a2e4d851d882ea7bbc18af25af7ce",
+  "prompts/panel/judge_toc_nurse.md": "296fd0a7ee48619a94dafbc048b60459d65b18451267f4fc00337d936d234a9f",
+  "prompts/panel/roles.md": "ca18c60219afe5bebad4a0d5343969c371003721edc5719abcb2aea07fb3d3ad"
+ },
+ "prompts_now": {
+  "prompts/panel/SHA256SUMS": "4f274b7454b2950298af37294a22399b19980f35381bdea29f703a390392143d",
+  "prompts/panel/core.md": "760931e2221a76e28b750f27b28dc73d0deb26b0c93c3fb002ca6d1f9576c7c3",
+  "prompts/panel/deliberation.md": "96614ebd4a4b3b9eb073e48352a38b2509c68eaa6188d2ce00944efe383b5276",
+  "prompts/panel/judge_consultant.md": "d7b124e5c78c47e61c0fca16a50f529b2e66f128f96531c7c542efa2ca9ce248",
+  "prompts/panel/judge_hospitalist.md": "a39ce0e3facb79c3c4be29500430a5678247c365c0c12e776e48a4344a3367c3",
+  "prompts/panel/judge_pcp.md": "dad28725dbc4468dd8882e066b3a48d39db37adcd947e90df4dc58a8073695a4",
+  "prompts/panel/judge_pharmacist.md": "9dbe8c1e1ad1d9983756620b148b8eabc27a2e4d851d882ea7bbc18af25af7ce",
+  "prompts/panel/judge_toc_nurse.md": "296fd0a7ee48619a94dafbc048b60459d65b18451267f4fc00337d936d234a9f",
+  "prompts/panel/roles.md": "ca18c60219afe5bebad4a0d5343969c371003721edc5719abcb2aea07fb3d3ad"
+ },
+ "prompts_changed_since_packets": false,
+ "rounds": {
+  "0": {
+   "answers": {
+    "data/real/panel/dev/round0/consultant/batch_01.jsonl": "9173b4f3dd8a91669844dcfb936d653877686119aa4e17322457330c5f36e41e",
+    "data/real/panel/dev/round0/consultant/batch_02.jsonl": "57e778f4909390209ef14452d0fac23467afbde42959038b7c96835eab8d33b0",
+    "data/real/panel/dev/round0/consultant/batch_03.jsonl": "b17fbe8ddd5eeeaa9a0c6dd6d6e3a310148d79ce2b8e408abef9349144e9f3bb",
+    "data/real/panel/dev/round0/consultant/batch_04.jsonl": "13cd868e463869dd07253e96015289ff6d137241159e7d54020daf2a4188680d",
+    "data/real/panel/dev/round0/hospitalist/batch_01.jsonl": "980b27511f582ef6f330746fe9e7ed38d4b28dc675bb69136d9316100437db0f",
+    "data/real/panel/dev/round0/hospitalist/batch_02.jsonl": "77ebe6e3123818d0a74ecba3cfde9dc89677bfdc14c6f809bf6aa046316bf714",
+    "data/real/panel/dev/round0/hospitalist/batch_03.jsonl": "af1b201e35d3dad650051fe91ef82860108037da2cf7805c6e0368eb943973ae",
+    "data/real/panel/dev/round0/hospitalist/batch_04.jsonl": "015a90347944405eddd139f7ecd86e2162439d7fd2847aea02e45d21b5af6c64",
+    "data/real/panel/dev/round0/pcp/batch_01.jsonl": "f527b52247942dd937bccf8cc1e8bffd391d21d808405b4d73f51305d3d8e9e0",
+    "data/real/panel/dev/round0/pcp/batch_02.jsonl": "2421928a1e5cd1a83c4873c6debc319a1f534076610a2a1f9594d26e0f24c662",
+    "data/real/panel/dev/round0/pcp/batch_03.jsonl": "7123f6d60cb716b41065e5cab772d0cbeee02df84f680e1db1e514496e0a1f40",
+    "data/real/panel/dev/round0/pcp/batch_04.jsonl": "4218aaf0c3fc62086ce591610661cd0714d01fb9379acd4302bf1dc8caa30b9c",
+    "data/real/panel/dev/round0/pharmacist/batch_01.jsonl": "1feaf29a0f11ee47675c34339bb736ef9454d233d71465dffb0e4c3304d724a9",
+    "data/real/panel/dev/round0/pharmacist/batch_02.jsonl": "244a318f35458a17e93fe5b743d7ad98f3916e70a734fc4a81cb1efb38845ad6",
+    "data/real/panel/dev/round0/pharmacist/batch_03.jsonl": "d831fab6d1fad4b1b022ac93d1eca3bc4e4e93f2a10cacd9a75d39b3c9ced04a",
+    "data/real/panel/dev/round0/pharmacist/batch_04.jsonl": "1c223bfeb45ed8a9e375ca62242d66239a51bcb20a0a3f18f9dd89403f308270",
+    "data/real/panel/dev/round0/toc_nurse/batch_01.jsonl": "beff09e12dafee7e8e9c12926dd6a64d14ef2e30feb09e6e078a8ea94e68dee3",
+    "data/real/panel/dev/round0/toc_nurse/batch_02.jsonl": "1bd1486ae5599a379414016186607436efa423cbbecdfebbd6dcde33b938f96d",
+    "data/real/panel/dev/round0/toc_nurse/batch_03.jsonl": "6cabfeb11e875cfb2cd317396663f59a336ed81ded7fb7efcda5fe1394e56173",
+    "data/real/panel/dev/round0/toc_nurse/batch_04.jsonl": "ecd5e86e6b0d631e639f2af9f8852698162ebcb7680a3526347e33d9a2b64c8e"
+   },
+   "merge_logs": {}
+  },
+  "1": {
+   "answers": {
+    "data/real/panel/dev/round1/consultant/batch_01.jsonl": "39f5274f8c743ccc2584e6e3a193a9f10270e03a0fd9baf844b20440a7506bb0",
+    "data/real/panel/dev/round1/consultant/batch_02.jsonl": "bed89b6b41e8fe92c135cb108c23f7fb1fce790b0f2d11f4ebb286024b7a1618",
+    "data/real/panel/dev/round1/consultant/batch_03.jsonl": "e0815099e2cfa256392aca4e87dc11eda7fa4f4953241f13b2653f348aaefb87",
+    "data/real/panel/dev/round1/hospitalist/batch_01.jsonl": "79ba0104d887ba8b76007fe560942eccf230f195a8e6d9cd033c7dc30a7877c6",
+    "data/real/panel/dev/round1/hospitalist/batch_02.jsonl": "91cbd87c3c43a8e6e2c18bcdfe1e18b01d2a5d9dde5115ccb71ffa382f913ec1",
+    "data/real/panel/dev/round1/hospitalist/batch_03.jsonl": "47bf4ba61292ba6cb1c04c1b6ae91ee7153b03043412c51b21652eb17cffc253",
+    "data/real/panel/dev/round1/pcp/batch_01.jsonl": "3388120477f745730706a2cfe724599b9dd202732c2c607413858822f4ae0444",
+    "data/real/panel/dev/round1/pcp/batch_02.jsonl": "71b716106746421215794f874c180b237e0abe0b80003fdd718451ebfeb99896",
+    "data/real/panel/dev/round1/pcp/batch_03.jsonl": "c21a8b35b22190ad5e54e61cc5c56a16842d1af2f3b788ea37297dde23ae4e21",
+    "data/real/panel/dev/round1/pharmacist/batch_01.jsonl": "a6b0d5d69fec070bdf82b3bb58b93e86c74c3b134836f866bf23f9968d605e5c",
+    "data/real/panel/dev/round1/pharmacist/batch_02.jsonl": "5a5bce1372b853349b14adbbdbec06f815c64ab7ec85eb3fb0517d551506dfbf",
+    "data/real/panel/dev/round1/pharmacist/batch_03.jsonl": "7d6c0202fa69cc14e49018a8a022249f314e3c034a2e94afed504eb5415d8938",
+    "data/real/panel/dev/round1/toc_nurse/batch_01.jsonl": "ef5084977ad0cb792d2c7010be6055d17d458b2dc5486e88dec6c49fb270d695",
+    "data/real/panel/dev/round1/toc_nurse/batch_02.jsonl": "b958607c51609b41c7d2293c9e786274b71c10f8ae6974729f18329ede305bbc",
+    "data/real/panel/dev/round1/toc_nurse/batch_03.jsonl": "b41055c240725278034c0fd373ba023ab80559491234d8ab70b3b6fa997c8d14"
+   },
+   "merge_logs": {},
+   "deliberation_key": {
+    "data/real/panel/dev/deliberation_packets/round1/key.json": "2f918c6c8c442eb9c4fb732e0ad14a13a9e2f86373a2770877304575bea0f752"
+   },
+   "deliberation_packets": {
+    "data/real/panel/dev/deliberation_packets/round1/consultant/batch_01.md": "ee3542ab5e0b7ddfdef18a52f756ace668312bcfbbfd75e6a6218c65c7547070",
+    "data/real/panel/dev/deliberation_packets/round1/consultant/batch_02.md": "80563e9bcc0030f5fce0386054fd7456943dd72b7358d207bc9b4fc063da624d",
+    "data/real/panel/dev/deliberation_packets/round1/consultant/batch_03.md": "913eceb1cba389726ed76dc9ce66fd9a95536c9f13095e1670008e3c4ac2ed79",
+    "data/real/panel/dev/deliberation_packets/round1/hospitalist/batch_01.md": "de2a4fd85ffcda2e2e803df086c4ddd51d286b7bce0c69313869f8df198d7d7d",
+    "data/real/panel/dev/deliberation_packets/round1/hospitalist/batch_02.md": "215a06ff57fce3e0704f8f58813912c6ac1c7d31d87fb487fb4c8acb67e95ba1",
+    "data/real/panel/dev/deliberation_packets/round1/hospitalist/batch_03.md": "c50e95417dc37148e96083ad2d37f882ddcfb5c995506a66dc9dee49f9643936",
+    "data/real/panel/dev/deliberation_packets/round1/pcp/batch_01.md": "2c92eb2e74cd71b7927e81a2e33a130e2804cd966d325daa91c5041fba21f08a",
+    "data/real/panel/dev/deliberation_packets/round1/pcp/batch_02.md": "4a346eda11138fdbbdbc7f28f03a26655c95822848ea2210754001f3349711c4",
+    "data/real/panel/dev/deliberation_packets/round1/pcp/batch_03.md": "e5ad42ef3ab04ed5cb2387ececd0a83756f4425394865dabe4108047240eb13e",
+    "data/real/panel/dev/deliberation_packets/round1/pharmacist/batch_01.md": "25145728d048601b01bb000b29cf102a75cef4729c650fdb867afb7e48c8304b",
+    "data/real/panel/dev/deliberation_packets/round1/pharmacist/batch_02.md": "30d7dda022882a77290dcb42037d7f7944308cf114814b4a523606d93326985b",
+    "data/real/panel/dev/deliberation_packets/round1/pharmacist/batch_03.md": "f0ef5c7ec06de0a0567e2bbe5ecdc89752e05a083205c0ec0675ebbd4f102cd3",
+    "data/real/panel/dev/deliberation_packets/round1/toc_nurse/batch_01.md": "39b801e2990a9c54319b24696131f7d3f960442502817332008b0d00f32bf23d",
+    "data/real/panel/dev/deliberation_packets/round1/toc_nurse/batch_02.md": "611bf8fb57e2a74201678a80df12072b08d408b00b5e96692d1c4b0488a1ded7",
+    "data/real/panel/dev/deliberation_packets/round1/toc_nurse/batch_03.md": "450b40122dfba035fa8d64940631ebbd18b5951b5864d789f610f667cd505917"
+   }
+  },
+  "2": {
+   "answers": {
+    "data/real/panel/dev/round2/consultant/batch_01.jsonl": "2ae757771b02c5b08178c78d63a697eb45951b46bb95f51796fbcaabfc23887d",
+    "data/real/panel/dev/round2/consultant/batch_02.jsonl": "28aecc1852456140671faf92f7403fc459a2ea6ea106148e557dd7ee0c45302b",
+    "data/real/panel/dev/round2/hospitalist/batch_01.jsonl": "fbbbc3e16849123f3ae8980679102b44e3da301f77e1a1abc3f767a169c14781",
+    "data/real/panel/dev/round2/hospitalist/batch_02.jsonl": "4d450988b624402d5a28c0853eefabb922f50c89f937d412393aaef831b604fd",
+    "data/real/panel/dev/round2/pcp/batch_01.jsonl": "38889d35c95eb61f86dc28cf6a8a4d97885d79731180107448d5992ab8fbdfbe",
+    "data/real/panel/dev/round2/pcp/batch_02.jsonl": "6959fce1ae86eb5c4afe12f21e9e30a2c1c638b5bbb579f353465d078b4a3bb7",
+    "data/real/panel/dev/round2/pharmacist/batch_01.jsonl": "cf6e5909516e5146508dca0b0e8796bc60ecd244fc7974e546a137b2ddb7c99b",
+    "data/real/panel/dev/round2/pharmacist/batch_02.jsonl": "d2537a8893ac8aac036240f367cc3ab6e8602a4c5107724ae04b0ff8d7b005e2",
+    "data/real/panel/dev/round2/toc_nurse/batch_01.jsonl": "b5076b68c39e3c362f839e9ecbd8503b94ce529eea91915c2396c3e24dc3fd4b",
+    "data/real/panel/dev/round2/toc_nurse/batch_02.jsonl": "942d590ff63fe5c2d4b5d5ce6ff9b2405bd830c34625726557fcfb1bb7f28001"
+   },
+   "merge_logs": {},
+   "deliberation_key": {
+    "data/real/panel/dev/deliberation_packets/round2/key.json": "6f85376c69b25fbe1699a0ee25477bab21d605ba0dc71e3fe433a6eeff07c8e8"
+   },
+   "deliberation_packets": {
+    "data/real/panel/dev/deliberation_packets/round2/consultant/batch_01.md": "c03af86f1716816025d6b5c9190d618e827165d8a853bebd4743b9106c8d6f1d",
+    "data/real/panel/dev/deliberation_packets/round2/consultant/batch_02.md": "9afc77756b66a8538fcaf044362e660b8121ee6e6c7d8247cac7c1431561f284",
+    "data/real/panel/dev/deliberation_packets/round2/hospitalist/batch_01.md": "42386e24a8307603a38a099925b85e906815ceb396235ca0c097df2588d9a89e",
+    "data/real/panel/dev/deliberation_packets/round2/hospitalist/batch_02.md": "981845c3e95bcb4691b5602800de427da8c46a2af11ac3da56e0b45e5d22f7a4",
+    "data/real/panel/dev/deliberation_packets/round2/pcp/batch_01.md": "a1c80a9ecbe64cbf706956728ba08a07137446f79099c6e5dd4f4fbc22e170ef",
+    "data/real/panel/dev/deliberation_packets/round2/pcp/batch_02.md": "b488cc05b9c3ab0bbaf0f2834da64db65ee13cde3d060d0f0b8711bfed278075",
+    "data/real/panel/dev/deliberation_packets/round2/pharmacist/batch_01.md": "791babf2373f1af10ff6aac2eaa23c989becc3767936e86c8fda88ffd247a45c",
+    "data/real/panel/dev/deliberation_packets/round2/pharmacist/batch_02.md": "a3efdf6de82b4e98e5c62318a6477397b46a3dae80320f3be66d508f3346b126",
+    "data/real/panel/dev/deliberation_packets/round2/toc_nurse/batch_01.md": "4896136fa087d6ea924f8fb687445d25e29d03db8e5917304495f9afd9ba47a1",
+    "data/real/panel/dev/deliberation_packets/round2/toc_nurse/batch_02.md": "fc432ae859dfd6ff659cbdd794fba13abb74614632c4cd2066b1a57a20948da2"
+   }
+  },
+  "3": {
+   "answers": {
+    "data/real/panel/dev/round3/consultant/batch_01.jsonl": "367a09ed6b6f6d01164f4c83728b57e57878a7c27dae48b2c55bb17e57b705ce",
+    "data/real/panel/dev/round3/hospitalist/batch_01.jsonl": "2644c16673ffe2cd48e5cb45682e5551361bd00211c16df27569f60a647cb64e",
+    "data/real/panel/dev/round3/pcp/batch_01.jsonl": "45ebff3d432f09d3e9092f929d57cd8da11b436255e335f08114d0c74eeb852c",
+    "data/real/panel/dev/round3/pharmacist/batch_01.jsonl": "d64e045d36281a799e5bf845b67052b5a49351c9c3723e0c6da849c83ccfd71e",
+    "data/real/panel/dev/round3/toc_nurse/batch_01.jsonl": "7d742f81d42ed730fda903db7478c5d7d2a13530b0549a481a690be411d252fe"
+   },
+   "merge_logs": {},
+   "deliberation_key": {
+    "data/real/panel/dev/deliberation_packets/round3/key.json": "3663438212b5215982f23ebb6ade4e4473b1050525114dabde5b8726e59eb795"
+   },
+   "deliberation_packets": {
+    "data/real/panel/dev/deliberation_packets/round3/consultant/batch_01.md": "24f8343661620a66cf3fb9fb99cea575229e5bcf0366a520339db852c7585ed1",
+    "data/real/panel/dev/deliberation_packets/round3/hospitalist/batch_01.md": "702f51e85ca7f705db2cd25b5a4c9361c1566568a9b73689fa344e0ee604ffbf",
+    "data/real/panel/dev/deliberation_packets/round3/pcp/batch_01.md": "b8ccfdcda75dd21e66de6fe14a6ebdde9e0dcf138cf0e5d7c0dc0358e035e485",
+    "data/real/panel/dev/deliberation_packets/round3/pharmacist/batch_01.md": "9923e4a71373bb88b8508777d025a479f11c1f498d47d2672ff5f300f6e4cee9",
+    "data/real/panel/dev/deliberation_packets/round3/toc_nurse/batch_01.md": "c0d87a79c752c01a63fe17bbaf8fe2c3061f365920b85311267c8b9c3c147e40"
+   }
+  }
+ },
+ "outputs": {
+  "data/real/panel/dev/final/labels.jsonl": "4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6",
+  "data/real/panel/dev/final/labels_r0maj.jsonl": "dd9c9aa6cf8bc80be20b4b1e5402a66a454fa70ece192d92768b6eb96d4e5825",
+  "data/real/panel/dev/final/votes.jsonl": "464cbd7ba7bea3d930fd6b0fd2a08b1ae810c20d6a17ce448560c45f92eac1be",
+  "data/real/labels/real80_panel_dev.jsonl": "4b30eef15ecf0188009ad76561cd5aea4ce108aac614593b34a7f2833ada63a6",
+  "data/real/labels/real80_panel_dev_r0maj.jsonl": "dd9c9aa6cf8bc80be20b4b1e5402a66a454fa70ece192d92768b6eb96d4e5825"
+ }
+}

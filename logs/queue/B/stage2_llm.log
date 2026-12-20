@@ -1,0 +1,85 @@
+
+=== 2026-12-17 17:34:19 START .venv/bin/python -u -m consulttrace.stage2.run --llm full
+dataset: 359 of 500 letters pass the check (216 notes, 1186 pairs, 214 OMITTED)
+LLM judge: 516 prompts, 65 batches of <= 8, 65 to run -> judge_full.jsonl
+loaded mlx-community/Mistral-Small-3.2-24B-Instruct-2506-4bit (2a1d5eabfc504747bdc24178394821a1efc0edde) in 2s
+[17:34:41] batch 1/65 (8 prompts) 16.8s, ETA 17.9 min
+[17:34:57] batch 2/65 (8 prompts) 16.1s, ETA 17.3 min
+[17:35:14] batch 3/65 (8 prompts) 16.4s, ETA 17.0 min
+[17:35:31] batch 4/65 (8 prompts) 17.8s, ETA 17.1 min
+[17:35:49] batch 5/65 (8 prompts) 17.2s, ETA 16.9 min
+[17:36:05] batch 6/65 (8 prompts) 16.6s, ETA 16.6 min
+[17:36:23] batch 7/65 (8 prompts) 17.9s, ETA 16.4 min
+[17:36:42] batch 8/65 (8 prompts) 18.6s, ETA 16.3 min
+[17:37:00] batch 9/65 (8 prompts) 18.6s, ETA 16.2 min
+[17:37:18] batch 10/65 (8 prompts) 17.3s, ETA 15.9 min
+[17:37:35] batch 11/65 (8 prompts) 17.2s, ETA 15.6 min
+[17:37:52] batch 12/65 (8 prompts) 17.6s, ETA 15.3 min
+[17:38:11] batch 13/65 (8 prompts) 18.3s, ETA 15.1 min
+[17:38:29] batch 14/65 (8 prompts) 18.6s, ETA 14.9 min
+[17:38:49] batch 15/65 (8 prompts) 19.3s, ETA 14.7 min
+[17:39:08] batch 16/65 (8 prompts) 19.2s, ETA 14.5 min
+[17:39:28] batch 17/65 (8 prompts) 20.1s, ETA 14.3 min
+[17:39:47] batch 18/65 (8 prompts) 18.7s, ETA 14.0 min
+[17:40:06] batch 19/65 (8 prompts) 19.1s, ETA 13.8 min
+[17:40:25] batch 20/65 (8 prompts) 18.9s, ETA 13.5 min
+[17:40:45] batch 21/65 (8 prompts) 20.5s, ETA 13.3 min
+[17:41:06] batch 22/65 (8 prompts) 21.1s, ETA 13.1 min
+[17:41:26] batch 23/65 (8 prompts) 19.4s, ETA 12.8 min
+[17:41:47] batch 24/65 (8 prompts) 21.3s, ETA 12.6 min
+[17:42:07] batch 25/65 (8 prompts) 19.9s, ETA 12.3 min
+[17:42:28] batch 26/65 (8 prompts) 21.0s, ETA 12.1 min
+[17:42:50] batch 27/65 (8 prompts) 21.7s, ETA 11.9 min
+[17:43:10] batch 28/65 (8 prompts) 20.1s, ETA 11.6 min
+[17:43:32] batch 29/65 (8 prompts) 22.5s, ETA 11.3 min
+[17:43:53] batch 30/65 (8 prompts) 20.1s, ETA 11.1 min
+[17:44:14] batch 31/65 (8 prompts) 21.0s, ETA 10.8 min
+[17:44:37] batch 32/65 (8 prompts) 23.2s, ETA 10.5 min
+[17:44:59] batch 33/65 (8 prompts) 21.7s, ETA 10.3 min
+[17:45:21] batch 34/65 (8 prompts) 22.4s, ETA 10.0 min
+[17:45:46] batch 35/65 (8 prompts) 25.5s, ETA 9.7 min
+[17:46:17] batch 36/65 (8 prompts) 30.8s, ETA 9.6 min
+[17:46:42] batch 37/65 (8 prompts) 24.4s, ETA 9.3 min
+[17:47:03] batch 38/65 (8 prompts) 21.1s, ETA 9.0 min
+[17:47:25] batch 39/65 (8 prompts) 22.4s, ETA 8.7 min
+[17:47:48] batch 40/65 (8 prompts) 22.4s, ETA 8.4 min
+[17:48:12] batch 41/65 (8 prompts) 24.3s, ETA 8.1 min
+[17:48:34] batch 42/65 (8 prompts) 22.5s, ETA 7.8 min
+[17:48:58] batch 43/65 (8 prompts) 23.6s, ETA 7.5 min
+[17:49:24] batch 44/65 (8 prompts) 25.8s, ETA 7.2 min
+[17:49:50] batch 45/65 (8 prompts) 26.1s, ETA 6.9 min
+[17:50:14] batch 46/65 (8 prompts) 24.1s, ETA 6.5 min
+[17:50:38] batch 47/65 (8 prompts) 23.7s, ETA 6.2 min
+[17:51:03] batch 48/65 (8 prompts) 25.1s, ETA 5.9 min
+[17:51:27] batch 49/65 (8 prompts) 24.2s, ETA 5.6 min
+[17:51:51] batch 50/65 (8 prompts) 24.2s, ETA 5.2 min
+[17:52:15] batch 51/65 (8 prompts) 24.0s, ETA 4.9 min
+[17:52:39] batch 52/65 (8 prompts) 23.6s, ETA 4.6 min
+[17:53:02] batch 53/65 (8 prompts) 23.5s, ETA 4.2 min
+[17:53:27] batch 54/65 (8 prompts) 24.1s, ETA 3.9 min
+[17:53:51] batch 55/65 (8 prompts) 24.6s, ETA 3.5 min
+[17:54:19] batch 56/65 (8 prompts) 27.5s, ETA 3.2 min
+[17:54:45] batch 57/65 (8 prompts) 26.0s, ETA 2.9 min
+[17:55:10] batch 58/65 (8 prompts) 25.8s, ETA 2.5 min
+[17:55:35] batch 59/65 (8 prompts) 24.1s, ETA 2.2 min
+[17:56:03] batch 60/65 (8 prompts) 28.8s, ETA 1.8 min
+[17:56:29] batch 61/65 (8 prompts) 25.4s, ETA 1.4 min
+[17:56:56] batch 62/65 (8 prompts) 27.0s, ETA 1.1 min
+[17:57:23] batch 63/65 (8 prompts) 26.9s, ETA 0.7 min
+[17:57:53] batch 64/65 (8 prompts) 30.0s, ETA 0.4 min
+[17:58:14] batch 65/65 (4 prompts) 21.4s, ETA 0.0 min
+W1217 17:58:15.713000 16734 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-mpnet-base-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-mpnet-base-v2'.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6800.67it/s]
+detector (a): similarities computed in 49s
+wrote results/stage2/stage2_results.json, stage2_summary.md, unit_decisions.jsonl (3229 rows), figures/stage2_recall_false_alarms.png (1502s)
+  lexical   oracle                   test: recall 0.881 [0.825, 0.935] precision 0.937  F2 0.892  FA/letter 0.034
+  lexical   e2e:bioclinicalbert      test: recall 0.881 [0.825, 0.935] precision 0.612  F2 0.810  FA/letter 0.324
+  lexical   e2e:qwen2.5-1.5b_lora    test: recall 0.831 [0.759, 0.899] precision 0.742  F2 0.811  FA/letter 0.167
+  embedding oracle                   test: recall 0.788 [0.711, 0.858] precision 0.762  F2 0.783  FA/letter 0.142
+  embedding e2e:bioclinicalbert      test: recall 0.780 [0.699, 0.85] precision 0.517  F2 0.708  FA/letter 0.422
+  embedding e2e:qwen2.5-1.5b_lora    test: recall 0.737 [0.652, 0.816] precision 0.613  F2 0.708  FA/letter 0.270
+  llm       oracle                   test: recall 0.915 [0.862, 0.963] precision 0.991  F2 0.929  FA/letter 0.005
+  llm       e2e:bioclinicalbert      test: recall 0.915 [0.861, 0.961] precision 0.621  F2 0.836  FA/letter 0.324
+  llm       e2e:qwen2.5-1.5b_lora    test: recall 0.864 [0.798, 0.923] precision 0.756  F2 0.840  FA/letter 0.162
+=== 2026-12-17 17:59:22 END rc=0 (25.1 min)

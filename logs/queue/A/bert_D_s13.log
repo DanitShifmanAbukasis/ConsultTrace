@@ -1,0 +1,151 @@
+
+=== 2026-12-18 01:33:07 START .venv/bin/python -u -m consulttrace.models.bert_classifier --name bert_D_s13 --seed 13 --add-pool-labels llama70b
+W1218 01:33:13.256000 21718 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 52857.10it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+ep1 step 200/1353 loss 0.4983 (2.3 min)
+ep1 step 400/1353 loss 0.3373 (4.5 min)
+ep1 step 600/1353 loss 0.2631 (6.7 min)
+ep1 step 800/1353 loss 0.2187 (9.3 min)
+ep1 step 1000/1353 loss 0.1919 (12.2 min)
+ep1 step 1200/1353 loss 0.1709 (15.2 min)
+epoch 1: train loss 0.1561  dev PR-AUC 0.9904
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.19it/s]
+ep2 step 200/1353 loss 0.0104 (20.3 min)
+ep2 step 400/1353 loss 0.0258 (22.5 min)
+ep2 step 600/1353 loss 0.0263 (24.7 min)
+ep2 step 800/1353 loss 0.0253 (26.9 min)
+ep2 step 1000/1353 loss 0.0247 (29.1 min)
+ep2 step 1200/1353 loss 0.0264 (31.3 min)
+epoch 2: train loss 0.0258  dev PR-AUC 0.9931
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.02it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.00it/s]
+ep3 step 200/1353 loss 0.0021 (35.5 min)
+ep3 step 400/1353 loss 0.0092 (37.8 min)
+ep3 step 600/1353 loss 0.0079 (40.2 min)
+ep3 step 800/1353 loss 0.0084 (42.6 min)
+ep3 step 1000/1353 loss 0.0094 (45.1 min)
+ep3 step 1200/1353 loss 0.0083 (47.2 min)
+epoch 3: train loss 0.0075  dev PR-AUC 0.9932
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.30it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.29it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 11129.44it/s]
+{
+ "device": "mps",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "n_train": 43276,
+ "n_pos": 3813,
+ "train_set": {
+  "filter": {
+   "train_filter": "",
+   "match_seed": null,
+   "n_dropped": 0,
+   "dropped_by_type": {},
+   "dropped_positive_by_subtype": {},
+   "dropped_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "n": 37409,
+   "n_pos": 3746,
+   "prior": 0.100136,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 0,
+   "n_real_pos": 0,
+   "n_unique_statements": 37409,
+   "ids_sha256": "f022bf829a19a28f19cc10f603f0f405b0699200128c333a3e25e274cb7446f2"
+  },
+  "final": {
+   "n": 43276,
+   "n_pos": 3813,
+   "prior": 0.088109,
+   "n_planted_lookalike": 5133,
+   "planted_lookalike_by_type": {
+    "DONE_INPATIENT": 1144,
+    "HISTORY": 1526,
+    "INPATIENT_PLAN": 1122,
+    "RULED_OUT": 1341
+   },
+   "n_nonplanted_negative": 28530,
+   "n_kb_correction": 288,
+   "n_real": 5867,
+   "n_real_pos": 67,
+   "n_unique_statements": 43276,
+   "ids_sha256": "d9fcd6cf2d93a398ca7744f0ee8d086c79bf58c518d00f34394505706f12c957"
+  }
+ },
+ "real_fold": null,
+ "pool_labels": {
+  "labels": "llama70b",
+  "label_file": "data/processed/pool_statements_llama70b.jsonl",
+  "label_sha256": "fc91e514ffc7783763bd5f018df8807e18eda0692ac8e6ec2f432f04a0982b62",
+  "n_rows": 5867,
+  "n_pos": 67,
+  "n_notes": 113,
+  "label_source": [
+   "llama-3.3-70b zero-shot (teacher)"
+  ],
+  "annotated_notes_checked": 80
+ },
+ "w_pos": 10.0,
+ "loss": {
+  "label_smoothing": 0.0,
+  "hard_neg_weight": 1.0,
+  "hard_neg_types": [],
+  "n_hard_neg_weighted": 0
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_loss": 0.15614674025479272,
+   "dev_pr_auc": 0.9903685951363027,
+   "minutes": 17.868739235401154
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.025756077566879327,
+   "dev_pr_auc": 0.9931021111242027,
+   "minutes": 33.33733333349228
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.007521907934965441,
+   "dev_pr_auc": 0.993220459755305,
+   "minutes": 49.339835619926454
+  }
+ ],
+ "best": {
+  "pr_auc": 0.993220459755305,
+  "epoch": 3
+ },
+ "threshold": 0.0017873937031254172,
+ "threshold_realdev": 0.0004383527848403901,
+ "minutes": 51.193874299526215
+}
+=== 2026-12-18 02:24:27 END rc=0 (51.3 min)

@@ -1,0 +1,6 @@
+# ConsultTrace amendment 6 (data v2 revision 1) — 2026-12-17 15:44:31 IST
+3b428b9244bac8c6266e116bc9eee7e84209e12a33cffebeeaa29685bc70fe6c  configs/primary_comparisons.yaml
+0c87cec1f5a2e2370e8721e250b9a7f96f5dfdcdc7aaf164087e984250bdfedd  src/consulttrace/gen/prompts.py
+378e94eea733852f77a985a67dd402e5dc7fa21a4c96e4be7aca642b5122ef59  configs/generation_v2.yaml
+95da38f9ed885c93ca9f83131735b1f2b62b15e86e879b8ba9d09ffd6c034cbf  data/synthetic/v2_pilot1/acceptance_pilot.json
+bee86a2b11de8dc861f43712c68852eab245b469592b1b48a3393b7ed66c309f  data/synthetic/v2_pilot1/public_check.json

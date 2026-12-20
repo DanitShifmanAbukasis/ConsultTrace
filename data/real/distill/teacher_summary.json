@@ -1,0 +1,73 @@
+{
+ "what": "Teacher pseudo-labels of the distillation pool (experiment D, configs/primary_comparisons.yaml final_analysis_amendment_5); text-free",
+ "code": "consulttrace.distill.labels",
+ "teacher": {
+  "dir": "data/real/distill/teacher/llama70b_zero_pool",
+  "model": "llama-3.3-70b",
+  "repo": "mlx-community/Llama-3.3-70B-Instruct-4bit",
+  "mode": "zero",
+  "prompt_version": "llm_baseline_v1",
+  "n_shots": 0,
+  "decoding": "greedy (temperature 0)",
+  "parse_failures": 0,
+  "parser_version": "p2",
+  "system_prompt_sha256": "b7f3ed4e70b155f06892380ff937a8471ad23f6ea68419fa5544055c3a66192f",
+  "system_prompt_equals_registered_run": true
+ },
+ "labels": {
+  "label_source": "llama-3.3-70b zero-shot (teacher)",
+  "binary": "the teacher's prediction",
+  "type": "CRITICAL if binary else OTHER",
+  "subtype": null
+ },
+ "allow_missing_notes": false,
+ "pool": {
+  "notes": 113,
+  "statements": 5867
+ },
+ "notes": 113,
+ "statements": 5867,
+ "positives": 67,
+ "positive_rate": 0.01142,
+ "positives_per_note": {
+  "histogram": {
+   "0": 85,
+   "1": 8,
+   "2": 9,
+   "3": 7,
+   "4": 2,
+   "5": 1,
+   "7": 1
+  },
+  "mean": 0.5929,
+  "median": 0,
+  "max": 7,
+  "notes_without_positive": 85
+ },
+ "notes_dropped": [],
+ "statements_dropped": 0,
+ "raw_responses": {
+  "records": 113,
+  "notes_with_reply": 113,
+  "notes_unknown_to_pool": [],
+  "prompt_versions": [
+   "llm_baseline_v1"
+  ],
+  "truncated_or_empty": 0,
+  "parse_failed": 0
+ },
+ "inputs": {
+  "data/processed/pool_statements.jsonl": "3b6e3a32c9441420f4f9cb66a761a69b3a08a2188331b4dffc4469dd9ba1b698",
+  "data/real/distill/teacher/llama70b_zero_pool/pool.jsonl": "99a7729299e389877c872b6765d187942d3d2effecdd6ce91c976e00465a3342",
+  "data/real/distill/teacher/llama70b_zero_pool/config.json": "e528e50ce4e247aa61afa57314a6ab14853ac50199095ffd0f80aba3304e9b55",
+  "data/real/distill/teacher/llama70b_zero_pool/raw_responses.jsonl": "a7b1b9ab9795bf253213388227666bc4d2a5ad856987d22d4f1a41d35dcd4c4d"
+ },
+ "outputs": {
+  "data/processed/pool_statements_llama70b.jsonl": {
+   "rows": 5867,
+   "sha256": "fc91e514ffc7783763bd5f018df8807e18eda0692ac8e6ec2f432f04a0982b62",
+   "public": false,
+   "why": "MTSamples text (git-ignored)"
+  }
+ }
+}

@@ -5,10 +5,16 @@ Speed-ups that matter on a shared GPU:
   for every prompt (``prefix_cache=True``);
 * thinking/reasoning modes are disabled (``enable_thinking=False``) unless a model needs a reasoning budget
   (gpt-oss uses ``reasoning_effort``).
+
+Memory: MLX keeps freed buffers in a cache whose default limit is the whole memory limit. While a batch's KV caches grow,
+the freed buffers pile up until the GPU runs out of memory (data-v2 pilot, 2026-12-17: gpt-oss-120b, batch 32, max_tokens
+3800, Metal "Insufficient Memory"). The cache is therefore capped (env CT_MLX_CACHE_GB, default 4) and cleared after every
+generate() call, as in the LoRA scorer. Memory management only: no generated token changes.
 """
 from __future__ import annotations
 
 import copy
+import os
 import re
 import time
 
@@ -21,10 +27,18 @@ _THINK = re.compile(r"<think>.*?</think>\s*", re.S)
 _GEMMA_THOUGHT = re.compile(r"<\|channel>thought.*?<channel\|>", re.S)
 
 
+def cap_mlx_cache() -> float:
+    """Bound MLX's buffer cache to CT_MLX_CACHE_GB (default 4) GiB; returns the cap in GiB."""
+    gb = float(os.environ.get("CT_MLX_CACHE_GB", "4"))
+    mx.set_cache_limit(int(gb * 1024 ** 3))
+    return gb
+
+
 class LocalLLM:
     def __init__(self, repo: str, reasoning_effort: str = "low"):
         self.repo = repo
         self.name = repo.split("/")[-1]
+        self.cache_limit_gb = cap_mlx_cache()
         t0 = time.time()
         self.model, self.tokenizer = load(repo)
         self.load_seconds = time.time() - t0
@@ -101,6 +115,7 @@ class LocalLLM:
                              sampler=sampler, completion_batch_size=batch_size, prefill_batch_size=min(8, batch_size),
                              return_token_ids=True)
         dt = time.time() - t0
+        mx.clear_cache()
         texts = [self.clean(t) for t in res.texts]
         n_out = [len(t) for t in (res.token_ids or [[]] * len(texts))]
         stats = {"seconds": dt, "n_prompt_tokens": [len(p) for p in prompts], "n_cached_prefix": n_cached,

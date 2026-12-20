@@ -1,0 +1,47 @@
+
+=== 2026-12-17 15:36:06 START .venv/bin/python -u -m consulttrace.models.lora_qwen --name invariance_bf16 --adapter-from qwen2.5-1.5b_lora --invariance-check 200 --seed 13 --score-dtype bfloat16
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4105.35it/s]
+{
+ "what": "batch-invariance check of LoRA/Qwen scoring (protocol v2.1 \u00a712)",
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "score_dtype": "bfloat16",
+ "precision": {
+  "MLX_ENABLE_TF32": "unset (MLX default 1 = TF32 on)",
+  "set_by_user": false
+ },
+ "param_dtypes_at_scoring": {
+  "bfloat16": 338,
+  "float32": 224
+ },
+ "statements": {
+  "split": "real_dev",
+  "n": 200,
+  "notes": 20,
+  "sample": "random.Random(13).sample of the real_dev rows, file order",
+  "ids_sha256": "3974ec7a8f69d745b9c533ab08c567f9a6eec5b92cd4fe287f8fd08c3d108fe9"
+ },
+ "batch_16_vs_1": {
+  "max_abs_dp": 0.030959725379943848,
+  "mean_abs_dp": 0.0007770317334524179,
+  "p99_abs_dp": 0.023895083069801294,
+  "n_identical": 27
+ },
+ "seconds_per_100_statements": {
+  "batch_16": 3.028,
+  "batch_1": 8.549
+ },
+ "stored_v1_real_dev_scores": {
+  "file": "results/predictions/qwen2.5-1.5b_lora/real_dev.jsonl",
+  "note": "v1: bf16, length-sorted batches of 16 over all real_dev statements",
+  "max_abs_dp_vs_batch_16": 0.0003718654625117779,
+  "max_abs_dp_vs_batch_1": 0.030959725379943848
+ }
+}
+=== 2026-12-17 15:36:35 END rc=0 (0.5 min)

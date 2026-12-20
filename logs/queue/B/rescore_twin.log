@@ -1,0 +1,44 @@
+
+=== 2026-12-17 14:03:37 START .venv/bin/python -u -m consulttrace.models.lora_qwen --name qwen2.5-1.5b_yesno_zero_fp32 --no-adapter
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4105.80it/s]
+{
+ "repo": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "data": {
+  "synthetic_data": "data/processed/synthetic_statements.jsonl",
+  "synthetic_sha256": "98a142bc09c463dd862a1b5a41374c94a39009ed21af571760390964e414cdb8",
+  "real_rows": "data/processed/real_statements_silver.jsonl",
+  "real_sha256": "4080c32a9ff83633a6928f8b95a42cca77cf198453092db921289cad9814fe48",
+  "synthetic_splits_scored_from_v1": []
+ },
+ "scored_splits": [
+  "dev",
+  "test_id",
+  "test_ood_generator",
+  "test_ood_specialty",
+  "real_dev",
+  "real_test"
+ ],
+ "mode": "zero-shot yes/no scoring (no adapter)",
+ "precision": {
+  "MLX_ENABLE_TF32": "0",
+  "set_by_user": false
+ },
+ "score_dtype": "float32",
+ "score_batch_size": 16,
+ "param_dtypes_at_scoring": {
+  "float32": 338
+ },
+ "score_minutes": 28.382394802570342,
+ "yes_no_probability_mass": {
+  "dev": 0.995998844992762,
+  "test_id": 0.9960491374964449,
+  "test_ood_generator": 0.9958736561825551,
+  "test_ood_specialty": 0.9958889205308634,
+  "real_dev": 0.996201315218476,
+  "real_test": 0.996151894277377
+ },
+ "threshold": 0.39182764291763306,
+ "threshold_realdev": 0.2877119183540344,
+ "dev_pr_auc": 0.5986393473115018
+}
+=== 2026-12-17 14:32:04 END rc=0 (28.5 min)

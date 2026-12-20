@@ -1,0 +1,46 @@
+
+=== 2026-12-17 15:37:26 START .venv/bin/python -u -m consulttrace.baselines.llm_prompt --model llama-3.3-70b --mode realdev_shot --shot-labels data/processed/real_statements_panel_dev.jsonl --data data/processed/real_statements_silver.jsonl --splits real_dev,real_test --name llm_llama70b_realdevshot --batch-size 2
+llm_llama70b_realdevshot: 78 notes to run (llama-3.3-70b, realdev_shot-shot, 2 shots)
+realdev_shot: examples mts-3133: 116 statements, mts-3859: 87 statements; labels data/processed/real_statements_panel_dev.jsonl (sha256 fd86c3f20c9c); excluded from the run: {'real_dev': ['mts-3133', 'mts-3859']}; batch size 2
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 4305.93it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[15:38:51] 2/78  batch 32s  eta 20 min
+[15:39:35] 4/78  batch 44s  eta 23 min
+[15:40:08] 6/78  batch 33s  eta 22 min
+[15:40:34] 8/78  batch 26s  eta 20 min
+[15:41:05] 10/78  batch 31s  eta 19 min
+[15:41:51] 12/78  batch 46s  eta 19 min
+[15:42:18] 14/78  batch 27s  eta 18 min
+[15:42:56] 16/78  batch 38s  eta 18 min
+[15:43:18] 18/78  batch 22s  eta 17 min
+[15:43:37] 20/78  batch 19s  eta 15 min
+[15:44:01] 22/78  batch 24s  eta 15 min
+[15:44:39] 24/78  batch 38s  eta 14 min
+[15:45:07] 26/78  batch 28s  eta 14 min
+[15:45:48] 28/78  batch 41s  eta 13 min
+[15:46:18] 30/78  batch 30s  eta 13 min
+[15:47:09] 32/78  batch 51s  eta 13 min
+[15:47:36] 34/78  batch 26s  eta 12 min
+[15:47:56] 36/78  batch 21s  eta 11 min
+[15:48:20] 38/78  batch 24s  eta 11 min
+[15:49:05] 40/78  batch 44s  eta 10 min
+[15:49:24] 42/78  batch 19s  eta 9 min
+[15:50:08] 44/78  batch 45s  eta 9 min
+[15:50:37] 46/78  batch 29s  eta 9 min
+[15:51:23] 48/78  batch 45s  eta 8 min
+[15:51:47] 50/78  batch 24s  eta 8 min
+[15:52:31] 52/78  batch 44s  eta 7 min
+[15:53:02] 54/78  batch 31s  eta 7 min
+[15:53:29] 56/78  batch 27s  eta 6 min
+[15:54:06] 58/78  batch 37s  eta 5 min
+[15:54:54] 60/78  batch 47s  eta 5 min
+[15:55:35] 62/78  batch 42s  eta 4 min
+[15:56:01] 64/78  batch 25s  eta 4 min
+[15:56:40] 66/78  batch 39s  eta 3 min
+[15:57:20] 68/78  batch 40s  eta 3 min
+[15:57:45] 70/78  batch 25s  eta 2 min
+[15:58:26] 72/78  batch 41s  eta 2 min
+[15:59:11] 74/78  batch 44s  eta 1 min
+[15:59:53] 76/78  batch 43s  eta 1 min
+[16:00:38] 78/78  batch 44s  eta 0 min
+=== 2026-12-17 16:00:38 END rc=0 (23.2 min)

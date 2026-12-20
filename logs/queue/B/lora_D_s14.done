@@ -1,0 +1,1 @@
+{"job": "lora_D_s14", "cmd": ".venv/bin/python -u -m consulttrace.models.lora_qwen --name lora_D_s14 --seed 14 --add-pool-labels llama70b --score-splits dev,real_dev,real_test", "rc": 0, "minutes": 38.8, "ended": "2026-12-18 08:33:22"}

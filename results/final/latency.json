@@ -1,0 +1,1587 @@
+{
+ "what": "ConsultTrace latency and cost benchmark of the final systems (python -m consulttrace.eval.latency)",
+ "created_at": "2026-12-18T09:14:00+02:00",
+ "cost": "local hardware, $0 API",
+ "runs_locally": true,
+ "hardware": {
+  "string": "Apple M5 Max, 40-core GPU, 128 GiB unified memory, macOS 27.2.1",
+  "cpu": "Apple M5 Max",
+  "gpu_cores": 40,
+  "memory_bytes": 137438953472,
+  "os": "macOS 27.2.1",
+  "machine": "arm64"
+ },
+ "software": {
+  "python": "3.12.13",
+  "mlx": "0.32.4",
+  "mlx-lm": "0.32.2",
+  "torch": "2.15.0",
+  "transformers": "5.23.0",
+  "huggingface-hub": "2.4.0",
+  "numpy": "2.5.5"
+ },
+ "notes": {
+  "split": "real_dev",
+  "data": "data/processed/real_statements_silver.jsonl",
+  "n_notes": 20,
+  "n_statements": 1256,
+  "warmup": 1,
+  "note_ids": [
+   "mts-1777",
+   "mts-1786",
+   "mts-1790",
+   "mts-1791",
+   "mts-1896",
+   "mts-2214",
+   "mts-2766",
+   "mts-2944",
+   "mts-2956",
+   "mts-2983",
+   "mts-3133",
+   "mts-3182",
+   "mts-3198",
+   "mts-3232",
+   "mts-3336",
+   "mts-3425",
+   "mts-3426",
+   "mts-3859",
+   "mts-4182",
+   "mts-4439"
+  ]
+ },
+ "protocol": "Protocol, per system: load the model(s) (timed: load_seconds); the prompted LLMs then prefill the system prompt that every note shares once (setup_seconds; the prefix cache of gen/llm.py, as in the runs); one warm-up note (untimed); then the other notes one at a time, as a deployed tool would see them: all statements of one note per call for the trained scorers, one note per generate call for the LLMs (greedy, the runs' token caps). Reported: wall time of the timed notes, seconds per note, statements per second, peak memory (MLX: mx.get_peak_memory over load and inference; PyTorch MPS: the largest torch.mps.driver_allocated_memory sampled after loading and after every note), weights on disk (Hugging Face cache snapshot at the pinned revision, checkpoint or adapter files), load time, hardware and software. Every system runs in its own subprocess (clean memory peaks). The outputs hold no note text and no prediction; every system sees the same notes (the real-dev-shot system's two example notes included: nothing is kept, so nothing can be evaluated). Seed ensembles (`*_ens`) keep their three members loaded and average their scores, as the registered final systems do.",
+ "systems": [
+  {
+   "system": "bioclinicalbert",
+   "kind": "bert",
+   "description": "Bio_ClinicalBERT fine-tuned on synthetic notes, seed 13",
+   "load_seconds": 2.9996025837026536,
+   "setup_seconds": 1.2079253792762756e-06,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 1.1981560410931706,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 3.4309448339045048,
+    "seconds_per_note": 0.18057604388971077,
+    "statements_per_second": 353.8383911053552,
+    "per_note_seconds": {
+     "min": 0.07333862502127886,
+     "median": 0.17178037483245134,
+     "max": 0.4294461249373853
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 0.19915891624987125
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 0.17178037483245134
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 0.14453070797026157
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 0.10012924997135997
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 0.21799374977126718
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 0.09556104196235538
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 0.15099579188972712
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 0.1260470417328179
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 0.16784058418124914
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 0.4294461249373853
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 0.28194175008684397
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 0.17407062510028481
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 0.07333862502127886
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 0.17612729175016284
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 0.17779095796868205
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 0.177714541554451
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 0.31082554208114743
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 0.12131716730073094
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 0.13431133376434445
+    }
+   ],
+   "memory": {
+    "peak_bytes": 2156593152,
+    "peak_source": "torch.mps.driver_allocated_memory, max over samples after loading and after every note",
+    "process_peak_rss_bytes": 666550272
+   },
+   "device": "mps",
+   "precision": "float32",
+   "framework": "PyTorch",
+   "components": [
+    "results/checkpoints/bioclinicalbert"
+   ],
+   "max_len": 160,
+   "disk": {
+    "weights_bytes": 433270768,
+    "parts": [
+     {
+      "path": "results/checkpoints/bioclinicalbert",
+      "bytes": 433270768,
+      "files": {
+       "model.safetensors": 433270768
+      }
+     }
+    ]
+   },
+   "load_average": {
+    "start": [
+     2.55908203125,
+     2.68017578125,
+     3.00390625
+    ],
+    "end": [
+     2.59423828125,
+     2.68505859375,
+     3.00341796875
+    ]
+   }
+  },
+  {
+   "system": "bioclinicalbert_ens",
+   "kind": "bert",
+   "description": "Bio_ClinicalBERT seed ensemble 13-15 (registered final system)",
+   "load_seconds": 3.2269977922551334,
+   "setup_seconds": 1.7923302948474884e-06,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 1.137200207915157,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 9.402837167028338,
+    "seconds_per_note": 0.494886166685702,
+    "statements_per_second": 129.1099673890951,
+    "per_note_seconds": {
+     "min": 0.20772554213181138,
+     "median": 0.4917405000887811,
+     "max": 1.2167632500641048
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 0.5167622920125723
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 0.5138195003382862
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 0.39987541688606143
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 0.24125479208305478
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 0.4917405000887811
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 0.20772554213181138
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 0.3329456658102572
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 0.3089919579215348
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 0.4124643332324922
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 1.2167632500641048
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 0.847553291823715
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 0.5179824586957693
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 0.21418104227632284
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 0.5249827499501407
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 0.5125297917984426
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 0.5165885840542614
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 0.9100539167411625
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 0.3468444999307394
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 0.3697550417855382
+    }
+   ],
+   "memory": {
+    "peak_bytes": 2391474176,
+    "peak_source": "torch.mps.driver_allocated_memory, max over samples after loading and after every note",
+    "process_peak_rss_bytes": 668581888
+   },
+   "device": "mps",
+   "precision": "float32",
+   "framework": "PyTorch",
+   "components": [
+    "results/checkpoints/bioclinicalbert",
+    "results/checkpoints/bioclinicalbert_s14",
+    "results/checkpoints/bioclinicalbert_s15"
+   ],
+   "max_len": 160,
+   "disk": {
+    "weights_bytes": 1299812304,
+    "parts": [
+     {
+      "path": "results/checkpoints/bioclinicalbert",
+      "bytes": 433270768,
+      "files": {
+       "model.safetensors": 433270768
+      }
+     },
+     {
+      "path": "results/checkpoints/bioclinicalbert_s14",
+      "bytes": 433270768,
+      "files": {
+       "model.safetensors": 433270768
+      }
+     },
+     {
+      "path": "results/checkpoints/bioclinicalbert_s15",
+      "bytes": 433270768,
+      "files": {
+       "model.safetensors": 433270768
+      }
+     }
+    ]
+   },
+   "load_average": {
+    "start": [
+     2.59423828125,
+     2.68505859375,
+     3.00341796875
+    ],
+    "end": [
+     2.81884765625,
+     2.7314453125,
+     3.013671875
+    ]
+   }
+  },
+  {
+   "system": "qwen2.5-1.5b_lora",
+   "kind": "lora",
+   "description": "Qwen2.5-1.5B + LoRA, yes/no score, seed 13",
+   "load_seconds": 2.845705999992788,
+   "setup_seconds": 8.33999365568161e-07,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 0.6143935001455247,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 25.43570812512189,
+    "seconds_per_note": 1.3387214802695733,
+    "statements_per_second": 47.72817780531842,
+    "per_note_seconds": {
+     "min": 0.5970855420455337,
+     "median": 1.2134604169987142,
+     "max": 2.6705908328294754
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 1.0738348746672273
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 1.4380981661379337
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 1.5199961666949093
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 1.0498504578135908
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 1.3576894174329937
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 0.6964308330789208
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 1.1402692501433194
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 1.202599458862096
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 1.2134604169987142
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 2.6705908328294754
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 2.007063207682222
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 1.3133251671679318
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 0.5970855420455337
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 1.1071088332682848
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 1.402999292127788
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 1.5794990831054747
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 2.0414658333174884
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 0.9687169170938432
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 1.0555986668914557
+    }
+   ],
+   "memory": {
+    "peak_bytes": 8026315456,
+    "peak_source": "mlx get_peak_memory (load + inference)",
+    "active_after_load_bytes": 6196353032,
+    "process_peak_rss_bytes": 3646488576
+   },
+   "device": "mps (MLX)",
+   "precision": "float32 scoring, batch 16",
+   "framework": "MLX",
+   "param_dtypes": {
+    "float32": 562
+   },
+   "components": [
+    "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+    "results/checkpoints/qwen2.5-1.5b_lora/adapter"
+   ],
+   "base_revision": "4ae77cb209f06199b8df1c94e21ff341332a3a89",
+   "disk": {
+    "weights_bytes": 3108593713,
+    "parts": [
+     {
+      "path": "~/.cache/huggingface/hub/models--mlx-community--Qwen2.5-1.5B-Instruct-bf16/snapshots/4ae77cb209f06199b8df1c94e21ff341332a3a89",
+      "bytes": 3087467067,
+      "files": {
+       "model.safetensors": 3087467067
+      }
+     },
+     {
+      "path": "results/checkpoints/qwen2.5-1.5b_lora/adapter",
+      "bytes": 21126646,
+      "files": {
+       "adapters.safetensors": 21126646
+      }
+     }
+    ],
+    "note": null
+   },
+   "load_average": {
+    "start": [
+     2.81884765625,
+     2.7314453125,
+     3.013671875
+    ],
+    "end": [
+     3.5107421875,
+     2.88720703125,
+     3.0576171875
+    ]
+   }
+  },
+  {
+   "system": "qwen2.5-1.5b_lora_ens",
+   "kind": "lora",
+   "description": "Qwen2.5-1.5B + LoRA seed ensemble 13-15 (registered final system)",
+   "load_seconds": 3.668809083290398,
+   "setup_seconds": 1.0421499609947205e-06,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 1.8190961251966655,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 77.66686187498271,
+    "seconds_per_note": 4.087729572367511,
+    "statements_per_second": 15.630862000760736,
+    "per_note_seconds": {
+     "min": 1.8375920001417398,
+     "median": 3.646960916928947,
+     "max": 7.972171875182539
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 4.244117749854922
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 5.203496957663447
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 4.526788625400513
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 2.99344883300364
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 3.8988059158436954
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 2.125176042318344
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 3.448408833704889
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 3.6386447912082076
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 3.646960916928947
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 7.972171875182539
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 5.285474041942507
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 3.4554894166067243
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 1.8375920001417398
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 3.5622865413315594
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 4.388443875126541
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 4.9960214998573065
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 6.111869791988283
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 2.945512749720365
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 3.3861224995926023
+    }
+   ],
+   "memory": {
+    "peak_bytes": 20419021504,
+    "peak_source": "mlx get_peak_memory (load + inference)",
+    "active_after_load_bytes": 18589059080,
+    "process_peak_rss_bytes": 10043424768
+   },
+   "device": "mps (MLX)",
+   "precision": "float32 scoring, batch 16",
+   "framework": "MLX",
+   "param_dtypes": {
+    "float32": 562
+   },
+   "components": [
+    "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+    "results/checkpoints/qwen2.5-1.5b_lora/adapter",
+    "results/checkpoints/qwen2.5-1.5b_lora_s14/adapter",
+    "results/checkpoints/qwen2.5-1.5b_lora_s15/adapter"
+   ],
+   "base_revision": "4ae77cb209f06199b8df1c94e21ff341332a3a89",
+   "disk": {
+    "weights_bytes": 3150847005,
+    "parts": [
+     {
+      "path": "~/.cache/huggingface/hub/models--mlx-community--Qwen2.5-1.5B-Instruct-bf16/snapshots/4ae77cb209f06199b8df1c94e21ff341332a3a89",
+      "bytes": 3087467067,
+      "files": {
+       "model.safetensors": 3087467067
+      }
+     },
+     {
+      "path": "results/checkpoints/qwen2.5-1.5b_lora/adapter",
+      "bytes": 21126646,
+      "files": {
+       "adapters.safetensors": 21126646
+      }
+     },
+     {
+      "path": "results/checkpoints/qwen2.5-1.5b_lora_s14/adapter",
+      "bytes": 21126646,
+      "files": {
+       "adapters.safetensors": 21126646
+      }
+     },
+     {
+      "path": "results/checkpoints/qwen2.5-1.5b_lora_s15/adapter",
+      "bytes": 21126646,
+      "files": {
+       "adapters.safetensors": 21126646
+      }
+     }
+    ],
+    "note": "one base model on disk; the ensemble loads it once per member"
+   },
+   "load_average": {
+    "start": [
+     3.5107421875,
+     2.88720703125,
+     3.0576171875
+    ],
+    "end": [
+     3.77392578125,
+     3.17333984375,
+     3.154296875
+    ]
+   }
+  },
+  {
+   "system": "qwen2.5-1.5b_yesno_zero",
+   "kind": "lora",
+   "description": "the same Qwen2.5-1.5B yes/no score without training (matched zero-shot twin)",
+   "load_seconds": 2.8014130000956357,
+   "setup_seconds": 7.497146725654602e-07,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 0.47485520876944065,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 22.67588937515393,
+    "seconds_per_note": 1.1934678618502068,
+    "statements_per_second": 53.53704015376725,
+    "per_note_seconds": {
+     "min": 0.5525372079573572,
+     "median": 1.0691742496564984,
+     "max": 2.3537407922558486
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 0.9025247921235859
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 1.3254075422883034
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 1.3860411667264998
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 1.0354958330281079
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 1.1524706250056624
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 0.6226095831952989
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 1.0169960409402847
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 1.0691742496564984
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 1.1300002089701593
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 2.3537407922558486
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 1.543713458813727
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 1.0315773328766227
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 0.5525372079573572
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 1.0545587921515107
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 1.2733999169431627
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 1.4277105000801384
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 1.932171665597707
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 0.8597577922046185
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 1.005975792184472
+    }
+   ],
+   "memory": {
+    "peak_bytes": 7946164556,
+    "peak_source": "mlx get_peak_memory (load + inference)",
+    "active_after_load_bytes": 6174857224,
+    "process_peak_rss_bytes": 3648929792
+   },
+   "device": "mps (MLX)",
+   "precision": "float32 scoring, batch 16",
+   "framework": "MLX",
+   "param_dtypes": {
+    "float32": 338
+   },
+   "components": [
+    "mlx-community/Qwen2.5-1.5B-Instruct-bf16"
+   ],
+   "base_revision": "4ae77cb209f06199b8df1c94e21ff341332a3a89",
+   "disk": {
+    "weights_bytes": 3087467067,
+    "parts": [
+     {
+      "path": "~/.cache/huggingface/hub/models--mlx-community--Qwen2.5-1.5B-Instruct-bf16/snapshots/4ae77cb209f06199b8df1c94e21ff341332a3a89",
+      "bytes": 3087467067,
+      "files": {
+       "model.safetensors": 3087467067
+      }
+     }
+    ],
+    "note": null
+   },
+   "load_average": {
+    "start": [
+     3.77392578125,
+     3.17333984375,
+     3.154296875
+    ],
+    "end": [
+     4.0537109375,
+     3.287109375,
+     3.19482421875
+    ]
+   }
+  },
+  {
+   "system": "llm_llama70b_zero",
+   "kind": "llm",
+   "description": "Llama-3.3-70B prompted zero-shot",
+   "load_seconds": 6.0646721250377595,
+   "setup_seconds": 0.9233188750222325,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 4.049520583357662,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 175.49850154202431,
+    "seconds_per_note": 9.23676323905391,
+    "statements_per_second": 6.917437980000641,
+    "per_note_seconds": {
+     "min": 4.77801379095763,
+     "median": 8.100514666642994,
+     "max": 20.31901583261788
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 8.915710125118494,
+     "n_prompt_tokens": 2019,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 3
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 13.550400041043758,
+     "n_prompt_tokens": 2326,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 30
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 10.389293875079602,
+     "n_prompt_tokens": 2262,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 1
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 5.498097542207688,
+     "n_prompt_tokens": 1370,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 1
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 9.07148841721937,
+     "n_prompt_tokens": 1888,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 12
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 5.927079541608691,
+     "n_prompt_tokens": 1152,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 9
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 7.382087791804224,
+     "n_prompt_tokens": 1570,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 8.100514666642994,
+     "n_prompt_tokens": 1771,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 1
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 7.120330875273794,
+     "n_prompt_tokens": 1640,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 1
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 20.31901583261788,
+     "n_prompt_tokens": 3672,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 24
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 11.59510904084891,
+     "n_prompt_tokens": 2389,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 3
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 6.858071374706924,
+     "n_prompt_tokens": 1509,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 4.77801379095763,
+     "n_prompt_tokens": 1042,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 3
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 7.641287541948259,
+     "n_prompt_tokens": 1633,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 9.437421707902104,
+     "n_prompt_tokens": 1965,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 11.472950000315905,
+     "n_prompt_tokens": 2012,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 21
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 15.51298345811665,
+     "n_prompt_tokens": 3014,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 15
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 6.0397814582102,
+     "n_prompt_tokens": 1266,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 5.888814167119563,
+     "n_prompt_tokens": 1344,
+     "n_cached_prefix_tokens": 271,
+     "n_output_tokens": 1
+    }
+   ],
+   "memory": {
+    "peak_bytes": 41764647888,
+    "peak_source": "mlx get_peak_memory (load + inference)",
+    "process_peak_rss_bytes": 40334475264
+   },
+   "device": "mps (MLX)",
+   "precision": "as stored (4-bit / MXFP4 quantised weights)",
+   "framework": "MLX",
+   "components": [
+    "mlx-community/Llama-3.3-70B-Instruct-4bit"
+   ],
+   "base_revision": "de2dfaf56839b7d0e834157d2401dee02726874d",
+   "mode": "zero",
+   "max_tokens": 200,
+   "disk": {
+    "weights_bytes": 39688567605,
+    "parts": [
+     {
+      "path": "~/.cache/huggingface/hub/models--mlx-community--Llama-3.3-70B-Instruct-4bit/snapshots/de2dfaf56839b7d0e834157d2401dee02726874d",
+      "bytes": 39688567605,
+      "files": {
+       "model-00001-of-00008.safetensors": 5272167770,
+       "model-00002-of-00008.safetensors": 5294649694,
+       "model-00003-of-00008.safetensors": 5294649717,
+       "model-00004-of-00008.safetensors": 5294649733,
+       "model-00005-of-00008.safetensors": 5294649717,
+       "model-00006-of-00008.safetensors": 5294649733,
+       "model-00007-of-00008.safetensors": 5294649739,
+       "model-00008-of-00008.safetensors": 2648501502
+      }
+     }
+    ]
+   },
+   "load_average": {
+    "start": [
+     4.0537109375,
+     3.287109375,
+     3.19482421875
+    ],
+    "end": [
+     2.96435546875,
+     3.21826171875,
+     3.18603515625
+    ]
+   },
+   "tokens": {
+    "prompt_tokens_mean": 1886.5263157894738,
+    "cached_prefix_tokens": 271,
+    "output_tokens_mean": 8.157894736842104,
+    "output_tokens_per_second": 0.8831984241351725
+   }
+  },
+  {
+   "system": "llm_gptoss120b_zero",
+   "kind": "llm",
+   "description": "gpt-oss-120b prompted zero-shot (reasoning effort low)",
+   "load_seconds": 9.85735991736874,
+   "setup_seconds": 7.300448041874915,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 1.9570619999431074,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 53.116296000313014,
+    "seconds_per_note": 2.795594526332264,
+    "statements_per_second": 22.855509352399984,
+    "per_note_seconds": {
+     "min": 1.1345191248692572,
+     "median": 2.4012239170260727,
+     "max": 5.141991834156215
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 2.2485227501019835,
+     "n_prompt_tokens": 2023,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 78
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 5.141991834156215,
+     "n_prompt_tokens": 2320,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 272
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 2.995338208042085,
+     "n_prompt_tokens": 2264,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 131
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 2.4012239170260727,
+     "n_prompt_tokens": 1381,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 118
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 1.8489802503027022,
+     "n_prompt_tokens": 1867,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 56
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 2.2680995408445597,
+     "n_prompt_tokens": 1154,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 130
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 3.3110097921453416,
+     "n_prompt_tokens": 1584,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 179
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 2.857813416980207,
+     "n_prompt_tokens": 1774,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 117
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 2.28216033289209,
+     "n_prompt_tokens": 1639,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 104
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 4.035916208289564,
+     "n_prompt_tokens": 3630,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 149
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 3.596356665715575,
+     "n_prompt_tokens": 2384,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 165
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 2.0680766250006855,
+     "n_prompt_tokens": 1524,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 83
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 1.1345191248692572,
+     "n_prompt_tokens": 1071,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 42
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 2.1385428328067064,
+     "n_prompt_tokens": 1626,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 96
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 2.9730616249144077,
+     "n_prompt_tokens": 1958,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 136
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 4.13017962500453,
+     "n_prompt_tokens": 2008,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 199
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 3.403188666794449,
+     "n_prompt_tokens": 2958,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 108
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 2.221977540757507,
+     "n_prompt_tokens": 1273,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 102
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 2.059293875005096,
+     "n_prompt_tokens": 1351,
+     "n_cached_prefix_tokens": 310,
+     "n_output_tokens": 87
+    }
+   ],
+   "memory": {
+    "peak_bytes": 64370429534,
+    "peak_source": "mlx get_peak_memory (load + inference)",
+    "process_peak_rss_bytes": 46583463936
+   },
+   "device": "mps (MLX)",
+   "precision": "as stored (4-bit / MXFP4 quantised weights)",
+   "framework": "MLX",
+   "components": [
+    "mlx-community/gpt-oss-120b-MXFP4-Q8"
+   ],
+   "base_revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b",
+   "mode": "zero",
+   "max_tokens": 1500,
+   "disk": {
+    "weights_bytes": 63386948506,
+    "parts": [
+     {
+      "path": "~/.cache/huggingface/hub/models--mlx-community--gpt-oss-120b-MXFP4-Q8/snapshots/81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b",
+      "bytes": 63386948506,
+      "files": {
+       "model-00001-of-00013.safetensors": 5260027926,
+       "model-00002-of-00013.safetensors": 5173657574,
+       "model-00003-of-00013.safetensors": 5173657586,
+       "model-00004-of-00013.safetensors": 5173657575,
+       "model-00005-of-00013.safetensors": 5173657706,
+       "model-00006-of-00013.safetensors": 5173657626,
+       "model-00007-of-00013.safetensors": 5173657702,
+       "model-00008-of-00013.safetensors": 5173657676,
+       "model-00009-of-00013.safetensors": 5173657674,
+       "model-00010-of-00013.safetensors": 5173657690,
+       "model-00011-of-00013.safetensors": 5173657706,
+       "model-00012-of-00013.safetensors": 5173657690,
+       "model-00013-of-00013.safetensors": 1216686375
+      }
+     }
+    ]
+   },
+   "load_average": {
+    "start": [
+     2.96435546875,
+     3.21826171875,
+     3.18603515625
+    ],
+    "end": [
+     2.765625,
+     3.09423828125,
+     3.1396484375
+    ]
+   },
+   "tokens": {
+    "prompt_tokens_mean": 1883.6315789473683,
+    "cached_prefix_tokens": 310,
+    "output_tokens_mean": 123.78947368421052,
+    "output_tokens_per_second": 44.28019604352946
+   }
+  },
+  {
+   "system": "llm_llama70b_realdevshot",
+   "kind": "llm",
+   "description": "Llama-3.3-70B with two real_dev notes as worked examples",
+   "load_seconds": 6.827885166276246,
+   "setup_seconds": 31.38080345792696,
+   "warmup_notes": [
+    "mts-1777"
+   ],
+   "warmup_seconds": 6.8676056251861155,
+   "timed": {
+    "n_notes": 19,
+    "n_statements": 1214,
+    "wall_seconds": 236.31195445917547,
+    "seconds_per_note": 12.437471287325025,
+    "statements_per_second": 5.137277133433074,
+    "per_note_seconds": {
+     "min": 6.127647041808814,
+     "median": 11.456232542172074,
+     "max": 23.90878341719508
+    }
+   },
+   "per_note": [
+    {
+     "note_id": "mts-1786",
+     "n_statements": 71,
+     "seconds": 11.639159500133246,
+     "n_prompt_tokens": 8198,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-1790",
+     "n_statements": 79,
+     "seconds": 17.028895334340632,
+     "n_prompt_tokens": 8505,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 33
+    },
+    {
+     "note_id": "mts-1791",
+     "n_statements": 63,
+     "seconds": 14.355283374898136,
+     "n_prompt_tokens": 8441,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 15
+    },
+    {
+     "note_id": "mts-1896",
+     "n_statements": 53,
+     "seconds": 8.153346707578748,
+     "n_prompt_tokens": 7549,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 15
+    },
+    {
+     "note_id": "mts-2214",
+     "n_statements": 60,
+     "seconds": 12.373753916937858,
+     "n_prompt_tokens": 8067,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 21
+    },
+    {
+     "note_id": "mts-2766",
+     "n_statements": 30,
+     "seconds": 6.593567292205989,
+     "n_prompt_tokens": 7331,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 9
+    },
+    {
+     "note_id": "mts-2944",
+     "n_statements": 59,
+     "seconds": 9.956844250205904,
+     "n_prompt_tokens": 7749,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 15
+    },
+    {
+     "note_id": "mts-2956",
+     "n_statements": 59,
+     "seconds": 11.456232542172074,
+     "n_prompt_tokens": 7950,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 18
+    },
+    {
+     "note_id": "mts-2983",
+     "n_statements": 61,
+     "seconds": 10.410329832695425,
+     "n_prompt_tokens": 7819,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 18
+    },
+    {
+     "note_id": "mts-3133",
+     "n_statements": 116,
+     "seconds": 23.90878341719508,
+     "n_prompt_tokens": 9851,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 21
+    },
+    {
+     "note_id": "mts-3182",
+     "n_statements": 80,
+     "seconds": 17.972394875250757,
+     "n_prompt_tokens": 8568,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 27
+    },
+    {
+     "note_id": "mts-3198",
+     "n_statements": 54,
+     "seconds": 10.292552666272968,
+     "n_prompt_tokens": 7688,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 18
+    },
+    {
+     "note_id": "mts-3232",
+     "n_statements": 25,
+     "seconds": 6.127647041808814,
+     "n_prompt_tokens": 7221,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-3336",
+     "n_statements": 53,
+     "seconds": 10.53894087485969,
+     "n_prompt_tokens": 7812,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 9
+    },
+    {
+     "note_id": "mts-3425",
+     "n_statements": 70,
+     "seconds": 12.806144166737795,
+     "n_prompt_tokens": 8144,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 12
+    },
+    {
+     "note_id": "mts-3426",
+     "n_statements": 87,
+     "seconds": 16.98537441715598,
+     "n_prompt_tokens": 8191,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 39
+    },
+    {
+     "note_id": "mts-3859",
+     "n_statements": 87,
+     "seconds": 19.602098166942596,
+     "n_prompt_tokens": 9193,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 6
+    },
+    {
+     "note_id": "mts-4182",
+     "n_statements": 52,
+     "seconds": 8.0186881669797,
+     "n_prompt_tokens": 7445,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 12
+    },
+    {
+     "note_id": "mts-4439",
+     "n_statements": 55,
+     "seconds": 8.091857708990574,
+     "n_prompt_tokens": 7523,
+     "n_cached_prefix_tokens": 6450,
+     "n_output_tokens": 3
+    }
+   ],
+   "memory": {
+    "peak_bytes": 45775107028,
+    "peak_source": "mlx get_peak_memory (load + inference)",
+    "process_peak_rss_bytes": 40339046400
+   },
+   "device": "mps (MLX)",
+   "precision": "as stored (4-bit / MXFP4 quantised weights)",
+   "framework": "MLX",
+   "components": [
+    "mlx-community/Llama-3.3-70B-Instruct-4bit"
+   ],
+   "base_revision": "de2dfaf56839b7d0e834157d2401dee02726874d",
+   "mode": "realdev_shot",
+   "max_tokens": 200,
+   "disk": {
+    "weights_bytes": 39688567605,
+    "parts": [
+     {
+      "path": "~/.cache/huggingface/hub/models--mlx-community--Llama-3.3-70B-Instruct-4bit/snapshots/de2dfaf56839b7d0e834157d2401dee02726874d",
+      "bytes": 39688567605,
+      "files": {
+       "model-00001-of-00008.safetensors": 5272167770,
+       "model-00002-of-00008.safetensors": 5294649694,
+       "model-00003-of-00008.safetensors": 5294649717,
+       "model-00004-of-00008.safetensors": 5294649733,
+       "model-00005-of-00008.safetensors": 5294649717,
+       "model-00006-of-00008.safetensors": 5294649733,
+       "model-00007-of-00008.safetensors": 5294649739,
+       "model-00008-of-00008.safetensors": 2648501502
+      }
+     }
+    ]
+   },
+   "load_average": {
+    "start": [
+     2.765625,
+     3.09423828125,
+     3.1396484375
+    ],
+    "end": [
+     4.68310546875,
+     3.876953125,
+     3.46875
+    ]
+   },
+   "tokens": {
+    "prompt_tokens_mean": 8065.526315789473,
+    "cached_prefix_tokens": 6450,
+    "output_tokens_mean": 15.947368421052632,
+    "output_tokens_per_second": 1.2822034361039714
+   }
+  }
+ ]
+}

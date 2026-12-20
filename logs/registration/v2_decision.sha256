@@ -1,0 +1,5 @@
+# ConsultTrace data-v2 decision — 2026-12-17 17:09:42 IST
+16d7e791e59879c3ffde6584aef47998514187e7f9724aa684a37d5158d292f4  data/synthetic/v2/acceptance.json
+c47d66630ff8cd8958157d9200edcc3c7df07e0f6c31830872c5f4dcd9ddc572  data/synthetic/v2/acceptance_pilot.json
+95da38f9ed885c93ca9f83131735b1f2b62b15e86e879b8ba9d09ffd6c034cbf  data/synthetic/v2_pilot1/acceptance_pilot.json
+2d06f02918d9b5c8d0c99491c71fa351c67b026e05eef4b8c062e099021167df  docs/decisions_log.md
